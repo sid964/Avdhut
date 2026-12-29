@@ -35,7 +35,6 @@ html[data-studio-time="morning"][data-theme="light"] .studio-discovery{backgroun
 html[data-studio-time="evening"][data-theme="light"] .studio-discovery{background:linear-gradient(118deg,#fffbf6,#f0e2dc)}
 html[data-studio-time="night"][data-theme="dark"] .studio-discovery{background:linear-gradient(140deg,#151011,#09090a)}
 .rail-section-label,.rail-lower{opacity:.65}
-.rail-nav>.rail-link:not([data-tab="today"]):not([data-tab="notes"]):not([data-tab="materials"]):not([data-tab="tools"]){display:none}
 .rail-nav>.rail-section-label{display:none}
 .rail-nav>.rail-link{margin-bottom:6px}
 

@@ -28,10 +28,11 @@
  }
  function offset(el,axis){try{return new DOMMatrixReadOnly(getComputedStyle(el).transform)[axis==='X'?'m41':'m42'];}catch{return 0;}}
  function disconnect(){observer?.disconnect();observer=null;}
- function beforeRender(root){releaseExplore?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
+ function beforeRender(root){releaseScene?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
  function navigate(from,to){if(from===to)return;positions.set(from,scrollY);const source=order.indexOf(from),destination=order.indexOf(to);pending={direction:source>=0&&destination>=0&&destination<source?-1:1};}
  function observeSections(root,tab){
-  disconnect();if(!engine?.isEnabled()||['ink','board','mindmap','reader'].includes(tab)||!window.IntersectionObserver)return;
+  disconnect();if(presentation.has(tab)&&cinematic())return; // These pages follow the scroll instead.
+  if(!engine?.isEnabled()||['ink','board','mindmap','reader'].includes(tab)||!window.IntersectionObserver)return;
   if(!seen.has(tab))seen.set(tab,new Set());const visited=seen.get(tab);
   // Observe top-level sections only: never stack child entrances or hide unread content.
   observer=new IntersectionObserver(entries=>{
@@ -69,60 +70,173 @@
   ],640);
   if(caption)play(caption,[{opacity:.5},{opacity:1}],620);
  }
- // The bookshelf's existing exploration introduction is a noninteractive
- // presentation surface. Chapter controls remain in ordinary document flow.
- let releaseExplore=null;
- function exploreMotion(root){
-  const section=root.querySelector('.desk-explore'),intro=section?.querySelector('.desk-explore-intro');
-  if(!intro||!engine||!window.ResizeObserver)return;
-  const backdrop=intro.querySelector('.desk-explore-backdrop'),light=intro.querySelector('.desk-explore-light'),copy=intro.querySelector('.desk-explore-copy');
-  let start=0,distance=1,enabled=false,lastProgress=-1;
-  function draw(){
-   if(!enabled||!section.isConnected||document.hidden)return;
-   const progress=Math.max(0,Math.min(1,(scrollY-start)/distance));
-   if(progress===lastProgress)return;lastProgress=progress;
-   backdrop.style.transform='translateY('+progress*8+'px)';
-   light.style.opacity=String(progress);
-   // #121314 → #efefea crosses luminance .179 at roughly .447.
-   // Black and white both exceed 4.5:1 there; change ink once, not each frame.
-   intro.toggleAttribute('data-day',progress>=.447);
-   copy.style.transform='translateY('+(-progress*4)+'px)';
+ // Bookshelf, Library and notes are the presentation surfaces. Reading, forms,
+ // dialogs, the timer and account screens never subscribe to any of this.
+ const presentation=new Set(['today','materials','books','files','stickies','notes']);
+ const cinematic=()=>Boolean(engine?.isEnabled())&&engine.getMode()==='gentle'&&
+  !document.body.classList.contains('psychdesk-quiet')&&!document.body.classList.contains('psychworld-open');
+ const clamp=value=>Math.max(0,Math.min(1,value));
+
+ // Headline reveal: letters, then the sentence, then the button and first books.
+ // The text is complete before this runs, so nothing depends on it. The original
+ // nodes return when the letters land, which restores native kerning and selection.
+ const introduced=new Map(),INTRO=1200;
+ // A neutral element name keeps existing "h1 span" styling off the letters.
+ function splitTitle(title){
+  const original=[...title.childNodes],label=title.textContent.trim(),range=document.createRange();
+  const natural=[],letters=[];
+  for(const node of original){
+   if(node.nodeType!==3)continue;
+   for(let i=0;i<node.data.length;i++){range.setStart(node,i);range.setEnd(node,i+1);natural.push(range.getBoundingClientRect().left);}
   }
-  function queue(){if(enabled&&!document.hidden)engine.queueScroll(draw);}
+  const visual=document.createElement('reveal-text');visual.setAttribute('aria-hidden','true');
+  const all=[];
+  for(const node of original){
+   if(node.nodeType!==3){const copy=node.cloneNode(true);copy.classList.add('reveal-letter');letters.push(copy);visual.append(copy);continue;}
+   for(const part of node.data.split(/(\s+)/)){
+    if(!part)continue;
+    if(!part.trim()){visual.append(part);for(const _ of part)all.push(null);continue;}
+    const word=document.createElement('reveal-text');word.className='reveal-word';
+    for(const char of part){const letter=document.createElement('reveal-text');letter.className='reveal-letter';letter.textContent=char;word.append(letter);letters.push(letter);all.push(letter);}
+    visual.append(word);
+   }
+  }
+  title.replaceChildren(visual);title.setAttribute('aria-label',label);
+  // Inline-block letters lose kerning. Read every position once, then correct them.
+  const drawn=all.map(letter=>letter?.getBoundingClientRect().left);
+  all.forEach((letter,i)=>{
+   if(!letter||!all[i+1])return;
+   const gap=(natural[i+1]-natural[i])-(drawn[i+1]-drawn[i]);
+   if(Math.abs(gap)>.01&&Math.abs(gap)<12)letter.style.marginRight=gap+'px';
+  });
+  return {letters,restore(){
+   if(!title.contains(visual))return;
+   title.replaceChildren(...original);title.removeAttribute('aria-label');
+  }};
+ }
+ function introduce(root,tab){
+  if(!presentation.has(tab)||!cinematic()||root.querySelector('.bk-reader'))return false;
+  const key=tab==='books'?'materials':tab,title=root.querySelector('h1');
+  if(!title)return false;
+  if(!introduced.has(key))introduced.set(key,performance.now());
+  // A data refresh can replace the page mid-reveal. Continue from the same moment.
+  const elapsed=performance.now()-introduced.get(key);
+  if(elapsed>=INTRO)return false;
+  const rise=(el,delay,ms,distance)=>el&&engine.play(el,[
+   {opacity:0,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}
+  ],{duration:ms,delay,elapsed});
+  const {letters,restore}=splitTitle(title);
+  const step=Math.min(30,360/letters.length);
+  const running=letters.map((letter,i)=>engine.play(letter,[
+   {opacity:0,translate:'0 .45em',filter:'blur(4px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}
+  ],{duration:420,delay:i*step,elapsed})).filter(Boolean);
+  if(running.length)Promise.allSettled(running.map(item=>item.finished)).then(restore);else restore();
+  const after=letters.length*step+90,head=title.parentElement;
+  rise(head.querySelector('.eyebrow'),0,420,8);
+  rise(head.querySelector('p:not(.desk-kicker)'),after,420,12);
+  rise(root.querySelector('.desk-bookshelf-header .desk-add-book'),after+120,420,12);
+  const first=[...root.querySelectorAll('.desk-book-item,.sticky-compose,.sticky-live,.library-toolbar')]
+   .filter(el=>el.getBoundingClientRect().top<innerHeight);
+  first.slice(0,8).forEach((el,i)=>rise(el,240+i*60,480,24));
+  return true;
+ }
+
+ // One scroll scene per page. Positions are cached; frames only write.
+ // The page is never hijacked: scrolling back runs every value in reverse.
+ let releaseScene=null;
+ function scrollScene(root,tab){
+  if(!presentation.has(tab)||!engine||!window.ResizeObserver||root.querySelector('.bk-reader'))return;
+  let enabled=false,jobs=[];
+  const documentTop=el=>{let top=0;for(;el;el=el.offsetParent)top+=el.offsetTop;return top;};
+  const clear=()=>{for(const job of jobs)job.clear();jobs=[];};
+  function draw(){
+   if(!enabled||document.hidden)return;
+   const y=scrollY;
+   for(const job of jobs){
+    const progress=clamp((y-job.start)/job.distance);
+    if(progress!==job.last){job.last=progress;job.paint(progress);}
+   }
+  }
+  const queue=()=>{if(enabled&&!document.hidden)engine.queueScroll(draw);};
+  function add(start,distance,paint,clearJob){jobs.push({start,distance:Math.max(1,distance),paint,clear:clearJob,last:-1});}
   function measure(){
-   // The section itself is never transformed or sticky, so its document
-   // position can be cached independently of the moving presentation layers.
-   let top=0;for(let el=section;el;el=el.offsetParent)top+=el.offsetTop;
-   start=Math.max(0,top-innerHeight*.8);
-   distance=Math.max(1,innerHeight*.8);
-   queue();
+   if(!enabled)return;
+   const view=innerHeight,limit=Math.max(0,document.documentElement.scrollHeight-view);
+   clear();
+   // Everything finishes by the end of the page, however short it is.
+   const span=(start,wanted)=>Math.min(wanted,Math.max(1,limit-start));
+   const slide=(el,start,distance,from,to)=>add(start,span(start,distance),
+    p=>{el.style.translate='0 '+(from+(to-from)*p).toFixed(2)+'px';},()=>{el.style.translate='';});
+
+   // Far layer: the page heading leaves slower than the page.
+   const header=root.querySelector('.desk-bookshelf-header,:scope>.hero');
+   if(header&&limit)slide(header,0,view*.45,0,32);
+   // Near layer: covers travel slightly faster than their titles.
+   for(const cover of root.querySelectorAll('.desk-book-cover'))
+    slide(cover,Math.max(0,documentTop(cover)-view*.6),view*.8,0,-12);
+
+   // Content below the first screen arrives with the scroll, and is already
+   // complete once its top is about 150px inside the window.
+   // Movement only: a visitor may stop anywhere, so text is never left dimmed.
+   const arrive=el=>{
+    const start=documentTop(el)-view;
+    if(start<0)return;
+    if(start>=limit)return;
+    add(start,span(start,view*.17),p=>{
+     el.style.translate=p<1?'0 '+(24*(1-p)).toFixed(2)+'px':'';
+    },()=>{el.style.translate='';});
+   };
+   for(const el of root.querySelectorAll('.desk-book-item,.sticky-live,.sticky-gallery-head,.sticky-wall>*,.material-card,.library-title,.library-summary,.note-card,.desk-explore-entry'))arrive(el);
+
+   const section=root.querySelector('.desk-explore');
+   if(section){
+    const light=section.querySelector('.desk-explore-light'),title=section.querySelector('h2');
+    const start=Math.max(0,documentTop(section)-view*.85);
+    // Ink changes once, where black and white text both pass 4.5:1.
+    const crossover=document.documentElement.dataset.theme==='dark'?.492:.447;
+    add(start,span(start,view*.6),p=>{
+     light.style.opacity=String(p);title.style.setProperty('--day',String(p));
+     section.dataset.ink=p>=crossover?'day':'night';
+     section.toggleAttribute('data-settled',p<.02||p>.98);
+    },()=>{light.style.opacity='';title.style.removeProperty('--day');delete section.dataset.ink;section.removeAttribute('data-settled');});
+   }
+   draw(); // Same frame as the measurement, so a resize never flashes.
   }
   const observer=new ResizeObserver(measure);
   function refresh(){
-   const next=engine.isEnabled()&&engine.getMode()==='gentle'&&!document.body.classList.contains('psychdesk-quiet')&&!document.body.classList.contains('psychworld-open');
+   const next=cinematic();
    if(next===enabled){queue();return;}
    enabled=next;
-   section.classList.toggle('desk-explore-motion',enabled);
+   root.classList.toggle('scroll-scene',enabled);
    if(enabled){
     window.addEventListener('scroll',queue,{passive:true});
     window.addEventListener('resize',measure,{passive:true});
-    observer.observe(root);observer.observe(section);
-    measure();
-   }else{
-    window.removeEventListener('scroll',queue);
-    window.removeEventListener('resize',measure);
-    observer.disconnect();engine.cancelScroll(draw);lastProgress=-1;
-    intro.removeAttribute('data-day');
-    for(const el of [backdrop,light,copy])el.removeAttribute('style');
-   }
+    observer.observe(root);measure();
+   }else detach();
+  }
+  function detach(){
+   window.removeEventListener('scroll',queue);window.removeEventListener('resize',measure);
+   observer.disconnect();engine.cancelScroll(draw);clear();
   }
   document.addEventListener('psychdesk:motion-changed',refresh);
-  releaseExplore=()=>{
-   document.removeEventListener('psychdesk:motion-changed',refresh);
-   enabled=false;window.removeEventListener('scroll',queue);window.removeEventListener('resize',measure);
-   observer.disconnect();engine.cancelScroll(draw);releaseExplore=null;
+  const theme=new MutationObserver(measure);
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  releaseScene=()=>{
+   document.removeEventListener('psychdesk:motion-changed',refresh);theme.disconnect();
+   enabled=false;detach();root.classList.remove('scroll-scene');releaseScene=null;
   };
   refresh();
+ }
+
+ // Show where a saved sticky landed. Existing notes never replay.
+ let wall=null;
+ function landNotes(root,tab){
+  if(tab!=='stickies'){wall=null;return;}
+  const cards=[...root.querySelectorAll('.sticky-wall [data-sticky=pin][data-id]')],before=wall;
+  wall=new Set(cards.map(button=>button.dataset.id));
+  if(!before||!cinematic())return;
+  for(const button of cards)if(!before.has(button.dataset.id))
+   engine.play(button.closest('.sticky-paper'),[{opacity:0,translate:'0 -16px'},{opacity:1,translate:'0 0'}],{duration:duration('reveal')});
  }
  function render(root,tab){
   for(const el of [...active.keys()])if(!el.isConnected)stop(el);
@@ -133,8 +247,8 @@
    const start=active.has(root)?offset(root,'X'):(pending?.direction||1)*(innerWidth<650?44:60);
    stop(root);
    // Drawing and canvas workspaces are immediately stable on entry.
-   if(!['ink','board','mindmap','reader'].includes(tab))settle(root,initial?'Y':'X',initial?24:start,duration('navigation'));
-  }
+   if(!introduce(root,tab)&&!['ink','board','mindmap','reader'].includes(tab))settle(root,initial?'Y':'X',initial?24:start,duration('navigation'));
+  }else introduce(root,tab);
   root.dataset.motionDirection=pending?.direction===-1?'backward':'forward';pending=null;
   const homeNow=tab==='today'&&Boolean(root.querySelector('.garden-home'));
   if(homeNow&&(changed||!homeActive))greetHome(root);
@@ -144,7 +258,7 @@
    if(lastTab===tab&&completed.has(key)&&completed.get(key)!==done)play(el,[{opacity:.6},{opacity:1}],duration('feedback'));
    completed.set(key,done);
   }
-  lastTab=tab;observeSections(root,tab);if(tab==='today'||tab==='books')exploreMotion(root);
+  lastTab=tab;observeSections(root,tab);scrollScene(root,tab);landNotes(root,tab);
  }
  function resetDrag(){
   if(!drag)return;const d=drag;drag=null;d.el.style.removeProperty('transform');

@@ -47,9 +47,12 @@
    animation=element.animate(frames,{
     duration:Math.max(0,Math.round((options.duration??240)*durationFactor())),
     easing:options.easing||'cubic-bezier(.22,.68,.2,1)',
-    fill:'none',
+    delay:Math.max(0,options.delay||0),
+    fill:options.delay?'backwards':'none',
     iterations:1
    });
+   // Resume a sequence whose page was refreshed while it was running.
+   if(options.elapsed)animation.currentTime=options.elapsed;
   }catch(error){
    console.warn('Motion effect skipped:',error);
    return null;

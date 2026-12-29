@@ -82,7 +82,7 @@ html[data-theme=dark] #companionFrame{background:#000}
 .companion-focused .companion-toolbar:focus-within,.companion-focused .companion-toolbar:hover{opacity:1}
 .desk-explore{border-top:1px solid var(--line)}
 .desk-explore h2{font:400 30px/1.2 Georgia,serif;margin:0 0 8px}
-.desk-explore-copy p{color:var(--muted);margin:0;line-height:1.65}
+.desk-explore-intro p{color:var(--muted);margin:0;line-height:1.65}
 .desk-explore-grid{row-gap:0;align-content:start}
 .desk-explore-entry{display:block;text-align:left;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;min-height:95px;padding:14px 0;font:inherit}
 .desk-explore-entry strong{display:block;font:500 19px/1.35 Georgia,serif}
@@ -173,21 +173,53 @@ html[data-theme=dark] #companionFrame{background:#000}
 @media(max-width:649px){#main .study-tool-launcher{grid-column:1/-1}}
 @media(min-width:900px){.academic-rail-collapsed #main .study-tool-launcher:nth-child(2){grid-column:span 4}}
 @media(min-width:1200px){.academic-rail-collapsed #main .study-tool-launcher:nth-child(2){grid-column:span 6}}
-/* Keep the chapter grid independent of the sticky, noninteractive introduction.
-   The two ink colours switch only at the AA-safe crossover of the two background layers. */
-#main .desk-explore-intro {grid-column:1/-1;position:relative;align-self:start;isolation:isolate;overflow:clip;padding:0;background:var(--paper);}
-.desk-explore-backdrop {position:absolute;inset:-8px 0;z-index:-1;background:#121314;overflow:hidden;pointer-events:none}
+/* Explore psychology: one surface goes from night to day as the first screen
+   leaves. Two stacked layers blend by opacity, so no colour is ever animated.
+   Without the scroll scene this is the original static section. */
+.desk-explore-backdrop {display:none}
+#main .desk-explore {position:relative;isolation:isolate}
+#main :is(.desk-explore-intro,.desk-explore-grid) {grid-column:1/-1}
+#main .desk-explore-grid {margin-top:var(--space-4)}
+#main.scroll-scene .desk-explore {
+ --night:#121314;--day-surface:#efefea;
+ border-top-color:transparent;padding-block:var(--space-5);
+}
+html[data-theme=dark] #main.scroll-scene .desk-explore {--night:var(--bg)}
+#main.scroll-scene .desk-explore-backdrop {
+ display:block;position:absolute;inset:0 calc(-1 * var(--edge)) calc(-1 * var(--space-6)) calc(-1 * var(--gutter));z-index:-1;
+ background:var(--night);pointer-events:none;
+}
 .desk-explore-light {position:absolute;inset:0;background:#efefea;opacity:0}
-.desk-explore-copy {background:var(--paper);color:var(--ink);padding:var(--space-4)}
-#main .desk-explore-motion .desk-explore-copy{background:transparent;color:#fff}
-#main .desk-explore-motion .desk-explore-intro[data-day] .desk-explore-copy{color:#000}
-#main .desk-explore-motion .desk-explore-copy :is(h2,p){color:inherit!important;transition:none!important}
-#main .desk-explore-grid{margin-top:var(--space-3)}
+#main.scroll-scene .desk-explore :is(h2,p,.desk-explore-entry,strong,small,span) {color:inherit!important}
+#main.scroll-scene .desk-explore {color:#fff}
+#main.scroll-scene .desk-explore[data-ink=day] {color:#000}
+#main.scroll-scene .desk-explore-entry {
+ border-top-color:color-mix(in srgb,currentColor 30%,transparent)!important;
+ transition-property:scale,opacity!important;
+}
+@media(hover:hover) and (pointer:fine){#main.scroll-scene .desk-explore-entry:hover{opacity:1}}
+/* Secondary text softens only once the surface has settled. */
+#main.scroll-scene .desk-explore[data-settled][data-ink=day] :is(p,small) {color:#50524f!important}
+#main.scroll-scene .desk-explore[data-settled][data-ink=night] :is(p,small) {color:#b9bbb7!important}
+@media(max-width:899px){
+ #main.scroll-scene .desk-explore-backdrop {left:calc(-1 * var(--edge))}
+ #main.scroll-scene .desk-explore-intro {display:contents}
+ #main.scroll-scene .desk-explore-intro>* {grid-column:1/-1}
+ /* The heading stays while the chapters pass beneath it, on its own copy of the surface. */
+ #main.scroll-scene .desk-explore h2 {
+  position:sticky;top:0;z-index:1;isolation:isolate;margin:0;padding-block:var(--space-3);
+ }
+ #main.scroll-scene .desk-explore h2::before,#main.scroll-scene .desk-explore h2::after {
+  content:"";position:absolute;inset:0 calc(-1 * var(--edge));z-index:-1;background:var(--night);
+ }
+ #main.scroll-scene .desk-explore h2::after {background:var(--day-surface);opacity:var(--day,0)}
+ #main.scroll-scene .desk-explore-entry {scroll-margin-top:var(--space-6)}
+}
 @media(min-width:900px){
- #main .desk-explore-intro{grid-column:1/3;grid-row:1}
+ #main .desk-explore-intro{grid-column:1/3;grid-row:1;align-self:start}
  #main .desk-explore-grid{grid-column:3/-1;grid-row:1;margin-top:0}
  #main .desk-explore-entry{grid-column:1/-1}
- #main .desk-explore-motion .desk-explore-intro{position:sticky;top:var(--space-6)}
+ #main.scroll-scene .desk-explore-intro{position:sticky;top:var(--space-5)}
 }
 @media(min-width:1200px){
  #main .desk-explore-intro{grid-column:1/5}
@@ -197,14 +229,12 @@ html[data-theme=dark] #companionFrame{background:#000}
  .academic-rail-collapsed #main .desk-explore-grid{grid-column:4/-1}
  .academic-rail-collapsed #main .desk-explore-entry{grid-column:span 4}
 }
-@media(max-width:649px){
- .desk-explore-copy{padding:var(--space-3)}
-}
-@media(prefers-reduced-motion:reduce){
- #main .desk-explore-intro{position:relative!important;top:auto!important}
- .desk-explore-backdrop,.desk-explore-copy{transform:none!important}
-}
-.desk-explore:not(.desk-explore-motion) .desk-explore-backdrop{display:none}
+@media print{#main.scroll-scene :is(.desk-book-item,.desk-book-cover,.desk-explore-entry,.sticky-live,.sticky-gallery-head,.sticky-wall>*,.material-card,.note-card,.hero,.desk-bookshelf-header) {translate:none!important}}
+/* A keyboard user must never land on content that is still arriving. */
+#main.scroll-scene :is(.desk-book-item,.sticky-live,.sticky-gallery-head,.sticky-wall>*,.material-card,.note-card,.desk-explore-entry):focus-within {translate:none!important}
+#main.scroll-scene .desk-explore-entry:focus-visible {translate:none!important}
+.reveal-word {display:inline-block;white-space:nowrap}
+.reveal-letter {display:inline-block}
 
 #main :is(.hero,.desk-explore,.desktop-tool-heading,.fast-pdf-header,.psy-definition,.psy-detail,.focus-room-intro) p,
 #main :is(.psy-disclaimer,.fast-pdf-help,.desk-index-match p), #modalRoot .modal p { max-inline-size:65ch; overflow-wrap:anywhere }
@@ -272,3 +302,45 @@ html[data-theme=light] #main .focus-room .select-strip button[aria-pressed=true]
 #main .sticky-gallery-head { flex-wrap:wrap }
 #main .sticky-gallery-head label { flex-wrap:wrap; max-width:100% }
 #main .sticky-gallery-head select { min-width:0; max-width:100% }
+
+/* html clips the inline axis already. A second clip-to-hidden on body made it a
+   scroll container, which silently disabled every position:sticky in the app. */
+body,body.modal-open {overflow:clip}
+/* Printed-title covers use the theme's own ink, so they stay legible in light mode. */
+.desktop-bookshelf .desk-file-cover {color:var(--ink);background-color:var(--paper)}
+
+/* Inner pages: the same tracks, spacing scale and reading measure as the shelf. */
+:root {--half:5}
+@media(max-width:1199px){:root{--half:3}}
+.academic-rail-collapsed {--half:6}
+@media(max-width:1199px){.academic-rail-collapsed{--half:4}}
+#main>:is(.hero,.study-workspace-nav) {margin-bottom:var(--space-4)}
+#main>.hero {padding-block:var(--space-4)}
+#main .hero h1,#main :is(.desk-bookshelf-header,.desktop-tool-heading,.fast-pdf-header,.focus-room-intro) h1 {margin-bottom:var(--space-2)}
+#main>.study-workspace-nav {padding-block:0 var(--space-3);gap:var(--space-2)}
+#main :is(.study-workspace-intro,.study-workspace-tabs) {column-gap:var(--space-2)}
+#main :is(.sticky-workspace,.psy-layout,.psy-timeline-layout) {column-gap:var(--gutter);row-gap:var(--space-3);margin-block:var(--space-3) var(--space-5)}
+#main :is(.sticky-compose,.sticky-live,.ref-quick-add,.psy-detail,.fast-pdf-library,.focus-room-panel) {padding:var(--space-4)}
+#main :is(.ref-quick-add,.sticky-gallery) {margin-bottom:var(--space-4)}
+#main .ref-quick-add h2 {margin-block:var(--space-2)}
+#main .fast-pdf-library h2,#main .sticky-gallery-head {margin-bottom:var(--space-3)}
+#main .sticky-wall {gap:var(--space-4) var(--gutter)}
+#main .psy-academic-panel {margin-block:var(--space-3) var(--space-4);padding-top:var(--space-3)}
+#main .focus-room-intro {padding-block:0 var(--space-4)}
+#main .focus-room-intro h1 {margin-top:var(--space-2)}
+#main :is(.focus-room-topic,.focus-room-optional,.focus-room-summary) {margin-top:var(--space-3)}
+#main .focus-room-summary {padding:var(--space-4)}
+#main :is(.focus-room-topic,.focus-room-optional>summary) {padding:var(--space-3) var(--space-4)}
+#main :is(.ref-quick-add p,.psy-pack-hint,.psy-academic-small,.sticky-fineprint,.focus-room-timer-help,.p4-garden-info p) {max-inline-size:65ch}
+/* Text links in running detail panels keep a 24px target. */
+#main .psy-source {display:inline-flex;align-items:center;min-height:24px}
+@media(min-width:1101px){
+ #main :is(.sticky-workspace,.psy-layout,.psy-timeline-layout) {display:grid;grid-template-columns:subgrid}
+ #main :is(.sticky-workspace,.psy-layout,.psy-timeline-layout)>:first-child {grid-column:1/span var(--half)}
+ #main :is(.sticky-workspace,.psy-layout,.psy-timeline-layout)>:nth-child(2) {grid-column:calc(var(--half) + 1)/-1}
+}
+@media(max-width:649px){
+ #main :is(.sticky-compose,.sticky-live,.ref-quick-add,.psy-detail,.fast-pdf-library,.focus-room-panel,.focus-room-summary) {padding:var(--space-3)}
+ #main>.hero {padding-block:var(--space-2) var(--space-3)}
+}
+@media(max-width:649px){#main .study-workspace-tab{padding-inline:var(--space-2)}#main .study-workspace-tabs{justify-content:space-between;column-gap:0}}
