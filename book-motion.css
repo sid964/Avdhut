@@ -1,0 +1,64 @@
+/* Hardcover books. The link keeps its place on the grid; only .book3d turns inside it.
+   Ownership: Motion writes .book3d, the scroll scene writes the link's translate,
+   GSAP writes the temporary flight layer. No element has two owners. */
+.desktop-bookshelf .desk-book-cover {
+ position:relative;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;padding:0;
+ perspective:var(--book-perspective);
+}
+#main .desk-file-cover {padding:0;gap:0}
+.desktop-bookshelf .desk-book-cover:hover {opacity:1}
+.book3d,.book3d-front {position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.book3d {transform:rotateY(var(--book-rest))}
+.book3d>span {position:absolute;display:block}
+.book3d-front {transform:translateZ(calc(var(--book-depth) / 2));transform-origin:0 50%}
+.book3d-art,.book3d-endpaper {position:absolute;inset:0;display:block;overflow:hidden;backface-visibility:hidden;border-radius:2px 4px 4px 2px}
+.book3d-art {background:var(--board)}
+.book3d-endpaper {transform:rotateY(180deg);background:#ebe5d8}
+/* The joint where a hardcover board meets its spine. */
+.book3d-art::after {
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(90deg,#0003 0,#fff2 1.5%,#0000 3.5%,#0003 5%,#0000 7%);
+ box-shadow:inset 0 0 0 1px var(--board-edge,#fff1);
+}
+.book3d-sheen {
+ position:absolute;inset:-40%;z-index:3;pointer-events:none;opacity:0;
+ background:radial-gradient(circle at center,#ffffff38,#ffffff12 28%,#fff0 52%);
+}
+.book3d>.book3d-back {inset:0;background:var(--board);transform:translateZ(calc(var(--book-depth) / -2));border-radius:2px 4px 4px 2px;box-shadow:inset 0 0 0 1px var(--board-edge,#fff1)}
+.book3d>.book3d-spine {
+ left:0;top:0;bottom:0;width:var(--book-depth);
+ transform:translateX(-50%) rotateY(-90deg);
+ background:linear-gradient(90deg,#0004,#fff2 30%,#fff1 60%,#0005),var(--board);
+ color:var(--board-ink,#fff);
+}
+.book3d-spine>span {position:absolute;inset:8% 0;writing-mode:vertical-rl;display:flex;align-items:center;font:500 10px/1 Georgia,serif;overflow:hidden;white-space:nowrap}
+/* Pages sit 3px inside the boards, as they do in a bound book. */
+.book3d>.book3d-paper {inset:3px 4px 3px 0;background:#f4efe3;transform:translateZ(calc(var(--book-depth) / 2 - 2px))}
+.book3d>.book3d-pages {
+ top:3px;bottom:3px;right:4px;width:calc(var(--book-depth) - 4px);
+ transform:translateX(50%) rotateY(90deg);
+ background:repeating-linear-gradient(90deg,#f6f1e6 0 1px,#d8d0bf 1px 2px);
+}
+.book3d>:is(.book3d-head,.book3d-tail) {
+ left:0;right:4px;height:calc(var(--book-depth) - 4px);
+ background:repeating-linear-gradient(0deg,#f6f1e6 0 1px,#d8d0bf 1px 2px);
+}
+.book3d>.book3d-head {top:3px;transform:translateY(-50%) rotateX(90deg)}
+.book3d>.book3d-tail {bottom:3px;transform:translateY(50%) rotateX(90deg)}
+.book3d-shadow {
+ position:absolute;left:-4%;right:-6%;bottom:-14px;height:30px;pointer-events:none;
+ background:radial-gradient(closest-side,#0007,#0003 55%,#0000);
+}
+html[data-theme=dark] .book3d-shadow {background:radial-gradient(closest-side,#ffffff17,#ffffff08 55%,#fff0)}
+/* Printed-title editions keep the shelf's own paper and ink. */
+.desk-file-cover {--board:var(--paper);--board-ink:var(--ink);--board-edge:var(--line)}
+.desk-file-cover .book3d-art {padding:var(--space-3);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-1);color:var(--ink)}
+.desk-original-cover .book3d-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.desk-book-cover:focus-visible {outline-offset:12px!important}
+
+/* The flight layer exists for under a second and never takes a click. */
+.book-flight {position:fixed;inset:0;z-index:90;pointer-events:none;overflow:clip;perspective:1400px;contain:strict}
+.book-flight-paper {position:absolute;background:#f7f5ef;transform-origin:0 0}
+.book-flight-book {position:absolute;transform-style:preserve-3d;transform-origin:0 0}
+.book-flight .book3d-shadow {display:none}
+@media print{.book-flight{display:none}}

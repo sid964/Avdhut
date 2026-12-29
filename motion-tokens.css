@@ -1,0 +1,24 @@
+/* Central motion tokens for the Bookshelf and the study-notes reader.
+   Durations are in seconds and distances in pixels, without units, because the
+   animation scripts read them. Shared micro-interactions stay in motion.css. */
+:root {
+  /* Book: Motion springs */
+  --book-perspective:1200px;
+  --book-depth:26px;
+  --book-rest:14deg;
+  --book-tilt-y:16; --book-tilt-x:10;
+  --book-lift:10; --book-scale:1.04;
+  --book-stiffness:190; --book-damping:23;
+  /* Shared element: shelf to reader and back */
+  --flight-duration:.78;
+  /* Silk Editorial Motion */
+  --silk-ease:"M0,0 C0.16,0.72 0.18,1 1,1";
+  --silk-title-duration:1; --silk-title-stagger:.09; --silk-title-cap:1.7;
+  --silk-heading-duration:.48; --silk-heading-rise:10; --silk-heading-blur:3;
+  --silk-word-duration:.5; --silk-word-stagger:.018; --silk-word-rise:6; --silk-word-cap:1.1;
+  --silk-line-duration:.5; --silk-line-stagger:.07; --silk-line-rise:11; --silk-line-cap:1.1;
+  --silk-ink-duration:1;
+  --silk-rule-duration:.7;
+  --silk-chapter-duration:.42; --silk-chapter-shift:20;
+}
+@media(max-width:649px){:root{--book-depth:18px;--silk-line-rise:8;--silk-chapter-shift:12}}
