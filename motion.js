@@ -28,7 +28,7 @@
  }
  function offset(el,axis){try{return new DOMMatrixReadOnly(getComputedStyle(el).transform)[axis==='X'?'m41':'m42'];}catch{return 0;}}
  function disconnect(){observer?.disconnect();observer=null;}
- function beforeRender(root){disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
+ function beforeRender(root){releaseExplore?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
  function navigate(from,to){if(from===to)return;positions.set(from,scrollY);const source=order.indexOf(from),destination=order.indexOf(to);pending={direction:source>=0&&destination>=0&&destination<source?-1:1};}
  function observeSections(root,tab){
   disconnect();if(!engine?.isEnabled()||['ink','board','mindmap','reader'].includes(tab)||!window.IntersectionObserver)return;
@@ -69,6 +69,61 @@
   ],640);
   if(caption)play(caption,[{opacity:.5},{opacity:1}],620);
  }
+ // The bookshelf's existing exploration introduction is a noninteractive
+ // presentation surface. Chapter controls remain in ordinary document flow.
+ let releaseExplore=null;
+ function exploreMotion(root){
+  const section=root.querySelector('.desk-explore'),intro=section?.querySelector('.desk-explore-intro');
+  if(!intro||!engine||!window.ResizeObserver)return;
+  const backdrop=intro.querySelector('.desk-explore-backdrop'),light=intro.querySelector('.desk-explore-light'),copy=intro.querySelector('.desk-explore-copy');
+  let start=0,distance=1,enabled=false,lastProgress=-1;
+  function draw(){
+   if(!enabled||!section.isConnected||document.hidden)return;
+   const progress=Math.max(0,Math.min(1,(scrollY-start)/distance));
+   if(progress===lastProgress)return;lastProgress=progress;
+   backdrop.style.transform='translateY('+progress*8+'px)';
+   light.style.opacity=String(progress);
+   // #121314 → #efefea crosses luminance .179 at roughly .447.
+   // Black and white both exceed 4.5:1 there; change ink once, not each frame.
+   intro.toggleAttribute('data-day',progress>=.447);
+   copy.style.transform='translateY('+(-progress*4)+'px)';
+  }
+  function queue(){if(enabled&&!document.hidden)engine.queueScroll(draw);}
+  function measure(){
+   // The section itself is never transformed or sticky, so its document
+   // position can be cached independently of the moving presentation layers.
+   let top=0;for(let el=section;el;el=el.offsetParent)top+=el.offsetTop;
+   start=Math.max(0,top-innerHeight*.8);
+   distance=Math.max(1,innerHeight*.8);
+   queue();
+  }
+  const observer=new ResizeObserver(measure);
+  function refresh(){
+   const next=engine.isEnabled()&&engine.getMode()==='gentle'&&!document.body.classList.contains('psychdesk-quiet')&&!document.body.classList.contains('psychworld-open');
+   if(next===enabled){queue();return;}
+   enabled=next;
+   section.classList.toggle('desk-explore-motion',enabled);
+   if(enabled){
+    window.addEventListener('scroll',queue,{passive:true});
+    window.addEventListener('resize',measure,{passive:true});
+    observer.observe(root);observer.observe(section);
+    measure();
+   }else{
+    window.removeEventListener('scroll',queue);
+    window.removeEventListener('resize',measure);
+    observer.disconnect();engine.cancelScroll(draw);lastProgress=-1;
+    intro.removeAttribute('data-day');
+    for(const el of [backdrop,light,copy])el.removeAttribute('style');
+   }
+  }
+  document.addEventListener('psychdesk:motion-changed',refresh);
+  releaseExplore=()=>{
+   document.removeEventListener('psychdesk:motion-changed',refresh);
+   enabled=false;window.removeEventListener('scroll',queue);window.removeEventListener('resize',measure);
+   observer.disconnect();engine.cancelScroll(draw);releaseExplore=null;
+  };
+  refresh();
+ }
  function render(root,tab){
   for(const el of [...active.keys()])if(!el.isConnected)stop(el);
   if(pending)window.scrollTo({top:positions.get(tab)||0,behavior:'instant'});
@@ -89,7 +144,7 @@
    if(lastTab===tab&&completed.has(key)&&completed.get(key)!==done)play(el,[{opacity:.6},{opacity:1}],duration('feedback'));
    completed.set(key,done);
   }
-  lastTab=tab;observeSections(root,tab);
+  lastTab=tab;observeSections(root,tab);if(tab==='today'||tab==='books')exploreMotion(root);
  }
  function resetDrag(){
   if(!drag)return;const d=drag;drag=null;d.el.style.removeProperty('transform');

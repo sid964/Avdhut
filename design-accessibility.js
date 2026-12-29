@@ -74,11 +74,11 @@
     }
   }, true);
   window.PsychDeskFeedback = button => {
-    if (!button) return;
+    if (!button || active.has(button)) return;
     const label = button.getAttribute('aria-label') || button.textContent.trim();
     const announce = message => { status.textContent = label + '. ' + message; };
     clearTimeout(clearFeedback.get(button));
-    const request = {};
+    const request = {busy:button.getAttribute('aria-busy'),disabled:button.getAttribute('aria-disabled')};
     active.set(button,request);
     button.dataset.feedback = 'loading';
     button.setAttribute('aria-busy','true');
@@ -87,8 +87,16 @@
     return result => {
       if (active.get(button) !== request) return;
       active.delete(button);
-      button.removeAttribute('aria-busy');
-      button.removeAttribute('aria-disabled');
+      // Restore the caller's previous accessibility state, rather than
+      // accidentally enabling a control unavailable for another reason.
+      if(button.getAttribute('aria-busy')==='true'){
+        if(request.busy===null)button.removeAttribute('aria-busy');
+        else button.setAttribute('aria-busy',request.busy);
+      }
+      if(button.getAttribute('aria-disabled')==='true'){
+        if(request.disabled===null)button.removeAttribute('aria-disabled');
+        else button.setAttribute('aria-disabled',request.disabled);
+      }
       if (!result) {
         delete button.dataset.feedback;
         return;

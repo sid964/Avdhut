@@ -79,9 +79,9 @@
   const marks=scene.querySelectorAll('.tour-intro-path b');
   const engine=window.PsychDeskMotionEngine;
   if(!engine||!window.ResizeObserver)return;
-  let frame=0,start=0,distance=0,enabled=false;
+  let start=0,distance=0,enabled=false;
   function draw(){
-   frame=0;
+   if(!enabled||document.hidden)return;
    const y=port.scrollTop;
    const travel=Math.min(start,Math.max(0,y));
    const day=Math.min(1,travel/Math.max(1,start));
@@ -97,7 +97,7 @@
    });
   }
   function queue(){
-   if(enabled&&!document.hidden&&!frame)frame=requestAnimationFrame(draw);
+   if(enabled&&!document.hidden)engine.queueScroll(draw);
   }
   function measure(){
    if(!enabled)return;
@@ -109,7 +109,7 @@
   }
   const resize=new ResizeObserver(measure);
   function refresh(){
-   if(document.hidden){cancelAnimationFrame(frame);frame=0;return;}
+   if(document.hidden){engine.cancelScroll(draw);return;}
    const next=engine.isEnabled()&&engine.getMode()==='gentle';
    if(enabled===next){queue();return;}
    enabled=next;
@@ -125,7 +125,7 @@
    measure();
   }
   function stop(){
-   cancelAnimationFrame(frame);frame=0;
+   engine.cancelScroll(draw);
    resize.disconnect();
    port.removeEventListener('scroll',queue);
    port.classList.remove('tour-scroll');

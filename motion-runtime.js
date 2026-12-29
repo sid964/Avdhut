@@ -6,6 +6,23 @@
  const allowed=new Set(['gentle','quiet','off']);
  const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  const animations=new Map();
+ // One event-driven queue for scroll-linked effects. Jobs run once per frame,
+ // and no frame is requested when none of the subscribed surfaces has changed.
+ const scrollJobs=new Set();
+ let scrollFrame=0;
+ function queueScroll(job){
+  scrollJobs.add(job);
+  if(!scrollFrame&&!document.hidden)scrollFrame=requestAnimationFrame(()=>{
+   scrollFrame=0;
+   const jobs=[...scrollJobs];scrollJobs.clear();
+   for(const work of jobs)work();
+  });
+ }
+ function cancelScroll(job){
+  scrollJobs.delete(job);
+  if(!scrollJobs.size&&scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=0;}
+ }
+
  let mode='gentle',tab='today';
  try{const stored=localStorage.getItem(KEY);if(allowed.has(stored))mode=stored;}catch{}
  const canAnimate=()=>mode!=='off'&&!media?.matches&&!document.hidden;
@@ -85,6 +102,6 @@
  // Quiet Room is an existing UI mode. Watch class changes, not animation frames.
  const watch=()=>{if(document.body)new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
- window.PsychDeskMotionEngine={animations,play,stop,cancel,isEnabled:canAnimate,getMode:()=>mode,setMode,refresh};
+ window.PsychDeskMotionEngine={animations,play,stop,cancel,queueScroll,cancelScroll,isEnabled:canAnimate,getMode:()=>mode,setMode,refresh};
  refresh();
 })();

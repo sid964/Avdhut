@@ -137,7 +137,7 @@
     groups.get(item.chapter).add(item.module);
    }
    if(!groups.size)return '';
-   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse topics indexed from Biological Psychology, 14th edition.</p><div class="desk-explore-grid">'+
+   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><div class="desk-explore-intro"><div class="desk-explore-backdrop" aria-hidden="true"><div class="desk-explore-light"></div></div><div class="desk-explore-copy"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse topics indexed from Biological Psychology, 14th edition.</p></div></div><div class="desk-explore-grid">'+
     Array.from(groups,([chapter,modules])=>'<button type="button" class="desk-explore-entry" data-explore-chapter="'+esc(chapter)+'"><strong>'+esc(chapter)+'</strong><small>'+modules.size+' indexed '+(modules.size===1?'module':'modules')+'</small><span>Explore topics <span class="action-arrow" aria-hidden="true">→</span></span></button>').join('')+'</div></section>';
  }
  function renderHome(){
