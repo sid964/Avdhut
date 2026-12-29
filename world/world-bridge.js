@@ -3,7 +3,7 @@
 (()=>{'use strict';
 const main=document.getElementById('main');
 if(!main)return;
-const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies']);
+const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts']);
 const KEY='psychdeskViewV1';
 const isCompanionRoute=()=>/^#companion\/[a-z0-9-]+(?:\/|$)/.test(location.hash);
 const isBookRoute=()=>/^#books(?:\/|$)/.test(location.hash);

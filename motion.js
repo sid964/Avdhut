@@ -11,7 +11,7 @@
   return match?Math.round(Number(match[1])*(match[2]==='s'?1000:1)):fallbackTiming[name];
  }
  const active=engine?.animations||new Map(),positions=new Map(),seen=new Map(),completed=new Map(),exits=new Set();
- const order=['today','university','psychology','planner','connections','notes','ink','stickies','recall','focus','materials','research','dictionary','timeline','tools','insights','search','reader','voice','board','mindmap'];
+ const order=['today','concepts','university','psychology','planner','connections','notes','ink','stickies','recall','focus','materials','research','dictionary','timeline','tools','insights','search','reader','voice','board','mindmap'];
  const direct='input,textarea,select,[contenteditable],.ink-paper,.ink-editor,.ink-toolbar,.board-card,.mind-node,.reader-pages,canvas';
  let lastTab=null,pending=null,observer=null,dialog=null,drag=null,homeActive=false;
  // Sample a critically damped spring once. Browser animation scheduling follows the display.
