@@ -123,3 +123,52 @@ html[data-theme="dark"]{
 @media(prefers-reduced-motion:reduce){
  #psychdeskTour progress::-webkit-progress-value{transition:none}
 }
+
+/* The intro remains static by default, including when scripting is unavailable.
+   Use the dialog's viewport, keeping the next/skip controls outside the track. */
+.tour-sky { display:none }
+@media (prefers-reduced-motion:no-preference) {
+ #psychdeskTour.tour-panel-welcome .tour-scroll {
+  position:relative;
+  block-size:clamp(260px,calc(100dvh - 340px),440px);
+  padding:var(--space-4);
+  overflow:auto;
+  scroll-padding:var(--space-3);
+ }
+ .tour-scroll::after { content:""; display:block; height:var(--space-5) }
+ .tour-scroll #tourExtra {
+  margin-top:var(--space-4);
+  block-size:calc(2 * var(--tour-window,440px) - 2 * var(--space-4));
+ }
+ .tour-scroll .tour-scene {
+  min-height:min-content;
+  position:sticky; top:0;
+  isolation:isolate; overflow:clip;
+  display:grid; grid-template-rows:auto 1fr auto;
+  height:calc(var(--tour-window,440px) - 2 * var(--space-4));
+ }
+ .tour-scroll .tour-sky { display:block; position:absolute; inset:-25% 0; background:#121314; z-index:-1 }
+ .tour-scroll .tour-day { position:absolute; inset:0; background:#efefea; opacity:0 }
+ #psychdeskTour .tour-scroll .tour-welcome-meta,
+ #psychdeskTour .tour-scroll .tour-intro-path {
+  margin:0; padding-block:var(--space-3);
+  color:var(--tour-ink); background:var(--tour-paper);
+ }
+ #psychdeskTour .tour-scroll .tour-intro-path b { color:var(--tour-ink) }
+ #psychdeskTour .tour-scroll .tour-welcome-symbol {
+  margin:0; align-self:center; text-align:center; position:relative;
+  color:#212224; font-size:clamp(48px,9vh,80px);
+ }
+ .tour-scroll .tour-welcome-symbol::after {
+  content:"ψ"; position:absolute; inset:0; color:#f5f2ea; opacity:var(--night,1);
+ }
+ #psychdeskTour .tour-scroll .tour-intro-path { padding-bottom:var(--space-2) }
+ .tour-scroll .tour-intro-path b::before {
+  content:""; position:absolute; inset:-6px 0 auto; height:2px;
+  background:currentColor; opacity:var(--emphasis,0);
+ }
+ @media(max-height:640px) {
+  #psychdeskTour .tour-scroll .tour-intro-path { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #psychdeskTour .tour-scroll .tour-welcome-meta { padding-block:var(--space-2) }
+ }
+}
