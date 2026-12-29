@@ -67,7 +67,7 @@
 .study-analytic-row span{font-size:10px;color:#aaa;line-height:1.5}
 .study-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .study-tool-launcher{text-align:left;border:1px solid #383838;border-radius:17px;padding:25px;background:#111;color:#f1f1f1;display:flex;flex-direction:column;align-items:start;gap:10px;min-height:175px}
-.study-tool-launcher:hover{border-color:#848484;transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine){.study-tool-launcher:hover{border-color:#848484}}
 .study-tool-launcher>span{font-size:28px;color:#e2e2e2}
 .study-tool-launcher strong{font:500 22px 'Fraunces',Georgia,serif}
 .study-tool-launcher small{font-size:11px;line-height:1.7;color:#aaa}

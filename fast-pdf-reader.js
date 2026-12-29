@@ -60,7 +60,7 @@ function render(){
  const src=available?objectUrl+'#page='+page+'&view=FitH':'';
  return '<section class="fast-pdf-workspace"><header class="fast-pdf-header">'+
   '<div><p class="desk-kicker">DESKTOP READING</p><h1>PDF reader</h1><p>Read your PDF documents with smooth scrolling, zoom and search.</p></div>'+
-  '<label class="desk-add-book">Open PDF from computer<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" hidden></label></header>'+
+  '<label class="desk-add-book">Open PDF from computer<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" class="file-action"></label></header>'+
   (busy?'<p class="fast-pdf-status" role="status">Loading '+h(title)+' from Google Drive…</p>':'')+
   (error?'<p class="fast-pdf-error" role="alert">'+h(error)+'</p>':'')+
   (available?'<div class="fast-pdf-toolbar"><strong>'+h(title)+'</strong>'+

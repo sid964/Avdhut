@@ -34,3 +34,25 @@
     syncAccount();
   }
 })();
+
+// Some touch browsers defer :active until pointerup. Never prevent native
+// scrolling or capture the pointer. A pan cancels feedback immediately.
+(() => {
+  let pressed;
+  function release() {
+    pressed?.removeAttribute('data-touch-press');
+    pressed = null;
+  }
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    release();
+    pressed = event.target.closest('button:enabled,a[href],summary,[role=button],.desk-add-book');
+    if (pressed && !pressed.matches('[aria-disabled=true]')) pressed.setAttribute('data-touch-press', '');
+  }, {passive:true});
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+    document.addEventListener(name, event => {
+      if (event.pointerType === 'touch' && event.isPrimary) release();
+    }, {passive:true,capture:true});
+  }
+  window.addEventListener('blur',release);
+})();

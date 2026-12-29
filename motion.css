@@ -1,7 +1,10 @@
 /* User-selected motion language: directional surfaces, gentle stops, a still workspace. */
 :root{
  --motion-ease:cubic-bezier(.22,.68,.2,1);
- --motion-press:120ms;--motion-feedback:170ms;--motion-hover:240ms;
+ --interaction-time:150ms;
+ --motion-press:0ms; --motion-feedback:var(--interaction-time); --motion-hover:var(--interaction-time);
+ --press-scale:.97; --arrow-shift:2px;
+ --ring:2px solid #212224; --ring-outer:0 0 0 5px #fbfaf7;
  --motion-navigation:365ms;--motion-dialog:340ms;--motion-exit:185ms;--motion-reveal:310ms;
 }
 html{scroll-behavior:auto;overflow-x:clip}
@@ -23,7 +26,7 @@ html{scroll-behavior:auto;overflow-x:clip}
  transition:background-color var(--motion-feedback) ease,border-color var(--motion-feedback) ease,color var(--motion-feedback) ease,box-shadow var(--motion-hover) ease!important;
 }
 /* Individual scale keeps each control's existing layout/rotation intact. */
-button{transform:none!important;scale:1;transition:scale var(--motion-press) var(--motion-ease),background-color var(--motion-feedback) ease,border-color var(--motion-feedback) ease,color var(--motion-feedback) ease!important}
+button{transform:none!important;scale:1}
 :is(.nav-ico,.rail-symbol,.rail-trail){transform:none!important;transition:color var(--motion-feedback) ease,opacity var(--motion-feedback) ease!important}
 .rail-link,.rail-link:hover{transform:none!important}
 :is(.stat,.banner,.task-row):hover{transform:none!important}
@@ -63,18 +66,39 @@ html[data-theme=dark] #modalRoot .modal-overlay,html[data-theme=dark] .motion-di
  button:active:not(:disabled){scale:1}
 }
 
-/* No extra displacement for direct manipulation or the preserved Settings artwork. */
-#settingsBtn:active{scale:1}
-button:active:not(:disabled):not(#settingsBtn):not(.ink-toolbar button){scale:.985}
-#settingsBtn:active,.ink-toolbar button:active{scale:1!important}
-@media(prefers-reduced-motion:reduce){button:active:not(:disabled){scale:1!important}}
-
-/* Visible interaction travel without changing document layout. */
-@media(prefers-reduced-motion:no-preference){
- button:not(#settingsBtn):not(.ink-toolbar button){transition:scale var(--motion-press) cubic-bezier(.2,.7,.2,1),background-color 220ms ease,border-color 220ms ease,color 220ms ease!important}
- button:active:not(:disabled):not(#settingsBtn):not(.ink-toolbar button){scale:.985}
- @media(hover:hover) and (pointer:fine){
-  :is(.subject-card,.note-card,.material-card,.resource-item,.tool-card){translate:0 0;transition:translate 300ms cubic-bezier(.2,.7,.2,1),border-color 220ms ease,box-shadow 220ms ease!important}
-  :is(.subject-card,.note-card,.material-card,.resource-item,.tool-card):hover{translate:0 -3px}
+/* Use the scale longhand so press feedback doesn't replace positioning. */
+html[data-motion] :is(button,a[href],summary,[role=button],.desk-add-book):not(.ink-toolbar button) {
+ transition-property:scale,opacity,color,background-color,border-color!important;
+ transition-duration:var(--interaction-time)!important;
+ transition-timing-function:var(--motion-ease)!important;
+ touch-action:manipulation;
+}
+.action-arrow,.psy-chevron {
+ display:inline-block;
+ transition:transform var(--interaction-time) var(--motion-ease);
+}
+@media (hover:hover) and (pointer:fine) {
+ :is(button:enabled,a[href],summary,[role=button],.desk-add-book):not([aria-disabled=true]):hover { opacity:.88 }
+ html:not([data-motion=off]) button:enabled:hover :is(.action-arrow,.psy-chevron) {
+  transform:translateX(var(--arrow-shift));
  }
 }
+@media (prefers-reduced-motion:no-preference) {
+ html[data-motion]:not([data-motion=off]) :is(button:enabled,a[href],summary,[role=button],.desk-add-book):not([aria-disabled=true],.ink-toolbar button):is(:active,[data-touch-press]) {
+  scale:var(--press-scale)!important;
+  transition-duration:var(--motion-press)!important;
+ }
+}
+html[data-motion=off] :is(button,a,summary,.desk-add-book,.action-arrow,.psy-chevron) { transition:none!important }
+@media (prefers-reduced-motion:reduce) {
+ html[data-motion] :is(button,a[href],summary,[role=button],.desk-add-book):not(.ink-toolbar button) { transition:none!important }
+ html[data-motion] button:hover :is(.action-arrow,.psy-chevron) { transform:none!important }
+}
+html[data-theme] body :is(button,a[href],summary,input,textarea,select,[tabindex="0"],[contenteditable]):focus-visible,
+html body .desk-add-book:has(.file-action:focus-visible) {
+ outline:var(--ring)!important; outline-offset:1px!important; box-shadow:var(--ring-outer)!important;
+}
+html body :is(button,a[href],summary,input,textarea,select,[tabindex]) { scroll-margin-block:var(--space-3) var(--space-6) }
+.desk-book-read,.desk-index-match { min-height:24px }
+.desk-add-book:has(.file-action) { position:relative }
+.desk-add-book .file-action { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }

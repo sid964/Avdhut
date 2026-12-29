@@ -48,7 +48,7 @@ html[data-theme="dark"]{
  width:35px;height:35px;display:grid;place-items:center;border:0;border-radius:50%;
  background:transparent;color:var(--tour-muted);font-size:24px;line-height:1;
 }
-#psychdeskTour [data-tour="skip"]#tourClose:hover{background:var(--tour-soft);color:var(--tour-ink)}
+@media(hover:hover) and (pointer:fine){#psychdeskTour [data-tour="skip"]#tourClose:hover{background:var(--tour-soft);color:var(--tour-ink)}}
 #psychdeskTour .tour-progress-head{
  display:flex;justify-content:space-between;align-items:center;gap:12px;
  padding:19px 26px 9px;font-weight:780;letter-spacing:.14em;font-size:9px;
@@ -80,7 +80,6 @@ html[data-theme="dark"]{
 #psychdeskTour .tour-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:22px 26px 15px}
 #psychdeskTour .tour-actions button{border:1px solid var(--tour-line);border-radius:9px;min-height:44px;padding:10px 16px;font-weight:730;font-size:12px}
 #psychdeskTour #tourNext{background:var(--tour-accent);color:var(--tour-paper);border-color:var(--tour-accent);min-width:166px}
-#psychdeskTour #tourNext:hover{filter:brightness(.82)}
 #psychdeskTour #tourBack{margin-right:auto;background:transparent;color:var(--tour-ink)}
 #psychdeskTour #tourStepSkip{display:block;margin:0 auto 17px;border:0;background:none;color:var(--tour-muted);font-size:11px;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
 #psychdeskTour [hidden]{display:none!important}
