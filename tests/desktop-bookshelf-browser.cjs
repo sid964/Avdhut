@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-3d-apis']});
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
  const page=await context.newPage();
  try{
@@ -19,7 +19,7 @@ const {chromium}=require('playwright');
    assert.match(await page.locator('#modalRoot').innerText(),/private upload form/);
   });
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.desktop-rail .rail-link').count(),8);
+  assert.equal(await page.locator('.desktop-rail .rail-link').count(),9);
   await page.locator('.academic-rail-toggle').click();
   assert.equal(await page.locator('.academic-rail-toggle').getAttribute('aria-expanded'),'false');
   await page.locator('.academic-rail-toggle').click();

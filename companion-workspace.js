@@ -176,6 +176,7 @@
   }
   function show(target) {
     const wasHidden = host.hidden;
+    const departing = wasHidden && window.PsychDeskBookMotion?.capture(target.id);
     if (wasHidden) {
       previousFocus = document.activeElement;
       scroll = window.scrollY;
@@ -199,6 +200,8 @@
       routePoll = setInterval(syncFrameRoute, 250);
       window.scrollTo({ top: 0, behavior: 'instant' });
       title.focus({ preventScroll: true });
+      // Navigation is already complete here. The flight only decorates it.
+      window.PsychDeskBookMotion?.open(departing, slot);
     }
     const crumb = document.getElementById('railCurrentSection');
     if (crumb) crumb.textContent = books[target.id];
@@ -206,6 +209,8 @@
   function hide() {
     if (host.hidden) return;
     clearInterval(routePoll);
+    const surface = slot.getBoundingClientRect(), returning = active?.id;
+    window.PsychDeskBookMotion?.cancel();
     setFocus(false);
     host.hidden = true;
     main.hidden = false;
@@ -216,6 +221,7 @@
       if (!host.hidden) return;
       window.scrollTo({ top: scroll, behavior: 'instant' });
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+      if (returning) window.PsychDeskBookMotion?.close(returning, surface);
     });
   }
   function readRoute() {

@@ -137,8 +137,15 @@
     groups.get(item.chapter).add(item.module);
    }
    if(!groups.size)return '';
-   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse topics indexed from Biological Psychology, 14th edition.</p><div class="desk-explore-grid">'+
+   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><div class="desk-explore-backdrop" aria-hidden="true"><div class="desk-explore-light"></div></div><div class="desk-explore-intro"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse topics indexed from Biological Psychology, 14th edition.</p></div><div class="desk-explore-grid">'+
     Array.from(groups,([chapter,modules])=>'<button type="button" class="desk-explore-entry" data-explore-chapter="'+esc(chapter)+'"><strong>'+esc(chapter)+'</strong><small>'+modules.size+' indexed '+(modules.size===1?'module':'modules')+'</small><span>Explore topics <span class="action-arrow" aria-hidden="true">→</span></span></button>').join('')+'</div></section>';
+ }
+ // A bound book: boards, spine and page block around the existing cover art.
+ // Only the link's own label is exposed; the extra faces are presentational.
+ function hardcover(title,art){
+  return '<span class="book3d" aria-hidden="true"><span class="book3d-back"></span><span class="book3d-spine"><span>'+title+'</span></span>'+
+   '<span class="book3d-head"></span><span class="book3d-tail"></span><span class="book3d-pages"></span><span class="book3d-paper"></span>'+
+   '<span class="book3d-front"><span class="book3d-endpaper"></span><span class="book3d-art">'+art+'<span class="book3d-sheen"></span></span></span></span>';
  }
  function renderHome(){
   const cover='./book-covers/biological-psychology-14e.webp';
@@ -147,33 +154,30 @@
    '<button type="button" class="desk-add-book" data-book-suggest="open">Suggest a book</button></header>'+
    '<section class="desk-bookshelf-section" aria-label="Reference collection"><h2>Reference collection</h2>'+
    '<div class="desk-books-grid"><article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" href="./biological-psychology-14e.html" aria-label="Open Biological Psychology complete study notes">'+
-   '<span class="desk-cover-fallback" aria-hidden="true"><small>14th edition</small><strong>Biological Psychology</strong><small>James W. Kalat</small></span>'+
-   '<img src="'+esc(cover)+'" alt="Original cover: Biological Psychology, 14th edition, James W. Kalat" loading="eager" decoding="async"></a>'+
+   '<a class="desk-book-cover desk-original-cover" style="--board:#1b2468" href="./biological-psychology-14e.html" aria-label="Open Biological Psychology complete study notes">'+hardcover('Biological Psychology','<span class="desk-cover-fallback" aria-hidden="true"><small>14th edition</small><strong>Biological Psychology</strong><small>James W. Kalat</small></span>'+
+   '<img src="'+esc(cover)+'" alt="Original cover: Biological Psychology, 14th edition, James W. Kalat" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
    '<h3>Biological Psychology</h3><span>James W. Kalat · 14th edition</span>'+
-   '<a class="desk-book-read" href="./biological-psychology-14e.html">Open study notes</a></article>'+
+   '<a class="desk-book-read" href="./biological-psychology-14e.html">Open study notes</a></div></article>'+
    '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" href="./psychopathology-9e.html" aria-label="Open Psychopathology ninth-edition study notes">'+
-   '<span class="desk-cover-fallback" aria-hidden="true"><small>9th edition</small><strong>Psychopathology</strong><small>Barlow · Durand · Hofmann</small></span><img src="./book-covers/psychopathology-9e.webp" alt="Original cover: Psychopathology, ninth edition, Barlow, Durand and Hofmann" loading="eager" decoding="async"></a>'+
+   '<a class="desk-book-cover desk-original-cover" style="--board:#0f6fa6" href="./psychopathology-9e.html" aria-label="Open Psychopathology ninth-edition study notes">'+hardcover('Psychopathology','<span class="desk-cover-fallback" aria-hidden="true"><small>9th edition</small><strong>Psychopathology</strong><small>Barlow · Durand · Hofmann</small></span><img src="./book-covers/psychopathology-9e.webp" alt="Original cover: Psychopathology, ninth edition, Barlow, Durand and Hofmann" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
    '<h3>Psychopathology</h3><span>Barlow, Durand &amp; Hofmann · 9th edition</span>'+
    '<a class="desk-book-read" href="./psychopathology-9e.html">Open study notes · 16 chapters</a>'+
-   '<span>Academic verification in progress</span></article>'+ 
+   '<span>Academic verification in progress</span></div></article>'+ 
    '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-file-cover" href="./singh-research-methods.html" aria-label="Open A. K. Singh research methods study notes">'+
-   '<small>Research methods</small><strong>Tests, Measurements and Research Methods in Behavioural Sciences</strong><small>A. K. Singh</small></a>'+
+   '<a class="desk-book-cover desk-file-cover" href="./singh-research-methods.html" aria-label="Open A. K. Singh research methods study notes">'+hardcover('Research Methods','<small>Research methods</small><strong>Tests, Measurements and Research Methods in Behavioural Sciences</strong><small>A. K. Singh</small>')+'</a><div class="desk-book-copy">'+
    '<h3>Tests, Measurements and Research Methods in Behavioural Sciences</h3><span>A. K. Singh · Edition unverified</span>'+
    '<a class="desk-book-read" href="./singh-research-methods.html">Open study notes · 24 chapters</a>'+
-   '<span>Academic verification in progress</span></article>'+
+   '<span>Academic verification in progress</span></div></article>'+
    '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" href="./dsm5-2013.html" aria-label="Open DSM-5 study companion"><span class="desk-cover-fallback" aria-hidden="true"><small>5th edition · 2013</small><strong>DSM-5</strong><small>American Psychiatric Association</small></span><img src="./book-covers/dsm5-2013.webp" alt="Original title page: Diagnostic and Statistical Manual of Mental Disorders, fifth edition" loading="eager" decoding="async"></a>'+
+   '<a class="desk-book-cover desk-original-cover" style="--board:#c9c7c0;--board-ink:#222" href="./dsm5-2013.html" aria-label="Open DSM-5 study companion">'+hardcover('DSM-5','<span class="desk-cover-fallback" aria-hidden="true"><small>5th edition · 2013</small><strong>DSM-5</strong><small>American Psychiatric Association</small></span><img src="./book-covers/dsm5-2013.webp" alt="Original title page: Diagnostic and Statistical Manual of Mental Disorders, fifth edition" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
    '<h3>DSM-5</h3><span>American Psychiatric Association · 2013</span>'+
    '<a class="desk-book-read" href="./dsm5-2013.html">Open study notes</a>'+
-   '<span>Academic verification in progress</span></article>'+
+   '<span>Academic verification in progress</span></div></article>'+
    '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-file-cover" href="./counseling-psychotherapy-corey-9e.html" aria-label="Open Gerald Corey counseling and psychotherapy study companion"><small>9th edition · 2013</small><strong>Theory and Practice of Counseling and Psychotherapy</strong><small>Gerald Corey</small></a>'+
+   '<a class="desk-book-cover desk-file-cover" href="./counseling-psychotherapy-corey-9e.html" aria-label="Open Gerald Corey counseling and psychotherapy study companion">'+hardcover('Counseling and Psychotherapy','<small>9th edition · 2013</small><strong>Theory and Practice of Counseling and Psychotherapy</strong><small>Gerald Corey</small>')+'</a><div class="desk-book-copy">'+
    '<h3>Theory and Practice of Counseling and Psychotherapy</h3><span>Gerald Corey · 9th edition</span>'+
    '<a class="desk-book-read" href="./counseling-psychotherapy-corey-9e.html">Open study notes · 16 chapters</a>'+
-   '<span>236 teaching topics · Academic verification in progress</span></article></div>'+
+   '<span>236 teaching topics · Academic verification in progress</span></div></article></div>'+
    '</section>'+renderExplore()+'</section>';
  }
  function shelf(){return renderHome();}

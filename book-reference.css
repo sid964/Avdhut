@@ -1,11 +1,11 @@
 /* PsychDesk Reading Library — faithful warm-paper interpretation of the owner's
    20 November 2026 Kindle-style reference. Scopes all visual changes to Library.
    Never changes the site-wide AMOLED choice, PDF contents or saved study data. */
-#main[data-study-layout="materials"]{
+#main[data-study-layout="materials"]:has(> .bk-reference-library){
  display:flex;flex-direction:column;min-width:0;
  background:#f3eee4!important;color:#28291f!important;
 }
-#main[data-study-layout="materials"] > .study-workspace-nav{
+#main[data-study-layout="materials"]:has(> .bk-reference-library) > .study-workspace-nav{
  order:2;align-self:center;width:min(1120px,calc(100% - 32px));margin:28px auto 40px;
  --ink:#29291f;--muted:#5e5d50;--paper:#faf7ef;--line:#d9d2c2;
 }
