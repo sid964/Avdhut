@@ -9,14 +9,14 @@ html[data-theme="light"]{--psy-panel:#fff;--psy-panel-soft:#f4f3f1;--psy-ink:#27
 .psy-input-label input:focus-visible,.ref-controls :is(input,select):focus-visible{outline:2px solid var(--psy-accent)!important;outline-offset:2px}
 .psy-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px 0 18px}
 .psy-tabs button{flex:none;border:1px solid var(--psy-line);border-radius:30px;color:var(--psy-muted);background:var(--psy-panel);padding:9px 13px;font-size:11px;font-weight:750}
-.psy-tabs button.active,.psy-tabs button:hover{background:var(--psy-accent)!important;color:var(--psy-accent-ink)!important;border-color:var(--psy-accent)!important}
+.psy-tabs button.active{background:var(--psy-accent)!important;color:var(--psy-accent-ink)!important;border-color:var(--psy-accent)!important}
 .psy-layout,.psy-timeline-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:17px;align-items:start}
 .psy-list-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--psy-muted);font-size:11px;margin:0 0 10px}
 .psy-list-heading button{background:transparent!important;color:var(--psy-muted)!important;border:1px solid var(--psy-line)!important;border-radius:9px;padding:8px 11px;font-size:10px;white-space:nowrap}
 .psy-list-heading button.selected{color:var(--psy-ink)!important;border-color:var(--psy-accent)!important}
 .psy-entry-list{max-height:650px;overflow-y:auto;scrollbar-width:thin;display:grid;align-content:start;gap:8px}
 .psy-entry{width:100%;border:1px solid var(--psy-line);border-radius:13px;background:var(--psy-panel);color:var(--psy-ink);padding:14px 16px;text-align:left;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:69px;transition:background .25s,border-color .25s}
-.psy-entry:hover,.psy-entry.active,.psy-timeline-card:hover,.psy-timeline-card.active{border-color:#9d9d9d!important;background:var(--psy-panel-soft)!important}
+.psy-entry.active,.psy-timeline-card.active{border-color:#9d9d9d!important;background:var(--psy-panel-soft)!important}
 .psy-entry strong{display:block;font-size:13px;font-weight:750;line-height:1.4;margin:0 0 5px}
 .psy-entry small{display:block;font-size:10px;color:var(--psy-muted)}
 .psy-chevron{font-size:20px;color:var(--psy-muted);flex:none}
@@ -32,7 +32,7 @@ html[data-theme="light"]{--psy-panel:#fff;--psy-panel-soft:#f4f3f1;--psy-ink:#27
 .psy-source{display:inline-block;color:var(--psy-ink);font-size:12px;text-decoration:underline;text-underline-offset:3px;margin:11px 0 5px}
 .psy-detail-actions{border-top:1px solid var(--psy-line);padding:20px 0 0;margin-top:22px}
 .psy-detail-actions button{background:var(--psy-panel-soft);border:1px solid var(--psy-line);color:var(--psy-ink);padding:10px 12px;border-radius:10px;font-size:11px;font-weight:750;line-height:1.3}
-.psy-detail-actions button:hover,.psy-related button:hover{border-color:var(--psy-accent)}
+@media(hover:hover) and (pointer:fine){.psy-detail-actions button:hover,.psy-related button:hover{border-color:var(--psy-accent)}}
 .psy-empty{padding:36px 20px;border:1px dashed var(--psy-line);border-radius:15px;background:var(--psy-panel);color:var(--psy-muted);font-size:12px;line-height:1.8;text-align:center}
 .psy-disclaimer{font-size:11px;line-height:1.8;color:var(--psy-muted);margin:25px 0 40px}
 .psy-timeline-events{max-height:740px;overflow-y:auto;scrollbar-width:thin;display:grid;gap:8px;align-content:start;position:relative;padding-left:26px}
@@ -76,7 +76,7 @@ html[data-theme="light"]{--psy-panel:#fff;--psy-panel-soft:#f4f3f1;--psy-ink:#27
 .ref-citation p{font-size:12px;line-height:1.75;color:var(--psy-ink);margin:8px 0 0}
 .ref-item-actions{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0}
 .ref-item-actions :is(a,button){border:1px solid var(--psy-line);background:var(--psy-panel-soft);color:var(--psy-ink);padding:9px 11px;border-radius:8px;font-size:10px;font-weight:750;text-decoration:none;line-height:1.35}
-.ref-item-actions :is(a,button):hover{border-color:var(--psy-accent)}
+@media(hover:hover) and (pointer:fine){.ref-item-actions :is(a,button):hover{border-color:var(--psy-accent)}}
 .ref-edit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .ref-edit-form label{display:grid;gap:6px;font-size:11px;font-weight:750;color:var(--psy-ink)}
 .ref-edit-form label.wide{grid-column:1/-1}

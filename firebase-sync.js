@@ -82,10 +82,11 @@ function deliverDriveCredential(){
   pendingDriveCredential=null;
  }
 }
-async function signIn(){
+async function signIn(button){
  if(!configured) return openAccount();
  if(loginInProgress) return;
  if(!auth){ alert('Firebase authentication is not ready. Check your connection, then reload PsychDesk in Chrome.'); return; }
+ const finish=window.PsychDeskFeedback?.(button);
  loginInProgress=true;lastError='';updateBadge();window.PsychDeskSetup?.start?.();
  try {
   const provider=new GoogleAuthProvider();
@@ -101,8 +102,10 @@ async function signIn(){
   const loginEvent=new Event('psychdesk:login-complete');
   loginEvent.driveGranted=Boolean(credential?.accessToken);
   window.dispatchEvent(loginEvent);
+  finish?.('success');
  }
  catch(e){
+  finish?.('error');
   const code=e?.code||'unknown-error';
   lastError=code+': '+messageError(e);
   const hints={
@@ -208,13 +211,14 @@ async function initializeAccount(){
   catch(e){conflict=true;lastError='Could not preserve this cloud update on device: '+messageError(e);updateBadge();}
  }, e=>{if(epoch!==accountEpoch)return;lastError='Realtime sync stopped: '+messageError(e);updateBadge();});
 }
-async function syncNow(force=false){
+async function syncNow(force=false,button){
  if(!user||!signedInReady||busy||(!dirty&&!force)||conflict&&!force)return;
  if(!navigator.onLine){lastError='Offline';updateBadge();return;}
  const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes;
  let encoded;
  try{encoded=encodeCloudData(core.getData());}
  catch(e){lastError=messageError(e);updateBadge();return;}
+ const finish=window.PsychDeskFeedback?.(button);
  busy=true;lastError='';updateBadge();
  try {
   const newRev=await runTransaction(db,async tx=>{
@@ -228,40 +232,48 @@ async function syncNow(force=false){
   rememberRevision(newRev);
   if(seq===changes){notePending(false)}else{notePending(true)}
   conflict=false;lastError='';
+  finish?.('success');
  }catch(e){
   if(epoch!==accountEpoch)return;
+  finish?.('error');
   if(messageError(e).includes('CHANGED_ELSEWHERE')){
    conflict=true;lastError='';core.toast('Cloud changed on another device. Open Account to resolve.');
   }else lastError=messageError(e);
- }finally{if(epoch===accountEpoch){busy=false;updateBadge();if(dirty&&!conflict&&!lastError)scheduleSync();}}
+ }finally{finish?.();if(epoch===accountEpoch){busy=false;updateBadge();if(dirty&&!conflict&&!lastError)scheduleSync();}}
 }
 function scheduleSync(){if(!user||!signedInReady||conflict)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),1300);updateBadge();}
-async function reloadCloud(){
+async function reloadCloud(button){
  if(!user||!navigator.onLine)return alert('Sign in and connect to the internet first.');
  if(dirty && !confirm('This device has UNSYNCED changes. Loading the cloud will replace them. Export a JSON backup first if you want to preserve them. Continue?'))return;
  const epoch=accountEpoch, changesAtStart=changes;
+ const finish=window.PsychDeskFeedback?.(button);
  try{
   const snap=await getDocFromServer(refFor());if(epoch!==accountEpoch)return;if(!snap.exists())throw Error('No compatible data saved to cloud yet.');
   if(changes!==changesAtStart)throw Error('You made new edits while the cloud copy was loading. Nothing was replaced. Retry when you are ready.');
   const restored=decodeCloudData(snap.data());
   core.replaceData(restored);rememberRevision(Number(snap.data().revision)||0);
   notePending(false);conflict=false;lastError='';signedInReady=true;core.closeModal();notify('Latest cloud progress loaded');
- }catch(e){if(epoch===accountEpoch)alert('Could not reload: '+messageError(e));}
+  finish?.('success');
+ }catch(e){if(epoch===accountEpoch){finish?.('error');alert('Could not reload: '+messageError(e));}}
+ finally{finish?.();}
 }
-async function overwriteCloud(){
+async function overwriteCloud(button){
  if(!user||!navigator.onLine)return alert('Sign in and connect to the internet first.');
  if(!confirm('Replace the Google cloud copy with ALL notes, flashcards, subjects and progress currently shown on this device? Work from other devices may be lost. Export a backup first.'))return;
  conflict=false;lastError='';notePending(true);signedInReady=true;
- await syncNow(true);if(!dirty){core.closeModal();notify('Device data uploaded to Google account')}else{alert('Cloud upload failed: '+(lastError||'Unknown error'));openAccount()}
+ await syncNow(true,button);if(!dirty){core.closeModal();notify('Device data uploaded to Google account')}else{alert('Cloud upload failed: '+(lastError||'Unknown error'));openAccount()}
 }
 function exportAccountBackup(){
  const blob=new Blob([JSON.stringify({...core.getData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='psychdesk-cloud-safety-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
-async function leaveAccount(){
+async function leaveAccount(button){
  if(!user)return;
  if(dirty && !confirm('There are unsynced changes on this device. Sign out anyway? Local account data will stay in this browser but may not appear elsewhere.'))return;
- core.closeModal();await signOut(auth);
+ const finish=window.PsychDeskFeedback?.(button);
+ core.closeModal();
+ try{await signOut(auth);finish?.('success');}
+ catch(error){finish?.('error');throw error;}
 }
 function openAccount(){
  const h=core.esc;
@@ -289,12 +301,12 @@ accountBtn?.addEventListener('click',openAccount);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-firebase]');if(!b)return;e.preventDefault();
  const a=b.dataset.firebase;
- if(a==='signin')signIn();
+ if(a==='signin')signIn(b);
  else if(a==='backup')exportAccountBackup();
- else if(a==='reload')reloadCloud();
- else if(a==='overwrite')overwriteCloud();
- else if(a==='sync') {if(conflict)alert('Resolve the conflict by loading cloud or explicitly replacing cloud.');else {notePending(true);syncNow();}}
- else if(a==='signout')leaveAccount();
+ else if(a==='reload')reloadCloud(b);
+ else if(a==='overwrite')overwriteCloud(b);
+ else if(a==='sync') {if(conflict)alert('Resolve the conflict by loading cloud or explicitly replacing cloud.');else {notePending(true);syncNow(false,b);}}
+ else if(a==='signout')leaveAccount(b);
 });
 window.addEventListener('psychdesk:changed',()=>{if(!user)return;changes++;notePending(true);if(signedInReady)scheduleSync();else updateBadge();});
 window.addEventListener('online',async()=>{

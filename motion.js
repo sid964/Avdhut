@@ -161,13 +161,5 @@
  window.addEventListener('pageshow',()=>{const root=document.querySelector('#main');if(root)observeSections(root,lastTab);});
  // Keyboard editing settles movement as soon as input begins.
  document.addEventListener('keydown',e=>{if(e.target.closest?.(direct)){stop(document.querySelector('#main'));if(dialog)stop(dialog);}});
- // Every navigation action receives restrained touch/click feedback.
- // Never animate writing canvases, the Settings icon, or text fields.
- document.addEventListener('click',e=>{
-  const button=e.target.closest?.('.rail-link,.nav-item,.garden-main-btn,.garden-soft-btn,.garden-text-btn,.studio-explore,.studio-save,.garden-bloom-line button');
-  if(button&&button.id!=='settingsBtn')play(button,[
-   {opacity:.86},{opacity:1}
-  ],220);
- });
  window.PsychDeskMotion={beforeRender,navigate,render,opened,closed,dismiss,cancel};
 })();

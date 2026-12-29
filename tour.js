@@ -63,19 +63,93 @@
   x=Math.min(w-pw-pad,Math.max(pad,x));
   Object.assign(panel.style,{transform:'none',left:x+'px',top:y+'px'});
  }
- function schedule(){
+ function schedule(event){
+  if(event?.target?.classList?.contains('tour-scroll'))return;
   if(!active)return;
   cancelAnimationFrame(resizeFrame);
   resizeFrame=requestAnimationFrame(layout);
  }
+ // Only the optional introduction has a presentation viewport. The workspace
+ // and guided steps never subscribe to its scroll or inherit its sticky layout.
+ let releaseWelcome;
+ function welcomeMotion(){
+  const port=panel.querySelector('.tour-body'), scene=port.querySelector('.tour-scene');
+  const sky=scene.querySelector('.tour-sky'), light=scene.querySelector('.tour-day');
+  const symbol=scene.querySelector('.tour-welcome-symbol');
+  const marks=scene.querySelectorAll('.tour-intro-path b');
+  const engine=window.PsychDeskMotionEngine;
+  if(!engine||!window.ResizeObserver)return;
+  let frame=0,start=0,distance=0,enabled=false;
+  function draw(){
+   frame=0;
+   const y=port.scrollTop;
+   const travel=Math.min(start,Math.max(0,y));
+   const day=Math.min(1,travel/Math.max(1,start));
+   const progress=Math.max(0,Math.min(1,(y-start)/distance));
+   sky.style.transform='translateY('+travel*.1+'px)';
+   light.style.opacity=String(day);
+   symbol.style.setProperty('--night',String(1-day));
+   symbol.style.transform='translateY('+(-travel*.055-progress*8-16)+'px)';
+   marks.forEach((mark,i)=>{
+    const weight=Math.max(0,1-Math.abs(progress*(marks.length-1)-i));
+    mark.style.transform='translateY('+(-4*weight)+'px)';
+    mark.style.setProperty('--emphasis',String(weight));
+   });
+  }
+  function queue(){
+   if(enabled&&!document.hidden&&!frame)frame=requestAnimationFrame(draw);
+  }
+  function measure(){
+   if(!enabled)return;
+   const height=port.clientHeight;
+   port.style.setProperty('--tour-window',height+'px');
+   start=Math.max(0,scene.parentElement.offsetTop-parseFloat(getComputedStyle(port).paddingTop));
+   distance=Math.max(1,height);
+   queue();
+  }
+  const resize=new ResizeObserver(measure);
+  function refresh(){
+   if(document.hidden){cancelAnimationFrame(frame);frame=0;return;}
+   const next=engine.isEnabled()&&engine.getMode()==='gentle';
+   if(enabled===next){queue();return;}
+   enabled=next;
+   if(!enabled){stop();return;}
+   port.classList.add('tour-scroll');
+   port.tabIndex=0;
+   port.setAttribute('role','region');
+   port.setAttribute('aria-labelledby','tourTitle');
+   port.addEventListener('scroll',queue,{passive:true});
+   resize.observe(port);
+   resize.observe($('#tourTitle'));
+   resize.observe($('#tourText'));
+   measure();
+  }
+  function stop(){
+   cancelAnimationFrame(frame);frame=0;
+   resize.disconnect();
+   port.removeEventListener('scroll',queue);
+   port.classList.remove('tour-scroll');
+   port.removeAttribute('tabindex');
+   port.removeAttribute('aria-labelledby');
+   port.removeAttribute('role');
+   port.style.removeProperty('--tour-window');
+   port.scrollTop=0;
+   for(const item of [sky,light,symbol,...marks])item.removeAttribute('style');
+  }
+  document.addEventListener('psychdesk:motion-changed',refresh);
+  releaseWelcome=()=>{stop();document.removeEventListener('psychdesk:motion-changed',refresh);releaseWelcome=null;};
+  refresh();
+ }
  function welcomeMarkup(){
-  return '<div class="tour-welcome-meta"><span class="tour-mini-rule"></span> A SPACE FOR PSYCHOLOGY</div>'+
+  return '<div class="tour-scene"><div class="tour-sky" aria-hidden="true"><div class="tour-day"></div></div>'+
+   '<div class="tour-welcome-meta"><span class="tour-mini-rule"></span> A SPACE FOR PSYCHOLOGY</div>'+
    '<div class="tour-welcome-symbol" aria-hidden="true">ψ</div>'+
    '<div class="tour-intro-path" aria-label="Four things you can explore">'+
-   '<span><b>01</b> Bookshelf</span><span><b>02</b> Focus</span><span><b>03</b> Resources</span><span><b>04</b> Your account</span></div>';
+   '<span><b>01</b> Bookshelf</span><span><b>02</b> Focus</span><span><b>03</b> Resources</span><span><b>04</b> Your account</span></div></div>';
  }
  function paint(){
   if(!active)return;
+  releaseWelcome?.();
   const welcome=stage<0,complete=stage===steps.length;
   panel.className='tour-panel '+(welcome?'tour-panel-welcome':complete?'tour-panel-complete':'tour-panel-guided');
   shield.className='tour-shield '+(welcome||complete?'tour-shield-soft':'tour-shield-clear');
@@ -86,6 +160,7 @@
   setText('tourTitle',welcome?'A space to study psychology.':complete?'The desk is ready.':steps[stage].title);
   setText('tourText',welcome?'Reference books, a quiet focus room, and the tools needed for studying. Here is where everything lives.':complete?'Start with a book or explore at your own pace. This introduction is always available again in Settings.':steps[stage].copy);
   const extra=$('#tourExtra');if(extra)extra.innerHTML=welcome?welcomeMarkup():'';
+  if(welcome)welcomeMotion();
   setText('tourNext',welcome?'Explore PsychDesk':complete?'Open bookshelf':stage===steps.length-1?'Finish introduction':'Continue');
   const back=$('#tourBack');if(back)back.hidden=welcome||complete;
   const skip=$('#tourStepSkip');if(skip)skip.hidden=complete;
@@ -118,7 +193,7 @@
   if(!active)return;
   if(event.key==='Escape'){event.preventDefault();finish(false);return;}
   if(event.key!=='Tab')return;
-  const options=[...panel.querySelectorAll('button:not([hidden]):not([disabled]),a[href]')].filter(visible);
+  const options=[...panel.querySelectorAll('button:not([hidden]):not([disabled]),a[href],.tour-scroll')].filter(visible);
   if(!options.length)return;
   const first=options[0],last=options[options.length-1];
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
@@ -127,7 +202,7 @@
  }
  function finish(goHome=false){
   if(!active)return;
-  active=false;remember();
+  active=false;releaseWelcome?.();remember();
   cancelAnimationFrame(resizeFrame);observe?.disconnect();observe=null;
   panel?.remove();shield?.remove();spotlight?.remove();
   panel=shield=spotlight=null;

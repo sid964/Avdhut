@@ -42,13 +42,17 @@ async function open(id){
  const version=++epoch;
  busy=true;error='';title=item.title||item.fileName||'PDF';materialId=item.id;
  core.setTab('reader-fast');
+ const button=Array.from(document.querySelectorAll('[data-fast-pdf="open"]')).find(el=>el.dataset.id===id);
+ const finish=window.PsychDeskFeedback?.(button);
  try{
   if(!item.driveId)throw Error('This file is not linked to your Google Drive.');
   if(!cloud?.fetchStudyMaterial)throw Error('Google Drive reader is unavailable.');
   const blob=await cloud.fetchStudyMaterial(item.driveId);
   if(version!==epoch)return;
   await show(blob,title,item.id);
- }catch(e){if(version===epoch){busy=false;error=String(e?.message||e);core.render();}}
+  if(version===epoch)finish?.('success');
+ }catch(e){if(version===epoch){busy=false;error=String(e?.message||e);finish?.('error');core.render();}}
+ finally{finish?.();}
 }
 function sourceList(){
  const files=materials().filter(x=>x.kind==='pdf'&&x.driveId);
@@ -60,7 +64,7 @@ function render(){
  const src=available?objectUrl+'#page='+page+'&view=FitH':'';
  return '<section class="fast-pdf-workspace"><header class="fast-pdf-header">'+
   '<div><p class="desk-kicker">DESKTOP READING</p><h1>PDF reader</h1><p>Read your PDF documents with smooth scrolling, zoom and search.</p></div>'+
-  '<label class="desk-add-book">Open PDF from computer<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" hidden></label></header>'+
+  '<label class="desk-add-book">Open PDF from computer<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" class="file-action"></label></header>'+
   (busy?'<p class="fast-pdf-status" role="status">Loading '+h(title)+' from Google Drive…</p>':'')+
   (error?'<p class="fast-pdf-error" role="alert">'+h(error)+'</p>':'')+
   (available?'<div class="fast-pdf-toolbar"><strong>'+h(title)+'</strong>'+

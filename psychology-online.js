@@ -184,7 +184,7 @@ function saveFlashcard(row){
  if(core.save()===false){d.cards=d.cards.filter(c=>c!==created);core.toast('Could not save flashcard. Free storage and retry.');return;}
  core.toast('Flashcard saved for review.');
 }
-async function action(name){
+async function action(name,button){
  const row=selected;
  if(!row||saveBusy)return;
  if(name==='note'){saveNote(row);return;}
@@ -193,17 +193,19 @@ async function action(name){
  if(!window.PsychDeskDictionaryPacks?.saveTerm){
   core.toast('Local dictionary storage is unavailable.');return;
  }
+ const finish=window.PsychDeskFeedback?.(button);
  saveBusy=true;
  try{
   const result=await window.PsychDeskDictionaryPacks.saveTerm({
    term:row.term,definition:row.definition,category:'Other',source:row.source,example:''
   });
+  finish?.(result.saved?'success':undefined);
   if(result.reason==='already-curated')core.toast('Already in your built-in dictionary.');
   else{
    core.toast('Saved to your device dictionary.');
    void window.PsychDeskDictionaryPacks.mount?.();
   }
- }catch(error){core.toast('Could not save: '+(error.message||'Storage error'));}
+ }catch(error){finish?.('error');core.toast('Could not save: '+(error.message||'Storage error'));}
  finally{saveBusy=false;}
 }
 document.addEventListener('input',event=>{
@@ -213,7 +215,7 @@ document.addEventListener('click',event=>{
  const item=event.target.closest('[data-online-id]');
  if(item){event.preventDefault();openResult(Number(item.dataset.onlineId));return;}
  const btn=event.target.closest('[data-online-action]');
- if(btn){event.preventDefault();void action(btn.dataset.onlineAction);return;}
+ if(btn){event.preventDefault();void action(btn.dataset.onlineAction,btn);return;}
  if(event.target.closest('#psyOnlineRetry')){event.preventDefault();syncQuery(true);return;}
  // The original dictionary recreates its DOM for category and bookmark filters.
  if(event.target.closest('[data-psy="category"],[data-psy="toggleSaved"],[data-psy="deleteTerm"],[data-psy="addTerm"]')){

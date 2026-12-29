@@ -82,11 +82,7 @@
   html[data-motion="gentle"] #main .garden-home .garden-seed:hover{
    translate:0 -3px;
   }
-  html[data-motion="gentle"] .rail-link:hover .rail-symbol,
-  html[data-motion="gentle"] .nav-item:hover .nav-ico{
-   scale:1.1;
-   transition:scale 210ms cubic-bezier(.2,.72,.24,1)!important;
-  }
+
  }
 }
 

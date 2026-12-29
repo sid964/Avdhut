@@ -17,7 +17,8 @@ html[data-theme="dark"]{
  --tour-soft:#202224;
 }
 #tourShield{position:fixed;inset:0;z-index:2147483400;pointer-events:auto}
-.tour-shield-soft{background:rgba(0,0,0,.62);backdrop-filter:blur(6px)}
+/* A translucent scrim keeps the workspace still while the guide scrolls. */
+.tour-shield-soft{background:rgba(0,0,0,.72)}
 .tour-shield-clear{background:transparent;backdrop-filter:none}
 #tourSpotlight{
  position:fixed;z-index:2147483401;box-sizing:border-box;pointer-events:none;
@@ -48,7 +49,7 @@ html[data-theme="dark"]{
  width:35px;height:35px;display:grid;place-items:center;border:0;border-radius:50%;
  background:transparent;color:var(--tour-muted);font-size:24px;line-height:1;
 }
-#psychdeskTour [data-tour="skip"]#tourClose:hover{background:var(--tour-soft);color:var(--tour-ink)}
+@media(hover:hover) and (pointer:fine){#psychdeskTour [data-tour="skip"]#tourClose:hover{background:var(--tour-soft);color:var(--tour-ink)}}
 #psychdeskTour .tour-progress-head{
  display:flex;justify-content:space-between;align-items:center;gap:12px;
  padding:19px 26px 9px;font-weight:780;letter-spacing:.14em;font-size:9px;
@@ -80,7 +81,6 @@ html[data-theme="dark"]{
 #psychdeskTour .tour-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:22px 26px 15px}
 #psychdeskTour .tour-actions button{border:1px solid var(--tour-line);border-radius:9px;min-height:44px;padding:10px 16px;font-weight:730;font-size:12px}
 #psychdeskTour #tourNext{background:var(--tour-accent);color:var(--tour-paper);border-color:var(--tour-accent);min-width:166px}
-#psychdeskTour #tourNext:hover{filter:brightness(.82)}
 #psychdeskTour #tourBack{margin-right:auto;background:transparent;color:var(--tour-ink)}
 #psychdeskTour #tourStepSkip{display:block;margin:0 auto 17px;border:0;background:none;color:var(--tour-muted);font-size:11px;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
 #psychdeskTour [hidden]{display:none!important}
@@ -123,3 +123,56 @@ html[data-theme="dark"]{
 @media(prefers-reduced-motion:reduce){
  #psychdeskTour progress::-webkit-progress-value{transition:none}
 }
+
+/* The intro remains static by default, including when scripting is unavailable.
+   Use the dialog's viewport, keeping the next/skip controls outside the track. */
+.tour-sky { display:none }
+@media (prefers-reduced-motion:no-preference) {
+ #psychdeskTour.tour-panel-welcome .tour-scroll {
+  position:relative;
+  block-size:clamp(260px,calc(100dvh - 340px),440px);
+  padding:var(--space-4);
+  overflow:auto;
+  scroll-padding:var(--space-3);
+ }
+ .tour-scroll::after { content:""; display:block; height:var(--space-5) }
+ .tour-scroll #tourExtra {
+  margin-top:var(--space-4);
+  block-size:calc(2 * var(--tour-window,440px) - 2 * var(--space-4));
+ }
+ .tour-scroll .tour-scene {
+  min-height:min-content;
+  position:sticky; top:0;
+  isolation:isolate; overflow:clip;
+  display:grid; grid-template-rows:auto 1fr auto;
+  height:calc(var(--tour-window,440px) - 2 * var(--space-4));
+ }
+ .tour-scroll .tour-sky { display:block; position:absolute; inset:-25% 0; background:#121314; z-index:-1 }
+ .tour-scroll .tour-day { position:absolute; inset:0; background:#efefea; opacity:0 }
+ #psychdeskTour .tour-scroll .tour-welcome-meta,
+ #psychdeskTour .tour-scroll .tour-intro-path {
+  margin:0; padding-block:var(--space-3);
+  color:var(--tour-ink); background:var(--tour-paper);
+ }
+ #psychdeskTour .tour-scroll .tour-intro-path b { color:var(--tour-ink) }
+ #psychdeskTour .tour-scroll .tour-welcome-symbol {
+  margin:0; align-self:center; text-align:center; position:relative;
+  color:#212224; font-size:clamp(48px,9vh,80px);
+ }
+ .tour-scroll .tour-welcome-symbol::after {
+  content:"ψ"; position:absolute; inset:0; color:#f5f2ea; opacity:var(--night,1);
+ }
+ #psychdeskTour .tour-scroll .tour-intro-path { padding-bottom:var(--space-2) }
+ .tour-scroll .tour-intro-path b::before {
+  content:""; position:absolute; inset:-6px 0 auto; height:2px;
+  background:currentColor; opacity:var(--emphasis,0);
+ }
+ @media(max-height:640px) {
+  #psychdeskTour .tour-scroll .tour-intro-path { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #psychdeskTour .tour-scroll .tour-welcome-meta { padding-block:var(--space-2) }
+ }
+}
+/* The invitation belongs on the shelf. Don't cover readers or form controls
+   if the visitor navigates before the delayed invitation appears. */
+body:not(:has(.app-shell:not(.companion-open) #main .desktop-bookshelf)) #psychdeskTourInvite,
+body:has(#modalRoot .modal) #psychdeskTourInvite { display:none }

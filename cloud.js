@@ -283,11 +283,40 @@ async function pullDrive(){let folder=await folderId(),remote=await findFile('ps
  if(!confirm('RESTORE FROM DRIVE? This will REPLACE all local subjects, notes, tasks, cards, and study logs on this device. Export a local backup first if needed.'))return false;
  // Revalidate and replace using the existing local data model without another confirmation.
  core.replaceData(imported);core.save();config.syncStamp=remote.modifiedTime;config.backupId=remote.id;config.lastSyncAt=new Date().toISOString();persist();return true;}
-async function cloudAction(job){if(driveBusy){core.toast('A Drive action is already running');return}driveBusy=true;window.dispatchEvent(new Event('psychdesk:drive-operation-start'));let requestEpoch=driveEpoch;const status=document.querySelector('#driveStatus');if(status)status.textContent='Working with Google Drive…';try{if(job==='connect'){const connection=connectDrive();requestEpoch=driveEpoch;await connection;await verifyDriveConnection();core.toast('Google Drive connected for this session')}else if(job==='upload'){let success=await pushDrive();if(success)core.toast('Full backup and notes uploaded to Drive')}else if(job==='download'){let success=await pullDrive();if(success)core.toast('Restored from Google Drive')}}catch(e){if(requestEpoch===driveEpoch){core.toast(errorMsg(e));alert(errorMsg(e))}}finally{driveBusy=false;window.dispatchEvent(new Event('psychdesk:drive-operation-end'));if(document.querySelector('#driveStatus'))document.querySelector('#driveStatus').textContent=`${driveVerified&&accessToken&&Date.now()<tokenExpires?'Connected':'Not connected'} · Last sync: ${whenStamp(config.lastSyncAt)}`}}
-async function disconnectDrive(){
+async function cloudAction(job,button){
+ if(driveBusy){core.toast('A Drive action is already running');return}
+ const finish=window.PsychDeskFeedback?.(button);
+ driveBusy=true;
+ window.dispatchEvent(new Event('psychdesk:drive-operation-start'));
+ let requestEpoch=driveEpoch;
+ const status=document.querySelector('#driveStatus');
+ if(status)status.textContent='Working with Google Drive…';
+ try{
+  if(job==='connect'){
+   const connection=connectDrive();
+   requestEpoch=driveEpoch;
+   await connection;await verifyDriveConnection();
+   finish?.('success');core.toast('Google Drive connected for this session');
+  }else if(job==='upload'){
+   const success=await pushDrive();
+   if(success){finish?.('success');core.toast('Full backup and notes uploaded to Drive');}
+  }else if(job==='download'){
+   const success=await pullDrive();
+   if(success){finish?.('success');core.toast('Restored from Google Drive');}
+  }
+ }catch(e){
+  if(requestEpoch===driveEpoch){finish?.('error');core.toast(errorMsg(e));alert(errorMsg(e))}
+ }finally{
+  finish?.();driveBusy=false;
+  window.dispatchEvent(new Event('psychdesk:drive-operation-end'));
+  if(document.querySelector('#driveStatus'))document.querySelector('#driveStatus').textContent=`${driveVerified&&accessToken&&Date.now()<tokenExpires?'Connected':'Not connected'} · Last sync: ${whenStamp(config.lastSyncAt)}`;
+ }
+}
+async function disconnectDrive(button){
  if(window.PsychDeskDrivePersistence?.enabled?.()){
-  try{await window.PsychDeskDrivePersistence.disconnect();}
-  catch(error){core.toast(String(error.message||error).slice(0,130));return;}
+  const finish=window.PsychDeskFeedback?.(button);
+  try{await window.PsychDeskDrivePersistence.disconnect();finish?.('success');}
+  catch(error){finish?.('error');core.toast(String(error.message||error).slice(0,130));return;}
  }else if(accessToken&&window.google?.accounts?.oauth2){google.accounts.oauth2.revoke(accessToken,()=>{});}
  clearDriveAuthorization();core.toast('Disconnected from Drive; public setup is saved');core.closeModal();
 }
@@ -367,10 +396,10 @@ function handle(event){let button=event.target.closest('[data-cloud]');if(!butto
  }break;
  case 'driveSettings':openSettings();break;
 
- case 'connectDrive':cloudAction('connect');break;
- case 'disconnectDrive':disconnectDrive();break;
- case 'uploadDrive':cloudAction('upload');break;
- case 'downloadDrive':cloudAction('download');break;
+ case 'connectDrive':cloudAction('connect',button);break;
+ case 'disconnectDrive':disconnectDrive(button);break;
+ case 'uploadDrive':cloudAction('upload',button);break;
+ case 'downloadDrive':cloudAction('download',button);break;
 
  }}
 document.addEventListener('click',handle);

@@ -1,0 +1,84 @@
+'use strict';
+// DevTools helper injected only by Playwright. No production entry point.
+// Run node tests/grid-browser.cjs --inspect-grid for a live local session.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+function installGrid() {
+  if (window.top !== window || !['localhost', '127.0.0.1'].includes(location.hostname)) return;
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey ||
+        event.altKey || event.metaKey || event.key.toLowerCase() !== 'g') return;
+    if (event.composedPath().some(el => el.isContentEditable ||
+        el.matches?.('input,textarea,select,[role="textbox"],[role="combobox"],[role="searchbox"]'))) return;
+    const current = document.getElementById('dev-grid');
+    if (current) return current.remove();
+    const layer = document.createElement('div');
+    layer.id = 'dev-grid';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:fixed;inset:0 var(--edge);display:grid;grid-template-columns:var(--tracks);gap:var(--gutter);pointer-events:none;z-index:2147483647';
+    const resize = () => {
+      const count = Number(getComputedStyle(layer).getPropertyValue('--columns'));
+      if (layer.childElementCount === count) return;
+      layer.replaceChildren(...Array.from({length: count}, () => {
+        const col = document.createElement('i');
+        col.style.cssText = 'background:#5498ef22;border-inline:1px solid #5498ef99';
+        return col;
+      }));
+    };
+    document.body.append(layer);
+    resize();
+    const observer = new ResizeObserver(() => layer.isConnected ? resize() : observer.disconnect());
+    observer.observe(layer);
+  });
+}
+
+async function check(page) {
+  await page.keyboard.press('g');
+  for (const width of [1920, 1440, 1024, 768, 390, 360]) {
+    await page.setViewportSize({width, height:width < 500 ? 844 : 900});
+    const count = width >= 1200 ? 12 : width >= 650 ? 8 : 4;
+    await page.waitForFunction(n => document.querySelectorAll('#dev-grid i').length === n, count);
+    const exceptions = await page.evaluate(() => {
+      const rects = Array.from(document.querySelectorAll('#dev-grid i'), e => e.getBoundingClientRect());
+      const elements = document.querySelectorAll('.rail-brand,.topbar,#main,.desk-bookshelf-header,.desk-books-grid,.desk-book-item,.desk-explore,.desk-explore-entry');
+      return Array.from(elements).filter(el => {
+        if (!el.offsetWidth) return false;
+        const box = el.getBoundingClientRect();
+        return !rects.some(r => Math.abs(r.left-box.left)<1) ||
+          (!el.matches('.rail-brand') && !rects.some(r => Math.abs(r.right-box.right)<1));
+      }).map(e => e.className);
+    });
+    assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
+    assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+    if (width >= 900) {
+      const toggle = page.locator('.academic-rail-toggle');
+      await toggle.click();
+      const columns = await page.locator('.app-shell').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(columns, count, 'Collapsed rail should preserve tracks at '+width);
+      await toggle.click();
+    }
+    if ([1440,390].includes(width) && process.env.GRID_SHOTS) {
+      await page.screenshot({path:process.env.GRID_SHOTS+'/grid-'+width+'.png'});
+    }
+  }
+  await page.keyboard.press('g');
+  await page.evaluate(() => window.PsychDeskCore.setTab('dictionary'));
+  await page.locator('#psyDictionaryQuery').press('g');
+  assert.equal(await page.locator('#dev-grid').count(), 0);
+}
+
+if (require.main === module) (async () => {
+  const inspect = process.argv.includes('--inspect-grid');
+  const browser = await chromium.launch({headless:!inspect});
+  try {
+    const page = await browser.newPage({serviceWorkers:'block'});
+    await page.addInitScript(installGrid);
+    if (!inspect) await page.addInitScript(() => localStorage.setItem('psychdesk-tour-v1','done'));
+    await page.goto('http://127.0.0.1:8765/');
+    await page.locator('.desk-books-grid').waitFor();
+    if (inspect) await page.waitForEvent('close',{timeout:0});
+    else await check(page);
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode=1; });
+module.exports = {installGrid,check};

@@ -4,7 +4,7 @@
 .companion-toolbar{display:flex;align-items:center;gap:18px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--paper);min-height:48px}
 .companion-toolbar h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 17px/1.25 Georgia,serif;margin:0;letter-spacing:0}
 .companion-toolbar :is(button,a){flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;background:transparent;border:1px solid transparent;border-radius:3px;box-shadow:none;color:var(--ink);font:500 12px/1.3 system-ui,sans-serif;text-decoration:none}
-.companion-toolbar :is(button,a):hover,.companion-toolbar button[aria-pressed=true]{border-color:var(--line);background:var(--bg)}
+.companion-toolbar button[aria-pressed=true]{border-color:var(--line);background:var(--bg)}
 .companion-toolbar :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .companion-frame-slot{position:relative;display:flex;flex:1;min-height:0;min-width:0;overflow:hidden}
 #companionFrame{display:block;flex:1;width:100%;height:100%;min-height:0;min-width:0;border:0;background:#f5f2ea}
@@ -15,7 +15,6 @@ html[data-theme=dark] #companionFrame{background:#000}
 .desktop-bookshelf .desk-kicker{display:none}
 .desktop-bookshelf .desk-bookshelf-section{padding-top:20px}
 .desktop-bookshelf .desk-book-cover{border-radius:2px;box-shadow:2px 4px 8px #0002;transition:box-shadow .16s ease}
-.desktop-bookshelf .desk-book-cover:hover,.desktop-bookshelf .desk-book-cover:focus-visible{transform:none;box-shadow:2px 6px 12px #0003}
 .desktop-bookshelf .desk-file-cover,.desktop-bookshelf .desk-cover-fallback{background-image:none!important}
 .desktop-bookshelf .desk-add-book{border-radius:3px}
 .desktop-bookshelf .desk-book-item h3{font:500 16px/1.35 Georgia,serif;letter-spacing:0}
@@ -52,7 +51,7 @@ html[data-theme=dark] #companionFrame{background:#000}
 .academic-rail-toggle{align-self:flex-end;display:grid;place-items:center;width:32px;height:30px;border:1px solid var(--line);border-radius:3px;color:inherit;background:transparent;margin:0 0 12px}
 .academic-rail-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:900px){
-  .app-shell.academic-rail-collapsed:not(.companion-focused){grid-template-columns:58px minmax(0,1fr)}
+  .app-shell.companion-open.academic-rail-collapsed:not(.companion-focused){grid-template-columns:58px minmax(0,1fr)}
   .app-shell.academic-rail-collapsed .desktop-rail{padding:16px 6px}
   .app-shell.academic-rail-collapsed .rail-brand{justify-content:center;margin:4px 0 22px}
   .app-shell.academic-rail-collapsed .rail-brand strong,.app-shell.academic-rail-collapsed .academic-rail-label{display:none}
@@ -90,6 +89,143 @@ html[data-theme=dark] #companionFrame{background:#000}
 .desk-explore-entry{display:block;text-align:left;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;min-height:95px;padding:14px 0;font:inherit}
 .desk-explore-entry strong{display:block;font:500 19px/1.35 Georgia,serif}
 .desk-explore-entry small{display:block;color:var(--muted);margin:5px 0;font-size:12px}
-.desk-explore-entry:hover strong{text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover) and (pointer:fine){.desk-explore-entry:hover strong{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:1050px){.companion-tools{max-width:42%}.companion-toolbar{gap:6px}.companion-toolbar :is(button,a){padding:4px}}
 @media(max-width:899px){.companion-body{flex-direction:column}.companion-tools{max-width:none;width:100%;height:40%;border-top:1px solid var(--line)}.companion-resizer{display:none}}
+
+/* One viewport grid. The rail uses the first two tracks when expanded.
+   Keep the independent, resizable reading pane full bleed. */
+:root {
+  --space-1:4px; --space-2:8px; --space-3:16px;
+  --space-4:24px; --space-5:48px; --space-6:96px;
+  --columns:4;
+  --gutter:var(--space-3);
+  --edge:20px;
+  --tracks:repeat(var(--columns),minmax(0,1fr));
+  --book-span:2;
+  --topic-span:4;
+}
+@media (min-width:650px) {
+  :root { --columns:8; --edge:var(--space-5); --topic-span:4 }
+}
+@media (min-width:900px) {
+  :root { --topic-span:3 }
+}
+@media (min-width:1200px) {
+  :root { --columns:12; --edge:72px; --gutter:var(--space-4); --topic-span:2 }
+}
+.app-shell:not(.companion-open) {
+  display:grid;
+  grid-template-columns:var(--tracks);
+  column-gap:var(--gutter);
+  padding-inline:var(--edge);
+  width:100%; max-width:none;
+  --start:1;
+}
+.app-shell:not(.companion-open) :is(.topbar,#main) {
+  grid-column:var(--start)/-1;
+  width:auto; max-width:none; min-width:0;
+  margin-inline:0;
+  padding-inline:0!important;
+}
+.app-shell:not(.companion-open) .topbar {
+  grid-row:1;
+  gap:var(--space-2);
+  padding-block:var(--space-2)!important;
+}
+.app-shell:not(.companion-open) #main {
+  grid-row:2;
+  display:grid;
+  grid-template-columns:subgrid;
+  align-content:start;
+  padding-block:var(--space-5) var(--space-6);
+}
+.app-shell #main>* { grid-column:1/-1; min-width:0 }
+.app-shell #main>.study-workspace-nav { margin-inline:0 }
+.app-shell #main>:is(.desktop-bookshelf,.desktop-tool-home,.fast-pdf-workspace,.focus-room) {
+  width:100%; max-width:none; padding:0; margin:0;
+}
+#main :is(.desktop-bookshelf,.desk-bookshelf-section,.desk-explore,.desk-books-grid,.desk-explore-grid) {
+  display:grid; grid-template-columns:subgrid; grid-column:1/-1; column-gap:var(--gutter);
+}
+#main :is(.desk-bookshelf-header,.desk-bookshelf-section h2,.desk-explore h2,.desk-explore>p) { grid-column:1/-1 }
+#main :is(.desk-bookshelf-header,.desktop-tool-heading,.tool-group,.desk-bookshelf-section,.fast-pdf-header) {
+  margin:0 0 var(--space-5);
+}
+#main :is(.desk-bookshelf-header,.fast-pdf-header) { gap:var(--space-3); flex-wrap:wrap }
+#main :is(.desk-bookshelf-section,.desk-explore) { margin-top:0; padding-top:var(--space-4) }
+#main :is(.desk-bookshelf-section h2,.desk-explore>p) { margin-bottom:var(--space-4) }
+#main .desk-books-grid { row-gap:var(--space-5) }
+#main .desk-book-item { grid-column:span var(--book-span); gap:var(--space-2); container-type:inline-size }
+#main .desk-book-cover { aspect-ratio:506/648 }
+#main .desk-file-cover { padding:var(--space-2); gap:var(--space-1); overflow-wrap:anywhere }
+#main .desk-file-cover strong { font-size:clamp(13px,9.5cqi,24px); line-height:1.15; max-height:none }
+#main .desk-explore-entry { grid-column:span var(--topic-span); padding-block:var(--space-3) }
+#main .desktop-tool-home .study-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
+#main :is(.hero,.desk-explore,.desktop-tool-heading,.fast-pdf-header,.psy-definition,.psy-detail,.focus-room-intro) p,
+#main :is(.psy-disclaimer,.fast-pdf-help,.desk-index-match p), #modalRoot .modal p { max-inline-size:65ch; overflow-wrap:anywhere }
+#main :is(.desk-book-item,.fast-pdf-header,.fast-pdf-toolbar,.fast-pdf-files,.study-tool-launcher) { min-width:0; overflow-wrap:anywhere }
+#main .fast-pdf-files { grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) }
+@media (min-width:900px) {
+  .app-shell:not(.companion-open) { --start:3 }
+  .app-shell:not(.companion-open) .desktop-rail {
+    grid-column:1/var(--start); grid-row:1/3;
+    width:auto; padding:var(--space-4) 0;
+    margin-left:calc(-1 * var(--edge)); padding-left:var(--edge);
+    padding-right:var(--space-2);
+  }
+  .app-shell:not(.companion-open) .rail-brand { margin-inline:0; gap:var(--space-2) }
+  .app-shell:not(.companion-open) .rail-link { padding-inline:var(--space-2); gap:var(--space-2) }
+  .app-shell.academic-rail-collapsed:not(.companion-open) { --start:2 }
+  .app-shell.academic-rail-collapsed:not(.companion-open) .desktop-rail {
+    margin-left:0; padding-inline:0; width:100%;
+  }
+  .app-shell:not(.companion-open) .topbar .brand { margin-left:0 }
+}
+@media (min-width:1200px) {
+  .app-shell { --rail-tracks:2 }
+  .app-shell.academic-rail-collapsed { --rail-tracks:1 }
+  .app-shell:not(.companion-open) .desktop-crumb {
+    /* The secondary wordmark starts three content tracks after the breadcrumb. */
+    flex:0 1 calc((100% + var(--gutter)) * 3 / (var(--columns) - var(--rail-tracks)) - var(--space-2));
+    min-width:0; margin-right:0;
+  }
+  .app-shell:not(.companion-open) .topbar .brand { margin-right:auto }
+  .app-shell:not(.companion-open) .rail-brand { gap:var(--space-1) }
+}
+@media (max-width:899px) {
+  .app-shell:not(.companion-open) { grid-template-rows:auto 1fr; padding-bottom:env(safe-area-inset-bottom) }
+  .app-shell:not(.companion-open) #main { padding-top:var(--space-4) }
+  .app-shell:not(.companion-open) .topbar { padding-top:max(var(--space-3),env(safe-area-inset-top))!important }
+  #main :is(.desk-bookshelf-header,.desktop-tool-heading,.tool-group,.desk-bookshelf-section,.fast-pdf-header) { margin-bottom:var(--space-4) }
+}
+@media (max-width:649px) {
+  #main :is(.desk-bookshelf-header,.fast-pdf-header) { flex-direction:column; align-items:flex-start }
+  #main .desk-books-grid { row-gap:var(--space-4) }
+  #main .desktop-tool-home .study-tools-grid { grid-template-columns:minmax(0,1fr) }
+  .app-shell .topbar #driveStatusChip { min-width:0!important; width:auto!important; margin:0!important }
+}
+@media (max-width:570px) {
+  .app-shell .topbar #driveStatusChip { flex:0 0 38px; padding:0!important }
+  .app-shell .topbar #driveStatusChip .drive-chip-label { display:none!important }
+  .app-shell .topbar #driveStatusChip::before { content:"☁"; font-size:16px }
+  .app-shell .topbar #driveStatusChip .drive-status-dot { position:absolute; right:3px; bottom:3px; width:6px; height:6px }
+  .app-shell .topbar #driveStatusChip { position:relative }
+}
+@media (max-width:349px) {
+  :root { --book-span:4 }
+}
+@media (max-width:1100px) {
+  #main .sticky-workspace { grid-template-columns:minmax(0,1fr) }
+  #main .sticky-workspace>* { min-width:0 }
+}
+@media (max-width:899px) {
+  .app-shell .bottom-nav { width:100%; max-width:none; padding-inline:var(--edge) }
+}
+/* Use established text colours where earlier theme rules lost contrast. */
+html[data-theme=dark] .desktop-tool-heading .bk-ref-overline,
+html[data-theme=light] #main .sticky-gallery-head :is(small,label) { color:var(--ink)!important }
+html[data-theme=light] #main .focus-room .select-strip button[aria-pressed=true] { color:#fff!important }
+#main .sticky-gallery-head { flex-wrap:wrap }
+#main .sticky-gallery-head label { flex-wrap:wrap; max-width:100% }
+#main .sticky-gallery-head select { min-width:0; max-width:100% }
