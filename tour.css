@@ -17,7 +17,8 @@ html[data-theme="dark"]{
  --tour-soft:#202224;
 }
 #tourShield{position:fixed;inset:0;z-index:2147483400;pointer-events:auto}
-.tour-shield-soft{background:rgba(0,0,0,.62);backdrop-filter:blur(6px)}
+/* A translucent scrim keeps the workspace still while the guide scrolls. */
+.tour-shield-soft{background:rgba(0,0,0,.72)}
 .tour-shield-clear{background:transparent;backdrop-filter:none}
 #tourSpotlight{
  position:fixed;z-index:2147483401;box-sizing:border-box;pointer-events:none;
