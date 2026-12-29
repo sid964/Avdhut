@@ -156,7 +156,7 @@ async function reveal(browser) {
 
 (async () => {
   for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium']) {
-    const browser = await {chromium,firefox,webkit}[name].launch();
+    const browser = await {chromium,firefox,webkit}[name].launch({args:['--disable-3d-apis']});
     try {
       await reveal(browser);
       for (const theme of ['dark','light']) for (const width of WIDTHS) {

@@ -169,7 +169,7 @@ async function reduced(browser) {
 
 (async () => {
   for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium']) {
-    const browser = await {chromium,firefox,webkit}[name].launch();
+    const browser = await {chromium,firefox,webkit}[name].launch({args:['--disable-3d-apis']});
     try {
       for (const width of WIDTHS) { await books(browser,width); console.log(name,'books',width,'OK'); }
       for (const id of BOOKS) { for (const width of WIDTHS) await reader(browser,id,width); console.log(name,'reader',id,'OK at',WIDTHS.join('/')); }

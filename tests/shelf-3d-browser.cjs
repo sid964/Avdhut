@@ -1,0 +1,35 @@
+'use strict';
+// The 3D shelf with a software renderer. Guest only; serve on 127.0.0.1:8765.
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ for(const width of[1440,390]){
+  const page=await browser.newPage({viewport:{width,height:width===390?844:900},serviceWorkers:'block'});page.setDefaultTimeout(60000);
+  const problems=[];page.on('pageerror',e=>problems.push(e.message));
+  await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));await page.goto('http://127.0.0.1:8765/');
+  await page.waitForFunction(()=>window.PsychDeskShelf3D);
+  const state=()=>page.evaluate(()=>PsychDeskShelf3D.state()),still=async()=>{await page.waitForTimeout(200);await page.waitForFunction(()=>!PsychDeskShelf3D.state().moving);};
+  await still(); // the loop stops when nothing moves
+  const canvas=page.locator('.shelf3d canvas');
+  await canvas.press('ArrowRight');await still();assert.equal((await state()).active,1);
+  await canvas.press('ArrowLeft');await canvas.press('ArrowLeft');await still();assert.equal((await state()).active,4,'the row is endless');
+  // An ordinary wheel over the books scrolls the page.
+  const box=await canvas.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,300);await page.waitForTimeout(300);
+  assert.ok(await page.evaluate(()=>scrollY)>100);await page.evaluate(()=>scrollTo(0,0));
+  await page.locator('[data-shelf=line]').click();await still();assert.equal((await state()).layout,1);await page.locator('[data-shelf=wave]').click();
+  await page.locator('.shelf3d-tools [data-shelf=index]').click();await page.locator('[data-go="1"]').click();await still();assert.equal((await state()).active,1);
+  await canvas.press('Enter');await still();assert.equal((await state()).mode,'detail');
+  await page.locator('[data-shelf=open]').click();await still();assert.ok((await state()).open>.98);
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>!PsychDeskShelf3D.state().full);await still();
+  assert.equal(await page.evaluate(()=>document.querySelector('.app-shell').inert),false);
+  await canvas.press('Enter');await still();await page.locator('.shelf3d-bar .shelf3d-read').click();
+  await page.locator('#companionWorkspace').waitFor({state:'visible'});assert.match(await page.evaluate(()=>location.hash),/psychopathology/);
+  assert.equal(await page.locator('.shelf3d-detail').isVisible(),false);
+  await page.locator('.companion-back').click();await page.waitForTimeout(500);await still();assert.equal((await state()).active,1,'returns to the same book');
+  await page.evaluate(()=>PsychDeskCore.setTab('focus'));await page.evaluate(()=>PsychDeskCore.setTab('materials'));await still();assert.equal(await page.locator('.shelf3d canvas').count(),1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.shelf3d').waitFor({state:'detached'});assert.ok(await page.locator('.desk-book-cover').first().isVisible(),'reduced motion keeps the still shelf');
+  assert.deepEqual(problems,[]);console.log('3D shelf',width,'OK');await page.close();
+ }
+ await browser.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});

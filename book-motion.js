@@ -18,12 +18,25 @@
  const loadFlight=()=>load('vendor/gsap/gsap.min.js?v=3.15.1').then(()=>Promise.all([
   load('vendor/gsap/Flip.min.js?v=3.15.1'),load('vendor/gsap/CustomEase.min.js?v=3.15.1')
  ])).then(()=>{gsap.registerPlugin(Flip,CustomEase);});
- let ready=false;
+ let ready=false,shelf=null,trying=false;
+ const canDraw=()=>{try{const gl=document.createElement('canvas').getContext('webgl2');gl?.getExtension('WEBGL_lose_context')?.loseContext();return Boolean(gl);}catch{return false;}};
+ let drawable=null;
+ // The full 3D shelf replaces the CSS cascade where the device can draw it.
+ async function raise(){
+  if(shelf){shelf.attach();return;}
+  if(trying)return;trying=true;
+  try{
+   drawable??=canDraw();
+   if(drawable){const {mountShelf}=await import('./shelf-3d.js?v=1');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
+  }catch(error){drawable=false;console.warn('3D shelf unavailable; using the standard shelf.',error);}
+  trying=false;
+ }
  function warm(){
+  if(shelf&&engine.isEnabled())shelf.attach();
   // Nothing loads at startup, on other pages, or when motion is reduced.
   if(ready||!engine.isEnabled()||!main.querySelector('.book3d'))return;
   ready=true;
-  const start=()=>Promise.all([loadSprings(),loadFlight()]).catch(()=>{ready=false;});
+  const start=()=>Promise.all([loadFlight(),raise().then(()=>shelf||loadSprings())]).catch(()=>{ready=false;});
   window.requestIdleCallback?requestIdleCallback(start,{timeout:1500}):setTimeout(start,300);
  }
 
@@ -88,7 +101,13 @@
  const onScreen=el=>{const box=el?.getBoundingClientRect();return box&&box.width>0&&box.bottom>40&&box.top<innerHeight-40;};
  const linkFor=id=>[...main.querySelectorAll('.desk-book-cover')].find(link=>link.getAttribute('href')==='./'+id+'.html');
  function capture(id){
-  const link=linkFor(id);
+  const link=linkFor(id),live=able()&&!main.hidden&&shelf?.active?shelf.rect(id):null;
+  if(live){ // Start from where the 3D book is actually drawn.
+   const from=document.createElement('div');from.dataset.flipId='book-'+id;
+   Object.assign(from.style,{position:'fixed',left:live.left+'px',top:live.top+'px',width:live.width+'px',height:live.height+'px'});
+   document.body.append(from);const state=Flip.getState(from);from.remove();
+   return {id,link,state,ratio:live.width/live.height};
+  }
   if(!able()||main.hidden||!onScreen(link))return null;
   link.dataset.flipId='book-'+id;
   return {id,link,state:Flip.getState(link),ratio:link.offsetWidth/link.offsetHeight};
@@ -129,6 +148,7 @@
  }
  function close(id,box){
   cancel();
+  if(engine.isEnabled()&&shelf?.active&&shelf.arrive(id)){fade(main);return;}
   const link=linkFor(id);
   if(!able()||!box?.width||!onScreen(link)){if(engine.isEnabled())fade(main);return;}
   const source={id,link,ratio:link.offsetWidth/link.offsetHeight};
@@ -148,7 +168,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
  document.addEventListener('psychdesk:motion-changed',()=>{
   if(engine.isEnabled()){warm();return;}
-  cancel();for(const link of main.querySelectorAll('.desk-book-cover'))poses.get(link)?.release();
+  if(!document.hidden){cancel();shelf?.unmount();shelf=window.PsychDeskShelf3D=null;ready=false;for(const link of main.querySelectorAll('.desk-book-cover'))poses.get(link)?.release();}
  });
  new MutationObserver(warm).observe(main,{childList:true});
  warm();
