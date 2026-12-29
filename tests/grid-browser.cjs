@@ -51,6 +51,13 @@ async function check(page) {
     });
     assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
     assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+    if (width >= 900) {
+      const toggle = page.locator('.academic-rail-toggle');
+      await toggle.click();
+      const columns = await page.locator('.app-shell').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(columns, count, 'Collapsed rail should preserve tracks at '+width);
+      await toggle.click();
+    }
     if ([1440,390].includes(width) && process.env.GRID_SHOTS) {
       await page.screenshot({path:process.env.GRID_SHOTS+'/grid-'+width+'.png'});
     }

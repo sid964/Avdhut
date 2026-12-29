@@ -51,7 +51,7 @@ html[data-theme=dark] #companionFrame{background:#000}
 .academic-rail-toggle{align-self:flex-end;display:grid;place-items:center;width:32px;height:30px;border:1px solid var(--line);border-radius:3px;color:inherit;background:transparent;margin:0 0 12px}
 .academic-rail-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:900px){
-  .app-shell.academic-rail-collapsed:not(.companion-focused){grid-template-columns:58px minmax(0,1fr)}
+  .app-shell.companion-open.academic-rail-collapsed:not(.companion-focused){grid-template-columns:58px minmax(0,1fr)}
   .app-shell.academic-rail-collapsed .desktop-rail{padding:16px 6px}
   .app-shell.academic-rail-collapsed .rail-brand{justify-content:center;margin:4px 0 22px}
   .app-shell.academic-rail-collapsed .rail-brand strong,.app-shell.academic-rail-collapsed .academic-rail-label{display:none}
@@ -181,6 +181,17 @@ html[data-theme=dark] #companionFrame{background:#000}
     margin-left:0; padding-inline:0; width:100%;
   }
   .app-shell:not(.companion-open) .topbar .brand { margin-left:0 }
+}
+@media (min-width:1200px) {
+  .app-shell { --rail-tracks:2 }
+  .app-shell.academic-rail-collapsed { --rail-tracks:1 }
+  .app-shell:not(.companion-open) .desktop-crumb {
+    /* The secondary wordmark starts three content tracks after the breadcrumb. */
+    flex:0 1 calc((100% + var(--gutter)) * 3 / (var(--columns) - var(--rail-tracks)) - var(--space-2));
+    min-width:0; margin-right:0;
+  }
+  .app-shell:not(.companion-open) .topbar .brand { margin-right:auto }
+  .app-shell:not(.companion-open) .rail-brand { gap:var(--space-1) }
 }
 @media (max-width:899px) {
   .app-shell:not(.companion-open) { grid-template-rows:auto 1fr; padding-bottom:env(safe-area-inset-bottom) }
