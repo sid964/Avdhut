@@ -3,11 +3,13 @@
    animation scripts read them. Shared micro-interactions stay in motion.css. */
 :root {
   /* Book: Motion springs */
-  --book-perspective:1200px;
-  --book-depth:26px;
-  --book-rest:14deg;
-  --book-tilt-y:16; --book-tilt-x:10;
-  --book-lift:10; --book-scale:1.04;
+  --book-perspective:2600px;
+  --book-depth:30px;
+  --book-rest-x:-22; --book-rest-y:-45;
+  /* A chosen book turns this far towards the reader, then follows the pointer. */
+  --book-face-x:-13; --book-face-y:-27; --book-part:16;
+  --book-tilt-y:9; --book-tilt-x:6;
+  --book-lift:30; --book-scale:1.05;
   --book-stiffness:190; --book-damping:23;
   /* Shared element: shelf to reader and back */
   --flight-duration:.78;
@@ -21,4 +23,4 @@
   --silk-rule-duration:.7;
   --silk-chapter-duration:.42; --silk-chapter-shift:20;
 }
-@media(max-width:649px){:root{--book-depth:18px;--silk-line-rise:8;--silk-chapter-shift:12}}
+@media(max-width:649px){:root{--book-depth:22px;--silk-line-rise:8;--silk-chapter-shift:12}}

@@ -32,29 +32,33 @@
  function pose(link){
   if(poses.has(link))return poses.get(link);
   const {motionValue,springValue,styleEffect}=window.PsychDeskSpring;
-  const book=link.querySelector('.book3d'),sheen=link.querySelector('.book3d-sheen'),shadow=link.querySelector('.book3d-shadow');
+  const book=link.querySelector('.book3d'),sheen=link.querySelector('.book3d-sheen');
   const spring={stiffness:token('book-stiffness'),damping:token('book-damping')};
-  const rest=token('book-rest'),target={},live={};
-  for(const [key,value] of Object.entries({rotateX:0,rotateY:rest,y:0,scale:1,lightX:0,lightY:0,light:0,shadeX:0,shade:1})){
+  const rest={rotateX:token('book-rest-x'),rotateY:token('book-rest-y')},target={},live={};
+  for(const [key,value] of Object.entries({...rest,x:0,y:0,scale:1,lightX:0,lightY:0,light:0})){
    target[key]=motionValue(value);live[key]=springValue(target[key],spring);
   }
   const stops=[
-   styleEffect(book,{y:live.y,scale:live.scale,rotateX:live.rotateX,rotateY:live.rotateY}),
-   styleEffect(sheen,{x:live.lightX,y:live.lightY,opacity:live.light}),
-   styleEffect(shadow,{x:live.shadeX,scale:live.shade})
+   styleEffect(book,{x:live.x,y:live.y,scale:live.scale,rotateX:live.rotateX,rotateY:live.rotateY}),
+   styleEffect(sheen,{x:live.lightX,y:live.lightY,opacity:live.light})
   ];
-  const item={target,rest,release(){stops.forEach(stop=>stop());Object.values(live).forEach(value=>value.destroy?.());poses.delete(link);for(const el of [book,sheen,shadow])el.removeAttribute('style');}};
+  const item={target,rest,release(){stops.forEach(stop=>stop());Object.values(live).forEach(value=>value.destroy?.());poses.delete(link);for(const el of [book,sheen])el.removeAttribute('style');}};
   poses.set(link,item);
   return item;
  }
  function aim(link,x,y,lift=true){
   const {target,rest}=pose(link),width=link.offsetWidth,height=link.offsetHeight;
-  target.rotateY.set(lift?x*token('book-tilt-y'):rest);
-  target.rotateX.set(lift?-y*token('book-tilt-x'):0);
+  target.rotateY.set(lift?token('book-face-y')+x*token('book-tilt-y'):rest.rotateY);
+  target.rotateX.set(lift?token('book-face-x')-y*token('book-tilt-x'):rest.rotateX);
   target.y.set(lift?-token('book-lift'):0);
   target.scale.set(lift?token('book-scale'):1);
   target.lightX.set(x*width*.4);target.lightY.set(y*height*.4);target.light.set(lift?1:0);
-  target.shadeX.set(lift?-x*10:0);target.shade.set(lift?.9:1);
+  if(lift!==link.lifted){link.lifted=lift;part(link,lift);}
+ }
+ // The neighbours make room for the book being chosen.
+ function part(link,lift){
+  const line=[...main.querySelectorAll('.desk-book-cover')],at=line.indexOf(link);
+  line.forEach((other,i)=>pose(other).target.x.set(lift?Math.sign(i-at)*token('book-part'):0));
  }
  const cover=event=>event.target.closest?.('.desk-book-cover');
  const springy=()=>engine.isEnabled()&&window.PsychDeskSpring;
@@ -116,7 +120,7 @@
   flight={timeline,layer};
   gsap.set(paper,{...page,opacity:0});
   timeline.add(Flip.from(source.state,{targets:book,duration:total*.62,ease,scale:true}),0)
-   .fromTo(model,{rotationY:token('book-rest')},{rotationY:0,duration:total*.5,ease:'power2.inOut'},0)
+   .fromTo(model,{'--rx':token('book-rest-x')+'deg','--ry':token('book-rest-y')+'deg'},{'--rx':'0deg','--ry':'0deg',duration:total*.5,ease:'power2.inOut'},0)
    .to(front,{rotationY:-168,duration:total*.52,ease:'power2.inOut'},total*.26)
    .set(paper,{opacity:1},total*.5)
    .to(paper,{x:0,y:0,scaleX:1,scaleY:1,duration:total*.36,ease:'power3.inOut'},total*.5)
@@ -132,13 +136,13 @@
   const timeline=gsap.timeline({onComplete:cancel});
   flight={timeline,layer,hidden:link};
   link.style.visibility='hidden';
-  gsap.set(front,{rotationY:-168});gsap.set(book,{opacity:0});gsap.set(model,{rotationY:0});
+  gsap.set(front,{rotationY:-168});gsap.set(book,{opacity:0});gsap.set(model,{'--rx':'0deg','--ry':'0deg'});
   timeline.to(paper,{...page,duration:total*.36,ease:'power3.inOut'},0)
    .to(book,{opacity:1,duration:total*.16,ease:'none'},total*.18)
    .to(paper,{opacity:0,duration:total*.12,ease:'none'},total*.34)
    .to(front,{rotationY:0,duration:total*.44,ease:'power2.inOut'},total*.24)
    .add(Flip.fit(book,link,{scale:true,duration:total*.56,ease:'power3.inOut'}),total*.44)
-   .to(model,{rotationY:token('book-rest'),duration:total*.4,ease:'power2.out'},total*.6);
+   .to(model,{'--rx':token('book-rest-x')+'deg','--ry':token('book-rest-y')+'deg',duration:total*.4,ease:'power2.out'},total*.6);
  }
  window.addEventListener('resize',cancel,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});

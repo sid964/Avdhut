@@ -6,9 +6,9 @@
  perspective:var(--book-perspective);
 }
 #main .desk-file-cover {padding:0;gap:0}
-.desktop-bookshelf .desk-book-cover:hover {opacity:1}
+html body #main .desk-book-cover:is(:hover,:active,:focus-visible) {opacity:1!important}
 .book3d,.book3d-front {position:absolute;inset:0;display:block;transform-style:preserve-3d}
-.book3d {transform:rotateY(var(--book-rest))}
+.book3d {--rx:calc(var(--book-rest-x) * 1deg);--ry:calc(var(--book-rest-y) * 1deg);transform:rotateX(var(--rx)) rotateY(var(--ry))}
 .book3d>span {position:absolute;display:block}
 .book3d-front {transform:translateZ(calc(var(--book-depth) / 2));transform-origin:0 50%}
 .book3d-art,.book3d-endpaper {position:absolute;inset:0;display:block;overflow:hidden;backface-visibility:hidden;border-radius:2px 4px 4px 2px}
@@ -37,7 +37,8 @@
 .book3d>.book3d-pages {
  top:3px;bottom:3px;right:4px;width:calc(var(--book-depth) - 4px);
  transform:translateX(50%) rotateY(90deg);
- background:repeating-linear-gradient(90deg,#f6f1e6 0 1px,#d8d0bf 1px 2px);
+ /* The fore-edge faces away from the light. */
+ background:linear-gradient(90deg,#0006,#0003),repeating-linear-gradient(90deg,#efe6cb 0 1px,#cfc4a2 1px 2px);
 }
 .book3d>:is(.book3d-head,.book3d-tail) {
  left:0;right:4px;height:calc(var(--book-depth) - 4px);
@@ -45,20 +46,58 @@
 }
 .book3d>.book3d-head {top:3px;transform:translateY(-50%) rotateX(90deg)}
 .book3d>.book3d-tail {bottom:3px;transform:translateY(50%) rotateX(90deg)}
-.book3d-shadow {
- position:absolute;left:-4%;right:-6%;bottom:-14px;height:30px;pointer-events:none;
- background:radial-gradient(closest-side,#0007,#0003 55%,#0000);
-}
-html[data-theme=dark] .book3d-shadow {background:radial-gradient(closest-side,#ffffff17,#ffffff08 55%,#fff0)}
 /* Printed-title editions keep the shelf's own paper and ink. */
 .desk-file-cover {--board:var(--paper);--board-ink:var(--ink);--board-edge:var(--line)}
-.desk-file-cover .book3d-art {padding:var(--space-3);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-1);color:var(--ink)}
+.desk-file-cover .book3d-art {padding:7% 8% 7% 21%;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-1);color:var(--ink)}
+.desk-file-cover .book3d-art strong {font-size:calc(var(--book-w) * .078)!important}
 .desk-original-cover .book3d-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .desk-book-cover:focus-visible {outline-offset:12px!important}
 
 /* The flight layer exists for under a second and never takes a click. */
 .book-flight {position:fixed;inset:0;z-index:90;pointer-events:none;overflow:clip;perspective:1400px;contain:strict}
 .book-flight-paper {position:absolute;background:#f7f5ef;transform-origin:0 0}
-.book-flight-book {position:absolute;transform-style:preserve-3d;transform-origin:0 0}
-.book-flight .book3d-shadow {display:none}
+.book-flight-book {position:absolute;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform-style:preserve-3d;transform-origin:0 0}
 @media print{.book-flight{display:none}}
+
+/* The cascade: one title, and every book standing in a single rising line. */
+@font-face {font-family:'PsychDesk Display';src:url(vendor/fonts/psychdesk-display.woff2) format('woff2');font-weight:300;font-display:swap}
+#main .desktop-bookshelf {--book-w:min(28.4cqi,350px,42vh);--pitch:calc(var(--book-w) * .7);--rise:calc(var(--book-w) * .1)}
+#main .desk-bookshelf-header {position:relative;display:block;text-align:center;margin:0}
+#main .desk-bookshelf-header h1 {
+ font:300 clamp(72px,14.5vw,210px)/.95 'PsychDesk Display',Fraunces,Georgia,serif!important;
+ letter-spacing:-.045em!important;margin:0!important;
+}
+#main .desk-bookshelf-header p:not(.desk-kicker) {max-inline-size:none;margin-top:var(--space-2)}
+#main .desk-add-book {position:absolute;right:0;top:0;border-radius:99px;min-height:44px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#main .desk-bookshelf-section {display:block;position:relative;container-type:inline-size;border-top:0;padding:0;margin:-28px 0 var(--space-6)}
+#main .desk-bookshelf-section h2 {position:absolute;left:0;top:var(--space-4);margin:0;font-size:15px;font-weight:500;color:var(--muted)}
+#main .desk-books-grid {
+ display:grid;grid-template-columns:repeat(5,var(--pitch));grid-template-rows:auto auto;justify-content:center;gap:0;
+}
+#main .desk-book-item {display:grid;grid-column:auto;grid-row:span 2;grid-template-rows:subgrid;container-type:normal;gap:0;position:relative;z-index:calc(9 - var(--i))}
+#main .desk-book-item:is(:hover,:focus-within) {z-index:20}
+#main .desk-book-item:nth-child(1){--i:0} #main .desk-book-item:nth-child(2){--i:1} #main .desk-book-item:nth-child(3){--i:2}
+#main .desk-book-item:nth-child(4){--i:3} #main .desk-book-item:nth-child(5){--i:4}
+#main .desk-book-cover {
+ width:var(--book-w);aspect-ratio:506/648;justify-self:center;
+ margin:calc(var(--book-w) * .12 + var(--rise) * (4 - var(--i))) calc((var(--pitch) - var(--book-w)) / 2) calc(var(--book-w) * .16 + var(--rise) * var(--i));
+}
+#main .desk-book-copy {display:grid;align-content:start;justify-items:start;gap:var(--space-1);padding-right:var(--space-3);position:relative;z-index:1}
+#main .desk-book-copy h3 {margin:0;font-size:15px}
+/* Smaller screens keep the same line of books and slide along it natively. */
+@media(max-width:899px) {
+ #main .desktop-bookshelf {--book-w:min(56vw,300px);--pitch:calc(var(--book-w) * .8);--rise:calc(var(--book-w) * .05)}
+ #main .desk-bookshelf-header h1 {font-size:clamp(68px,21.5vw,170px)!important}
+ #main .desk-add-book {position:static;margin-top:var(--space-3)}
+ #main .desk-bookshelf-section {margin:0 calc(-1 * var(--edge)) var(--space-5)}
+ #main .desk-bookshelf-section h2 {left:var(--edge);top:var(--space-4);z-index:1}
+ #main .desk-books-grid {
+  justify-content:start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none;
+  padding:var(--space-5) calc(var(--book-w) * .25) var(--space-3) var(--edge);
+ }
+ #main .desk-books-grid::-webkit-scrollbar {display:none}
+ #main .desk-book-item {scroll-snap-align:start}
+ .desk-file-cover .book3d-art {padding-left:12%}
+}
+@media print {#main .desk-books-grid{overflow:visible;flex-wrap:wrap}}

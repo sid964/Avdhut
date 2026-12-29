@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const { chromium, firefox, webkit } = require('playwright');
 const url = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
+const WIDTHS = (process.env.WIDTHS || '1920,1440,1024,768,390,360').split(',').map(Number);
 const ROUTES = ['materials','focus','stickies','reader-fast','research','dictionary','timeline'];
 
 const frames = page => page.evaluate(() => new Promise(done =>
@@ -158,7 +159,7 @@ async function reveal(browser) {
     const browser = await {chromium,firefox,webkit}[name].launch();
     try {
       await reveal(browser);
-      for (const theme of ['dark','light']) for (const width of [1920,1440,1024,768,390,360]) {
+      for (const theme of ['dark','light']) for (const width of WIDTHS) {
         await verify(browser,width,theme,name); console.log(name,theme,width,'OK');
       }
     } finally { await browser.close(); }

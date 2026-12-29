@@ -33,6 +33,7 @@ function installGrid() {
   });
 }
 
+// The cascade of books is one art-directed scene, so its books are not tracks.
 async function check(page) {
   await page.keyboard.press('g');
   for (const width of [1920, 1440, 1024, 768, 390, 360]) {
@@ -41,7 +42,7 @@ async function check(page) {
     await page.waitForFunction(n => document.querySelectorAll('#dev-grid i').length === n, count);
     const exceptions = await page.evaluate(() => {
       const rects = Array.from(document.querySelectorAll('#dev-grid i'), e => e.getBoundingClientRect());
-      const elements = document.querySelectorAll('.rail-brand,.topbar,#main,.desk-bookshelf-header,.desk-books-grid,.desk-book-item,.desk-explore,.desk-explore-entry');
+      const elements = document.querySelectorAll('.rail-brand,.topbar,#main,.desk-bookshelf-header,.desk-explore,.desk-explore-entry');
       return Array.from(elements).filter(el => {
         if (!el.offsetWidth) return false;
         const box = el.getBoundingClientRect();

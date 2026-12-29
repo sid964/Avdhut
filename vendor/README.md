@@ -8,6 +8,7 @@ Served from this site so the app works offline and sends no request to a CDN.
 | gsap/SplitText.min.js, gsap/CustomEase.min.js | gsap 3.15.1 | same | silk-reader.js |
 | gsap/Flip.min.js, gsap/CustomEase.min.js | gsap 3.15.1 | same | book-motion.js |
 | motion/spring.min.js | motion 15.0.3 | MIT | book-motion.js |
+| fonts/psychdesk-display.woff2 | Fraunces, optical size 144, weight 300, basic Latin | SIL OFL 1.1 | Bookshelf title |
 
 The GSAP files are the published `dist` builds without their source-map comments. To rebuild the Motion subset:
 

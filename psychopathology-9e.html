@@ -18,7 +18,9 @@
   if(!html.startsWith('<!doctype html>')||!html.includes('const psychdeskBookData = ')||!html.includes(marker)||!diagrams.includes('const specs='))throw new Error('Incomplete or unrecognized study companion');
   // Keep the approved reader intact; augment only book content before it initializes.
   const enhanced=html.replace(marker,diagrams+'\n'+marker);
-  document.open();document.write(enhanced);document.close();
+  // Presentation only: the study text above is written unchanged.
+  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><script src="./silk-reader.js?v=silk-1"><\/script>'+enhanced.slice(at);
+  document.open();document.write(page);document.close();
  }catch(error){
   const main=document.querySelector('#loadStatus');
   if(!main)return;
