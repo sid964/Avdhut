@@ -42,13 +42,17 @@ async function open(id){
  const version=++epoch;
  busy=true;error='';title=item.title||item.fileName||'PDF';materialId=item.id;
  core.setTab('reader-fast');
+ const button=Array.from(document.querySelectorAll('[data-fast-pdf="open"]')).find(el=>el.dataset.id===id);
+ const finish=window.PsychDeskFeedback?.(button);
  try{
   if(!item.driveId)throw Error('This file is not linked to your Google Drive.');
   if(!cloud?.fetchStudyMaterial)throw Error('Google Drive reader is unavailable.');
   const blob=await cloud.fetchStudyMaterial(item.driveId);
   if(version!==epoch)return;
   await show(blob,title,item.id);
- }catch(e){if(version===epoch){busy=false;error=String(e?.message||e);core.render();}}
+  if(version===epoch)finish?.('success');
+ }catch(e){if(version===epoch){busy=false;error=String(e?.message||e);finish?.('error');core.render();}}
+ finally{finish?.();}
 }
 function sourceList(){
  const files=materials().filter(x=>x.kind==='pdf'&&x.driveId);

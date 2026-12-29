@@ -102,3 +102,28 @@ html body :is(button,a[href],summary,input,textarea,select,[tabindex]) { scroll-
 .desk-book-read,.desk-index-match { min-height:24px }
 .desk-add-book:has(.file-action) { position:relative }
 .desk-add-book .file-action { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+
+/* Preserve the button's intrinsic label, accessible name and size. */
+.action-announcement {
+ position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+ overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+html body button[data-feedback] { position:relative; isolation:isolate }
+html body button[data-feedback=loading] { cursor:progress }
+html body button[data-feedback]::after {
+ content:"✓"; position:absolute; inset:0; border-radius:inherit;
+ background:var(--paper); color:var(--ink); border:1px solid currentColor;
+ display:grid; place-items:center; font:700 18px/1 system-ui; z-index:2;
+}
+html body button[data-feedback=error]::after { content:"!" }
+html body button[data-feedback=loading]::after { content:"…" }
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-motion=off]) :is(#main,#modalRoot,.app-shell) button[data-feedback=loading]::before {
+  content:""; position:absolute; top:50%; left:50%; margin:-8px;
+  box-sizing:border-box; height:16px; width:16px; border:2px solid var(--ink);
+  border-right-color:transparent; border-radius:50%; z-index:3;
+  animation:action-turn .8s linear infinite!important;
+ }
+ html:not([data-motion=off]) button[data-feedback=loading]::after { content:"" }
+}
+@keyframes action-turn { to { transform:rotate(1turn) } }

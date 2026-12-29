@@ -90,17 +90,20 @@ async function search(){
  const timeout=setTimeout(()=>controller?.abort(),10000);
  records=[];lastQuery=q;working=true;
  area.textContent='Searching academic publications for “'+q+'”…';
- const button=byId('psyAcademicSearch');if(button)button.disabled=true;
+ const button=byId('psyAcademicSearch');
+ const finish=window.PsychDeskFeedback?.(button);
+ if(button)button.disabled=true;
  try{
   const responses=await Promise.allSettled([europePMC(q,{signal}),openAlex(q,{signal})]);
   if(sequence!==version||!byId('psyAcademicResults'))return;
   records=dedupe(responses.filter(r=>r.status==='fulfilled').flatMap(r=>r.value));
   render(records);
   if(!records.length&&responses.every(r=>r.status==='rejected')){
+   finish?.('error');
    area.textContent='Academic services are unavailable right now. Try again later. Your saved study data is unaffected.';
-  }
+  }else finish?.('success');
  }finally{
-  clearTimeout(timeout);
+  finish?.();clearTimeout(timeout);
   if(sequence===version){working=false;controller=null;const btn=byId('psyAcademicSearch');if(btn)btn.disabled=false;}
  }
 }

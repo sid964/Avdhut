@@ -159,11 +159,12 @@ function saveForm(e){
  }
  core.closeModal();core.render();core.toast(original?'Reference updated':'Reference saved');
 }
-async function doiLookup(){
+async function doiLookup(button){
  const el=$('#refLookupInput'),status=$('#refLookupStatus');
  const owner=data(),request=++requestGeneration;
  const doi=cleanDOI(el?.value);
  if(!validDOI(doi)){if(status)status.textContent='Enter a valid DOI or https://doi.org/… link.';return;}
+ const finish=window.PsychDeskFeedback?.(button);
  if(status)status.textContent='Looking up publication metadata…';
  const ctrl=new AbortController(),time=setTimeout(()=>ctrl.abort(),13000);
  try{
@@ -177,9 +178,13 @@ async function doiLookup(){
    doi,journal:item['container-title']?.[0]||'',publisher:item.publisher||'',volume:item.volume||'',issue:item.issue||'',pages:item.page||'',url:item.URL||doiURL(doi)};
   if(status)status.textContent='Metadata found. Review before saving.';
   referenceForm(r);
+  finish?.('success');
  }catch(e){
-  if(owner===data()&&request===requestGeneration&&status=== $('#refLookupStatus')&&status)status.textContent='Lookup unavailable: '+take(e?.message||e,180)+'. You can enter a reference manually.';
- }finally{clearTimeout(time);}
+  if(owner===data()&&request===requestGeneration&&status=== $('#refLookupStatus')&&status){
+   finish?.('error');
+   status.textContent='Lookup unavailable: '+take(e?.message||e,180)+'. You can enter a reference manually.';
+  }
+ }finally{clearTimeout(time);finish?.();}
 }
 // Text-based interchange formats. Parse only metadata; no imported content is evaluated.
 function parseRIS(src){
@@ -328,14 +333,16 @@ async function loadFile(file){
  if(!file)return;
  const owner=data(),request=++requestGeneration;
  if(file.size>1024*1024){core.toast('Import files are limited to 1 MB. Split your bibliography and try again.');return;}
+ const finish=window.PsychDeskFeedback?.($('[data-ref="import"]'));
  try{
   const content=await file.text(),ext=file.name.toLowerCase();
   if(owner!==data()||request!==requestGeneration)return;
   const parsed=/\.ris$/.test(ext)?parseRIS(content):/\.(bib|bibtex)$/.test(ext)?parseBibTeX(content):
    /@\w+\s*[\{\(]/.test(content)?parseBibTeX(content):parseRIS(content);
-  if(!parsed.length){core.toast('No supported references found. Check RIS/BibTeX format.');return;}
-  importModal(parsed,file.name);
- }catch(e){core.toast('Could not read the bibliography: '+take(e.message||e,130));}
+  if(!parsed.length){finish?.('error');core.toast('No supported references found. Check RIS/BibTeX format.');return;}
+  importModal(parsed,file.name);finish?.('success');
+ }catch(e){finish?.('error');core.toast('Could not read the bibliography: '+take(e.message||e,130));}
+ finally{finish?.();}
 }
 function confirmImport(){
  if(!pendingImport.length)return;
@@ -354,9 +361,10 @@ function download(name,content,type='text/plain'){
  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-async function copy(textValue){
- try{await navigator.clipboard.writeText(textValue);core.toast('APA-style citation draft copied. Please verify formatting.');}
- catch{core.toast('Clipboard unavailable in this browser.');}
+async function copy(textValue,button){
+ const finish=window.PsychDeskFeedback?.(button);
+ try{await navigator.clipboard.writeText(textValue);finish?.('success');core.toast('APA-style citation draft copied. Please verify formatting.');}
+ catch{finish?.('error');core.toast('Clipboard unavailable in this browser.');}
 }
 document.addEventListener('input',e=>{
  if(e.target?.id==='refSearch'){search=e.target.value;redraw();}
@@ -373,10 +381,10 @@ document.addEventListener('click',e=>{
  const id=b.dataset.id,action=b.dataset.ref,ref=rows().find(r=>r.id===id);
  switch(action){
   case 'add':referenceForm({});break;
-  case 'lookup':doiLookup();break;
+  case 'lookup':doiLookup(b);break;
   case 'edit':if(ref)referenceForm(ref);break;
   case 'remove':if(ref&&confirm('Delete this reference? Imported PDFs and notebook notes are not affected.')){const before=rows();data().research=before.filter(r=>r.id!==id);if(core.save()===false){data().research=before;break;}core.render();}break;
-  case 'copy':if(ref)copy(apaDraft(ref));break;
+  case 'copy':if(ref)copy(apaDraft(ref),b);break;
   case 'import':$('#referenceImportFile')?.click();break;
   case 'exportRIS':if(rows().length)download('psychdesk-references.ris',exportRIS(rows()),'application/x-research-info-systems');else core.toast('No references to export.');break;
   case 'exportBIB':if(rows().length)download('psychdesk-references.bib',exportBibTeX(rows()),'application/x-bibtex');else core.toast('No references to export.');break;

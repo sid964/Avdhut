@@ -56,3 +56,49 @@
   }
   window.addEventListener('blur',release);
 })();
+
+// Actions own the result. A missing result means cancellation, navigation or
+// a stale request. Never infer a successful write from a fulfilled promise.
+(() => {
+  const active = new WeakMap();
+  const clearFeedback = new WeakMap();
+  const status = document.createElement('div');
+  status.className = 'action-announcement';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-atomic','true');
+  document.body.append(status);
+  document.addEventListener('click', event => {
+    if (active.has(event.target.closest('button'))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  window.PsychDeskFeedback = button => {
+    if (!button) return;
+    const label = button.getAttribute('aria-label') || button.textContent.trim();
+    const announce = message => { status.textContent = label + '. ' + message; };
+    clearTimeout(clearFeedback.get(button));
+    const request = {};
+    active.set(button,request);
+    button.dataset.feedback = 'loading';
+    button.setAttribute('aria-busy','true');
+    button.setAttribute('aria-disabled','true');
+    announce('Working…');
+    return result => {
+      if (active.get(button) !== request) return;
+      active.delete(button);
+      button.removeAttribute('aria-busy');
+      button.removeAttribute('aria-disabled');
+      if (!result) {
+        delete button.dataset.feedback;
+        return;
+      }
+      button.dataset.feedback = result;
+      announce(result === 'success' ? 'Completed.' : 'Failed.');
+      // Clear only the transient confirmation. Retry is available immediately.
+      clearFeedback.set(button, setTimeout(() => {
+        if (!active.has(button) && button.dataset.feedback === result) delete button.dataset.feedback;
+      }, 1400));
+    };
+  };
+})();

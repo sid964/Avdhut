@@ -188,7 +188,7 @@ async function importFile(file){
  if(!csv&&!/\.(jsonl|ndjson)$/i.test(file.name)){status('Choose a .csv, .jsonl, or .ndjson file.',true);return;}
  if(file.size>100*1024*1024&&!confirm('This large glossary may need substantial device storage and take time to import. Continue?'))return;
  importing=true;
- const button=el('psyPackImportBtn');if(button)button.disabled=true;
+ const button=el('psyPackImportBtn');const finish=window.PsychDeskFeedback?.(button);if(button)button.disabled=true;
  let parsed=0,skipped=0,headers=null,buffer='',offset=0,batched=[];
  try{
   const db=await openDB(),decoder=new TextDecoder('utf-8'),chunkSize=1024*1024;
@@ -231,8 +231,10 @@ async function importFile(file){
   const count=await readCount(db);
   if(el('psyPackTotal'))el('psyPackTotal').textContent=count.toLocaleString()+' imported terms';
   status('Imported '+parsed.toLocaleString()+' valid rows; '+skipped.toLocaleString()+' skipped. '+count.toLocaleString()+' unique imported terms are indexed on this device. Repeated terms update an existing entry.');
+  finish?.('success');
   scheduleSearch(0);
  }catch(e){
+  finish?.('error');
   status('Import stopped: '+e.message+'. Previously saved batches are still on this device.',true);
  }finally{
   importing=false;if(button)button.disabled=false;

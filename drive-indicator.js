@@ -6,7 +6,9 @@ let busy=false;
 function update(){
  const node=$('#driveStatusChip');if(!node)return;
  const signed=Boolean(auth()?.getUserId?.()),connected=signed&&Boolean(cloud()?.isConnected?.());
- node.dataset.state=!signed?'signed-out':connected?'ready':busy?'connecting':'reconnect';
+ const state=!signed?'signed-out':connected?'ready':busy?'connecting':'reconnect';
+ if(node.dataset.state===state&&node.dataset.checking===String(busy))return;
+ node.dataset.state=state;node.dataset.checking=String(busy);
  const label=!signed?'Sign in for Drive':connected?'Drive connected':busy?'Checking Drive…':'Drive reconnect';
  node.title=label;node.setAttribute('aria-label',label);
  const text=connected?'Connected':busy?'Connecting…':signed?'Not connected':'Drive';
@@ -16,14 +18,17 @@ async function click(){
  if(busy)return;
  if(!auth()?.getUserId?.()){auth()?.openAccount?.();return;}
  if(cloud()?.isConnected?.()){cloud()?.openSettings?.();return;}
+ const finish=window.PsychDeskFeedback?.($('#driveStatusChip'));
  busy=true;update();
  try{
   await cloud()?.connectDrive?.();
   await cloud()?.verifyDriveConnection?.();
+  if(cloud()?.isConnected?.())finish?.('success');
   window.PsychDeskCore?.toast?.('Google Drive is connected.');
  }catch(error){
+  finish?.('error');
   window.PsychDeskCore?.toast?.(String(error?.message||error).slice(0,130));
- }finally{busy=false;update();}
+ }finally{finish?.();busy=false;update();}
 }
 document.addEventListener('click',event=>{if(event.target.closest('#driveStatusChip')){event.preventDefault();void click();}});
 window.addEventListener('psychdesk:drive-connected',update);
