@@ -12,6 +12,7 @@ Served from this site so the app works offline and sends no request to a CDN.
 | fonts/display-*.woff2 | Fraunces, weights 300 to 500 with optical size | SIL OFL 1.1 | Headings (`--font-display`) |
 | fonts/read-*.woff2 | Literata | SIL OFL 1.1 | Book notes (`--font-read`) |
 | fonts/ui-*.woff2 | Manrope | SIL OFL 1.1 | Interface text (`--font-ui`) |
+| fonts/lab-latin.woff2 | Anybody at 64% width, weights 400 to 800, basic Latin | SIL OFL 1.1 | Concept Lab headings (`--font-lab`) |
 | fonts/hand-latin.woff2 | Caveat | SIL OFL 1.1 | Handwritten notes (`--font-hand`) |
 | icon sprite in `index.html` | Lucide | ISC | Navigation and tools |
 

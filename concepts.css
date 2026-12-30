@@ -1,199 +1,163 @@
-/* Concept Lab. A dark laboratory first, then calm editorial pages.
-   Sizes follow the shared 4/8/16/24/48/96 scale; layout follows the lab's own width. */
-.clab {--coral:#c4213a;--serif:var(--font-display);--lab:#0d2229;--pale:#fff6ee;container-type:inline-size;color:var(--ink);font-family:var(--font-ui)}
-html[data-theme=dark] .clab {--coral:#ff7d85}
+/* Concept Lab. A black microscope field with cells in five dyes, one for each book;
+   then plain, words-first pages. Layout follows the lab's own width. */
+.clab {--dye:#ff2f6d;--pale:#f7f4ff;--dim:#aaa4b8;container-type:inline-size;color:var(--ink);font-family:var(--font-ui)}
 #main>.clab {grid-column:1/-1;margin:calc(-1*var(--bleed-t,0px)) calc(-1*var(--bleed-r,var(--gutter))) 0 calc(-1*var(--bleed-l,var(--gutter)));min-width:0}
-#main .clab :is(h1,h2,h3,p,ul,dl,dd,figure) {margin:0;padding:0;max-width:none}
-#main .clab ul {list-style:none}
-#main .clab :is(h1,h2) {font-family:var(--serif)!important;font-weight:300!important;letter-spacing:-.03em!important;text-wrap:balance}
-.clab button {font:600 14px/1.3 var(--font-ui);color:inherit;background:none;border:0;cursor:pointer}
-.clab button:active {transform:scale(.97)}
-.clab :is(button,a,summary,input,canvas):focus-visible {outline:2px solid var(--coral);outline-offset:3px}
-.clab-hero :is(button,a,input):focus-visible {outline-color:#ffc37d}
-.clab svg {fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#main .clab :is(h1,h2,h3,p,ul,ol,dl,dd,figure) {margin:0;padding:0;max-width:none}
+#main .clab :is(ul,ol) {list-style:none}
+#main .clab :is(h1,h2) {font-family:var(--font-lab)!important;font-weight:750!important;letter-spacing:-.015em!important;text-wrap:balance}
+#main .clab h2 {font-size:clamp(40px,6.2cqi,96px);line-height:.92;color:inherit}
+.clab button {font:600 15px/1.3 var(--font-ui);color:inherit;background:none;border:0;cursor:pointer}
+.clab :is(button,a,summary,input,canvas):focus-visible {outline:2px solid currentColor!important;outline-offset:3px}
 
-/* The laboratory */
-.clab-story {position:relative;height:136svh}
-.clab-pin {position:sticky;top:0;height:max(620px,calc(100svh - 64px))}
-.clab-frame,.clab-bay {position:relative;height:100%;overflow:hidden;isolation:isolate;color:var(--pale);background:radial-gradient(ellipse 80% 70% at 62% 42%,#2b5f69 0,#173a43 42%,#0d2229 100%)}
-.clab-scene,.clab-model {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.clab-scene {cursor:grab}
+/* The field */
+.clab-hero {position:relative;height:max(640px,100svh);overflow:hidden;isolation:isolate;background:#000;color:var(--pale)}
+#main .clab-hero h1 {position:absolute;top:calc(var(--edge)*.62);left:var(--edge);right:var(--edge);font-size:min(22cqi,44svh);line-height:.8;letter-spacing:-.022em!important;white-space:nowrap;color:var(--pale)}
+.clab-scene {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .clab-scene:active {cursor:grabbing}
-.no-scene .clab-scene {background:radial-gradient(circle at 60% 45%,#d4263f 0 9%,#8f1a30 13%,transparent 13.5%)}
-.clab-rulers {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.clab-rulers path {stroke:#ffffff8c;stroke-width:1}
-.clab-rulers .is-dash {stroke-dasharray:3 5}
-.clab-rulers text {fill:#fff6ee;stroke:none;font:500 12px var(--font-ui)}
-.clab-hero {position:absolute;inset:0;padding:var(--space-4);display:grid;grid-template:auto 1fr auto/1fr minmax(300px,340px);gap:var(--space-4);pointer-events:none}
-.clab-hero :is(button,a,input,.clab-glass) {pointer-events:auto}
-.clab-mark {display:flex;align-items:center;gap:var(--space-1);font:300 22px/1 var(--serif)}
-.clab-mark svg {width:26px;height:26px}
-.clab-intro {grid-row:2;display:grid;gap:var(--space-4);align-content:start;justify-items:start}
-#main .clab-intro h1 {max-width:9.5em;font-size:clamp(40px,6cqi,88px);line-height:.98;color:var(--pale)}
-.clab-pills {display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:99px;background:#fff}
-.clab .clab-pills button {min-height:36px;padding:0 var(--space-3);border-radius:99px;font-size:13px;color:#22333a}
-.clab .clab-pills .is-on {background:#c4213a;color:#fff}
-.clab-glass {grid-column:2;grid-row:1/3;align-self:end;padding:var(--space-4);border:1px solid #ffffff30;border-radius:20px;background:#12303acc;backdrop-filter:blur(18px);color:var(--pale)}
-#main .clab-glass h2 {font-size:24px;line-height:1.12;color:inherit}
-.clab-glass dl {display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-2);margin-block:var(--space-4)!important}
-.clab-glass dt {font-size:12px;line-height:1.4;color:#c4d8db}
-.clab-glass dd {font:300 30px/1.1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
-.clab-spectrum {display:flex;align-items:flex-end;gap:1px;height:72px}
-.clab-spectrum i {flex:1;min-width:0;background:linear-gradient(#ffc37d,#e8374f);border-radius:1px 1px 0 0;transform-origin:bottom;animation:clab-breathe 3.6s var(--d) ease-in-out infinite alternate}
-.clab-caption {margin-top:var(--space-1)!important;font-size:12px;color:#c4d8db}
-@keyframes clab-breathe {to{transform:scaleY(.72)}}
-.clab-notes {grid-row:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
-.clab-notes p {padding-top:var(--space-2)!important;border-top:1px solid #ffffff40;font-size:13px;line-height:1.5;color:#dfeaeb}
+.clab-foot {position:absolute;z-index:2;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end;gap:var(--space-4);padding:var(--space-6) var(--edge) var(--space-4);background:linear-gradient(transparent,#000000d9 55%);pointer-events:none}
+#main .clab-claim {max-width:19em;font:600 clamp(20px,2.1cqi,28px)/1.25 var(--font-ui);letter-spacing:-.02em;text-wrap:balance}
+#main .clab-hint {margin-top:var(--space-1);font-size:14px;color:var(--dim)}
+.clab-ask {position:relative;pointer-events:auto}
+.clab-ask label {display:block;margin-bottom:var(--space-1);font-size:14px;font-weight:600}
+#main .clab-ask input {width:100%;min-height:56px!important;padding:0 18px!important;font-size:17px!important;color:#000!important;background:var(--pale)!important;border:0!important;border-radius:0!important}
+#main .clab-ask input::placeholder {color:#5f586e!important}
+#main .clab .clab-hits {position:absolute;inset:auto 0 100%;margin-bottom:30px;padding:4px 18px;background:var(--pale);color:#0c0911}
+#main .clab .clab-hits[hidden] {display:none}
+.clab-hits .clab-row span {color:#5f586e}
+#main .clab-hits p {padding:16px 0;font-size:15px}
 
-/* Editorial pages */
-.clab>section:not(.clab-story,.clab-bay),.clab-lesson>section:not(.clab-bay) {padding:var(--space-6) var(--edge) 0}
+/* The bench: names on one side, the thing itself on the other */
+.clab-bench {display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-4) var(--space-5);padding:var(--space-6) var(--edge);background:#000;color:var(--pale)}
+#main .clab-names h2 {margin-bottom:var(--space-3)}
+#main .clab-names h3 {margin:var(--space-3) 0 6px;font:500 14px/1.4 var(--font-ui)!important;letter-spacing:0!important;color:var(--dim)}
+.clab .clab-names button {display:block;width:100%;padding:5px 0;text-align:left;font:700 clamp(24px,2.75cqi,38px)/1 var(--font-lab);color:#847d93;transition:color .15s}
+.clab .clab-names button.is-on {color:var(--dye)}
+.clab-stage {position:sticky;top:var(--space-4);align-self:start}
+.clab-view {position:relative;height:clamp(380px,66svh,640px)}
+.clab-view canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+.clab-invite {display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-2)}
+#main .clab-invite p {font-size:18px;font-weight:600}
+.clab .clab-invite button,.clab-quiz .is-main {flex:none;min-height:48px;padding:0 24px;background:var(--pale);color:#0c0911}
+
+/* The index */
+.clab-index,.clab-quiz,.clab-lesson>section:not(.clab-bay) {padding:var(--space-6) var(--edge) 0}
 .clab>section:last-child {padding-bottom:var(--space-6)!important}
-#main .clab .clab-kicker {margin-bottom:var(--space-3);text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
-#main .clab>section:not(.clab-story,.clab-bay)>h2 {text-align:center;font-size:clamp(36px,5cqi,68px);line-height:1.02;color:var(--ink)}
-.clab-lines>span {display:block}
-#main .clab .clab-three {display:grid;margin-top:var(--space-5);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.clab-three>li {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);min-height:200px;padding:var(--space-4)}
-.clab-three>li+li {border-top:1px dashed var(--line)}
-.clab-three>li::before {content:"";position:absolute;z-index:-1;inset:0;opacity:0;background:radial-gradient(ellipse 90% 80% at 100% 100%,color-mix(in srgb,#e8374f 34%,transparent),transparent 72%);transition:opacity .4s}
-#main .clab-three h3 {font:600 15px/1.35 var(--font-ui)!important;letter-spacing:-.01em!important;color:var(--ink)}
-.clab-three b {display:block;margin-bottom:var(--space-1);font:300 clamp(48px,6cqi,88px)/.95 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
-.clab-three p {font-size:15px;line-height:1.6;color:var(--muted)}
-.clab-lesson .clab-three b {font-size:44px;color:var(--coral)}
-
-/* Experiments */
-#main .clab .clab-bench {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);margin-top:var(--space-5)}
-.clab-bench button {display:block;width:100%;padding:0;text-align:left;border-radius:18px;overflow:hidden;background:#173a43;color:var(--pale)}
-.clab-bench canvas {display:block;width:100%;aspect-ratio:16/10;background:radial-gradient(ellipse at 55% 40%,#2b5f69,#173a43 55%,#0d2229);transition:transform .5s cubic-bezier(.2,.65,.25,1)}
-.clab-bench span {position:relative;display:block;padding:var(--space-3) var(--space-4) var(--space-4);background:#0d2229}
-.clab-bench strong {display:block;font:300 24px/1.15 var(--serif);letter-spacing:-.02em}
-.clab-bench em {display:block;margin-top:4px;font:500 13px/1.45 var(--font-ui);color:#c4d8db}
-
-/* Catalogue */
-.clab-arc {position:relative;height:152px;margin-bottom:var(--space-4);overflow:hidden;display:flex;justify-content:center;gap:var(--space-4)}
-.clab-arc span[style] {--from:calc(var(--slot) - 3);translate:0 calc(var(--from)*var(--from)*7px);rotate:calc(var(--from)*7deg)}
-.clab-art {display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:16px;color:#fff6ee;background:radial-gradient(circle at 32% 26%,#ff7a80,#c4213a 48%,#6d1226)}
-.clab-art[data-tone="1"] {background:radial-gradient(circle at 32% 26%,#5fb6bd,#1f6f78 50%,#0f3b44)}
-.clab-art[data-tone="2"] {background:radial-gradient(circle at 32% 26%,#f3b56c,#a4591c 50%,#5b2d0c)}
-.clab-art[data-tone="3"] {background:radial-gradient(circle at 32% 26%,#8c9db0,#48586b 50%,#232e3b)}
-.clab-art[data-tone="4"] {background:radial-gradient(circle at 32% 26%,#dc8fa0,#8d3a55 50%,#481a2b)}
-.clab-art svg {width:32px;height:32px}
-.clab-find {display:grid;gap:var(--space-3);margin-top:var(--space-5)}
-.clab-find label span {display:block;margin-bottom:var(--space-1);font-size:13px;font-weight:600}
-#main .clab-find input {width:100%;min-height:52px;padding:0 var(--space-3);font:500 16px/1 var(--font-ui);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.clab-find [role=group] {display:flex;flex-wrap:wrap;gap:var(--space-1)}
-.clab-find [role=group] button {min-height:44px;padding:0 var(--space-3);border:1px solid var(--line);border-radius:99px;font-size:13px}
+.clab-shelf {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:var(--gutter);margin-top:var(--space-5)}
+.clab .clab-shelf button {padding:0;text-align:left;transition:translate .25s cubic-bezier(.2,.65,.25,1),opacity .2s}
+.clab-shelf img {display:block;width:100%;height:auto;margin-bottom:12px;border-radius:4px;box-shadow:0 10px 24px #00000038}
+.clab-shelf strong {display:block;font-size:15px;line-height:1.3}
+.clab-shelf span {display:block;margin-top:2px;font-weight:500;font-size:14px;color:var(--muted)}
+.clab-shelf:has([aria-pressed=true]) button:not([aria-pressed=true]) {opacity:.42}
+.clab-shelf [aria-pressed=true] {translate:0 -14px}
+.clab-find {display:flex;align-items:end;gap:var(--space-2);margin-top:var(--space-5)}
+.clab-find label {flex:1}
+.clab-find label span {display:block;margin-bottom:var(--space-1);font-size:14px;font-weight:600}
+#main .clab-find input {width:100%;min-height:56px!important;font-size:17px!important}
+.clab .clab-find button {min-height:56px;padding:0 20px;border:1px solid var(--line);border-radius:10px}
 .clab-find [aria-pressed=true] {background:var(--ink)!important;color:var(--bg)!important}
-#main .clab .clab-count {margin:var(--space-4) 0 var(--space-3);font-size:13px;color:var(--muted)}
-#main .clab .clab-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
-.clab-card {display:flex;align-items:center;gap:var(--space-3);width:100%;height:100%;min-height:96px;padding:var(--space-3)!important;text-align:left;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px;transition:border-color .15s}
-.clab-card span:last-child {min-width:0}
-.clab-card strong {display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
-.clab-card em {display:block;margin-top:4px;font:500 12px/1.4 var(--font-ui);color:var(--muted)}
-.clab-more {display:block;min-height:48px;margin:var(--space-4) auto 0;padding:0 var(--space-4)!important;border-radius:99px;background:#c4213a!important;color:#fff!important}
-.clab-more[hidden] {display:none}
+#main .clab .clab-count {margin:var(--space-3) 0 var(--space-2);font-size:14px;color:var(--muted)}
+#main .clab .clab-rows {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-4)}
+.clab .clab-row {display:block;width:100%;height:100%;min-height:64px;padding:14px 0 16px;text-align:left;border-top:1px solid var(--line)}
+.clab-hits .clab-row {min-height:56px;padding:10px 0;border-color:#0c091122}
+.clab-hits li:first-child .clab-row {border-top:0}
+.clab-row strong {display:block;font:650 17px/1.25 var(--font-ui);letter-spacing:-.012em;overflow-wrap:anywhere}
+.clab-row span {display:block;margin-top:3px;font-weight:500;font-size:14px;line-height:1.35;color:var(--muted)}
+.clab-chapter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--space-4);padding-top:var(--space-4)}
+#main .clab .clab-chapter h3 {font:700 28px/1 var(--font-lab)!important;letter-spacing:-.01em!important;text-wrap:balance}
+#main .clab .clab-chapter .clab-rows {grid-template-columns:repeat(2,minmax(0,1fr))}
+.clab-chapter .clab-row {min-height:52px;padding:12px 0}
+.clab .clab-more {display:block;min-height:52px;margin:var(--space-4) 0 0;padding:0 24px;background:var(--ink);color:var(--bg)}
+.clab .clab-more[hidden] {display:none}
 
-/* Paths */
-.clab-paths>div {display:grid;gap:var(--gutter);margin-top:var(--space-5)}
-.clab-path {padding:var(--space-4);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
-#main .clab-path h3 {font:300 32px/1.08 var(--serif)!important;letter-spacing:-.025em!important;color:inherit}
-#main .clab-path p {margin:var(--space-2) 0 var(--space-4);font-size:14px;line-height:1.55;color:var(--muted)}
-.clab-path li+li {border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.clab-path li button {width:100%;min-height:48px;padding:var(--space-2) 0;text-align:left}
-.clab-path li button::before {content:"→";margin-right:var(--space-2)}
-.clab-path.is-featured {color:#fff;border-color:transparent;background:radial-gradient(ellipse 90% 70% at 100% 0,#d43a50,transparent 70%),#a3162d}
-#main .clab-path.is-featured p {color:#ffe9e6}
-
-/* Questions */
-.clab-list {width:min(100%,860px);margin:var(--space-5) auto 0}
-.clab-list details {border-bottom:1px solid var(--line)}
-.clab-list summary {display:flex;justify-content:space-between;gap:var(--space-3);min-height:64px;align-items:center;padding:var(--space-3) 0;font:600 16px/1.4 var(--font-ui);cursor:pointer;list-style:none}
-.clab-list summary::-webkit-details-marker {display:none}
-.clab-list summary::after {content:"+";flex:none;font:300 28px/1 var(--font-ui);color:var(--coral);transition:rotate .2s}
-.clab-list details[open] summary::after {rotate:45deg}
-#main .clab-list p {max-width:65ch;padding-bottom:var(--space-3);font-size:15px;line-height:1.65;color:var(--muted)}
-.clab .clab-link {min-height:44px;margin-bottom:var(--space-3);padding:0;color:var(--coral);text-align:left;text-decoration:underline;text-underline-offset:4px}
+/* One question at a time */
+#main .clab-q {margin-top:var(--space-4)!important;max-width:24em;font:600 clamp(24px,3cqi,40px)/1.2 var(--font-ui);letter-spacing:-.025em;text-wrap:balance}
+#main .clab-a {margin-top:var(--space-3)!important;max-width:36em;font:400 19px/1.6 var(--font-read);color:var(--ink)}
+#main .clab-a[hidden] {display:none}
+.clab-quiz #clabQuiz>div {display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-4)}
+.clab-quiz #clabQuiz button {min-height:48px;padding:0 20px;border:1px solid var(--line)}
+.clab-quiz #clabQuiz .is-main {background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.clab-quiz #clabQuiz [hidden] {display:none}
 
 /* A lesson */
-.clab-bay {height:auto;display:grid;grid-template-columns:minmax(0,1fr)}
-.clab-solid {position:relative;order:3;grid-area:3/1;width:100%;height:clamp(320px,52svh,520px);display:block;pointer-events:none}
-.clab-bay .clab-hero {position:static;display:contents}
-.clab-back {grid-area:1/1;justify-self:start;margin:var(--space-3) var(--edge) 0;min-height:44px;padding:0!important;color:var(--pale)!important;order:1}
-.clab-title {grid-area:2/1;order:2;padding:var(--space-1) var(--edge) 0}
-.clab-title p {font-size:13px;line-height:1.5;color:#c4d8db}
-#main .clab-title h1 {margin-top:var(--space-1);font-size:clamp(34px,5.2cqi,72px);line-height:1;color:var(--pale)}
-.clab-model {position:relative;order:3;grid-area:3/1;height:clamp(320px,52svh,520px)}
-.clab-panel {grid-area:4/1;align-self:start;order:4;margin:0 var(--edge) var(--space-4)}
-.clab-panel dl {margin-block:var(--space-3)!important}
-.clab-panel dd {font-size:22px;overflow-wrap:anywhere}
-.clab-panel label {display:grid;grid-template-columns:1fr auto;gap:0 var(--space-2);margin-top:var(--space-2);font-size:13px;font-weight:600}
-.clab-panel output {font-variant-numeric:tabular-nums;color:#ffc37d}
-.clab-panel input {grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#ff5d5d;touch-action:pan-y}
-.clab-actions,.clab-choices {display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-3)}
-.clab .clab-actions button {flex:1 1 auto;min-height:44px;padding:var(--space-1) var(--space-3);border-radius:12px;background:#c4213a;color:#fff}
-.clab .clab-choices button {flex:1 1 100%;min-height:44px;padding:var(--space-1) var(--space-3);text-align:left;font-size:13px;border:1px solid #ffffff40;border-radius:12px}
-.clab .clab-choices [aria-pressed=true] {background:#fff6ee;color:#0d2229}
+.clab-bay {position:relative;height:clamp(660px,100svh,980px);overflow:hidden;isolation:isolate;background:#000;color:var(--pale)}
+.clab-bay canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+.clab-title {position:absolute;z-index:1;top:var(--space-3);left:var(--edge);right:calc(var(--edge) + 372px);pointer-events:none}
+.clab .clab-back {min-height:44px;padding:0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
+#main .clab-title h1 {margin-top:var(--space-1);font-size:clamp(44px,7.4cqi,116px);line-height:.88;color:var(--pale)}
+#main .clab-title p {margin-top:var(--space-2);font-size:15px;line-height:1.45;color:var(--dim)}
+.clab-panel {position:absolute;z-index:2;right:var(--edge);top:50%;translate:0 -50%;width:320px;max-height:calc(100% - 48px);overflow:auto;padding:var(--space-2) 2px}
+#main .clab .clab-panel h2 {font-size:34px;line-height:.95}
+.clab-panel dl {display:grid;grid-template-columns:1fr 1fr;gap:14px var(--space-2);margin-top:var(--space-3)!important}
+.clab-panel dt {font-size:13px;line-height:1.4;color:var(--dim)}
+.clab-panel dd {font:700 26px/1.02 var(--font-lab);color:var(--dye);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.clab-panel label {display:grid;grid-template-columns:1fr auto;gap:0 var(--space-2);margin-top:var(--space-2);font-size:14px;font-weight:600}
+.clab-panel output {font-variant-numeric:tabular-nums}
+.clab-panel input {grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--dye);touch-action:pan-y}
+.clab-actions,.clab-choices {display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--space-3)}
+.clab .clab-actions button {flex:1 1 auto;min-height:48px;padding:8px 16px;background:var(--pale);color:#0c0911}
+.clab .clab-choices {gap:0}
+.clab .clab-choices button {flex:1 1 100%;min-height:46px;padding:10px 0;text-align:left;font-size:15px;border-top:1px solid #ffffff2e}
+.clab .clab-choices [aria-pressed=true] {color:var(--dye)}
 .clab-keys {display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:var(--space-2)}
-.clab .clab-keys button {min-height:44px;border:1px solid #ffffff40;border-radius:8px}
-#main .clab .clab-say {min-height:4.6em;margin-top:var(--space-3);font-size:14px;line-height:1.55;color:var(--pale)}
-#main .clab .clab-lead {width:min(100%,22em);margin-inline:auto;font-size:clamp(28px,3.7cqi,48px)!important;line-height:1.14!important}
-#main .clab .clab-body {max-width:65ch;margin:var(--space-4) auto 0;font-size:17px;line-height:1.7;color:var(--ink)}
-#main .clab :is(.clab-model-note,.clab-example) {max-width:65ch;margin:var(--space-4) auto 0;padding-top:var(--space-3);border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted)}
-.clab :is(.clab-model-note,.clab-example) b {color:var(--ink)}
-.clab-diagrams figure {width:min(100%,900px);margin:0 auto var(--space-4)!important}
-.clab-diagrams img {display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
-.clab-diagrams figcaption {margin-top:var(--space-2);max-width:65ch;font-size:14px;line-height:1.55;color:var(--muted)}
+.clab .clab-keys button {min-height:44px;background:#ffffff1f}
+#main .clab .clab-say {min-height:4.8em;margin-top:var(--space-3);font-size:16px;line-height:1.5;color:var(--pale)}
+.clab-read,.clab-points,.clab-lesson .clab-check,.clab-next {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-3) var(--space-5);align-items:start}
+.clab-read>* {grid-column:2}
+#main .clab .clab-lead {grid-column:1/-1;max-width:26em;font:600 clamp(26px,3.5cqi,48px)/1.16 var(--font-ui);letter-spacing:-.03em;text-wrap:pretty}
+#main .clab .clab-read p:not(.clab-lead,.clab-model-note) {max-width:36em;font:400 19px/1.65 var(--font-read)}
+#main .clab .clab-model-note {max-width:44em;font-size:15px;line-height:1.55;color:var(--muted)}
+#main .clab-lesson .clab-points h2,#main .clab-lesson .clab-check h2,#main .clab-next h2 {font-size:clamp(36px,4.6cqi,64px)}
+.clab-points ol {counter-reset:p}
+.clab-points li {counter-increment:p;display:grid;grid-template-columns:48px minmax(0,1fr);padding:var(--space-3) 0;border-top:1px solid var(--line)}
+.clab-points li::before {content:counter(p);grid-row:1/3;font:700 34px/.9 var(--font-lab);font-variant-numeric:lining-nums}
+#main .clab .clab-points h3 {font:650 19px/1.3 var(--font-ui)!important;letter-spacing:-.015em!important}
+#main .clab-points p {margin-top:6px;max-width:38em;font:400 17px/1.6 var(--font-read);color:var(--ink)}
+.clab-diagrams figure {max-width:980px}
+.clab-diagrams img {display:block;width:100%;height:auto;background:#fff}
+.clab-diagrams figcaption {margin-top:var(--space-2);max-width:44em;font-size:15px;line-height:1.55;color:var(--muted)}
 .clab-diagrams figcaption b {color:var(--ink)}
-.clab .clab-source {display:block;padding:var(--space-4);border-radius:18px;color:#fff;text-decoration:none;background:radial-gradient(ellipse 80% 100% at 100% 0,#d43a50,transparent 70%),#a3162d}
-.clab-source span,.clab-source em {display:block;font:500 13px/1.5 var(--font-ui);color:#ffe9e6}
-.clab-source strong {display:block;margin:var(--space-1) 0 var(--space-3);font:300 clamp(28px,4cqi,48px)/1.05 var(--serif);letter-spacing:-.03em}
-.clab-next>div {margin-top:var(--space-5)}
-#main .clab-next h2 {margin-bottom:var(--space-3);font-size:32px;color:var(--ink)}
+.clab-list details {border-top:1px solid var(--line)}
+.clab-list summary {display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;min-height:64px;padding:16px 0;font:650 17px/1.4 var(--font-ui);cursor:pointer;list-style:none}
+.clab-list summary::-webkit-details-marker {display:none}
+.clab-list summary::after {content:"+";flex:none;font:300 28px/1 var(--font-ui);transition:rotate .2s}
+.clab-list details[open] summary::after {rotate:45deg}
+#main .clab-list p {max-width:38em;padding-bottom:var(--space-3);font:400 17px/1.6 var(--font-read)}
+.clab .clab-source {display:flex;gap:var(--space-3);align-items:end;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
+.clab-source img {flex:none;width:128px;height:auto;border-radius:4px;box-shadow:0 10px 24px #00000038}
+.clab-source strong {display:block;margin-bottom:6px;font:700 30px/1 var(--font-lab);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#main .clab .clab-next .clab-rows {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--space-3)}
 
-@container (min-width:620px) {
- #main .clab .clab-three {grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
- .clab-about .clab-three>li+li {border-top:0;border-left:1px dashed var(--line)}
- .clab-about .clab-three>li {min-height:300px}
- .clab-lesson .clab-three>li {border:0;box-shadow:1px 1px 0 var(--line)}
- #main .clab .clab-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@container (min-width:900px) {
- #main .clab .clab-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
- .clab-paths>div {grid-template-columns:repeat(3,minmax(0,1fr))}
- #main .clab .clab-bench {grid-template-columns:repeat(6,minmax(0,1fr))}
- .clab-bench>li {grid-column:span 2}
- .clab-bench>li:nth-child(-n+4) {grid-column:span 3}
- .clab-bay {display:block;height:clamp(640px,calc(100svh - 24px),900px)}
- .clab-bay .clab-hero {position:absolute;display:grid;grid-template:auto 1fr/1fr 340px}
- :is(.clab-model,.clab-solid) {position:absolute;inset:0;height:100%}
- .clab-back {margin:0;grid-area:1/1}
- .clab-title {grid-area:2/1;padding:0}
- .clab-panel {grid-area:1/2/3/3;margin:0;align-self:center;max-height:100%;overflow:auto}
+@container (max-width:899.9px) {
+ #main .clab-hero h1 {top:var(--space-4)}
+ .clab-foot,.clab-bench,.clab-read,.clab-points,.clab-lesson .clab-check,.clab-next,.clab-chapter {grid-template-columns:minmax(0,1fr)}
+ .clab-read>* {grid-column:1}
+ .clab-stage {position:static;order:-1}
+ .clab-view {height:380px}
+ #main .clab .clab-rows {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .clab-bay {height:auto;display:grid;grid-template-rows:auto clamp(340px,56svh,520px) auto}
+ .clab-bay canvas {position:relative;inset:auto;grid-area:2/1}
+ .clab-title,.clab-panel {position:relative;inset:auto;translate:none;width:auto;max-height:none;margin:0 var(--edge)}
+ .clab-title {grid-row:1;padding-top:var(--space-3)}
+ .clab-panel {grid-row:3;padding-bottom:var(--space-4)}
 }
 @container (max-width:619.9px) {
- .clab-story,.clab-pin {height:auto}
- .clab-pin {position:relative}
- .clab-hero:not(.clab-bay *) {position:relative;display:flex;flex-direction:column;padding:var(--space-4) var(--edge)}
- .clab-scene {height:640px}
- #main .clab-intro h1 {font-size:44px}
- .clab-story .clab-glass {margin-top:300px;align-self:stretch}
- .clab-notes {grid-template-columns:1fr;gap:var(--space-3)}
- .clab-pills {display:none}
- #main .clab .clab-bench {grid-template-columns:1fr}
- .clab-arc {gap:var(--space-2);height:96px}
- .clab-arc .clab-art {width:48px;height:48px;border-radius:12px}
+ .clab-hero {height:max(620px,86svh)}
+ .clab-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .clab-find {display:grid}
+ #main .clab .clab-rows,#main .clab .clab-chapter .clab-rows,#main .clab .clab-next .clab-rows {grid-template-columns:minmax(0,1fr)}
 }
-@media(hover:hover) {
- .clab-three>li:hover::before {opacity:1}
- .clab-bench button:hover canvas {transform:scale(1.03)}
- .clab-card:hover {border-color:var(--coral)!important}
- .clab .clab-pills button:not(.is-on):hover {background:#eef2f2}
- .clab .clab-choices button:not([aria-pressed=true]):hover {background:#ffffff1a}
+@media (hover:hover) {
+ .clab .clab-names button:hover {color:var(--dye)}
+ .clab-row:hover strong,.clab .clab-panel button[data-point]:hover {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+ .clab .clab-shelf button:hover {translate:0 -8px;opacity:1}
+ .clab .clab-shelf [aria-pressed=true]:hover {translate:0 -14px}
 }
-/* Lines rise and pictures settle once, only below the first screen. */
-.has-reveal :is(.clab-lines>span,.clab-three>li,.clab-bench>li,.clab-path,.clab-diagrams figure,.clab-lead) {transition:opacity .7s cubic-bezier(.2,.65,.25,1),translate .7s cubic-bezier(.2,.65,.25,1)}
-.has-reveal :is(.clab-lines:not(.is-seen)>span,.clab-three>li:not(.is-seen),.clab-bench>li:not(.is-seen),.clab-path:not(.is-seen),.clab-diagrams figure:not(.is-seen),.clab-lead:not(.is-seen)) {opacity:0;translate:0 24px}
-.clab-lines>span:nth-child(2) {transition-delay:.14s!important}
-.clab-lines>span:nth-child(3) {transition-delay:.28s!important}
-@media(prefers-reduced-motion:reduce) {.clab-spectrum i {animation:none}.clab-story{height:auto}.clab-pin{position:relative}}
-html:is([data-motion=off],[data-motion=quiet]) .clab-spectrum i {animation:none}
-@media(prefers-reduced-transparency:reduce) {.clab-glass {background:#12303a;backdrop-filter:none}}
+
+/* The shared design layer sets headings and buttons for the whole site; the lab keeps its own face. */
+@layer polish {
+#main .clab.clab :is(h1,h2),#main .clab .clab-chapter h3 {font-family:var(--font-lab)!important;font-weight:750!important;letter-spacing:-.015em!important}
+#main .clab.clab .clab-hero h1 {font-size:min(22cqi,44svh)!important;line-height:.8!important;letter-spacing:-.02em!important;color:var(--pale)!important;max-width:none!important}
+#main .clab.clab .clab-title h1 {font-size:clamp(44px,8.2cqi,128px)!important;line-height:.86!important;color:var(--pale)!important}
+#main .clab.clab .clab-names button {font:700 clamp(28px,3.4cqi,48px)/1 var(--font-lab)!important}
+#main .clab.clab :is(.clab-find,.clab-ask) input {padding:0 18px!important}
+}
