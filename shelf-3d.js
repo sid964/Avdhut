@@ -2,7 +2,7 @@
    turn over and open. Loaded only when WebGL is available and motion is allowed;
    the shelf's own links stay on the page and remain the accessible route. */
 import {WebGLRenderer,Scene,PerspectiveCamera,AmbientLight,DirectionalLight,CanvasTexture,Color,Group,Mesh,BoxGeometry,
- MeshPhysicalMaterial,MeshStandardMaterial,Vector3,Vector2,Quaternion,Euler,Raycaster,SRGBColorSpace,ACESFilmicToneMapping} from './vendor/three/three.subset.min.js?v=0.160.0';
+ MeshPhysicalMaterial,MeshStandardMaterial,Vector3,Vector2,Quaternion,Euler,Raycaster,SRGBColorSpace,ACESFilmicToneMapping} from './vendor/three/three.subset.min.js?v=0.160.0-3';
 
 // Titles, counts and passages come from the study companions themselves.
 const BOOKS=[

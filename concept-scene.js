@@ -1,148 +1,179 @@
-/* Concept Lab hero: a small network of neurons. Drag to turn it; touch a cell to fire it. */
-import {WebGLRenderer,Scene,PerspectiveCamera,HemisphereLight,DirectionalLight,PointLight,FogExp2,CanvasTexture,Color,Group,Mesh,Object3D,InstancedMesh,SphereGeometry,TubeGeometry,CatmullRomCurve3,
- MeshPhysicalMaterial,MeshStandardMaterial,Sprite,SpriteMaterial,AdditiveBlending,Vector3,Vector2,Raycaster,OrthographicCamera,PMREMGenerator,MeshBasicMaterial,BackSide,RepeatWrapping,SRGBColorSpace,ACESFilmicToneMapping} from './vendor/three/three.subset.min.js?v=0.160.0';
+/* The Concept Lab's models: solid objects, softly lit from one side, on true black.
+   Each comes from concepts/models as a small mesh with the shading of its folds already measured.
+   A studio of soft lights supplies the reflections, and one lamp casts a real shadow. */
+import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,Points,Color,Vector3,Matrix4,Object3D,InstancedMesh,BufferGeometry,BufferAttribute,CatmullRomCurve3,SphereGeometry,PlaneGeometry,MeshPhysicalMaterial,MeshBasicMaterial,ShaderMaterial,DirectionalLight,PMREMGenerator,ShaderChunk,CustomToneMapping,PCFSoftShadowMap,SRGBColorSpace,AdditiveBlending,DoubleSide,DynamicDrawUsage} from './vendor/three/three.subset.min.js?v=0.160.0-3';
 
-// Studio light for every model: a soft box overhead, a cool window behind, a warm bounce below.
-export function studio(renderer){
- const room=new Scene(),box=(c,k,x,y,z,sx,sy,sz)=>{const m=new Mesh(new SphereGeometry(1,16,12),new MeshBasicMaterial({color:new Color(c).multiplyScalar(k)}));m.position.set(x,y,z);m.scale.set(sx,sy,sz);room.add(m);};
- room.add(new Mesh(new SphereGeometry(20,24,16),new MeshBasicMaterial({color:0x16343c,side:BackSide})));
- box(0xfff4ea,9,-5,9,5,5,1.2,3);box(0x9fe6f2,6,9,1,-5,1.4,6,3);box(0xff9a78,1.6,0,-10,3,8,1.5,6);box(0xffffff,3.5,-10,1,3,.8,5,1.6);
- const p=new PMREMGenerator(renderer),env=p.fromScene(room,.03).texture;p.dispose();room.traverse(o=>o.geometry?.dispose());return env;
-}
-// Fine cell-surface grain, so highlights break up the way they do on living tissue.
-export function grain(){
- const n=256,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,n,n);let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;
- for(let i=0;i<900;i++){const X=r()*n,Y=r()*n,R=4+r()*16,v=r()>.5?255:0,g=x.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,`rgba(${v},${v},${v},.16)`);g.addColorStop(1,`rgba(${v},${v},${v},0)`);for(const ox of [0,n,-n])for(const oy of [0,n,-n]){if(X+ox<-R||X+ox>n+R||Y+oy<-R||Y+oy>n+R)continue;x.setTransform(1,0,0,1,X+ox,Y+oy);x.fillStyle=g;x.fillRect(-R,-R,R*2,R*2);}}
- const t=new CanvasTexture(c);t.wrapS=t.wrapT=RepeatWrapping;t.repeat.set(4,3);t.anisotropy=4;return t;
-}
-// Light passing through the thin edge of a membrane.
-export function edgeLight(material,color=0xff8f86,strength=.55){
- const tint=new Color(color).multiplyScalar(strength);
- material.onBeforeCompile=sh=>{sh.uniforms.edgeTint={value:tint};sh.fragmentShader='uniform vec3 edgeTint;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float edge=1.-abs(dot(normalize(normal),normalize(vViewPosition)));totalEmissiveRadiance+=edgeTint*edge*edge*edge;');};
- return material;
-}
-const wobble=(geometry,k=1)=>{const p=geometry.attributes.position,v=new Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+k*(.05*Math.sin(v.x*4.1+1)+.045*Math.sin(v.y*5.3+2)+.04*Math.sin(v.z*4.7)));p.setXYZ(i,v.x,v.y,v.z);}geometry.computeVertexNormals();return geometry;};
+const TAU=Math.PI*2,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=t=>t*t*(3-2*t),ease=t=>1-Math.pow(1-clamp(t),3);
+const seeded=n=>()=>{n=n*16807%2147483647;return n/2147483647;};
+// Film-like response: highlights roll off softly, and black stays exactly black.
+ShaderChunk.tonemapping_pars_fragment=ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping( vec3 color ) { vec3 c = pow( max( AgXToneMapping( color ), 0. ), vec3( 1.22 ) ); float l = dot( c, vec3( .2126, .7152, .0722 ) ); return max( mix( vec3( l ), c, 1.16 ), 0. ); }');
 
-/* A true 3D layer under a flat drawing. Experiments place balls and fibres in ordinary
-   canvas coordinates; this lights and renders them as solid objects. */
-export function mountLayer(canvas=document.createElement('canvas')){
- const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power',preserveDrawingBuffer:true});
- renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
- const scene=new Scene(),camera=new OrthographicCamera(0,1,1,0,-2000,2000),env=studio(renderer),bump=grain();scene.environment=env;
- const key=new DirectionalLight(0xfff1e6,2.5);key.position.set(-.55,.8,.75);scene.add(key);const rim=new DirectionalLight(0x7fd6e6,1.9);rim.position.set(.8,-.15,-.6);scene.add(rim);scene.add(new HemisphereLight(0xa9dbe0,0x3a0a12,.5));
- const ball=new SphereGeometry(1,40,28),bead=new SphereGeometry(1,22,16),cell=wobble(new SphereGeometry(1,72,52)),skins=new Map(),fibres=new Map(),big=[],small=new Map(),halos=[];
- const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,20,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffffff66');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,128,128);return new CanvasTexture(c);})();
- const skin=(color,glow=0)=>{const step=Math.round(glow*12),k=color+step;let m=skins.get(k);if(!m){m=edgeLight(new MeshPhysicalMaterial({color,roughness:.36,clearcoat:.7,clearcoatRoughness:.24,envMapIntensity:.42,bumpMap:bump,bumpScale:.35,emissive:0xff8a4a,emissiveIntensity:step/12*.9}),new Color(color).lerp(new Color(0xffffff),.25).getHex(),.38);skins.set(k,m);}return m;};
- let W=1,H=1,ratio=1,used=0,lit=0,tick=0;const queue=new Map(),d=new Object3D();
+// --- Files --------------------------------------------------------------------
+const files=new Map();
+async function read(name){
+ const r=await fetch('concepts/models/'+name+'.mesh?v=1');if(!r.ok)throw Error('Model unavailable: '+name);
+ const b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),size=b[0]|b[1]<<8|b[2]<<16,head=JSON.parse(new TextDecoder().decode(b.subarray(4,4+size))),n=head.v;let at=4+size;
+ const p=new Float32Array(n*3),m=new Int8Array(n*3),ao=new Uint8Array(n),index=new Uint32Array(head.i);
+ for(let k=0;k<3;k++){let v=0;for(let i=0;i<n;i++){let z=0;for(let j=0;j<head.w;j++)z|=b[at+i+j*n]<<(8*j);v+=z&1?-(z+1)/2:z/2;p[i*3+k]=v/32000;}at+=n*head.w;}
+ for(let k=0;k<3;k++){let v=0;for(let i=0;i<n;i++){v=v+b[at+i]&255;m[i*3+k]=v;}at+=n;}
+ for(let i=0,v=0;i<n;i++)ao[i]=v=v+b[at+i]&255;at+=n;
+ let base=0,from=0;const N=head.i;
+ const parts=head.parts.map(([object,material,points,count])=>{let top=0;for(let i=from;i<from+count;i++){const x=top-(b[at+i]|b[at+i+N]<<8|b[at+i+2*N]<<16);index[i]=x;if(x===top)top++;}
+  const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(p.subarray(base*3,(base+points)*3),3));g.setAttribute('normal',new BufferAttribute(m.subarray(base*3,(base+points)*3),3,true));g.setAttribute('ao',new BufferAttribute(ao.subarray(base,base+points),1,true));g.setIndex(new BufferAttribute(points<65536?Uint16Array.from(index.subarray(from,from+count)):index.slice(from,from+count),1));base+=points;from+=count;return {object,material,geometry:g};});
+ return {parts,position:p,normal:m,ao,yaw:-head.view[0]*Math.PI/180,pitch:head.view[1]*Math.PI/180};
+}
+export const load=name=>{if(!files.has(name))files.set(name,read(name).catch(e=>{files.delete(name);throw e;}));return files.get(name);};
+export const prepare=names=>Promise.all(names.map(load));
+
+// --- Surfaces -------------------------------------------------------------------
+// soft: how far light travels under the surface.  deep: its colour inside a fold.  grain: size and depth of the texture.
+const TISSUE={soft:.5,deep:'#8a2417',clearcoat:.4,grain:[26,.1]};
+const SURFACES={
+ flesh:{color:'#e6a898',roughness:.37,...TISSUE,soft:.6,clearcoat:.55},nerve:{color:'#dcae92',roughness:.42,...TISSUE,deep:'#8a3a20'},deep:{color:'#802e2b',roughness:.36,...TISSUE,deep:'#3a0806',grain:[18,.12]},vein:{color:'#59607d',roughness:.4,...TISSUE,deep:'#1c2036'},gold:{color:'#d6a063',roughness:.42,...TISSUE,deep:'#7a3a12'},fibre:{color:'#e2d4c0',roughness:.45,...TISSUE,deep:'#8a5a3a',clearcoat:.25},
+ bone:{color:'#dfd3bf',roughness:.4,soft:.25,deep:'#5e4630',clearcoat:.2,grain:[40,.03]},paper:{color:'#ded5c3',roughness:.8,deep:'#4a3e30'},steel:{color:'#dcdddf',roughness:.2,metalness:1},iron:{color:'#5a5c61',roughness:.36,metalness:.45,clearcoat:.3},brass:{color:'#d9b06f',roughness:.25,metalness:1},ink:{color:'#141416',roughness:.55,clearcoat:.12},
+ coral:{color:'#8c2922',roughness:.42,soft:.2,deep:'#2c0605',clearcoat:.2},wood:{color:'#7d5236',roughness:.5,deep:'#1c0d06',clearcoat:.2,wood:1,grain:[9,.05]},leaf:{color:'#5c8a45',roughness:.45,soft:.35,deep:'#16300c'},glass:{clear:1},liquid:{color:'#8f1d18',roughness:.06,transparent:true,opacity:.86,soft:.6,deep:'#3a0604',clearcoat:.6},sand:{color:'#d2a878',roughness:.9,deep:'#5a3818',grain:[90,.35]},rock:{color:'#a9a59d',roughness:.95,deep:'#1c1a18',grain:[46,.3]},ice:{color:'#7fa9bf',roughness:.24,soft:.6,deep:'#1d4058',clearcoat:.6,grain:[9,.05]},snow:{color:'#e9e8e4',roughness:.6,soft:.5,deep:'#6d8ea3',grain:[30,.08]},
+ wax:{color:'#ead9bc',roughness:.45,soft:.8,deep:'#c07a3a',clearcoat:.15},flame:{glow:'#ffb060',power:5},lamp:{glow:'#ffe6bd',power:3},blue:{color:'#5d6b80',roughness:.42,deep:'#10151f',clearcoat:.3},iris:{color:'#4d7680',roughness:.35,deep:'#0a1a20',clearcoat:.5},sea:{color:'#33475a',roughness:.3,deep:'#0a1016',clearcoat:.4},cloth:{color:'#7e342e',roughness:.95,deep:'#260806',grain:[120,.3]},cloth2:{color:'#cfc3ae',roughness:.95,deep:'#4a3e30',grain:[120,.3]}};
+const NOISE='float cell(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float grit(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(cell(i),cell(i+vec3(1,0,0)),f.x),mix(cell(i+vec3(0,1,0)),cell(i+vec3(1,1,0)),f.x),f.y),mix(mix(cell(i+vec3(0,0,1)),cell(i+vec3(1,0,1)),f.x),mix(cell(i+vec3(0,1,1)),cell(i+vec3(1,1,1)),f.x),f.y),f.z);}float rough3(vec3 p){return grit(p)*.6+grit(p*2.3)*.28+grit(p*5.1)*.12;}';
+/* A physical material with three additions: light held in folds, light carried under the
+   surface, and a fine texture. `shared` holds the values that change for a whole model. */
+function surface(name,shared,{instanced=false}={}){
+ const s=SURFACES[name]||SURFACES.bone;
+ if(s.clear)return new MeshPhysicalMaterial({color:0,roughness:.03,ior:1.5,clearcoat:1,clearcoatRoughness:.02,transparent:true,blending:AdditiveBlending,depthWrite:false,side:DoubleSide,envMapIntensity:.7});
+ if(s.glow){const m=new MeshBasicMaterial({color:new Color(s.glow).multiplyScalar(s.power)});m.userData.base=m.color.clone();return m;}
+ const m=new MeshPhysicalMaterial({color:s.color,roughness:s.roughness,metalness:s.metalness||0,clearcoat:s.clearcoat||0,clearcoatRoughness:.22,transparent:!!s.transparent,opacity:s.opacity??1,side:name==='leaf'||name==='paper'?DoubleSide:0}),own={soft:{value:s.soft||0},deep:{value:new Color(s.deep||'#000')},grain:{value:s.grain||[1,0]},wood:{value:s.wood||0},fire:{value:0}};
+ m.userData.own=own;m.onBeforeCompile=q=>{Object.assign(q.uniforms,own,shared);
+  q.vertexShader=(instanced?'varying vec3 vAt;varying float vAo;':'attribute float ao;varying vec3 vAt;varying float vAo;')+'\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vAt=position;vAo='+(instanced?'1.':'ao')+';');
+  q.fragmentShader='uniform mat3 normalMatrix;uniform float soft,wood,lum,fire;uniform vec2 grain;uniform vec3 deep,lamp,lampColor;varying vec3 vAt;varying float vAo;'+NOISE+'\n'+q.fragmentShader
+   .replace('#include <color_fragment>','#include <color_fragment>\n if(wood>.5){float r=grit(vec3(vAt.x*2.,vAt.y*2.,vAt.z*2.)*vec3(1.4,9.,9.)),t=grit(vAt*vec3(5.,60.,60.));diffuseColor.rgb*=.62+.55*r+.2*t;}')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(grain.y>.001){vec3 g=vAt*grain.x;float h=rough3(g),e=.12;vec3 d=vec3(rough3(g+vec3(e,0,0))-h,rough3(g+vec3(0,e,0))-h,rough3(g+vec3(0,0,e))-h)/e;normal=normalize(normal-normalMatrix*d*grain.y);}')
+   .replace('#include <aomap_fragment>','vec3 fold=mix(deep,vec3(1.),smoothstep(0.,1.,vAo));reflectedLight.indirectDiffuse*=fold*mix(.35,1.,vAo);reflectedLight.directDiffuse*=mix(fold,vec3(1.),.45);reflectedLight.indirectSpecular*=vAo*vAo;reflectedLight.directSpecular*=mix(.25,1.,vAo);\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect*=vAo*vAo;\n#endif\n float wrap=dot(normal,lamp);reflectedLight.directDiffuse+=(max(0.,(wrap+.5)/1.5)-max(0.,wrap))*soft*fold*diffuseColor.rgb*vec3(1.,.5,.36)*lampColor*.3183*vAo;reflectedLight.directDiffuse+=fire*(vec3(1.,.42,.2)*(.35+1.5*pow(1.-abs(dot(normal,normalize(vViewPosition))),1.5))+diffuseColor.rgb*.8);')
+   .replace('#include <opaque_fragment>','#include <opaque_fragment>\n gl_FragColor.rgb*=lum;');};
+ m.customProgramCacheKey=()=>'clab'+(instanced?'-i':'');return m;
+}
+/* The studio, as reflections see it: a tall soft light on the left, a cool strip on the right,
+   one behind for the rim, and darkness everywhere else. */
+function studio(renderer){
+ const room=new Scene(),panel=(x,y,z,w,h,k,c)=>{const m=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({color:new Color(c).multiplyScalar(k),side:DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m);};
+ panel(-6,5.4,3.4,4.4,6,8.5,'#fff3e6');panel(7,1.6,-1.8,1.7,8,7.5,'#e6eeff');panel(-.6,5.4,-6,8,2.2,7,'#fff0e0');panel(1.2,.4,9,8,4.5,.8,'#f6f3f0');panel(0,-7,0,12,12,.16,'#ffe9d4');
+ const make=new PMREMGenerator(renderer),map=make.fromScene(room,.025,.1,40);make.dispose();room.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});return map;
+}
+function begin(canvas,options){const r=new WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',...options});r.outputColorSpace=SRGBColorSpace;r.toneMapping=CustomToneMapping;r.toneMappingExposure=1.12;return r;}
+
+/* A model on a canvas.
+   shape     name of the first model      lights   how many concepts have a place on the brain
+   books     names of the five models that the brain gives way to
+   frame     function(progress,w,h) giving {x,y,r,turn,book,books} in pixels */
+export function mountModel(canvas,{shape='brain',still=false,lights=0,books=[],frame,onHover,onPick,onFrame,onReady}={}){
+ const renderer=begin(canvas,{alpha:false});renderer.setClearColor(0x000000,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;
+ const scene=new Scene(),camera=new PerspectiveCamera(24,1,.1,60),room=studio(renderer),brain=lights>0,lamp=new DirectionalLight('#fff2e4',3.1),lampAt=new Vector3(-.62,.62,.52).normalize(),share={lamp:{value:new Vector3()},lampColor:{value:new Color('#fff2e4').multiplyScalar(3.1)}};
+ camera.position.z=10;scene.environment=room.texture;lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.radius=5;lamp.shadow.bias=-.0006;lamp.shadow.normalBias=.02;scene.add(lamp,lamp.target);
+ let width=1,height=1,raf=0,last=0,time=0,visible=true,dead=false,progress=0,vel=0,pvel=0,drag=null,hover=-1,mask=null,frames=0,slow=0,level=1,held=false,face=null,yaw=0,pitch=0,rest=[0,0],bodies=[],main=null,ready=false,seat=null,wanted=shape;
+ const v=new Vector3(),eye=new Vector3();
+ // Every model is a group of parts that share one brightness, so it can come out of the dark.
+ function body(data){
+  const group=new Group(),lum={value:1},made=new Map(),parts={},glows=[];group.matrixAutoUpdate=true;
+  for(const p of data.parts){let m=made.get(p.material);if(!m){m=surface(p.material,{...share,lum});made.set(p.material,m);if(m.userData.base)glows.push(m);}
+   const mesh=new Mesh(p.geometry,m),solid=m.blending!==AdditiveBlending&&!m.userData.base;mesh.castShadow=solid;mesh.receiveShadow=solid;mesh.frustumCulled=false;if(!parts[p.object]){parts[p.object]=new Group();group.add(parts[p.object]);}parts[p.object].add(mesh);}
+  scene.add(group);const own={group,parts,data,at:0,leaving:0,made,set(k){lum.value=k;for(const m of glows)m.color.copy(m.userData.base).multiplyScalar(k*k);group.visible=k>.004;for(const m of made.values())if(m.blending===AdditiveBlending)m.envMapIntensity=.7*k;},drop(){scene.remove(group);for(const p of data.parts)p.geometry.dispose();for(const m of made.values())m.dispose();}};own.set(0);return own;
+ }
+ // Places for the concepts: the crowns of the folds, evenly spread, so that a chapter keeps together.
+ function seats(data,n){
+  const r=seeded(17),P=data.position,N=data.normal,pool=[];let count=0;for(const p of data.parts){const c=p.geometry.attributes.position.count;if(p.object.startsWith('cortex'))for(let i=count;i<count+c;i++)if(data.ao[i]>150)pool.push(i);count+=c;}
+  for(let i=pool.length;i>1;){const j=r()*i--|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
+  let gap=.075,got=[];for(let tries=0;tries<30;tries++){const grid=new Map();got=[];for(const i of pool){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],a=Math.floor(x/gap),b=Math.floor(y/gap),c=Math.floor(z/gap);let ok=true;for(let u=-1;u<2&&ok;u++)for(let w=-1;w<2&&ok;w++)for(let q=-1;q<2&&ok;q++)for(const j of grid.get((a+u)+','+(b+w)+','+(c+q))||[]){const X=P[j*3]-x,Y=P[j*3+1]-y,Z=P[j*3+2]-z;if(X*X+Y*Y+Z*Z<gap*gap){ok=false;break;}}if(!ok)continue;const k=a+','+b+','+c;grid.has(k)?grid.get(k).push(i):grid.set(k,[i]);got.push(i);if(got.length===n)break;}if(got.length>=n)break;gap*=.93;}
+  while(got.length<n)got.push(pool[got.length%pool.length]);
+  return got.map(i=>{const x=P[i*3],y=P[i*3+1],z=P[i*3+2],band=Math.min(17,Math.floor((1-z)*9)),a=Math.atan2(x,y);return [band*10+(band%2?-a:a),x,y,z,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127];}).sort((a,b)=>a[0]-b[0]).map(q=>q.slice(1));
+ }
+ // Small beads mark the concepts that are being pointed at or searched for. Otherwise there are none.
+ let beads=null,level_=null,hue=null;
+ function mark(){const g=new BufferGeometry(),p=new Float32Array(lights*3);seat.forEach((s,i)=>p.set([s[0]+s[3]*.012,s[1]+s[4]*.012,s[2]+s[5]*.012],i*3));g.setAttribute('position',new BufferAttribute(p,3));level_=new BufferAttribute(new Float32Array(lights),1);hue=new BufferAttribute(new Float32Array(lights),1);level_.setUsage(DynamicDrawUsage);hue.setUsage(DynamicDrawUsage);g.setAttribute('level',level_);g.setAttribute('hue',hue);
+  beads=new Points(g,new ShaderMaterial({transparent:true,depthWrite:false,uniforms:{size:{value:1}},vertexShader:'attribute float level,hue;uniform float size;varying float a,h;void main(){a=level;h=hue;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=size*(.55+.45*level)*(1.+hue*.7);if(level<.01)gl_Position=vec4(2.,2.,2.,1.);}',
+   fragmentShader:'varying float a,h;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q);if(d>1.)discard;float z=sqrt(max(0.,1.-min(1.,d*d*1.25))),s=.5+.55*dot(normalize(vec3(q.x,-q.y,z)),normalize(vec3(-.5,.7,.6)));vec3 c=mix(vec3(1.,.36,.32),vec3(1.,.97,.92),h)*s;gl_FragColor=vec4(mix(vec3(.08,.01,.01),c,smoothstep(1.,.8,d)),a*smoothstep(1.,.86,d));}'}));beads.frustumCulled=false;beads.renderOrder=5;main.group.add(beads);}
+
+ let away=null;
+ const settle=b=>{rest=[b.data.yaw,b.data.pitch];};
+ async function start(){
+  const first=await load(shape);if(dead)return;main=body(first);bodies.push(main);settle(main);yaw=rest[0];pitch=rest[1];main.at=still?-9:time;ready=true;
+  if(brain){seat=seats(first,lights);mark();away=await Promise.all(books.map(load)).then(all=>dead?[]:all.map(d=>body(d)));}
+  if(!dead){onReady?.(api);refresh();}
+ }
+ function size(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;width=r.width;height=r.height;renderer.setPixelRatio(Math.min(devicePixelRatio||1,[1,1,1.5,2][Math.round(level*3)]||1));renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();paint(0);}
+ function place(b,x,y,s,ry,rx){b.group.position.set(x,y,0);b.group.scale.setScalar(s);b.group.rotation.set(rx,ry,0);}
+ function paint(dt){
+  if(!ready){renderer.clear();return;}
+  const view=frame(progress,width,height),px=2*Math.tan(camera.fov*Math.PI/360)*10/height,k=clamp(progress),X=(view.x-width/2)*px,Y=(height/2-view.y)*px,R=view.r*px;let reach=R*1.15,cx=X,cy=Y;
+  if(brain){
+   // The halves part, the inner structures come into view, and the five books take their place.
+   const open=smooth(clamp(k/.5)),gone=smooth(clamp((k-.4)/.2)),near=Math.round(yaw/TAU)*TAU,up=pitch+(.42-pitch)*open;
+   place(main,X,Y+R*.1*open,R*(1-.42*gone)*(1-.12*open),yaw+(near+.32-yaw)*open,up);main.set((1-gone)*ease((time-main.at)/1.6));
+   for(const [n,x,y,z] of [['cortex.R',-.52,.1,0],['cortex.L',.52,.1,0],['cerebellum',0,-.16,-.34]])main.parts[n]?.position.set(x*open,y*open,z*open);main.parts.callosum?.scale.set(1-.72*open,1,1);main.parts['cortex.R']?.rotation.set(0,0,open*.3);main.parts['cortex.L']?.rotation.set(0,0,-open*.3);
+   away?.forEach((b,i)=>{const e=ease((k-.6-i*.03)/.26),c=view.books[i];b.set(e);if(e>0)place(b,X+c[0]*R,Y+c[1]*R-(1-e)*.25*R,view.book*R*(.86+.14*e),b.data.yaw+(still?0:Math.sin(time*.5+i*1.3)*.32)-(1-e)*.7,b.data.pitch);});
+   if(k>.5){reach=Math.max(reach,width*px*.5);cx=0;}
+   beads.visible=k<.02;if(beads.visible){const q=dt?1-Math.exp(-dt*12):1,L=level_.array,H=hue.array;for(let i=0;i<lights;i++){const on=i===hover?1:mask&&mask[i]===1?.9:0;L[i]+=(on-L[i])*q;H[i]+=((i===hover?1:0)-H[i])*q;}level_.needsUpdate=hue.needsUpdate=true;beads.material.uniforms.size.value=(view.dot||8)*renderer.getPixelRatio();}
+  }else for(const b of [...bodies]){const into=ease((time-b.at)/.9),out=b.leaving?clamp((time-b.leaving)/.35):0,e=into*(1-smooth(out));b.set(e);if(out>=1){b.drop();bodies.splice(bodies.indexOf(b),1);continue;}
+    place(b,X,Y,R*(.93+.07*e),(b===main?yaw:b.data.yaw)+(still?0:Math.sin(time*.42)*.42)-(1-into)*.55+out*.4,b===main?pitch:b.data.pitch);}
+  // The shadow camera follows the model, so its detail is never wasted on empty space.
+  lamp.target.position.set(cx,cy,0);lamp.position.copy(lampAt).multiplyScalar(8).add(lamp.target.position);const s=lamp.shadow.camera;if(Math.abs(s.right-reach)>.01){s.left=s.bottom=-reach;s.right=s.top=reach;s.near=8-reach*1.4;s.far=8+reach*1.6;s.updateProjectionMatrix();}
+  camera.updateMatrixWorld();share.lamp.value.copy(lampAt).transformDirection(camera.matrixWorldInverse);
+  renderer.render(scene,camera);onFrame?.(project);
+ }
+ // Where a place on the model falls on the page, and whether it faces the viewer.
+ function project(p){if(!main)return {x:0,y:0,z:0};v.set(p[0],p[1],p[2]);main.group.updateMatrixWorld();v.applyMatrix4(main.group.matrixWorld);const z=(v.z-main.group.position.z)/main.group.scale.x;v.project(camera);return {x:(v.x+1)/2*width,y:(1-v.y)/2*height,z};}
+ /* For labels round the model: the point of its surface that each direction on the page reaches. */
+ function anchors(directions){const P=main.data.position,m=new Matrix4().makeRotationX(main.data.pitch).multiply(new Matrix4().makeRotationY(main.data.yaw)),best=directions.map(()=>[-9,null]),n=P.length/3,step=Math.max(1,n/9000|0);for(let i=0;i<n;i+=step){v.set(P[i*3],P[i*3+1],P[i*3+2]).applyMatrix4(m);directions.forEach(([x,y],k)=>{const along=v.x*x+v.y*y,off=Math.abs(v.x*y-v.y*x),s=Math.min(along,.72)-off*.9+v.z*.3;if(s>best[k][0])best[k]=[s,[P[i*3],P[i*3+1],P[i*3+2]]];});}return best.map(b=>b[1]);}
+ function near(x0,y0){let best=-1,d=34*34;if(!seat||progress>.02)return -1;const m=main.group.matrixWorld;for(let i=0;i<lights;i++){const s=seat[i];eye.set(s[3],s[4],s[5]).transformDirection(m);if(eye.z<.12||(mask&&mask[i]!==1))continue;v.set(s[0],s[1],s[2]).applyMatrix4(m);const z=(v.z-main.group.position.z)/main.group.scale.x;v.project(camera);const x=(v.x+1)/2*width-x0,y=(1-v.y)/2*height-y0,q=x*x+y*y-z*180;if(x*x+y*y<34*34&&q<d){d=q;best=i;}}return best;}
+ function tick(t){raf=0;const gap=(t-last)/1000,dt=clamp(gap,0,.05);last=t;time+=dt;
+  if(!drag){yaw+=vel*dt;pitch=clamp(pitch+pvel*dt,-.9,.9);vel*=Math.exp(-dt*2.4);pvel*=Math.exp(-dt*3);const q=1-Math.exp(-dt*4);if(face!=null)yaw+=(face-yaw)*q;else if(brain&&!still&&hover<0&&!held)yaw+=dt*.1;}
+  // A slow graphics chip gets a coarser picture rather than fewer frames.
+  if(++frames>12&&level>.4){if(gap>.028)slow++;else if(slow)slow-=.5;if(slow>14){slow=0;level-=1/3;if(level<.5){lamp.shadow.mapSize.set(1024,1024);lamp.shadow.map?.dispose();lamp.shadow.map=null;}size();}}
+  if(held&&!drag)time-=dt;
+  paint(dt);if((!still||drag||Math.abs(vel)>.001)&&visible&&!dead&&!document.hidden)raf=requestAnimationFrame(tick);}
+ function wake(){if(!raf&&!dead&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick);}}
+ const refresh=()=>still?paint(0):wake();
+ const spot=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];},setHover=i=>{if(i===hover)return;hover=i;canvas.style.cursor=i>=0?'pointer':'';onHover?.(i,i>=0?project(seat[i]):null);refresh();};
+ canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:0,t:performance.now(),lx:e.clientX};face=null;vel=pvel=0;});
+ canvas.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));if(drag.moved<6)return;if(!canvas.hasPointerCapture(e.pointerId))canvas.setPointerCapture(e.pointerId);setHover(-1);const t=performance.now(),d=Math.max(8,t-drag.t);vel=vel*.6+(e.clientX-drag.lx)*.0062/(d/1000)*.4;drag.t=t;drag.lx=e.clientX;yaw=drag.yaw+dx*.0062;pitch=clamp(drag.pitch+dy*.004,-.9,.9);refresh();}else if(onHover&&e.pointerType!=='touch')setHover(near(...spot(e)));});
+ const drop=e=>{if(!drag)return;const tap=drag.moved<6&&e.type==='pointerup';if(performance.now()-drag.t>90)vel=0;vel=still?0:clamp(vel,-4,4);drag=null;if(tap&&onPick){const i=near(...spot(e));if(i>=0)onPick(i);}refresh();};
+ canvas.addEventListener('pointerup',drop);canvas.addEventListener('pointercancel',drop);canvas.addEventListener('pointerleave',()=>{if(!drag)setHover(-1);});
+ const sight=new IntersectionObserver(([x])=>{visible=x.isIntersecting;wake();}),sized=new ResizeObserver(size),shown=()=>wake();sight.observe(canvas);sized.observe(canvas);document.addEventListener('visibilitychange',shown);
+ const api={
+  form(name){if(name===wanted)return;wanted=name;load(name).then(d=>{if(dead||wanted!==name)return;if(main)main.leaving=still?-9:time;main=body(d);main.at=still?-9:time+.12;bodies.push(main);settle(main);yaw=rest[0];pitch=rest[1];face=null;vel=0;refresh();}).catch(()=>{});},
+  progress(p){if(p===progress)return;progress=p;if(p>.02)setHover(-1);refresh();},
+  mask(m){mask=m;refresh();},hold(on){held=on;if(on)vel=pvel=0;},project,anchors,
+  // Turn part of the way towards one side, or back to the front.
+  face(a){face=a==null?rest[0]:rest[0]+a;if(still)yaw=face;refresh();},
+  destroy(){dead=true;cancelAnimationFrame(raf);sight.disconnect();sized.disconnect();document.removeEventListener('visibilitychange',shown);for(const b of [...bodies,...(away||[])])b.drop();beads?.geometry.dispose();beads?.material.dispose();room.dispose();lamp.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}};
+ size();wake();return start().then(()=>api);
+}
+
+/* The same matter under a drawing. Experiments place cells and fibres in ordinary canvas
+   coordinates; here each one is a solid thing under the same lamp, and a firing cell lights up. */
+export async function mountLayer(canvas=document.createElement('canvas')){
+ const cell=await load('cell'),renderer=begin(canvas,{alpha:true}),room=studio(renderer),scene=new Scene(),camera=new PerspectiveCamera(20,1,10,9000),stage=new Group(),lamp=new DirectionalLight('#fff2e4',3.1),lampAt=new Vector3(-.5,.66,.56).normalize(),share={lamp:{value:lampAt},lampColor:{value:new Color('#fff2e4').multiplyScalar(3.1)},lum:{value:1}};
+ lamp.position.copy(lampAt);scene.environment=room.texture;scene.add(stage,lamp);
+ const round=new SphereGeometry(1,48,32),lump=new SphereGeometry(1,72,48),white=g=>{const n=g.attributes.position.count;g.setAttribute('ao',new BufferAttribute(new Uint8Array(n).fill(255),1,true));return g;};white(round);white(lump);
+ {const p=lump.attributes.position,v=new Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+.012*Math.sin(v.x*4.1+1)+.012*Math.sin(v.y*5.3+2)+.01*Math.sin(v.z*4.7));p.setXYZ(i,v.x,v.y,v.z);}lump.computeVertexNormals();}
+ const MOST=1200,small=new InstancedMesh(new SphereGeometry(1,20,14),surface('bone',share,{instanced:true}),MOST),shade=new Color(),thing=new Object3D();small.material.color.set('#fff');small.frustumCulled=false;small.setColorAt(0,shade);small.instanceColor.setUsage(DynamicDrawUsage);small.instanceMatrix.setUsage(DynamicDrawUsage);stage.add(small);
+ const pools={orb:[],nerve:[]},used={orb:0,nerve:0},fibres=new Map();let W=1,H=1,ratio=1,tick=0,few=0;
+ const take=(kind,geometry)=>{let m=pools[kind][used[kind]];if(!m){m=new Mesh(geometry,surface(kind==='nerve'?'nerve':'flesh',share));m.frustumCulled=false;stage.add(m);pools[kind].push(m);}used[kind]++;m.visible=true;return m;},dress=(m,color,glow,organic=true)=>{if(m.tone!==color){m.tone=color;m.material.color.set(color).multiplyScalar(.8);}const o=m.material.userData.own;o.fire.value=clamp(glow);o.soft.value=organic?.5:.25;o.grain.value=organic?[16,.09]:[1,0];};
  return {canvas,
-  begin(w,h,k=1){if(w!==W||h!==H||k!==ratio){W=w;H=h;ratio=k;renderer.setPixelRatio(k);renderer.setSize(w,h,false);camera.right=w;camera.top=h;camera.updateProjectionMatrix();}used=lit=0;tick++;queue.clear();},
+  sway(a,b){stage.rotation.set(b,a,0);},time(){},
+  begin(w,h,k=1){if(w!==W||h!==H||k!==ratio){W=w;H=h;ratio=k;renderer.setPixelRatio(k);renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,0,h/2/Math.tan(Math.PI/18));camera.updateProjectionMatrix();}used.orb=used.nerve=few=0;tick++;},
   orb(X,Y,rx,ry,color,glow,glowColor,organic,turn=0){
-   if(!organic&&!glow&&Math.max(rx,ry)<26){const q=queue.get(color)||[];q.push([X,Y,rx,ry]);queue.set(color,q);return;}
-   let m=big[used];if(!m){m=new Mesh(ball,skin(color));big.push(m);scene.add(m);}used++;m.visible=true;m.geometry=organic?cell:ball;m.material=skin(color,Math.min(1,glow));m.position.set(X,H-Y,0);m.scale.set(rx,ry,Math.min(rx,ry));m.rotation.set(turn*.35,turn,0);
-   if(glow>.02){let s=halos[lit];if(!s){s=new Sprite(new SpriteMaterial({map:halo,blending:AdditiveBlending,depthWrite:false,transparent:true}));halos.push(s);scene.add(s);}lit++;s.visible=true;s.material.color.set(glowColor);s.material.opacity=Math.min(1,glow)*.75;s.position.set(X,H-Y,-Math.max(rx,ry)*1.2);s.scale.setScalar(Math.max(rx,ry)*4.2);}
+   if(!organic&&Math.max(rx,ry)<16&&few<MOST){thing.position.set(X-W/2,H/2-Y,0);thing.scale.set(rx,ry,Math.min(rx,ry));thing.updateMatrix();small.setMatrixAt(few,thing.matrix);small.setColorAt(few++,shade.set(color).multiplyScalar(.8));return;}
+   const m=take('orb',round);m.geometry=organic?lump:round;dress(m,color,glow,organic);m.position.set(X-W/2,H/2-Y,0);m.scale.set(rx,ry,Math.min(rx,ry));m.rotation.set(turn*.35,turn,0);
   },
+  // A whole nerve cell. `skip` is the side left free for an axon.
+  nerve(X,Y,r,color,glow,skip,reach,t){const m=take('nerve',cell.parts[0].geometry);dress(m,color,glow);const s=r/.36;m.position.set(X-W/2,H/2-Y,0);m.scale.set(s*(skip===Math.PI?-1:1)*(.8+.2*reach),s*(.8+.2*reach),s);m.rotation.set(Math.sin(t*.4)*.05,Math.sin(t*.31)*.12,0);},
   tube(points,width,color,tip){
-   const id=color+'|'+tip+'|'+width.toFixed(1)+'|'+points.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'|'+H;let f=fibres.get(id);
+   const id=color+'|'+tip+'|'+width.toFixed(1)+'|'+points.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'|'+W+'|'+H;let f=fibres.get(id);
    if(!f){
-    const curve=new CatmullRomCurve3(points.map(([x,y])=>new Vector3(x,H-y,0))),n=Math.max(12,Math.min(90,points.length*9)),g=new TubeGeometry(curve,n,width/2,14,false);
-    if(tip<1){const p=g.attributes.position,c=new Vector3(),v=new Vector3();for(let i=0;i<=n;i++){curve.getPointAt(i/n,c);const k=1-(1-tip)*Math.pow(i/n,.8);for(let j=0;j<15;j++){v.fromBufferAttribute(p,i*15+j).sub(c).multiplyScalar(k).add(c);p.setXYZ(i*15+j,v.x,v.y,v.z);}}g.computeVertexNormals();}
-    f={mesh:new Mesh(g,skin(color))};scene.add(f.mesh);fibres.set(id,f);
+    const curve=new CatmullRomCurve3(points.map(([x,y,z=0])=>new Vector3(x-W/2,H/2-y,z))),n=Math.round(clamp(curve.getLength()/7,8,120)),R=18,p=new Float32Array((n+1)*(R+1)*3),q=new Float32Array(p.length),index=[],c=new Vector3(),t=new Vector3(),a=new Vector3(),b=new Vector3();
+    for(let i=0,k=0;i<=n;i++){const u=i/n;curve.getPointAt(u,c);curve.getTangentAt(u,t);a.set(0,0,1).cross(t).normalize();b.crossVectors(t,a);const w=width/2*(1-(1-tip)*Math.pow(u,.8));for(let j=0;j<=R;j++,k+=3){const e=j/R*TAU,C=Math.cos(e),S=Math.sin(e);q.set([a.x*C+b.x*S,a.y*C+b.y*S,a.z*C+b.z*S],k);p.set([c.x+q[k]*w,c.y+q[k+1]*w,c.z+q[k+2]*w],k);if(i<n&&j<R){const o=i*(R+1)+j;index.push(o,o+R+1,o+1,o+1,o+R+1,o+R+2);}}}
+    const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(p,3));g.setAttribute('normal',new BufferAttribute(q,3));g.setIndex(index);white(g);f=new Mesh(g,surface('nerve',share));f.material.side=DoubleSide;f.material.color.set(color);f.material.userData.own.grain.value=[1,0];f.frustumCulled=false;stage.add(f);fibres.set(id,f);
    }
    f.seen=tick;
   },
-  end(){
-   for(let i=used;i<big.length;i++)big[i].visible=false;for(let i=lit;i<halos.length;i++)halos[i].visible=false;
-   for(const [k,f] of fibres)if(f.seen!==tick){scene.remove(f.mesh);f.mesh.geometry.dispose();fibres.delete(k);}
-   for(const m of small.values())m.count=0;
-   for(const [color,list] of queue){let m=small.get(color);if(!m){m=new InstancedMesh(bead,skin(color),420);m.frustumCulled=false;small.set(color,m);scene.add(m);}m.count=Math.min(420,list.length);for(let i=0;i<m.count;i++){const [X,Y,a,b]=list[i];d.position.set(X,H-Y,0);d.scale.set(a,b,Math.min(a,b));d.updateMatrix();m.setMatrixAt(i,d.matrix);}m.instanceMatrix.needsUpdate=true;}
-   renderer.render(scene,camera);
-  },
-  destroy(){scene.traverse(o=>o.geometry?.dispose());for(const m of skins.values())m.dispose();env.dispose();bump.dispose();halo.dispose();renderer.dispose();renderer.forceContextLoss();}};
-}
-
-export function mountScene(canvas,{still=false,onPlace}={}) {
- let seed=71;const random=()=>{seed=seed*16807%2147483647;return seed/2147483647;},spread=n=>(random()-.5)*n;
- const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
- renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=innerWidth<760?1.45:1.2;
- const scene=new Scene(),env=studio(renderer),bump=grain();scene.environment=env;scene.fog=new FogExp2(0x0d2229,.062);
- const camera=new PerspectiveCamera(34,1,.1,80);camera.position.set(0,0,13);
- scene.add(new HemisphereLight(0xa9dbe0,0x3a0a12,1.1));
- const key=new DirectionalLight(0xfff1e6,2.6);key.position.set(-4,6,7);scene.add(key);
- const rim=new DirectionalLight(0x7fd6e6,2.4);rim.position.set(6,-1,-6);scene.add(rim);
- const phone=innerWidth<760;
- const membrane=edgeLight(new MeshPhysicalMaterial({color:0xc9203a,roughness:.38,clearcoat:.6,clearcoatRoughness:.28,envMapIntensity:.7,bumpMap:bump,bumpScale:1.6}),0xff8a80,.42);
- const glowMap=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'#ffd9b0cc');g.addColorStop(1,'#ff6a4a00');x.fillStyle=g;x.fillRect(0,0,64,64);return new CanvasTexture(c);})();
- const world=new Group();scene.add(world);const cells=[],pulses=[];
-
- function branch(cell,from,direction,length,radius,level){
-  const points=[from.clone()],at=from.clone(),heading=direction.clone();
-  for(let i=0;i<4;i++){heading.add(new Vector3(spread(.7),spread(.7),spread(.7))).normalize();at.addScaledVector(heading,length/4);points.push(at.clone());}
-  const curve=new CatmullRomCurve3(points),detail=phone?20:30,sides=phone?9:14,tube=new TubeGeometry(curve,detail,radius,sides,false);
-  // Taper towards the tip.
-  const p=tube.attributes.position,ring=sides+1,c=new Vector3(),v=new Vector3();
-  for(let i=0;i<=detail;i++){curve.getPointAt(i/detail,c);const k=1-.78*(i/detail);for(let j=0;j<ring;j++){v.fromBufferAttribute(p,i*ring+j).sub(c).multiplyScalar(k).add(c);p.setXYZ(i*ring+j,v.x,v.y,v.z);}}
-  tube.computeVertexNormals();cell.add(new Mesh(tube,membrane));
-  if(level>0)for(let i=0;i<2;i++)branch(cell,points[2+i],heading.clone().add(new Vector3(spread(1.8),spread(1.8),spread(1.8))).normalize(),length*.62,radius*.5,level-1);
-  return curve;
- }
- function neuron(x,y,z,size,axonTo){
-  const cell=new Group(),body=new SphereGeometry(1,phone?28:52,phone?20:36),p=body.attributes.position,v=new Vector3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=1+.09*Math.sin(v.x*4.1+1)+.08*Math.sin(v.y*5.3+2)+.07*Math.sin(v.z*4.7);v.multiplyScalar(n);p.setXYZ(i,v.x,v.y,v.z);}
-  body.computeVertexNormals();const soma=new Mesh(body,membrane);cell.add(soma);
-  const arms=phone?6:8;
-  for(let i=0;i<arms;i++){const a=i/arms*Math.PI*2+spread(.5),dir=new Vector3(Math.cos(a),Math.sin(a),spread(1.2)).normalize();if(axonTo&&dir.dot(axonTo.clone().normalize())>.8)continue;branch(cell,dir.clone().multiplyScalar(.82),dir,2.3+random(),.2,phone?1:2);}
-  let axon=null;
-  if(axonTo){
-   const end=axonTo.clone(),side=new Vector3(-end.y,end.x,spread(2)).normalize();
-   axon=new CatmullRomCurve3([end.clone().normalize().multiplyScalar(.8),end.clone().multiplyScalar(.3).addScaledVector(side,.5),end.clone().multiplyScalar(.65).addScaledVector(side,-.45),end]);
-   cell.add(new Mesh(new TubeGeometry(axon,phone?70:120,.13,phone?10:16,false),membrane));
-   for(let i=0;i<5;i++){const t=.16+i*.17,node=new Mesh(new SphereGeometry(.24,32,22),membrane);node.position.copy(axon.getPointAt(t));node.scale.set(1,1,1.7);node.lookAt(node.position.clone().add(axon.getTangentAt(t)));cell.add(node);} // myelin
-   for(let i=0;i<4;i++){const d=end.clone().normalize().add(new Vector3(spread(1.6),spread(1.6),spread(1.6))).normalize();branch(cell,end,d,1,.08,0);}
-  }
-  cell.position.set(x,y,z);cell.scale.setScalar(size);cell.userData={axon,soma};soma.userData.cell=cells.length;world.add(cell);cells.push(cell);return cell;
- }
- neuron(1.5,.55,0,1.02,new Vector3(-5.3,-2.7,.4));
- neuron(-5.6,2.6,-4.5,1.15,new Vector3(4.2,-1.4,2));
- neuron(6.6,-3.1,-2.5,.9,new Vector3(-3.5,-1.5,-2));
- neuron(-3.8,-3.8,-2.2,.82,new Vector3(3.8,1.9,1));
- neuron(6,4,-7,1.35,new Vector3(-4,-1.5,0));
- if(!phone)neuron(-9,-1.5,-9,1.7,new Vector3(4,2,0));
-
- const count=phone?60:130,cloud=new InstancedMesh(new SphereGeometry(.05,20,14),new MeshStandardMaterial({color:0xff7d6e,roughness:.35}),count),dummy=new Object3D(),motes=[];
- for(let i=0;i<count;i++)motes.push({p:new Vector3(spread(22),spread(13),spread(14)-2),s:.4+random()*1.8,v:.08+random()*.2});
- scene.add(cloud);
- function fire(i){
-  const cell=cells[i];if(!cell?.userData.axon||still)return;
-  const glow=new Sprite(new SpriteMaterial({map:glowMap,blending:AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.setScalar(1.5);
-  const lamp=phone?null:new PointLight(0xffa56b,14,4,1.6);cell.add(glow);if(lamp)cell.add(lamp);pulses.push({cell,glow,lamp,t:0});wake();
- }
-
- let width=1,height=1,frame=0,last=0,time=0,visible=true,dead=false,yaw=0,yawTo=0,pitch=0,pitchTo=0,next=1.2;
- function size(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;width=r.width;height=r.height;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(width,height,false);camera.aspect=width/height;camera.position.z=width<height?19:13;camera.updateProjectionMatrix();render();}
- const out=new Vector3();
- function render(){
-  world.rotation.set(pitch,yaw,0);world.position.x=width<height?-.9:0;world.position.y=width<height?-1.1:-.25;
-  for(const [i,m] of motes.entries()){dummy.position.copy(m.p);dummy.scale.setScalar(m.s);dummy.updateMatrix();cloud.setMatrixAt(i,dummy.matrix);}cloud.instanceMatrix.needsUpdate=true;
-  renderer.render(scene,camera);
-  if(onPlace){const place=(p)=>{out.copy(p).applyMatrix4(cells[0].matrixWorld).project(camera);return {x:(out.x+1)/2*width,y:(1-out.y)/2*height};};
-   onPlace({soma:place(new Vector3()),edge:place(new Vector3(1.1,0,0)),axon:place(cells[0].userData.axon.getPointAt(.55)),end:place(cells[0].userData.axon.getPointAt(1))});}
- }
- function draw(now){
-  frame=0;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;time+=dt;
-  yaw+=(yawTo+Math.sin(time*.13)*.16-yaw)*(1-Math.exp(-dt*3));pitch+=(pitchTo+Math.sin(time*.17)*.05-pitch)*(1-Math.exp(-dt*3));
-  for(const [i,c] of cells.entries()){c.rotation.z=Math.sin(time*.2+i*2)*.035;c.userData.soma.scale.setScalar(1+Math.sin(time*1.1+i)*.012);}
-  for(const m of motes){m.p.x+=m.v*dt;m.p.y+=Math.sin(time*.4+m.s*9)*.05*dt;if(m.p.x>11)m.p.x=-11;}
-  for(const p of [...pulses]){p.t+=dt*.62;if(p.t>=1){p.cell.remove(p.glow);p.glow.material.dispose();if(p.lamp)p.cell.remove(p.lamp);pulses.splice(pulses.indexOf(p),1);continue;}const at=p.cell.userData.axon.getPointAt(p.t);p.glow.position.copy(at);p.lamp?.position.copy(at);}
-  if(time>next){next=time+2.6;fire(Math.random()*cells.length|0);}
-  render();if(!still&&visible&&!document.hidden&&!dead)frame=requestAnimationFrame(draw);
- }
- function wake(){if(!frame&&!still&&visible&&!dead&&!document.hidden){last=performance.now();frame=requestAnimationFrame(draw);}}
- let drag=null;const ray=new Raycaster(),point=new Vector2();
- canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:yawTo,moved:0};canvas.setPointerCapture(e.pointerId);});
- canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(e.clientY-drag.y));yawTo=drag.yaw+dx/width*2.6;if(still){yaw=yawTo;render();}});
- canvas.addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.moved<8;drag=null;if(!tap)return;const r=canvas.getBoundingClientRect();point.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(point,camera);const hit=ray.intersectObjects(world.children,true)[0];if(hit){let o=hit.object;while(o&&!cells.includes(o))o=o.parent;fire(cells.indexOf(o));}});
- canvas.addEventListener('pointercancel',()=>{drag=null;});
- const sight=new IntersectionObserver(([x])=>{visible=x.isIntersecting;wake();}),shape=new ResizeObserver(size),shown=()=>wake();
- sight.observe(canvas);shape.observe(canvas);document.addEventListener('visibilitychange',shown);size();wake();
- return {fire:()=>fire(0),destroy(){dead=true;cancelAnimationFrame(frame);sight.disconnect();shape.disconnect();document.removeEventListener('visibilitychange',shown);scene.traverse(o=>o.geometry?.dispose());env.dispose();bump.dispose();renderer.dispose();renderer.forceContextLoss();}};
+  end(){for(const k in pools)for(let i=used[k];i<pools[k].length;i++)pools[k][i].visible=false;for(const [k,f] of fibres)if(f.seen!==tick){stage.remove(f);f.geometry.dispose();f.material.dispose();fibres.delete(k);}small.count=few;small.instanceMatrix.needsUpdate=small.instanceColor.needsUpdate=true;renderer.render(scene,camera);},
+  destroy(){scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});round.dispose();lump.dispose();room.dispose();renderer.dispose();renderer.forceContextLoss();}};
 }

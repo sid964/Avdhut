@@ -35,11 +35,11 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 :is(#main,#modalRoot,.modal-exit) :is(.primary,.pdf-open) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 20px!important;border:1px solid var(--ink)!important;border-radius:10px!important;background:var(--ink)!important;color:var(--bg)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none;cursor:pointer}
 :is(#main,#modalRoot,.modal-exit) .secondary {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 16px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--paper)!important;color:var(--ink)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none}
 :is(#main,#modalRoot,.modal-exit) .link-btn {color:var(--accent)!important;font-weight:600!important;font-size:14px!important;min-height:32px;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px!important}
-:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-family:var(--font-ui)!important;box-shadow:none!important}
-:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select) {min-height:44px!important;font-size:15px!important}
+:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],.clab *),select,textarea) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-family:var(--font-ui)!important;box-shadow:none!important}
+:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],.clab *),select) {min-height:44px!important;font-size:15px!important}
 :is(#main,#modalRoot,.modal-exit) :is(input,select,textarea) {font-weight:400!important}
 :is(#main,#modalRoot,.modal-exit) ::placeholder {font-weight:400!important;color:var(--muted)!important;opacity:1}
-:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--accent)!important;outline-offset:3px!important}
+:is(a,button,input:not(.clab-ask *),select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--accent)!important;outline-offset:3px!important}
 
 /* 4. The frame ------------------------------------------------------------- */
 .rail-link .rail-symbol,.nav-ico {display:grid!important;place-items:center;font-size:0!important;line-height:0!important}
