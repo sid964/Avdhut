@@ -55,7 +55,7 @@ html body #main .desk-book-cover:is(:hover,:active,:focus-visible) {opacity:1!im
 
 /* The flight layer exists for under a second and never takes a click. */
 .book-flight {position:fixed;inset:0;z-index:90;pointer-events:none;overflow:clip;perspective:1400px;contain:strict}
-.book-flight-paper {position:absolute;background:var(--bg);box-shadow:0 0 0 1px var(--line);transform-origin:0 0}
+.book-flight-paper {position:absolute;overflow:hidden;container-type:size;background:var(--bg)}
 /* The open page is the reader's colour, so a dark room never flashes white. */
 .book-flight .book3d>.book3d-paper,.companion-frame-slot .book3d>.book3d-paper {background:var(--bg)}
 :is(.book-flight,.companion-frame-slot) .book3d-endpaper {background:color-mix(in srgb,var(--board) 62%,#e6dcc6)}
@@ -67,7 +67,21 @@ html body #main .desk-book-cover:is(:hover,:active,:focus-visible) {opacity:1!im
 .companion-frame-slot {isolation:isolate;background:var(--bg)}
 .companion-desk,.companion-cover {position:absolute;inset:0;display:block;pointer-events:none;perspective:1400px;--seat:min(56cqh,460px,79cqw)}
 .companion-frame-slot {container-type:size}
+/* Kinetic type: behind the book while it waits, in front of the page as it opens. */
+.companion-type {
+ position:absolute;left:50%;top:50%;width:100cqmax;height:100cqmax;margin:-50cqmax 0 0 -50cqmax;
+ display:grid;justify-content:center;align-content:center;justify-items:center;pointer-events:none;user-select:none;
+ color:var(--ink);font:400 clamp(6rem,19cqh,14rem)/.78 var(--font-display);text-transform:uppercase;letter-spacing:-.03em;
+}
+.companion-type[hidden] {display:none}
+.companion-type>span {white-space:nowrap;opacity:.07;transition:opacity .4s ease}
+.companion-type>span.is-lit {opacity:.2}
+.is-opening:not(.is-unfolding) .companion-type {animation:companion-wait .36s ease backwards}
+.is-unfolding .companion-type {z-index:3}
+.is-unfolding .companion-type>span {opacity:0;transition:none}
 .companion-cover {z-index:2}
+/* Everything that plays once rests in its finished state, so nothing pops back. */
+.is-unfolding .companion-cover {opacity:0}
 .companion-frame-slot>iframe {position:relative;z-index:1}
 .companion-desk-book {background:none!important;border:0!important;box-shadow:none!important;padding:0!important;position:absolute;left:50%;top:50%;height:var(--seat);aspect-ratio:506/648;margin:calc(var(--seat) / -2) 0 0 calc(var(--seat) * -.3904)}
 .companion-desk-book .book3d {--rx:0deg;--ry:0deg}

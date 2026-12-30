@@ -29,7 +29,7 @@
   host.id = 'companionWorkspace';
   host.hidden = true;
   host.setAttribute('aria-label', 'Book reading workspace');
-  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><div class="companion-desk" hidden><div class="companion-desk-book desk-original-cover"></div><div class="companion-wait"><span class="companion-progress is-unknown" aria-hidden="true"><i></i></span><p class="companion-status" role="status"></p></div></div><div class="companion-cover" aria-hidden="true" hidden><div class="companion-desk-book desk-original-cover"></div></div></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
+  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><div class="companion-type" aria-hidden="true" hidden></div><div class="companion-desk" hidden><div class="companion-desk-book desk-original-cover"></div><div class="companion-wait"><span class="companion-progress is-unknown" aria-hidden="true"><i></i></span><p class="companion-status" role="status"></p></div></div><div class="companion-cover" aria-hidden="true" hidden><div class="companion-desk-book desk-original-cover"></div></div></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
   main.after(host);
   const title = host.querySelector('h1');
   const back = host.querySelector('.companion-back');
@@ -39,6 +39,7 @@
   const status = host.querySelector('.companion-status');
   const desk = host.querySelector('.companion-desk');
   const cover = host.querySelector('.companion-cover');
+  const type = host.querySelector('.companion-type');
   const progress = host.querySelector('.companion-progress');
   const motion = () => window.PsychDeskBookMotion;
   const shell = main.closest('.app-shell');
@@ -208,6 +209,7 @@
       book.style.cssText = art?.style || '';
       book.innerHTML = art?.html || '';
     }
+    type.hidden = !motion()?.compose(type, art?.words);
     desk.hidden = false;
     cover.hidden = true;
     host.classList.remove('has-reader-bar', 'is-unfolding');
@@ -225,12 +227,12 @@
       host.classList.add('is-unfolding');
       host.classList.toggle('has-own-bar', hasBar);
       cover.hidden = false;
-      if (!motion()?.unfold(frame, desk, cover, () => { if (step === opening) settle(); })) settle();
+      if (!motion()?.unfold(frame, desk, cover, type, () => { if (step === opening) settle(); })) settle();
     }));
   }
   function settle() {
     opening = null;
-    desk.hidden = cover.hidden = true;
+    desk.hidden = cover.hidden = type.hidden = true;
     host.classList.remove('is-opening', 'is-unfolding', 'has-own-bar');
     host.classList.toggle('has-reader-bar', hasBar);
   }
@@ -245,6 +247,8 @@
     progress.classList.remove('is-unknown');
     progress.firstElementChild.style.transform = 'scaleX(' + ratio + ')';
     motion()?.ajar(desk, ratio);
+    // The words behind the book light up line by line as its chapters arrive.
+    [...type.children].forEach((line, i, all) => line.classList.toggle('is-lit', i < Math.round(ratio * all.length)));
   }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({

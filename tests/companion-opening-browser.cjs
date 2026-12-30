@@ -25,8 +25,8 @@ const settled = page => page.waitForFunction(() => {
 async function clean(page) {
   assert.deepEqual(await page.evaluate(() => {
     const frame = document.querySelector('#companionFrame'), style = getComputedStyle(frame);
-    return [style.opacity, style.clipPath, document.querySelector('.companion-desk').hidden, document.querySelector('.companion-cover').hidden, document.querySelectorAll('.book-flight').length];
-  }), ['1','none',true,true,0]);
+    return [style.opacity, style.clipPath, document.querySelector('.companion-desk').hidden, document.querySelector('.companion-cover').hidden, document.querySelector('.companion-type').hidden, document.querySelectorAll('.book-flight').length];
+  }), ['1','none',true,true,true,0]);
 }
 
 async function loading(browser, width) {
@@ -48,11 +48,23 @@ async function loading(browser, width) {
   assert.ok(wait.scale > .3 && wait.scale < .8, 'the line shows real progress: '+wait.scale);
   assert.equal(wait.frame, '0', 'the loading page is never shown');
   assert.match(wait.status, /Opening Psychopathology/);
+  // The book's own words stand behind it, lit as far as the chapters have arrived.
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.companion-type>span')].map(row => [row.textContent.split(' ')[0],row.classList.contains('is-lit')]));
+  assert.equal(rows.length, 11); assert.equal(rows[0][0], 'Psychopathology');
+  assert.ok(rows[0][1] && !rows[10][1], 'words light up with progress');
+  assert.equal(await page.evaluate(() => document.querySelector('#companionWorkspace').getBoundingClientRect().height === innerHeight && document.documentElement.scrollWidth <= innerWidth), true, 'the workspace fills the window at '+width);
   assert.ok(wait.below && wait.inside && wait.header, 'book, text and header all fit at '+width);
   release();
+  // Once the cover has swung away it never comes back over the page.
+  await page.waitForFunction(() => document.querySelector('.is-unfolding'));
+  const peek = await page.evaluate(() => new Promise(done => { const seen = []; (function look() {
+    const host = document.querySelector('.is-unfolding'); if (!host) return done(seen);
+    seen.push(Number(getComputedStyle(host.querySelector('.companion-cover')).opacity)); requestAnimationFrame(look); })(); }));
+  assert.ok(peek.every((value,i) => !i || value <= peek[i-1]+.01), 'the cover only leaves');
   await settled(page); await clean(page);
   // Opening it a second time needs no loading, and closing returns the book.
   await page.frameLocator('#companionFrame').locator('.pd-back').click();
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   await page.waitForFunction(() => !document.querySelector('.book-flight'));
   assert.equal(await book.evaluate(el => getComputedStyle(el).visibility), 'visible');
   await book.click(); await settled(page); await clean(page);
@@ -68,6 +80,8 @@ async function interrupted(browser) {
   for (const delay of [60,300,480,620,1500]) {
     await book.click(); await page.waitForTimeout(delay); await page.goBack();
     assert.equal(await page.locator('#companionWorkspace').isVisible(), false);
+    // Closing begins on the next frame, so look only after it has had the chance to start.
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
     await page.waitForFunction(() => !document.querySelector('.book-flight'));
     assert.equal(await book.evaluate(el => getComputedStyle(el).visibility), 'visible', 'the book is back after '+delay+'ms');
   }
@@ -105,6 +119,7 @@ async function still(browser) {
   const {ctx,page} = await open(browser, {reducedMotion:'reduce'});
   await page.goto(base); await page.locator('.book3d').first().waitFor();
   await cover(page,'psychopathology-9e').click();
+  assert.equal(await page.locator('.companion-type').isVisible(), false, 'no kinetic type');
   assert.equal(await page.evaluate(() => document.querySelector('#companionWorkspace').getAnimations({subtree:true}).length), 0, 'reduced motion stays still');
   await settled(page); await clean(page);
   await page.frameLocator('#companionFrame').locator('.pd-tools').click();

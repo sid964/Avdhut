@@ -37,7 +37,7 @@ html[data-theme=dark] #companionFrame{background:#000}
   .app-shell.companion-focused .companion-toolbar h1{font-size:14px}
 }
 @media(max-width:899px){
-  #companionWorkspace{min-height:70dvh;height:calc(100dvh - 160px)}
+  #companionWorkspace{height:100dvh}
   .companion-toolbar{padding:6px;gap:4px;flex-wrap:wrap}
   .companion-toolbar h1{min-width:90px;font-size:14px}
   .companion-toolbar :is(button,a){font-size:12px;padding:4px}
