@@ -86,12 +86,14 @@
 
 /* A concept: words on one side, its own picture on the other */
 .clab-list small {display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--soft)}
-.clab-head {padding:var(--space-2) var(--edge) 0}
 #main .clab .clab-head .clab-title {padding:0}
-#main .clab .clab-head h1 {max-width:22em}
+#main .clab .clab-title h1::first-letter {text-transform:uppercase}
+#main .clab .clab-head h1 {font-size:clamp(34px,3.7cqi,58px);line-height:1.06;overflow-wrap:break-word}
 #main .clab .clab-title h1.is-long {font-size:clamp(28px,3.2cqi,44px);line-height:1.1}
-.clab-read {display:grid;gap:var(--space-6) clamp(40px,6cqi,96px);align-items:start}
-.clab-head+.clab-read {padding-top:var(--space-5)!important}
+.clab-read {display:grid;gap:var(--space-4) clamp(40px,5cqi,80px);align-items:start}
+.clab-bar+.clab-read {padding-top:var(--space-2)!important}
+.clab-head~.clab-pictures {order:1}
+.clab-head~.clab-words {order:2}
 .clab-read>*,.clab-read .clab-points {min-width:0}
 .clab-words .clab-points {margin-top:var(--space-5)}
 #main .clab .clab-points h2 {margin-bottom:var(--space-1);font-size:26px}
@@ -102,7 +104,11 @@
 /* The drawings are made on white. Turned over, their paper becomes true black. */
 .clab-pictures .is-drawn img {max-height:calc(100svh - 190px);object-fit:contain;object-position:0 0;filter:invert(1) hue-rotate(180deg) contrast(1.16)}
 .clab-pictures .is-print img {max-height:calc(100svh - 190px);width:auto;max-width:100%;border-radius:8px;background:#111}
-.clab-pictures .clab-model {height:min(560px,calc(100svh - 200px));cursor:grab}
+/* The more models stand in a row, the lower and wider their stage */
+.clab-pictures .clab-model {height:auto;aspect-ratio:var(--stage,1.35);max-height:calc(100svh - 170px);cursor:grab}
+[data-wide="1.5"],[data-wide="2"] {--stage:1.75}
+[data-wide="2.5"],[data-wide="3"] {--stage:2.15}
+.clab-pictures .is-model figcaption {margin:var(--space-1) auto 0;text-align:center;font-size:16px;color:var(--pale)}
 .clab-pictures .clab-model:active {cursor:grabbing}
 
 /* An experiment */
@@ -116,7 +122,8 @@
 .clab-bay .clab-title {grid-area:2/1;order:2}
 .clab-model {touch-action:pan-y}
 .clab-solid {pointer-events:none}
-.clab-flat {display:block;width:min(60%,300px)!important;aspect-ratio:1}
+.clab-flat {display:flex;justify-content:center;gap:var(--space-3)}
+.clab-pictures .clab-flat img {width:min(30%,180px);aspect-ratio:1}
 .clab-panel {grid-area:4/1;order:4;position:relative;z-index:1;align-self:start;margin:0 var(--edge)}
 #main .clab .clab-panel h2 {font-size:22px;line-height:1.2}
 .clab-panel dl {display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-block:var(--space-4)!important}
@@ -164,6 +171,10 @@
  .clab-bench li:last-child button {border-bottom:0}
  .clab-find .clab-ask {max-width:440px}
  .clab-read:has(>:nth-child(2)) {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .clab-read>.clab-head {grid-area:1/1}
+ .clab-read>.clab-head~.clab-words {grid-area:2/1}
+ .clab-read>.clab-head~.clab-pictures {grid-area:1/2/3/3}
+ .clab-read:has(>.clab-head) {grid-template-rows:auto 1fr}
  .clab-pictures.is-one {position:sticky;top:calc(var(--bar) + 16px)}
  .clab-bay {display:block;height:max(600px,calc(100svh - var(--bar)))}
  .clab-bay .clab-hero {position:absolute;inset:0;width:auto;display:grid;grid-template:1fr/minmax(0,1fr) 340px;gap:0 var(--space-5);padding:var(--space-1) var(--edge) var(--space-3)}

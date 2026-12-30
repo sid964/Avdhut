@@ -1,45 +1,23 @@
-biological-psychology-14e | bp14-m1-2-h01 | Neurons | model | neuron
 biological-psychology-14e | bp14-m1-3-h03 | Why a Resting Potential? | drawing | biopsychology-pinel-11e | Why the resting neuron is negative
-biological-psychology-14e | bp14-m2-1-h01 | Properties of Synapses | model | synapse
-biological-psychology-14e | bp14-m3-1-h05 | The Midbrain | model | brain:midbrain
-biological-psychology-14e | bp14-m3-1-h07 | Thalamus | model | brain:thalamus
-biological-psychology-14e | bp14-m3-1-h08 | Hypothalamus and Pituitary Gland | model | brain:hypothalamus
-biological-psychology-14e | bp14-m3-1-h11 | Hippocampus | model | brain:hippocampus
-biological-psychology-14e | bp14-m3-2-h02 | The Occipital Lobe | model | brain:occipital
-biological-psychology-14e | bp14-m3-2-h03 | The Parietal Lobe | model | brain:parietal
-biological-psychology-14e | bp14-m3-2-h04 | The Temporal Lobe | model | brain:temporal
-biological-psychology-14e | bp14-m3-2-h05 | The Frontal Lobe | model | brain:frontal
-biological-psychology-14e | bp14-m3-2-h07 | Functions of the Prefrontal Cortex | model | brain:prefrontal
 biological-psychology-14e | bp14-m3-3-h01 | Effects of Brain Damage | drawing | biopsychology-pinel-11e | What can damage the brain
-biological-psychology-14e | bp14-m4-1-h03 | Genetic Changes | model | dna
-biological-psychology-14e | bp14-m5-1-h01 | Principles of Vision | model | eye
-biological-psychology-14e | bp14-m6-1-h01 | Sound and the Ear | model | ear
-biological-psychology-14e | bp14-m7-2-h06 | The Cerebellum | model | brain:cerebellum
 biological-psychology-14e | bp14-m7-3-h02 | Causes of Parkinson’s Disease | drawing | biopsychology-pinel-11e | Parkinson's disease
 biological-psychology-14e | bp14-m8-1-h11 | In Closing: Sleep–Wake Cycles | drawing | psychology-ciccarelli-5e | The sleep-wake cycle
 biological-psychology-14e | bp14-m9-3-h14 | Eating Disorders | drawing | short-textbook-psychiatry-ahuja-7e | Anorexia and bulimia
 biological-psychology-14e | bp14-m10-2-h07 | Sexual Orientation | drawing | psychology-ciccarelli-5e | What has been studied
 biological-psychology-14e | bp14-m11-2-h05 | Fear and Anxiety | drawing | abnormal-psychology-butcher | Fear and anxiety
-biological-psychology-14e | bp14-m11-2-h08 | Response of the Human Amygdala to Visual Stimuli | model | brain:amygdala
 biological-psychology-14e | bp14-m11-3-h01 | Stress and the General Adaptation Syndrome | drawing | psychology-ciccarelli-5e | General adaptation syndrome
 biological-psychology-14e | bp14-m12-1-h05 | Short-Term and Long-Term Memory | drawing | cognitive-psychology-sternberg-6e | Two ways to rehearse
 biological-psychology-14e | bp14-m12-1-h07 | Working Memory | drawing | cognitive-psychology-sternberg-6e | Baddeley's working memory
 biological-psychology-14e | bp14-m12-4-h05 | Brain Evolution | drawing | biopsychology-pinel-11e | Natural selection
-biological-psychology-14e | bp14-m13-1-h06 | The Right Hemisphere | model | brain:right
 biological-psychology-14e | bp14-m13-1-h19 | Bilingualism | drawing | cognitive-psychology-sternberg-6e | Adding or replacing?
 biological-psychology-14e | bp14-m14-1-h04 | Tolerance and Withdrawal | drawing | biopsychology-pinel-11e | How tolerance leads to withdrawal
-psychopathology-9e | psych9-c01-m04-t03 | Psychoanalytic Theory | model | iceberg
-psychopathology-9e | psych9-c02-m02-h01 | The Nature of Genes | model | dna
 psychopathology-9e | psych9-c02-m03-h01 | The Central Nervous System | drawing | psychology-ciccarelli-5e | The nervous system
 psychopathology-9e | psych9-c02-m03-h02 | The Structure of the Brain | drawing | psychology-ciccarelli-5e | Lobes of the cortex
 psychopathology-9e | psych9-c02-m03-h04 | Neurotransmitters | drawing | biopsychology-pinel-11e | Families of neurotransmitter
-psychopathology-9e | psych9-c02-m03-h05 | Glutamate and GABA | model | synapse
 psychopathology-9e | psych9-c02-m05-h00 | Emotions | drawing | psychology-ciccarelli-5e | Two roads to the amygdala
 psychopathology-9e | psych9-c03-m01-h05 | Physical Examination | drawing | abnormal-psychology-butcher | Structure or activity
 psychopathology-9e | psych9-c03-m01-h10 | Projective Testing | drawing | abnormal-psychology-butcher | Two kinds of personality test
 psychopathology-9e | psych9-c03-m01-h13 | Neuropsychological Testing | drawing | biopsychology-pinel-11e | Which test for which question?
-psychopathology-9e | psych9-c03-m01-h14 | Neuroimaging: Pictures of the Brain | model | brain
-psychopathology-9e | psych9-c03-m02-h03 | Reliability of a Diagnosis | model | target
 psychopathology-9e | psych9-c04-m02-h09 | Single-Case Experimental Designs | drawing | abnormal-psychology-butcher | ABAB single-case design
 psychopathology-9e | psych9-c04-m03-h11 | Research Ethics | drawing | social-psychology-branscombe-baron-14e | An ethical experiment
 psychopathology-9e | psych9-c05-m03-h06 | Prolonged Grief Disorder | drawing | icd-11-cddr | Grief or prolonged grief disorder?
@@ -61,9 +39,7 @@ psychopathology-9e | psych9-c10-m07-h00 | Gender Dysphoria | drawing | abnormal-
 psychopathology-9e | psych9-c13-m02-h04 | Negative Symptoms | drawing | abnormal-psychology-butcher | Positive and negative symptoms
 psychopathology-9e | psych9-c14-m05-h00 | Intellectual Disability (Intellectual Developmental Disorder) | drawing | icd-11-cddr | Two parts, both needed
 psychopathology-9e | psych9-c14-m05-h05 | Intellectual Disability: Causes | drawing | short-textbook-psychiatry-ahuja-7e | Causes by time
-singh-research-methods | singh-tmrms-c06-m01-t01 | Meaning of Validity | model | target
 singh-research-methods | singh-tmrms-c12-m01-t03 | Interview | drawing | short-textbook-psychiatry-ahuja-7e | How the interview goes
-singh-research-methods | singh-tmrms-c14-m01-t08 | Simple Random Sample | model | dice
 singh-research-methods | singh-tmrms-c15-m01-t02 | Scientific Approach to the Study of Behaviour | drawing | psychology-ciccarelli-5e | The scientific method
 dsm5-2013 | dsm5-2013-c04-language-disorder-topic | Language Disorder | drawing | psychology-ciccarelli-5e | How children learn to talk
 dsm5-2013 | dsm5-2013-c04-attention-deficit-hyperactivity-disorder-topic | Attention-Deficit/Hyperactivity Disorder | drawing | abnormal-psychology-butcher | Signs of ADHD

@@ -1,6 +1,8 @@
 # Concept Lab models
 
-One compressed mesh per model (`<name>.mesh`), read by `concept-scene.js`. The pictures in `../icons` are renders of the same models: `<name>.webp` is the icon and `<name>-turn.webp` is a strip of 16 views.
+One compressed mesh per model (`<name>.mesh`), read by `concept-scene.js`. The pictures in `../icons` are renders of the same models: `<name>.webp` is the icon and stands in where 3D is not available; `<name>-turn.webp`, for the models on the front page, is a strip of 16 views.
+
+Which models each concept opens with is written in `scripts/concept-models.txt`. In the lab, anatomy keeps its natural colours and every other object is shown in stone, graphite and steel (`STUDY` in `concept-scene.js`).
 
 Most models were made for PsychDesk. These use published anatomy, reduced and recoloured:
 

@@ -11,7 +11,7 @@ ShaderChunk.tonemapping_pars_fragment=ShaderChunk.tonemapping_pars_fragment.repl
 // --- Files --------------------------------------------------------------------
 const files=new Map();
 async function read(name){
- const r=await fetch('concepts/models/'+name+'.mesh?v=1');if(!r.ok)throw Error('Model unavailable: '+name);
+ const r=await fetch('concepts/models/'+name+'.mesh?v=2');if(!r.ok)throw Error('Model unavailable: '+name);
  const b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),size=b[0]|b[1]<<8|b[2]<<16,head=JSON.parse(new TextDecoder().decode(b.subarray(4,4+size))),n=head.v;let at=4+size;
  const p=new Float32Array(n*3),m=new Int8Array(n*3),ao=new Uint8Array(n),index=new Uint32Array(head.i);
  for(let k=0;k<3;k++){let v=0;for(let i=0;i<n;i++){let z=0;for(let j=0;j<head.w;j++)z|=b[at+i+j*n]<<(8*j);v+=z&1?-(z+1)/2:z/2;p[i*3+k]=v/32000;}at+=n*head.w;}
@@ -20,7 +20,7 @@ async function read(name){
  let base=0,from=0;const N=head.i;
  const parts=head.parts.map(([object,material,points,count])=>{let top=0;for(let i=from;i<from+count;i++){const x=top-(b[at+i]|b[at+i+N]<<8|b[at+i+2*N]<<16);index[i]=x;if(x===top)top++;}
   const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(p.subarray(base*3,(base+points)*3),3));g.setAttribute('normal',new BufferAttribute(m.subarray(base*3,(base+points)*3),3,true));g.setAttribute('ao',new BufferAttribute(ao.subarray(base,base+points),1,true));g.setIndex(new BufferAttribute(points<65536?Uint16Array.from(index.subarray(from,from+count)):index.slice(from,from+count),1));base+=points;from+=count;return {object,material,geometry:g};});
- return {parts,position:p,normal:m,ao,yaw:-head.view[0]*Math.PI/180,pitch:head.view[1]*Math.PI/180};
+ return {name,parts,position:p,normal:m,ao,yaw:-head.view[0]*Math.PI/180,pitch:head.view[1]*Math.PI/180};
 }
 export const load=name=>{if(!files.has(name))files.set(name,read(name).catch(e=>{files.delete(name);throw e;}));return files.get(name);};
 export const prepare=names=>Promise.all(names.map(load));
@@ -33,12 +33,22 @@ const SURFACES={
  bone:{color:'#dfd3bf',roughness:.4,soft:.25,deep:'#5e4630',clearcoat:.2,grain:[40,.03]},paper:{color:'#ded5c3',roughness:.8,deep:'#4a3e30'},steel:{color:'#dcdddf',roughness:.2,metalness:1},iron:{color:'#5a5c61',roughness:.36,metalness:.45,clearcoat:.3},brass:{color:'#d9b06f',roughness:.25,metalness:1},ink:{color:'#141416',roughness:.55,clearcoat:.12},
  coral:{color:'#8c2922',roughness:.42,soft:.2,deep:'#2c0605',clearcoat:.2},wood:{color:'#7d5236',roughness:.5,deep:'#1c0d06',clearcoat:.2,wood:1,grain:[9,.05]},leaf:{color:'#5c8a45',roughness:.45,soft:.35,deep:'#16300c'},glass:{clear:1},liquid:{color:'#8f1d18',roughness:.06,transparent:true,opacity:.86,soft:.6,deep:'#3a0604',clearcoat:.6},sand:{color:'#d2a878',roughness:.9,deep:'#5a3818',grain:[90,.35]},rock:{color:'#a9a59d',roughness:.95,deep:'#1c1a18',grain:[46,.3]},ice:{color:'#7fa9bf',roughness:.24,soft:.6,deep:'#1d4058',clearcoat:.6,grain:[9,.05]},snow:{color:'#e9e8e4',roughness:.6,soft:.5,deep:'#6d8ea3',grain:[30,.08]},
  wax:{color:'#ead9bc',roughness:.45,soft:.8,deep:'#c07a3a',clearcoat:.15},flame:{glow:'#ffb060',power:5},lamp:{glow:'#ffe6bd',power:3},blue:{color:'#5d6b80',roughness:.42,deep:'#10151f',clearcoat:.3},iris:{color:'#4d7680',roughness:.35,deep:'#0a1a20',clearcoat:.5},sea:{color:'#33475a',roughness:.3,deep:'#0a1016',clearcoat:.4},cloth:{color:'#7e342e',roughness:.95,deep:'#260806',grain:[120,.3]},cloth2:{color:'#cfc3ae',roughness:.95,deep:'#4a3e30',grain:[120,.3]}};
+/* Anatomy keeps its natural colours. Every other object is a quiet study piece in
+   stone, graphite and steel, so that a page reads as a textbook plate. */
+const NATURAL=new Set('brain split neuron cell synapse heart ear eye dna memory voice molecule lungs stomach gut kidney muscle spine cord tongue skin bloodcell artery womb chromosome virus bacteria channel axon cochlea canals rods skull tooth nose circuit'.split(' '));
+const STONE={color:'#b9b4ab',roughness:.62,soft:.22,deep:'#2e2a26',clearcoat:.08,grain:[60,.035]},GRAPHITE={color:'#4b4c50',roughness:.42,metalness:.3,deep:'#0a0a0b',clearcoat:.12},ASH={...STONE,color:'#77736c'},STEEL={color:'#b9babd',roughness:.3,metalness:1};
+Object.assign(SURFACES,{stone:STONE,graphite:GRAPHITE,ash:ASH,plainsteel:STEEL,glow:{glow:'#fff0dc',power:1.9},star:{star:1},absent:{absent:1}});
+const STUDY={flesh:'stone',nerve:'stone',gold:'stone',fibre:'stone',bone:'stone',paper:'stone',snow:'stone',wax:'stone',cloth2:'stone',ice:'stone',sand:'stone',rock:'ash',wood:'ash',coral:'graphite',deep:'graphite',vein:'graphite',cloth:'graphite',leaf:'ash',blue:'graphite',iris:'graphite',sea:'graphite',iron:'graphite',ink:'graphite',liquid:'graphite',brass:'plainsteel',steel:'plainsteel',lamp:'glow'};
+const finish=name=>name==='sun'?'star':!NATURAL.has(name);
 const NOISE='float cell(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float grit(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(cell(i),cell(i+vec3(1,0,0)),f.x),mix(cell(i+vec3(0,1,0)),cell(i+vec3(1,1,0)),f.x),f.y),mix(mix(cell(i+vec3(0,0,1)),cell(i+vec3(1,0,1)),f.x),mix(cell(i+vec3(0,1,1)),cell(i+vec3(1,1,1)),f.x),f.y),f.z);}float rough3(vec3 p){return grit(p)*.6+grit(p*2.3)*.28+grit(p*5.1)*.12;}';
 /* A physical material with three additions: light held in folds, light carried under the
    surface, and a fine texture. `shared` holds the values that change for a whole model. */
 function surface(name,shared,{instanced=false}={}){
  const s=SURFACES[name]||SURFACES.bone;
  if(s.clear)return new MeshPhysicalMaterial({color:0,roughness:.03,ior:1.5,clearcoat:1,clearcoatRoughness:.02,transparent:true,blending:AdditiveBlending,depthWrite:false,side:DoubleSide,envMapIntensity:.7});
+ // Something missing or unknown is only an outline of itself. The sun darkens to its edge, as it does in the sky.
+ if(s.absent||s.star){const m=new ShaderMaterial({transparent:!!s.absent,blending:s.absent?AdditiveBlending:1,uniforms:{k:{value:1}},vertexShader:'varying vec3 n,e,at;void main(){at=position;vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;e=-p.xyz;gl_Position=projectionMatrix*p;}',
+  fragmentShader:NOISE+'uniform float k;varying vec3 n,e,at;void main(){float c=abs(dot(normalize(n),normalize(e)));'+(s.absent?'float d=max(0.,dot(normalize(n),normalize(vec3(-.62,.62,.52))));gl_FragColor=vec4(vec3(.74,.8,.86)*(.045+.09*d+.8*pow(1.-c,2.2))*k,1.);':'float g=rough3(at*14.);vec3 q=mix(vec3(.62,.2,.05),vec3(1.,.86,.62),pow(c,.55))*(.8+.32*g);gl_FragColor=vec4(q*k,1.);')+'}'});m.userData.lum=m.uniforms.k;m.userData.glows=!!s.star;return m;}
  if(s.glow){const m=new MeshBasicMaterial({color:new Color(s.glow).multiplyScalar(s.power)});m.userData.base=m.color.clone();return m;}
  const m=new MeshPhysicalMaterial({color:s.color,roughness:s.roughness,metalness:s.metalness||0,clearcoat:s.clearcoat||0,clearcoatRoughness:.22,transparent:!!s.transparent,opacity:s.opacity??1,side:name==='leaf'||name==='paper'?DoubleSide:0}),own={soft:{value:s.soft||0},deep:{value:new Color(s.deep||'#000')},grain:{value:s.grain||[1,0]},wood:{value:s.wood||0},fire:{value:0},zone:{value:0},lit:{value:0}};
  m.userData.own=own;m.userData.tag=name;m.userData.shared=shared;m.onBeforeCompile=q=>{Object.assign(q.uniforms,own,shared);
@@ -59,21 +69,43 @@ function studio(renderer){
 }
 function begin(canvas,options){const r=new WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',...options});r.outputColorSpace=SRGBColorSpace;r.toneMapping=CustomToneMapping;r.toneMappingExposure=1.12;return r;}
 
+/* A scene is a few models that say one thing together.
+     pill synapse   side by side           pill>synapse    one leads to the other
+     cat|dog        one against the other  mask*3          several of one kind
+     brain:frontal  one part of it in colour   books?  in clear glass: missing, or not known */
+export const parse=scene=>[...(' '+scene).matchAll(/([ >|])([a-z]+)(?::([a-z]+))?(\?)?(?:\*(\d))?/g)].map(([,join,name,part='',clear,count],i)=>({join:i?join:'',name,part,clear:!!clear,count:+count||1}));
+const SIGNS=new Set(['up','down','loop','stamp','pen','lens']);
+// Where several of one kind stand: across, up, and how large.
+const GROUPS={1:[[0,0]],2:[[-.52,.2],[.52,-.2]],3:[[-.62,-.36],[0,.5],[.62,-.36]],4:[[-.56,.46],[.56,.46],[-.56,-.5],[.56,-.5]],5:[[-.74,.48],[.74,.48],[0,0],[-.74,-.48],[.74,-.48]]},SMALL={1:1,2:.72,3:.6,4:.56,5:.44};
+/* The room a model takes on the page, at its best angle and a little to either side of it. */
+function extent(data){if(data.room)return data.room;const P=data.position,n=P.length/3,step=Math.max(1,n/1500|0),box=[9,-9,9,-9],cp=Math.cos(data.pitch),sp=Math.sin(data.pitch);for(const turn of [-.35,0,.35]){const c=Math.cos(data.yaw+turn),s=Math.sin(data.yaw+turn);for(let i=0;i<n;i+=step){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],a=x*c+z*s,d=y*cp-(z*c-x*s)*sp;if(a<box[0])box[0]=a;if(a>box[1])box[1]=a;if(d<box[2])box[2]=d;if(d>box[3])box[3]=d;}}return data.room=box;}
+/* Set the models of a scene out in a row, as close as their outlines allow. */
+function arrange(list,data,arrow){
+ const cast=[],plain=list.every(i=>SIGNS.has(i.name));let x=0,top=0;
+ list.forEach((item,k)=>{
+  const d=data[k],[l,r,b,t]=extent(d),size=SMALL[item.count]*(SIGNS.has(item.name)&&!plain?.72:1),spots=GROUPS[item.count],half=(r-l)/2,tall=(t-b)/2,wide=Math.max(...spots.map(p=>p[0]))*Math.min(1,half+.12)+half*size,high=Math.max(...spots.map(p=>Math.abs(p[1])))+tall*size;
+  if(item.join==='>'){cast.push({name:'arrow',data:arrow,x:x+.72,y:0,s:.46,sign:true});x+=1.44;}else if(item.join==='|'){cast.push({x:x+.42,y:0,s:1});x+=.84;}else if(item.join)x+=.24;
+  for(const [a,c] of spots)cast.push({name:item.name,clear:item.clear,data:d,part:item.part,x:x+wide+a*Math.min(1,half+.12)-(l+r)/2*size,y:c-(b+t)/2*size,s:size});
+  x+=wide*2;top=Math.max(top,high);});
+ for(const c of cast)c.x-=x/2;return {cast,half:[x/2,top]};
+}
+
 /* A model on a canvas.
+   scene     a scene, in place of one model
    shape     name of the first model      lights   how many concepts have a place on the brain
    part      one region of the brain, shown in colour
    frame     function(w,h) giving {x,y,r} in pixels */
-export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHover,onPick,onFrame,onReady,part=''}={}){
+export function mountModel(canvas,{scene:story='',shape='brain',still=false,lights=0,frame,onHover,onPick,onFrame,onReady,part=''}={}){
  const renderer=begin(canvas,{alpha:false});renderer.setClearColor(0x000000,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;
  const scene=new Scene(),camera=new PerspectiveCamera(24,1,.1,60),room=studio(renderer),brain=lights>0,lamp=new DirectionalLight('#fff2e4',3.1),lampAt=new Vector3(-.62,.62,.52).normalize(),share={lamp:{value:new Vector3()},lampColor:{value:new Color('#fff2e4').multiplyScalar(3.1)}};
  camera.position.z=10;scene.environment=room.texture;lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.radius=5;lamp.shadow.bias=-.0006;lamp.shadow.normalBias=.02;scene.add(lamp,lamp.target);
- let width=1,height=1,raf=0,last=0,time=0,visible=true,dead=false,vel=0,pvel=0,drag=null,hover=-1,mask=null,frames=0,slow=0,level=1,held=false,face=null,yaw=0,pitch=0,rest=[0,0],bodies=[],main=null,ready=false,seat=null,wanted=shape;
+ let width=1,height=1,raf=0,last=0,time=0,visible=true,dead=false,vel=0,pvel=0,drag=null,hover=-1,mask=null,frames=0,slow=0,level=1,held=false,face=null,yaw=0,pitch=0,rest=[0,0],bodies=[],main=null,ready=false,seat=null,wanted=shape,cast=null,half=null;
  const v=new Vector3(),eye=new Vector3();
  // Every model is a group of parts that share one brightness, so it can come out of the dark.
- function body(data){
+ function body(data,study=finish(data.name)){
   const group=new Group(),lum={value:1},made=new Map(),parts={},glows=[];group.matrixAutoUpdate=true;
-  for(const p of data.parts){let m=made.get(p.material);if(!m){m=surface(p.material,{...share,lum});made.set(p.material,m);if(m.userData.base)glows.push(m);}
-   const mesh=new Mesh(p.geometry,m),solid=m.blending!==AdditiveBlending&&!m.userData.base;mesh.castShadow=solid;mesh.receiveShadow=solid;mesh.frustumCulled=false;if(!parts[p.object]){parts[p.object]=new Group();group.add(parts[p.object]);}parts[p.object].add(mesh);}
+  for(const p of data.parts){let m=made.get(p.material);if(!m){m=surface(study==='absent'?'absent':study==='star'?'star':study&&STUDY[p.material]||p.material,{...share,lum});made.set(p.material,m);if(m.userData.base)glows.push(m);if(m.userData.lum)m.userData.lum=(m.uniforms.k=lum);}
+   const mesh=new Mesh(p.geometry,m),solid=m.blending!==AdditiveBlending&&!m.userData.base&&!m.userData.lum;mesh.castShadow=solid;mesh.receiveShadow=solid;mesh.frustumCulled=false;if(!parts[p.object]){parts[p.object]=new Group();group.add(parts[p.object]);}parts[p.object].add(mesh);}
   scene.add(group);const own={group,parts,data,at:0,leaving:0,made,set(k){lum.value=k;for(const m of glows)m.color.copy(m.userData.base).multiplyScalar(k*k);group.visible=k>.004;for(const m of made.values())if(m.blending===AdditiveBlending)m.envMapIntensity=.7*k;},drop(){scene.remove(group);for(const p of data.parts)p.geometry.dispose();for(const m of made.values())m.dispose();}};own.set(0);return own;
  }
  // Places for the concepts: the crowns of the folds, evenly spread, so that a chapter keeps together.
@@ -92,7 +124,7 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHo
 
  // One region of the brain in colour. For an inner part, the half in front of it is taken away.
  const ZONES={frontal:1,parietal:2,temporal:3,occipital:4,prefrontal:5};
- function single(b){
+ function single(b,part){
   for(const name of Object.keys(b.parts)){const own=name===part||name.startsWith(part+'.')||part==='right'&&name==='cortex.R'||part==='hypothalamus'&&name==='pituitary'||part==='midbrain'&&name==='peduncle';
    if(ZONES[part]&&name.startsWith('cortex'))paintPart(b,name,ZONES[part],0);else paintPart(b,name,0,own?1:-1);}
   if(!ZONES[part]&&part!=='right'&&part!=='cerebellum'&&b.parts['cortex.R'])b.parts['cortex.R'].visible=false;
@@ -100,8 +132,15 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHo
  }
  function paintPart(b,name,zone,lit){b.parts[name].children.forEach(m=>{const from=m.material,to=surface(from.userData.tag,from.userData.shared);to.userData.own.zone.value=zone;to.userData.own.lit.value=lit;m.material=to;b.made.set(name,to);});}
  const settle=b=>{rest=[b.data.yaw,b.data.pitch];};
+ async function play(){
+  const list=parse(story),[arrow,...data]=await Promise.all([list.some(i=>i.join==='>')?load('arrow'):null,...list.map(i=>load(i.name))]);if(dead)return;
+  ({cast,half}=arrange(list,data,arrow));let n=0;
+  for(const c of cast){c.at=still?-9:time+n++*.13;if(c.data){c.body=body(c.data,c.clear?'absent':undefined);bodies.push(c.body);if(c.part)single(c.body,c.part);}else{c.line=new Mesh(new PlaneGeometry(.014,1.5),new MeshBasicMaterial({color:'#5a534c'}));scene.add(c.line);}}
+  rest=[0,0];ready=true;onReady?.(api);refresh();
+ }
  async function start(){
-  const first=await load(shape);if(dead)return;main=body(first);bodies.push(main);if(part)single(main);settle(main);yaw=rest[0];pitch=rest[1];main.at=still?-9:time;ready=true;
+  if(story)return play();
+  const first=await load(shape);if(dead)return;main=body(first);bodies.push(main);if(part)single(main,part);settle(main);yaw=rest[0];pitch=rest[1];main.at=still?-9:time;ready=true;
   if(brain){seat=seats(first,lights);mark();}
   if(!dead){onReady?.(api);refresh();}
  }
@@ -109,14 +148,19 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHo
  function place(b,x,y,s,ry,rx){b.group.position.set(x,y,0);b.group.scale.setScalar(s);b.group.rotation.set(rx,ry,0);}
  function paint(dt){
   if(!ready){renderer.clear();return;}
-  const view=frame(width,height),px=2*Math.tan(camera.fov*Math.PI/360)*10/height,X=(view.x-width/2)*px,Y=(height/2-view.y)*px,R=view.r*px;const reach=R*1.15,cx=X,cy=Y;
-  if(brain){
+  const view=cast?{x:width/2,y:height/2,r:1}:frame(width,height),px=2*Math.tan(camera.fov*Math.PI/360)*10/height,X=(view.x-width/2)*px,Y=(height/2-view.y)*px,R=view.r*px;let reach=R*1.15,cx=X,cy=Y;
+  if(cast){
+   const k=Math.min(width*.468/half[0],height*.475/half[1])*px;reach=k*Math.max(...half)*1.04;
+   for(const c of cast){const e=ease((time-c.at)/.8),x=c.x*k,y=c.y*k;
+    if(c.line){c.line.position.set(x,y,0);c.line.scale.set(k,k*e,1);continue;}
+    c.body.set(e);place(c.body,x,y,c.s*k*(.9+.1*e),c.data.yaw+(c.sign?0:yaw+(still?0:Math.sin(time*.42)*.3)-(1-e)*.6),c.data.pitch+(c.sign?0:pitch));}
+  }else if(brain){
    place(main,X,Y,R,yaw,pitch);main.set(ease((time-main.at)/1.6));
    {const q=dt?1-Math.exp(-dt*12):1,L=level_.array,H=hue.array;for(let i=0;i<lights;i++){const on=i===hover?1:mask&&mask[i]===1?.9:0;L[i]+=(on-L[i])*q;H[i]+=((i===hover?1:0)-H[i])*q;}level_.needsUpdate=hue.needsUpdate=true;beads.material.uniforms.size.value=(view.dot||8)*renderer.getPixelRatio();}
   }else for(const b of [...bodies]){const into=ease((time-b.at)/.9),out=b.leaving?clamp((time-b.leaving)/.35):0,e=into*(1-smooth(out));b.set(e);if(out>=1){b.drop();bodies.splice(bodies.indexOf(b),1);continue;}
     place(b,X,Y,R*(.93+.07*e),(b===main?yaw:b.data.yaw)+(still?0:Math.sin(time*.42)*.42)-(1-into)*.55+out*.4,b===main?pitch:b.data.pitch);}
   // The shadow camera follows the model, so its detail is never wasted on empty space.
-  lamp.target.position.set(cx,cy,0);lamp.position.copy(lampAt).multiplyScalar(8).add(lamp.target.position);const s=lamp.shadow.camera;if(Math.abs(s.right-reach)>.01){s.left=s.bottom=-reach;s.right=s.top=reach;s.near=8-reach*1.4;s.far=8+reach*1.6;s.updateProjectionMatrix();}
+  lamp.target.position.set(cx,cy,0);lamp.position.copy(lampAt).multiplyScalar(8).add(lamp.target.position);const s=lamp.shadow.camera;if(Math.abs(s.right-reach)>.01){s.left=s.bottom=-reach;s.right=s.top=reach;s.near=Math.max(.1,8-reach*1.4);s.far=8+reach*1.6;s.updateProjectionMatrix();}
   camera.updateMatrixWorld();share.lamp.value.copy(lampAt).transformDirection(camera.matrixWorldInverse);
   renderer.render(scene,camera);onFrame?.(project);
  }
@@ -144,7 +188,7 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHo
   mask(m){mask=m;refresh();},hold(on){held=on;if(on)vel=pvel=0;},project,anchors,
   // Turn part of the way towards one side, or back to the front.
   face(a){face=a==null?rest[0]:rest[0]+a;if(still)yaw=face;refresh();},
-  destroy(){dead=true;cancelAnimationFrame(raf);sight.disconnect();sized.disconnect();document.removeEventListener('visibilitychange',shown);for(const b of [...bodies])b.drop();beads?.geometry.dispose();beads?.material.dispose();room.dispose();lamp.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}};
+  destroy(){dead=true;cancelAnimationFrame(raf);sight.disconnect();sized.disconnect();document.removeEventListener('visibilitychange',shown);for(const b of [...bodies])b.drop();cast?.forEach(c=>{c.line?.geometry.dispose();c.line?.material.dispose();});beads?.geometry.dispose();beads?.material.dispose();room.dispose();lamp.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}};
  size();wake();return start().then(()=>api);
 }
 

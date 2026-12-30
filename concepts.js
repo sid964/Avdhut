@@ -1,5 +1,5 @@
 /* Concept Lab: every concept in five of the study books. Ten can be tried out as experiments. A picture
-   belongs to one concept: its drawing, its figure from the book, or a model of the very thing. All teaching text is the notes' own (concepts/*.json). */
+   belongs to one concept: a scene of 3D models, and its drawing or its figure from the book. All teaching text is the notes' own (concepts/*.json). */
 (()=>{
  'use strict';
  const core=window.PsychDeskCore,engine=window.PsychDeskMotionEngine,lab=window.PsychDeskExperiments,icons=window.PsychDeskConceptIcons,main=document.getElementById('main');
@@ -9,11 +9,11 @@
   {id:'singh-research-methods',name:'Research Methods',by:'A. K. Singh'},{id:'dsm5-2013',name:'DSM-5',by:'American Psychiatric Association'},{id:'counseling-psychotherapy-corey-9e',name:'Counseling and Psychotherapy',by:'Gerald Corey'}];
  const state={view:'home',book:0,query:'',shown:60,quiz:0,open:new Set(['0:0']),lesson:null};let index=null,homeAt=0,resumed=false;const files=new Map();
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Concept notes unavailable ('+r.status+')');return r.json();};
- const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=4').then(v=>index=v);
- const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=4').catch(e=>{files.delete(b);throw e;}));return files.get(b);};
+ const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=5').then(v=>index=v);
+ const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=5').catch(e=>{files.delete(b);throw e;}));return files.get(b);};
  const calm=()=>!engine?.isEnabled()||engine.getMode()!=='gentle';
  const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
- const icon=name=>'<span class="clab-icon" data-figure="'+name+'" aria-hidden="true"><img src="concepts/icons/'+name+'.webp?v=1" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
+ const icon=name=>'<span class="clab-icon" data-figure="'+name+'" aria-hidden="true"><img src="concepts/icons/'+name+'.webp?v=2" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
  // Some notes label a point only as “Important detail”. Its own first words say more.
  const VAGUE=/^(important (detail|distinction|implication)|underlying mechanism|how it works|core idea|additional explanation|further (evidence|explanation)|explanation( and consequence)?|effect or outcome|related process|research evidence|scope|distinction|interpretation|source examples|(illustrative )?example)$/i;
 
@@ -29,14 +29,15 @@
    '<div class="clab-find"><label class="clab-ask"><span>Search all five books</span><input type="search" id="clabSearch" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><div role="group" aria-label="Choose a book">'+BOOKS.map((b,i)=>'<button type="button" data-book="'+i+'">'+esc(b.name)+'</button>').join('')+'</div></div><p class="clab-count" role="status"></p><div class="clab-shelf"></div><button type="button" class="clab-more" data-more hidden>Show more concepts</button></section>'+
    '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div><button type="button" class="clab-more" data-five hidden>Five other questions</button><p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
  }
- // What a concept shows. Its own drawing comes first, then its figure in the book, then a model of it.
  const PARTS={frontal:'frontal lobe',parietal:'parietal lobe',temporal:'temporal lobe',occipital:'occipital lobe',prefrontal:'prefrontal cortex',right:'right hemisphere',hypothalamus:'hypothalamus and pituitary gland'};
- function pictures(c){
-  if(c.d)return c.d.map(d=>'<figure class="is-drawn"><img src="concepts/diagrams/'+d.f+'?v=4" alt="'+esc(d.a||d.t)+'" width="'+d.w+'" height="'+d.h+'"><figcaption><b>'+esc(d.t)+'</b> '+esc(d.c)+'</figcaption></figure>').join('');
-  if(c.g)return c.g.map((g,n)=>'<figure class="is-print"><img data-print="'+n+'" alt="'+esc(g[1])+'" width="'+g[4]+'" height="'+g[5]+'"><figcaption><b>Figure '+esc(g[0])+'</b> '+esc(g[1])+'</figcaption></figure>').join('');
-  if(c.m){const part=c.m.split(':')[1];return '<figure class="is-model"><canvas class="clab-model" role="img" aria-label="A three-dimensional model for '+esc(c.t)+'. Drag to turn it."></canvas><figcaption>'+(part?'<b>In red: the '+(PARTS[part]||part)+'.</b> ':'')+'Drag to turn it.</figcaption></figure>';}
-  return '';
+ // Every concept has a scene of its own (scripts/concept-models.txt), then its drawing or its figure in the book.
+ function scene(c){
+  const names=c.m.split(/[ >|]/),part=names.map(n=>n.split(':')[1]).find(Boolean);
+  return '<figure class="is-model" data-wide="'+Math.min(3,names.length+(/[>|]/.test(c.m)?.5:0))+'"><canvas class="clab-model" role="img" aria-label="Three-dimensional models. '+esc(c.w)+' Drag to turn them."></canvas><figcaption>'+esc(c.w)+(part?' <b>In red: the '+(PARTS[part]||part)+'.</b>':'')+'</figcaption></figure>';
  }
+ const pictures=(c,e)=>(e||!c.m?'':scene(c))+
+  (c.d||[]).map(d=>'<figure class="is-drawn"><img src="concepts/diagrams/'+d.f+'?v=4" alt="'+esc(d.a||d.t)+'" width="'+d.w+'" height="'+d.h+'"><figcaption><b>'+esc(d.t)+'</b> '+esc(d.c)+'</figcaption></figure>').join('')+
+  (c.g||[]).map((g,n)=>'<figure class="is-print"><img data-print="'+n+'" alt="'+esc(g[1])+'" width="'+g[4]+'" height="'+g[5]+'"><figcaption><b>Figure '+esc(g[0])+'</b> '+esc(g[1])+'</figcaption></figure>').join('');
  // Some notes say the same sentence as their opening and as a key point. It is shown once.
  function teach(c){
   const first=c.e.split(/(?<=[.!?])\s+(?=[A-Z“"(])/)[0],twice=t=>c.b.some(p=>p[1]===t),lead=c.s&&c.s.length>40&&!twice(c.s)?c.s:first,rest=c.e.startsWith(lead)?c.e.slice(lead.length).trim():c.e;
@@ -44,7 +45,7 @@
   return {lead,rest,points,checks:(c.r&&c.r.length?c.r:points.filter(p=>!VAGUE.test(p[0])).map(([l,t])=>['What does the note say about “'+l+'”?',t]).slice(0,4)).concat(c.r?[]:[['Explain “'+c.t+'” in your own words.',lead]])};
  }
  function lessonPage(){
-  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p),{lead,rest,points,checks}=teach(c),shown=pictures(c);
+  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
   const sibs=data.concepts.map((x,n)=>[x,n]).filter(([x,n])=>x.p===c.p&&n!==i).slice(0,9),controls=e?[...e.controls.map(k=>'<label>'+esc(k.label)+'<output data-out="'+k.id+'"></output><input type="range" data-control="'+k.id+'" min="'+k.min+'" max="'+k.max+'" step="'+(k.step||1)+'"></label>'),
    e.choices?'<div class="clab-choices" role="group" aria-label="Choose one">'+e.choices.map(([id,l])=>'<button type="button" data-act="'+id+'" data-choice>'+esc(l)+'</button>').join('')+'</div>':'',
    e.actions.length?'<div class="clab-actions">'+e.actions.map(([id,l])=>'<button type="button" data-act="'+id+'">'+esc(l)+'</button>').join('')+'</div>':'',
@@ -53,8 +54,8 @@
   const words='<h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'');
   const keys=points.length?'<section class="clab-points"><h2>'+plural(points.length,'key point')+'</h2><ol>'+points.map(([l,t],n)=>'<li><b aria-hidden="true">'+(n+1)+'</b><div>'+(VAGUE.test(l)?'':'<h3>'+esc(l)+'</h3>')+'<p>'+esc(t)+'</p></div></li>').join('')+'</ol>'+(c.x?'<p class="clab-example"><b>For example</b> '+esc(typeof c.x==='string'?c.x:c.x.text||'')+'</p>':'')+'</section>':'';
   return '<article class="clab clab-lesson" data-page="lesson"><div class="clab-bar"><button type="button" class="clab-back" data-home>← Concept Lab</button></div>'+
-   (e?'<section class="clab-bay"><canvas class="clab-solid" aria-hidden="true"></canvas><canvas class="clab-model" role="img" aria-label="'+esc(e.invite)+'"></canvas><div class="clab-hero">'+heading+'<aside class="clab-panel" aria-label="Controls and readings"><h2>'+esc(e.invite)+'</h2><dl></dl>'+controls+'<p class="clab-say" role="status"></p></aside></div></section>':'<section class="clab-head">'+heading+'</section>')+
-   '<section class="clab-read">'+'<div class="clab-words">'+words+(shown?keys:'')+'</div>'+(shown?'<aside class="clab-pictures'+((c.d||c.g||[0]).length===1?' is-one':'')+'">'+shown+'</aside>':keys)+'</section>'+
+   (e?'<section class="clab-bay"><canvas class="clab-solid" aria-hidden="true"></canvas><canvas class="clab-model" role="img" aria-label="'+esc(e.invite)+'"></canvas><div class="clab-hero">'+heading+'<aside class="clab-panel" aria-label="Controls and readings"><h2>'+esc(e.invite)+'</h2><dl></dl>'+controls+'<p class="clab-say" role="status"></p></aside></div></section>':'')+
+   '<section class="clab-read">'+(e?'':'<div class="clab-head">'+heading+'</div>')+'<div class="clab-words">'+words+(shown?keys:'')+'</div>'+(shown?'<aside class="clab-pictures'+((shown.match(/<figure/g)||[]).length===1?' is-one':'')+'">'+shown+'</aside>':keys)+'</section>'+
    (checks.length?'<section class="clab-check"><h2>Can you explain it?</h2><div class="clab-list">'+checks.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></section>':'')+
    '<section class="clab-next"><a class="clab-source" href="'+route+'"><span>From the notes'+(c.n?' · p. '+c.n:'')+'</span><strong>Read this in '+esc(book.name)+'</strong><em>'+esc(book.by)+' →</em></a>'+
    (sibs.length?'<div><h2>Nearby concepts</h2><ul class="clab-grid">'+sibs.map(([x,n])=>card(b,n,x.t)).join('')+'</ul></div>':'')+'</section></article>';
@@ -111,7 +112,7 @@
  // --- Icons ----------------------------------------------------------------------
  // Each icon is a picture of its model. Pointed at, it turns: a strip of 16 views, fetched when first needed.
  const STEPS=16,strips=new Map(),turning=new Map();let spinning=0,spunAt=0;
- const strip=name=>{if(!strips.has(name)){const i=new Image();i.src='concepts/icons/'+name+'-turn.webp?v=1';strips.set(name,i.decode().then(()=>i));}return strips.get(name);};
+ const strip=name=>{if(!strips.has(name)){const i=new Image();i.src='concepts/icons/'+name+'-turn.webp?v=2';strips.set(name,i.decode().then(()=>i));}return strips.get(name);};
  function show(m){const n=m.img.naturalWidth/STEPS,at=Math.round(m.a*(STEPS-1)),k=m.canvas.width;if(at===m.at)return;m.at=at;const x=m.canvas.getContext('2d');x.clearRect(0,0,k,k);x.drawImage(m.img,at*n,0,n,m.img.naturalHeight,0,0,k,k);}
  function spin(now){spinning=0;const dt=Math.min(.05,(now-spunAt)/1000);spunAt=now;for(const [el,m] of turning){if(!el.isConnected){turning.delete(el);continue;}if(!m.canvas)continue;const to=m.on?1:0;m.a+=(to-m.a)*(1-Math.exp(-dt*(m.on?6:8)));if(Math.abs(to-m.a)<.012){m.a=to;if(!m.on){m.canvas.remove();el.classList.remove('is-turning');turning.delete(el);continue;}}show(m);}
   if([...turning.values()].some(m=>m.canvas&&(m.on?m.a<1:true)))spinning=requestAnimationFrame(spin);}
@@ -122,15 +123,18 @@
  // --- Pictures -------------------------------------------------------------------
  function fitCanvas(canvas){const r=canvas.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);if(!r.width)return null;canvas.width=Math.round(r.width*k);canvas.height=Math.round(r.height*k);const x=canvas.getContext('2d');x.scaleBy=k;x.setTransform(k,0,0,k,0,0);return {x,w:r.width,h:r.height,k};}
  const fresh=e=>{const s={};for(const c of e.controls)s[c.id]=c.value;e.start(s,e);return s;};
- const scenes=()=>import('./concept-scene.js?v=5');
+ const scenes=()=>import('./concept-scene.js?v=6');
  let live=null;
  // A figure of the book is read from the book's own file, where its place is known.
  const pages=new Map(),page=url=>{if(!pages.has(url))pages.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.text();}).catch(e=>{pages.delete(url);throw e;}));return pages.get(url);};
  async function print({dir,parts,sizes},[,,at,length]){let from=0,out='';for(const [n,size] of sizes.entries()){if(from<at+length&&from+size>at)out+=(await page(dir+'/'+parts[n])).slice(Math.max(0,at-from),at+length-from);from+=size;}if(!/^data:image\/(webp|png|jpeg);base64,[\w+/=]+$/.test(out))throw Error('not a picture');return out;}
  function mountFigure(root){
-  const {data,i}=state.lesson,c=data.concepts[i],canvas=root.querySelector('.clab-model');let model=null,gone=false;
+  const {data,i}=state.lesson,c=data.concepts[i],canvas=root.querySelector('.is-model .clab-model');let model=null,gone=false;
   root.querySelectorAll('[data-print]').forEach(img=>print(data.files,c.g[+img.dataset.print]).then(src=>{img.src=src;}).catch(()=>img.closest('figure').remove()));
-  if(canvas&&c.m){const [shape,part]=c.m.split(':');scenes().then(({mountModel})=>gone?null:mountModel(canvas,{shape,part,still:calm(),frame:(w,h)=>({x:w/2,y:h/2,r:Math.min(w*.46,h*.46)})})).then(m=>{if(gone)m?.destroy();else model=m;}).catch(error=>{console.warn('Concept Lab shows a picture of the model.',error);canvas.outerHTML='<img class="clab-flat" src="concepts/icons/'+shape+'.webp?v=1" alt="">';});}
+  const flat=error=>{console.warn('Concept Lab shows pictures of the models.',error);canvas.outerHTML='<div class="clab-flat">'+c.m.split(/[ >|]/).map(n=>'<img src="concepts/icons/'+n.replace(/[:?*].*/,'')+'.webp?v=2" alt="">').join('')+'</div>';};
+  if(canvas&&c.m)scenes().then(({mountModel,parse,prepare})=>gone?null:mountModel(canvas,{scene:c.m,still:calm()}).then(m=>{
+   // The next concept's models are fetched while this one is read, so that it opens at once.
+   const next=data.concepts[i+1];if(next?.m)prepare(parse(next.m).map(p=>p.name)).catch(()=>{});return m;})).then(m=>{if(gone)m?.destroy();else model=m;}).catch(flat);
   return ()=>{gone=true;model?.destroy();};
  }
  function mountLesson(root){
