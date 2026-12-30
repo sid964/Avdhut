@@ -315,7 +315,7 @@ export async function mountShelf({main,engine,onReady}) {
  function rect(id){
   const i=mode==='detail'?chosen:groups.findIndex(g=>g.userData.book===BOOKS.findIndex(b=>b.id===id)&&Math.abs(offset(g.userData.copy))<=N/2);
   if(!stage.isConnected||i<0||i===null)return null;
-  const g=groups[i],home=canvas.getBoundingClientRect(),u=g.userData;let l=1e9,t=1e9,r=-1e9,b=-1e9;
+  const g=groups[i],home=canvas.getBoundingClientRect(),u=g.userData;g.updateMatrixWorld();let l=1e9,t=1e9,r=-1e9,b=-1e9;
   for(const x of[-1,1])for(const y of[-1,1]){v.set(x*u.w/2,y*BOOK_H/2,0).applyMatrix4(g.matrixWorld).project(camera);const X=home.left+(v.x+1)/2*home.width,Y=home.top+(1-v.y)/2*home.height;l=Math.min(l,X);r=Math.max(r,X);t=Math.min(t,Y);b=Math.max(b,Y);}
   if(b<40||t>innerHeight-40)return null;
   const h=(b-t)*.86;return {left:(l+r)/2-h*u.w/BOOK_H/2,top:(t+b)/2-h/2,width:h*u.w/BOOK_H,height:h};

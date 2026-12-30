@@ -5,14 +5,15 @@
 <body style="margin:0;background:#f7f5ef;color:#2b302e;font:16px/1.6 system-ui,sans-serif">
 <main id="loadStatus" style="max-width:38rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 34px Georgia,serif">Psychopathology</h1><p>Opening your study notes…</p></main>
 <script>
+const tell=(name,value)=>{try{if(parent!==window)parent.PsychDeskCompanion?.[name]?.(value);}catch{}};
 (async()=>{
  try{
-  const count=23;
+  const count=23;let done=0;
   const urls=Array.from({length:count},(_,i)=>'./psychopathology-assets/part-'+String(i).padStart(2,'0')+'.txt');
   const resources=await Promise.all([...urls,'./psychopathology-assets/extra-diagrams.js'].map(async path=>{
    const response=await fetch(path,{cache:'default'});
    if(!response.ok)throw new Error('Cannot load '+path+' (HTTP '+response.status+')');
-   return response.text();
+   const text=await response.text();tell('progress',++done/(count+1));return text;
   }));
   const html=resources.slice(0,count).join('');
   const diagrams=resources[count];
@@ -30,7 +31,7 @@
   const heading=document.createElement('h1');heading.textContent='Could not open Psychopathology';
   const text=document.createElement('p');text.textContent='Check your connection and reload. The companion caches its content after it is opened successfully.';
   const details=document.createElement('pre');details.style.whiteSpace='pre-wrap';details.textContent=String(error);
-  main.append(heading,text,details);
+  main.append(heading,text,details);tell('failed');
  }
 })();
 </script></body></html>

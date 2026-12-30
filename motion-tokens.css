@@ -11,8 +11,8 @@
   --book-tilt-y:9; --book-tilt-x:6;
   --book-lift:30; --book-scale:1.05;
   --book-stiffness:190; --book-damping:23;
-  /* Shared element: shelf to reader and back */
-  --flight-duration:.78;
+  /* Shared element: shelf to desk, desk to reader, reader to shelf */
+  --flight-duration:.36; --unfold-duration:.5; --return-duration:.52;
   /* Silk Editorial Motion */
   --silk-ease:"M0,0 C0.16,0.72 0.18,1 1,1";
   --silk-title-duration:1; --silk-title-stagger:.09; --silk-title-cap:1.7;

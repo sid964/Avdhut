@@ -55,9 +55,52 @@ html body #main .desk-book-cover:is(:hover,:active,:focus-visible) {opacity:1!im
 
 /* The flight layer exists for under a second and never takes a click. */
 .book-flight {position:fixed;inset:0;z-index:90;pointer-events:none;overflow:clip;perspective:1400px;contain:strict}
-.book-flight-paper {position:absolute;background:#f6f3eb;transform-origin:0 0}
+.book-flight-paper {position:absolute;background:var(--bg);box-shadow:0 0 0 1px var(--line);transform-origin:0 0}
+/* The open page is the reader's colour, so a dark room never flashes white. */
+.book-flight .book3d>.book3d-paper,.companion-frame-slot .book3d>.book3d-paper {background:var(--bg)}
+:is(.book-flight,.companion-frame-slot) .book3d-endpaper {background:color-mix(in srgb,var(--board) 62%,#e6dcc6)}
 .book-flight-book {position:absolute;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform-style:preserve-3d;transform-origin:0 0}
 @media print{.book-flight{display:none}}
+
+/* The desk: a closed book that waits for its pages, then opens onto the reader.
+   From back to front: the desk, the live reader, the cover. */
+.companion-frame-slot {isolation:isolate;background:var(--bg)}
+.companion-desk,.companion-cover {position:absolute;inset:0;display:block;pointer-events:none;perspective:1400px;--seat:min(56cqh,460px,79cqw)}
+.companion-frame-slot {container-type:size}
+.companion-cover {z-index:2}
+.companion-frame-slot>iframe {position:relative;z-index:1}
+.companion-desk-book {background:none!important;border:0!important;box-shadow:none!important;padding:0!important;position:absolute;left:50%;top:50%;height:var(--seat);aspect-ratio:506/648;margin:calc(var(--seat) / -2) 0 0 calc(var(--seat) * -.3904)}
+.companion-desk-book .book3d {--rx:0deg;--ry:0deg}
+.companion-desk .book3d-front {transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.companion-desk.is-awaiting .companion-desk-book {visibility:hidden}
+.companion-cover .book3d>:not(.book3d-front),.is-unfolding .companion-desk .book3d-front {visibility:hidden}
+.companion-wait {
+ position:absolute;inset:calc(50% + var(--seat) / 2 + 28px) 24px auto;display:grid;justify-items:center;gap:14px;
+ /* A book that opens at once never shows a loading line. */
+ animation:companion-wait .24s ease .55s backwards;
+}
+.is-unfolding .companion-wait {animation:none;opacity:0;transition:opacity .12s ease}
+@keyframes companion-wait {from{opacity:0}}
+.companion-progress {position:relative;width:148px;height:2px;border-radius:2px;overflow:hidden;background:var(--line)}
+.companion-progress i {position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.companion-progress.is-unknown i {width:36%;transform:none;transition:none;animation:companion-sweep 1.3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes companion-sweep {from{transform:translateX(-100%)}to{transform:translateX(278%)}}
+.companion-status {margin:0;max-width:44ch;text-align:center;text-wrap:balance;color:var(--muted);font:500 14px/1.5 var(--font-ui)}
+/* The header floats while the book opens, so nothing shifts when the book's own takes over. */
+.is-opening .companion-toolbar {position:absolute;inset:0 0 auto;z-index:4;transition:opacity .2s ease}
+.is-opening.is-unfolding.has-own-bar .companion-toolbar {opacity:0}
+.is-opening #companionFrame {opacity:0}
+.is-opening.is-unfolding #companionFrame {opacity:1}
+/* Study tools leave over the page, which has already taken the room back. */
+.companion-body {position:relative}
+.companion-tools[inert] {position:absolute;z-index:3;inset:0 0 0 auto}
+@media(max-width:899px){.companion-tools[inert]{inset:auto 0 0}}
+html[data-motion=off] :is(.companion-wait,.companion-progress i,.companion-desk .book3d-front) {animation:none;transition:none}
+html[data-motion=off] .companion-progress.is-unknown {visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ .companion-wait,.companion-progress i,.companion-desk .book3d-front {animation:none!important;transition:none!important}
+ .companion-progress.is-unknown {visibility:hidden}
+}
 
 /* The cascade: one title, and every book standing in a single rising line. */
 @font-face {font-family:var(--font-display);src:url(vendor/fonts/psychdesk-display.woff2) format('woff2');font-weight:300;font-display:swap}
