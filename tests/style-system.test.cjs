@@ -18,9 +18,9 @@ test('no text is set smaller than 12px',()=>{
  }
 });
 
-test('text uses the four site fonts, all served from this site',()=>{
+test('text uses the five site fonts, all served from this site',()=>{
  const fonts=read('fonts.css');
- for(const name of ['--font-display','--font-ui','--font-read','--font-hand'])assert.ok(fonts.includes(name+':'),name);
+ for(const name of ['--font-display','--font-ui','--font-read','--font-hand','--font-lab'])assert.ok(fonts.includes(name+':'),name);
  for(const [,url] of fonts.matchAll(/url\(["']?([^)"']+\.woff2)/g))assert.ok(fs.existsSync(path.join(root,url)),url);
  for(const file of order)assert.doesNotMatch(read(file),/fonts\.(?:googleapis|gstatic)\.com|font-family:\s*["']?(?:Georgia|DM Sans|Inter|Arial)/i,file);
 });

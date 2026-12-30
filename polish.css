@@ -77,7 +77,6 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  .app-shell #main[hidden] {display:none!important}
  .app-shell #companionWorkspace {grid-area:1/2!important;height:100dvh!important}
  .bottom-nav {display:none!important}
- .clab-pin {height:max(620px,100svh)!important}
  .shelf3d {left:calc(-1 * var(--edge))!important}
  .shelf3d .shelf3d-info {left:var(--edge)!important}
 }
@@ -349,7 +348,8 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
  .app-shell.rail-hidden {--rail:0px}
  .app-shell.rail-hidden :is(.desktop-rail,.topbar) {display:none!important}
  .app-shell.rail-hidden:not(.companion-open) .rail-show {display:grid!important;place-items:center;position:fixed;z-index:12;left:10px;top:12px;width:40px;height:40px;margin:0;padding:0;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--paper)!important;color:var(--ink)!important;cursor:pointer}
- .app-shell.rail-hidden :is(.clab-back,.clab-mark) {margin-left:64px!important}
+ .app-shell.rail-hidden .clab-back {margin-left:16px!important}
+ .app-shell.rail-hidden .rail-show {mix-blend-mode:normal}
 }
 @media (min-width:900px) and (max-width:1199px) {.app-shell.rail-hidden {--edge:60px!important}}
 }
