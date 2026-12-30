@@ -1,4 +1,5 @@
-/* PsychDesk: request a short, attributable reference preview only when the student searches.
+/* PsychDesk: request a short, attributable reference preview only when the student asks for one.
+   Typing never leaves this device; the Search Wikipedia button sends the typed words.
    The built-in dictionary still works without internet. No external credentials or server.
    Wikipedia is a general reference, NOT a verified academic or clinical dictionary. */
 (()=>{'use strict';
@@ -11,7 +12,7 @@ const LICENSE='https://creativecommons.org/licenses/by-sa/4.0/';
 const CACHE_TTL=10*60*1000;
 const MAX_CACHED=15;
 const cache=new Map();
-let currentQuery='', active=null, lookupTimer=0, controller=null, requestNumber=0, selected=null, saveBusy=false, statusText='', pending=false;
+let currentQuery='', active=null, controller=null, requestNumber=0, selected=null, saveBusy=false, statusText='', pending=false;
 
 function cleanQuery(value){return String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ').slice(0,100);}
 function articleURL(title){
@@ -54,12 +55,11 @@ async function searchWikipedia(query,{signal,fetchImpl=fetch}={}){
  return parseResults(body);
 }
 function isDictionary(){return Boolean(byId('psyDictionaryQuery'));}
-function bookmarkedFilter(){return Boolean(document.querySelector('[data-psy="toggleSaved"].selected'));}
 function html(){
  return '<section id="psyOnlineBlock" class="psy-online-block" aria-label="Online concept lookup" hidden>'+
  '<div class="psy-online-heading"><strong>MORE CONCEPTS ONLINE</strong><span>Wikipedia · General reference</span></div>'+
  '<div id="psyOnlineResults" aria-live="polite"></div>'+
- '<p class="psy-online-disclaimer">Online summaries are general references, not textbook-reviewed or clinical advice. Your search phrase is sent to Wikipedia while you type; your notes and books are not. Verify important terms with your textbook.</p></section>';
+ '<p class="psy-online-disclaimer">Online summaries are general references, not textbook-reviewed or clinical advice. Only your search words were sent to Wikipedia. Verify important terms with your textbook.</p></section>';
 }
 function mount(){
  if(!isDictionary())return;
@@ -95,7 +95,6 @@ function remember(query,results){
  if(cache.size>MAX_CACHED)cache.delete(cache.keys().next().value);
 }
 function cancelLookup(){
- clearTimeout(lookupTimer);
  if(controller){controller.abort();controller=null;}
  ++requestNumber;pending=false;
 }
@@ -118,28 +117,30 @@ async function lookup(query,version){
   if(controller===stop)controller=null;
  }
 }
-function syncQuery(force=false){
+// Results belong to the words they were asked for. Different words put them away; only the button asks again.
+function syncQuery(){
  const block=byId('psyOnlineBlock'),input=byId('psyDictionaryQuery');
  if(!block||!input)return;
- const q=cleanQuery(input.value);
- if(bookmarkedFilter()||q.length<2){
+ if(!currentQuery||cleanQuery(input.value)!==currentQuery){
   block.hidden=true;currentQuery='';active=null;statusText='';
   cancelLookup();return;
  }
  block.hidden=false;
- if(!force&&q===currentQuery){
-  if(active)renderResults(active);
-  else if(pending)show('Searching Wikipedia for “'+q+'”…');
-  else if(statusText)show(statusText);
-  return;
- }
- currentQuery=q;active=null;statusText='';
+ if(active)renderResults(active);
+ else if(pending)show('Searching Wikipedia for “'+currentQuery+'”…');
+ else if(statusText)show(statusText);
+}
+function askWikipedia(){
+ const block=byId('psyOnlineBlock'),input=byId('psyDictionaryQuery');
+ if(!block||!input)return;
+ const q=cleanQuery(input.value);
+ if(q.length<2){core.toast('Type a term first, then search Wikipedia.');input.focus();return;}
+ if(pending&&q===currentQuery)return;
  cancelLookup();
- const stored=!force?cached(q):null;
- if(stored){active=stored;renderResults(stored);return;}
+ currentQuery=q;statusText='';active=cached(q);block.hidden=false;
+ if(active){renderResults(active);return;}
  show('Searching Wikipedia for “'+q+'”…');
- const version=requestNumber;
- lookupTimer=setTimeout(()=>{if(version===requestNumber)void lookup(q,version);},force?0:550);
+ void lookup(q,requestNumber);
 }
 function openResult(id){
  const row=active?.find(v=>v.id===id);if(!row)return;
@@ -154,7 +155,7 @@ function openResult(id){
   '<div class="psy-detail-actions">'+
   '<button type="button" data-online-action="save">Save to dictionary</button>'+
   '<button type="button" data-online-action="note">Save as note</button>'+
-  '<button type="button" data-online-action="flashcard">Make flashcard</button>'+
+  '<button type="button" data-online-action="flashcard">Add to My cards</button>'+
   '</div><p class="psy-online-storage">Dictionary saves stay on this device. Notes and flashcards use your existing account sync.</p></article>';
 }
 function saveNote(row){
@@ -173,7 +174,7 @@ function saveFlashcard(row){
  const d=core.getData(),question='Define '+row.term+'.';
  d.cards=Array.isArray(d.cards)?d.cards:[];
  if(d.cards.some(card=>card.question?.toLocaleLowerCase()===question.toLocaleLowerCase())){
-  core.toast('Already in your flashcards.');return;
+  core.toast('Already in My cards.');return;
  }
  const created={
   id:core.id(),question,
@@ -182,7 +183,7 @@ function saveFlashcard(row){
  };
  d.cards.push(created);
  if(core.save()===false){d.cards=d.cards.filter(c=>c!==created);core.toast('Could not save flashcard. Free storage and retry.');return;}
- core.toast('Flashcard saved for review.');
+ core.toast('Added to My cards, ready to review.');
 }
 async function action(name,button){
  const row=selected;
@@ -216,12 +217,7 @@ document.addEventListener('click',event=>{
  if(item){event.preventDefault();openResult(Number(item.dataset.onlineId));return;}
  const btn=event.target.closest('[data-online-action]');
  if(btn){event.preventDefault();void action(btn.dataset.onlineAction,btn);return;}
- if(event.target.closest('#psyOnlineRetry')){event.preventDefault();syncQuery(true);return;}
- // The original dictionary recreates its DOM for category and bookmark filters.
- if(event.target.closest('[data-psy="category"],[data-psy="toggleSaved"],[data-psy="deleteTerm"],[data-psy="addTerm"]')){
-  setTimeout(mount,0);
- }
+ if(event.target.closest('#psyOnlineSearch,#psyOnlineRetry')){event.preventDefault();askWikipedia();}
 });
-window.addEventListener('psychdesk:tab-changed',()=>setTimeout(mount,0));
 window.PsychDeskOnDemand={searchWikipedia,parseResults,articleURL,mount,cleanQuery};
 })();

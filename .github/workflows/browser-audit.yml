@@ -22,7 +22,7 @@ concurrency:
 jobs:
   chromium-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +47,12 @@ jobs:
         run: node tests/transitions-browser.cjs
       - name: Two tabs, hostile backups and offline books
         run: node tests/data-safety-browser.cjs
+      - name: Full storage, slow Google hosts, dictionary privacy and card review
+        run: node tests/study-safety-browser.cjs
+      - name: 3D bookshelf
+        run: node tests/shelf-3d-browser.cjs
+      - name: Concept Lab
+        run: node tests/concept-lab-browser.cjs
       - name: Every screen at six widths
         run: node tests/site-screens-browser.cjs
       - name: Accessibility of every screen and book page

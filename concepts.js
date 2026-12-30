@@ -18,6 +18,12 @@
  const VAGUE=/^(important (detail|distinction|implication)|underlying mechanism|how it works|core idea|additional explanation|further (evidence|explanation)|explanation( and consequence)?|effect or outcome|related process|research evidence|scope|distinction|interpretation|source examples|(illustrative )?example)$/i;
 
  // --- Pages --------------------------------------------------------------------
+ // The reader's own flashcards, from the Dictionary, notes and books.
+ function mine(){
+  const all=(core.getData().cards||[]).length,due=core.dueCards?.().length||0;
+  return '<div class="clab-mine"><h3>My cards</h3><p>'+(all?all+(all===1?' card':' cards')+' saved, '+(due||'none')+' ready to review'+(due?'.':' today.'):'Save a question from the Dictionary, your notes or a book. It comes back here when it is time to review it.')+'</p>'+
+   (due?'<button type="button" class="clab-more" data-action="reviewCards">Review now</button> ':'')+'<button type="button" class="clab-more" data-tab="cards">Open My cards</button></div>';
+ }
  function home(){
   const total=index?index.reduce((n,b)=>n+b.concepts.length,0):0;
   return '<div class="clab" data-page="home"><nav class="clab-nav clab-bar" aria-label="Concept Lab sections"><button type="button" data-jump="labs">Experiments</button><button type="button" data-jump="catalogue">All concepts</button><button type="button" data-jump="check">Test yourself</button></nav>'+
@@ -27,7 +33,7 @@
    '<section class="clab-labs" data-part="labs"><h2>Experiments</h2><div class="clab-bench"><canvas class="clab-stage" aria-hidden="true"></canvas><ul>'+lab.list.map((e,i)=>'<li><button type="button" data-lab="'+i+'">'+icon(icons.labs[i])+'<strong>'+esc(e.name)+'</strong><span>'+esc(e.invite)+'</span></button></li>').join('')+'</ul></div></section>'+
    '<section class="clab-catalogue" data-part="catalogue"><h2>All concepts</h2>'+
    '<div class="clab-find"><label class="clab-ask"><span>Search all five books</span><input type="search" id="clabSearch" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><div role="group" aria-label="Choose a book">'+BOOKS.map((b,i)=>'<button type="button" data-book="'+i+'">'+esc(b.name)+'</button>').join('')+'</div></div><p class="clab-count" role="status"></p><div class="clab-shelf"></div><button type="button" class="clab-more" data-more hidden>Show more concepts</button></section>'+
-   '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div><button type="button" class="clab-more" data-five hidden>Five other questions</button><p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
+   '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div><button type="button" class="clab-more" data-five hidden>Five other questions</button>'+mine()+'<p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
  }
  const PARTS={frontal:'frontal lobe',parietal:'parietal lobe',temporal:'temporal lobe',occipital:'occipital lobe',prefrontal:'prefrontal cortex',right:'right hemisphere',hypothalamus:'hypothalamus and pituitary gland'};
  // Every concept has a scene of its own (scripts/concept-models.txt), then its drawing or its figure in the book.

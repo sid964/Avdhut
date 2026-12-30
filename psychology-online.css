@@ -1,4 +1,7 @@
 /* Compact, accessible online lookup; uses existing light/AMOLED tokens. */
+.psy-online-ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}
+.psy-online-ask p{flex:1 1 320px;margin:0;font:400 13px/1.6 var(--font-ui);color:var(--psy-muted)}
+.psy-online-ask button{min-height:44px}
 .psy-online-block{margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--psy-line);color:var(--psy-ink)}
 .psy-online-block[hidden]{display:none}
 .psy-online-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 11px}

@@ -3,7 +3,7 @@
 (()=>{'use strict';
 const main=document.getElementById('main');
 if(!main)return;
-const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts','files']);
+const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts','files','cards']);
 // Pages that have moved: notes are kept in Library, and recall is practised in Concept Lab.
 const moved={notes:'files',recall:'concepts'};
 const KEY='psychdeskViewV1';

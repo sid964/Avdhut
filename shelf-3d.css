@@ -11,6 +11,14 @@
 .shelf3d {position:absolute;z-index:1;top:0;left:calc(-1 * var(--gutter));right:calc(-1 * var(--edge));height:var(--stage);color:var(--ink);overflow:clip}
 .shelf3d canvas {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px!important}
 .shelf3d button,.shelf3d-detail button,.shelf3d-read {font:600 13px/1 var(--font-ui);color:inherit;background:none;border:0;cursor:pointer}
+.shelf3d-still {position:absolute;top:27%;left:50%;translate:-50%;display:flex;gap:clamp(10px,2.6vw,44px);pointer-events:none}
+.shelf3d-still img {flex:none;width:clamp(130px,15vw,220px);height:auto;aspect-ratio:760/973;object-fit:cover;border-radius:4px;rotate:14deg;translate:0 calc((var(--n,0) - 2)*24px)}
+.shelf3d-still img:nth-child(2){--n:1}.shelf3d-still img:nth-child(3){--n:2}.shelf3d-still img:nth-child(4){--n:3}.shelf3d-still img:nth-child(5){--n:4}
+.first-paint .desk-book-cover img {display:block;width:100%;height:100%;object-fit:cover}
+.first-paint-wait {margin:0;padding:64px 0;color:var(--muted)}
+/* On a quick start the real heading arrives first, with its own reveal. */
+@media (prefers-reduced-motion:no-preference) {:is(.first-paint h1,.first-paint-wait) {animation:first-paint .2s .25s backwards}}
+@keyframes first-paint {from {opacity:0}}
 .shelf3d-info {position:absolute;left:var(--gutter);bottom:var(--space-3);width:min(56%,760px);pointer-events:none}
 .shelf3d-meta {display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:12px;color:var(--muted)}
 .shelf3d-meta b {color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}

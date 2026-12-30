@@ -114,13 +114,31 @@ function renderNotes(){let d=core.getData();return `<section class="hero"><div c
 <div class="section-row notes-toolbar"><h2>Your pages</h2><span class="note">${d.notes.length} saved</span></div>
 <div class="notebook-find"><div class="field"><input aria-label="Search study notes" id="noteSearch" placeholder="Find a page…" value="${escape(noteQuery)}" type="search"></div><div class="field"><select id="noteFilter" aria-label="Filter notes by subject"><option value="all">All subjects</option>${d.subjects.map(s=>`<option value="${escape(s.id)}" ${noteSubject===s.id?'selected':''}>${escape(s.name)}</option>`).join('')}</select></div></div>
 <div id="noteResults">${noteCards()}</div><p class="note notebook-footnote">Your pages save on this device. Account sync is available when you sign in.</p>`}
-function noteEditor(note){let n=note||{id:'',title:'',body:'',subjectId:'',tags:''};n=window.PsychDeskNoteHistory?.restoreDraft(n)||n;if(n.id)window.PsychDeskSession?.noteOpened?.(n.id);core.openModal(n.id?'Your page':'A fresh page',`<form id="noteForm" class="notebook-page"><input type="hidden" name="id" value="${escape(n.id)}"><p class="notebook-welcome">${n.id?'Review and edit this note.':'Write your note below.'}</p>${window.PsychDeskBooks?.sourceLink(n.sourceInfo)||''}<p id="noteAutosaveStatus" class="note-autosave-status" role="status">${n.draftRestored?'Recovered your unsaved writing.':'Saves as you write.'}</p><div class="field notebook-writing"><label for="notebookBody">Your page</label><textarea id="notebookBody" class="note-editor notebook-paper" name="body" maxlength="100000" placeholder="A thought, a question, something from class…">${escape(n.body||'')}</textarea></div><div class="notebook-finish"><button type="submit" class="primary">Done</button><span class="note">Organize it later, if you like.</span></div><details class="notebook-details"><summary>Title, subject & tags · optional</summary><div class="field"><label>Page title</label><input name="title" maxlength="140" placeholder="Leave blank to use your first line" value="${escape(n.title)}"></div><div class="field"><label>Subject</label><select name="subjectId">${core.subjectOptions(n.subjectId)}</select></div><div class="field"><label>Tags (comma-separated)</label><input name="tags" maxlength="150" placeholder="e.g. memory, lecture 2" value="${escape(n.tags||'')}"></div></details><details class="note-history-panel"><summary>Previous versions & related concepts</summary><div id="noteHistoryList">${window.PsychDeskNoteHistory?.historyHTML(n.id)||''}</div><div id="noteConceptLinks">${window.PsychDeskConnections?.forNote(n)||''}</div></details>${n.id?`<button class="link-btn notebook-delete" type="button" data-cloud="deleteNote" data-id="${escape(n.id)}">Delete this page</button>`:''}</form>`);
+function noteEditor(note){let n=note||{id:'',title:'',body:'',subjectId:'',tags:''};n=window.PsychDeskNoteHistory?.restoreDraft(n)||n;if(n.id)window.PsychDeskSession?.noteOpened?.(n.id);core.openModal(n.id?'Your page':'A fresh page',`<form id="noteForm" class="notebook-page" data-rescue-form><input type="hidden" name="id" value="${escape(n.id)}"><p class="notebook-welcome">${n.id?'Review and edit this note.':'Write your note below.'}</p>${window.PsychDeskBooks?.sourceLink(n.sourceInfo)||''}<p id="noteAutosaveStatus" class="note-autosave-status" role="status">${n.draftRestored?'Recovered your unsaved writing.':'Saves as you write.'}</p><div id="noteRescue" class="note-rescue" hidden><p id="noteRescueText" role="alert"></p><div class="button-row">${window.PsychDeskNoteHistory?.rescueActions?.('Retry saving')||''}<button type="button" class="link-btn" data-rescue="leave"></button></div></div><div class="field notebook-writing"><label for="notebookBody">Your page</label><textarea id="notebookBody" class="note-editor notebook-paper" name="body" maxlength="100000" placeholder="A thought, a question, something from class…">${escape(n.body||'')}</textarea></div><div class="notebook-finish"><button type="submit" class="primary">Done</button><span class="note">Organize it later, if you like.</span></div><details class="notebook-details"><summary>Title, subject & tags · optional</summary><div class="field"><label>Page title</label><input name="title" maxlength="140" placeholder="Leave blank to use your first line" value="${escape(n.title)}"></div><div class="field"><label>Subject</label><select name="subjectId">${core.subjectOptions(n.subjectId)}</select></div><div class="field"><label>Tags (comma-separated)</label><input name="tags" maxlength="150" placeholder="e.g. memory, lecture 2" value="${escape(n.tags||'')}"></div></details><details class="note-history-panel"><summary>Previous versions & related concepts</summary><div id="noteHistoryList">${window.PsychDeskNoteHistory?.historyHTML(n.id)||''}</div><div id="noteConceptLinks">${window.PsychDeskConnections?.forNote(n)||''}</div></details>${n.id?`<button class="link-btn notebook-delete" type="button" data-cloud="deleteNote" data-id="${escape(n.id)}">Delete this page</button>`:''}</form>`);
   const form=document.querySelector('#noteForm'),ownerAtOpen=window.PsychDeskFirebase?.getUserId?.()||'guest';
-  let autosaveTimer;
+  const history=()=>window.PsychDeskNoteHistory,historyOwner=history()?.owner?.();
+  // problem: why the last save did not happen. draftKept: a recovery draft really is on this device.
+  let autosaveTimer,closed=false,problem='',draftKept=false;
+  const riskToken={};
+  const keepDraft=()=>draftKept=history()?.saveDraft(form,historyOwner)===true;
+  const rescuePanel=()=>form.querySelector('#noteRescue');
+  function showProblem(){
+   const panel=rescuePanel(),status=form.querySelector('#noteAutosaveStatus');
+   history()?.setRisk?.(riskToken,!draftKept);
+   if(status)status.textContent='Not saved.';
+   if(!panel)return;
+   const text=draftKept
+    ?'This device could not save the note. Draft kept for recovery: open this page again to continue. Free some storage, then retry.'
+    :'This device could not save the note or a recovery draft. It exists only in this window. Copy or download it before closing, or free some storage and retry.',line=form.querySelector('#noteRescueText');
+   if(panel.hidden||line.textContent!==text)line.textContent=text;
+   panel.querySelector('[data-rescue=leave]').textContent=draftKept?'Close and keep the draft':'Discard this writing';
+   panel.hidden=false;
+  }
   function saveFromEditor(close){
-   if(!form?.isConnected)return false;
+   problem='';
+   if(!form||closed)return false;
    const currentOwner=window.PsychDeskFirebase?.getUserId?.()||'guest';
-   if(ownerAtOpen!==currentOwner)return false;
+   if(ownerAtOpen!==currentOwner){problem='owner';return false;}
    const values=new FormData(form),body=String(values.get('body')||''),typedTitle=String(values.get('title')||'').trim();
    const title=(typedTitle||body.split(/\r?\n/).find(v=>v.trim())?.trim()||'').slice(0,140);
    if(!title&&!body.trim())return false;
@@ -134,42 +152,68 @@ function noteEditor(note){let n=note||{id:'',title:'',body:'',subjectId:'',tags:
     const original=existing?{...existing}:null;
     if(existing){window.PsychDeskNoteHistory?.recordVersion(existing);Object.assign(existing,update);}
     else{const entry={...update,id:core.id(),createdAt:update.updatedAt};d.notes.unshift(entry);id=entry.id;form.elements.id.value=id;}
-    if(core.save()===false){
-     // Keep the recovery draft, and restore the unchanged in-memory original.
+    // The draft holds a second copy of this text. Give up its space and try once more before calling it a failure.
+    const stored=()=>core.save()!==false||(draftKept&&(history()?.clearDraft(previousId),core.save()!==false));
+    if(!stored()){
+     // Restore the unchanged in-memory original, then store the draft again.
      if(existing)Object.assign(existing,original);
      else{d.notes=d.notes.filter(x=>x.id!==id);form.elements.id.value=previousId;}
-     const status=form.querySelector('#noteAutosaveStatus');
-     if(status)status.textContent='Could not save to device. Draft kept for recovery. Free storage and retry.';
+     problem='storage';keepDraft();showProblem();
      return false;
     }
    }
+   draftKept=false;history()?.setRisk?.(riskToken,false);
+   const panel=rescuePanel();if(panel)panel.hidden=true;
    window.PsychDeskNoteHistory?.clearDraft(previousId);
    if(id!==previousId)window.PsychDeskNoteHistory?.clearDraft(id);
    if(!typedTitle)form.elements.title.value=update.title;
    const status=form.querySelector('#noteAutosaveStatus');
    if(status)status.textContent=(changed?'Saved':'Up to date')+' on this device · '+new Date().toLocaleTimeString();
-   const history=form.querySelector('#noteHistoryList');
-   if(history)history.innerHTML=window.PsychDeskNoteHistory?.historyHTML(id)||'';
+   const versionList=form.querySelector('#noteHistoryList');
+   if(versionList)versionList.innerHTML=window.PsychDeskNoteHistory?.historyHTML(id)||'';
    if(id)window.PsychDeskSession?.noteOpened?.(id);
    if(close){core.closeModal();core.render();core.toast('Note saved');}
    return true;
   }
   form.addEventListener('input',()=>{
-   const ok=window.PsychDeskNoteHistory?.saveDraft(form);
+   const ok=keepDraft();history()?.setRisk?.(riskToken,!ok);
    const status=form.querySelector('#noteAutosaveStatus');
-   if(status)status.textContent=ok?'Draft protected · saving…':'Local draft storage is full. Please save your note.';
+   if(status)status.textContent=ok?'Draft protected · saving…':'No recovery draft could be stored. Trying to save the note…';
    clearTimeout(autosaveTimer);
    autosaveTimer=setTimeout(()=>saveFromEditor(false),1400);
   });
   form.addEventListener('change',()=>{
-   window.PsychDeskNoteHistory?.saveDraft(form);
+   history()?.setRisk?.(riskToken,!keepDraft());
    clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>saveFromEditor(false),1400);
   });
-  const flushBeforeClose=event=>{
-   clearTimeout(autosaveTimer);
-   if(event?.discardNoteId!==form.elements.id.value&&saveFromEditor(false))core.render();
+  function release(){
+   closed=true;clearTimeout(autosaveTimer);history()?.setRisk?.(riskToken,false);
    window.removeEventListener('psychdesk:before-modal-close',flushBeforeClose);
+  }
+  const flushBeforeClose=event=>{
+   // Set aside behind another dialog: it comes back by itself, unless the account changes.
+   if(form.isConnected===false&&!event?.force)return;
+   clearTimeout(autosaveTimer);
+   const warned=rescuePanel()?.hidden===false;
+   if(event?.discardNoteId!==form.elements.id.value){
+    if(saveFromEditor(false))core.render();
+    else if(problem==='owner'||problem&&event?.force)history()?.holdDraft?.(form,historyOwner);
+    else if(problem){
+     // Nothing stored: stay open. A stored draft may close, once the reader has been told.
+     if(event?.replacing||!draftKept||!warned){event?.preventDefault?.();rescuePanel()?.scrollIntoView?.({block:'nearest'});return;}
+     core.toast('Not saved yet. Your draft is kept on this device.');
+    }
+   }
+   release();
   };
+  form.addEventListener('click',event=>{
+   const action=event.target.closest?.('[data-rescue]')?.dataset.rescue;
+   if(action==='retry'){clearTimeout(autosaveTimer);if(saveFromEditor(false)){core.render();core.toast('Note saved');}else core.toast('Still not saved. Copy or download your writing.');}
+   if(action==='leave'){
+    if(!draftKept&&!confirm('Discard this writing? It has not been saved anywhere.'))return;
+    release();core.closeModal();
+   }
+  });
   window.addEventListener('psychdesk:before-modal-close',flushBeforeClose);
   form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(autosaveTimer);saveFromEditor(true);});
 }
@@ -186,7 +230,7 @@ function legacyOpenSettings(){core.openModal('Google Drive & backups',settingsVi
  core.toast(saved?'Public client ID saved. Drive authorization is separate.':'Browser storage unavailable. Keep a copy of your public client ID.');
  refreshSettings();})}
 
-function openSettings(){if(!window.PSYCHDESK_DRIVE_CLIENT_ID)return legacyOpenSettings();core.openModal('Google Drive & backups',settingsView())}
+function openSettings(){prepareGoogle();if(!window.PSYCHDESK_DRIVE_CLIENT_ID)return legacyOpenSettings();core.openModal('Google Drive & backups',settingsView())}
 function errorMsg(error){return String(error?.message||error||'Unknown error').slice(0,330)}
 function isSupportedOrigin(){return location.protocol==='https:'||location.hostname==='localhost'}
 function checkAuth(){if(!accessToken)throw Error('Drive is not connected yet. Let Google sign-in finish, or Reconnect Google Drive.');if(Date.now()>=tokenExpires){clearDriveAuthorization();throw Error('Google authorization expired. Reconnect Google Drive.')}}
@@ -194,12 +238,29 @@ function driveError(error){
  const message=errorMsg(error);
  return /origin_mismatch/i.test(message)?Error('Google rejected this website origin. In Google Cloud, edit the OAuth Web Client whose ID is saved here and add '+location.origin+' to Authorized JavaScript origins (no path or trailing slash).'):Error(message);
 }
+// Google's consent script is only needed for Drive, so it is fetched when Drive is in sight.
+let googleScript=null;
+function loadGoogle(){
+ if(window.google?.accounts?.oauth2)return Promise.resolve();
+ return googleScript||=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;
+  script.onload=resolve;
+  script.onerror=()=>{googleScript=null;script.remove();reject(Error('Google sign-in could not load. Check internet access, then tap Connect Drive again.'));};
+  document.head.append(script);
+ });
+}
+const prepareGoogle=()=>{if(isSupportedOrigin()&&!window.PsychDeskAndroid)loadGoogle().catch(()=>{});};
+window.addEventListener('psychdesk:identity-ready',prepareGoogle);
+for(const type of ['pointerover','focusin'])document.addEventListener(type,event=>{if(event.target.closest?.('#driveStatusChip,#accountBtn'))prepareGoogle();},{passive:true});
 async function connectDrive(){
- if(window.PsychDeskDrivePersistence?.enabled?.())return window.PsychDeskDrivePersistence.connect();
+ if(window.PsychDeskDrivePersistence?.enabled?.()){
+  if(!window.google?.accounts?.oauth2)await loadGoogle();
+  return window.PsychDeskDrivePersistence.connect();
+ }
  if(!isSupportedOrigin())throw Error('Google OAuth requires a hosted HTTPS site or localhost.');
  if(window.PsychDeskAndroid)throw Error('Google sign-in is not supported inside Android WebView. Open the hosted PsychDesk site in Chrome.');
  const publicId=clientId();if(!publicId)throw Error('PsychDesk Google Drive setup is unavailable. Contact the app administrator.');
- if(!window.google?.accounts?.oauth2)throw Error('Google sign-in script is loading. Check internet access, then tap Connect Drive again.');
+ if(!window.google?.accounts?.oauth2)await loadGoogle();
  clearDriveAuthorization();const requestEpoch=driveEpoch;
  return new Promise((resolve,reject)=>{
   pendingDriveReject=reject;

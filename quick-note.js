@@ -9,6 +9,9 @@ const readDraft=()=>{
  try{const v=JSON.parse(localStorage.getItem(lastingKey())||'null');if(v&&typeof v==='object')return v;}catch{}
  try{const v=JSON.parse(sessionStorage.getItem(draftKey())||'null');return v&&typeof v==='object'?v:{};}catch{return {}}
 };
+// Copies stored on this device or in this tab. With neither, the dialog must not close by itself.
+let kept=true,discarding=false;
+const history=()=>window.PsychDeskNoteHistory;
 function remember(){
  const text=$('#quickNoteText'),title=$('#quickNoteTitle'),subject=$('#quickNoteSubject');
  if(!text)return;
@@ -16,17 +19,20 @@ function remember(){
  let lasting=false,temporary=false;
  try{localStorage.setItem(lastingKey(),payload);lasting=true;}catch{}
  try{sessionStorage.setItem(draftKey(),payload);temporary=true;}catch{}
+ kept=lasting||temporary||!text.value.trim();history()?.setRisk?.('quick-note',!kept);
+ const help=$('#quickRescue');if(help)help.hidden=kept;
  const state=$('#quickDraftStatus');
  if(state)state.textContent=lasting?'Draft saved on this device until you save.':temporary?'Draft kept in this tab until saved.':'Draft storage is unavailable. Copy your writing before leaving.';
 }
 function open(){
- const draft=readDraft();
+ const draft=readDraft();kept=true;discarding=false;
  const subjects=core.getData().subjects.map(s=>'<option value="'+esc(s.id)+'"'+(draft.subjectId===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('');
- const markup='<div class="quick-capture"><div class="quick-capture-heading"><span>JUST WRITE</span><p>One thought is enough. No titles, tags or setup required.</p></div>'+
- '<textarea id="quickNoteText" maxlength="'+LIMIT+'" rows="9" placeholder="What did you learn today? Type or paste anything here…" aria-label="Your quick note">'+esc(draft.text||'')+'</textarea><div id="quickNoteAssist" class="quick-note-assist" role="status" aria-live="polite" hidden></div>'+
- '<details class="quick-more"><summary>Optional details</summary><label>Title<input id="quickNoteTitle" maxlength="140" placeholder="We will create one for you" value="'+esc(draft.title||'')+'"></label>'+
+ const markup='<div class="quick-capture" data-rescue-form><div class="quick-capture-heading"><span>JUST WRITE</span><p>One thought is enough. No titles, tags or setup required.</p></div>'+
+ '<textarea id="quickNoteText" data-rescue-body maxlength="'+LIMIT+'" rows="9" placeholder="What did you learn today? Type or paste anything here…" aria-label="Your quick note">'+esc(draft.text||'')+'</textarea><div id="quickNoteAssist" class="quick-note-assist" role="status" aria-live="polite" hidden></div>'+
+ '<details class="quick-more"><summary>Optional details</summary><label>Title<input id="quickNoteTitle" data-rescue-title maxlength="140" placeholder="We will create one for you" value="'+esc(draft.title||'')+'"></label>'+
  '<label>Subject<select id="quickNoteSubject"><option value="">General</option>'+subjects+'</select></label></details>'+
  '<p class="quick-draft-status" id="quickDraftStatus" role="status">Your draft stays on this device until you save.</p>'+
+ '<div id="quickRescue" class="note-rescue" hidden><p>This browser could not store your writing. Copy or download it before closing.</p><div class="button-row">'+(history()?.rescueActions?.('Retry draft')||'')+'<button type="button" class="link-btn" data-rescue="leave">Discard this writing</button></div></div>'+
  '<div class="quick-choices"><button type="button" class="primary" data-quick="note">Save to Notebook</button><button type="button" class="secondary" data-quick="sticky">Make a Sticky</button></div>'+
  '<p class="quick-privacy">Your writing joins your existing study data when you save. No AI or additional setup.</p></div>';
  core.openModal('Quick note',markup);
@@ -95,15 +101,25 @@ function submit(sticky){
  }
  try{sessionStorage.removeItem(draftKey())}catch{}
  try{localStorage.removeItem(lastingKey())}catch{}
+ kept=true;history()?.setRisk?.('quick-note',false);
  core.closeModal();core.render();core.toast(sticky?'Sticky saved to your wall':'Note saved to your Library');
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#quickNoteBtn')){e.preventDefault();open();return;}
  const subjectChoice=e.target.closest('[data-quick-subject]');
  if(subjectChoice){e.preventDefault();const field=$('#quickNoteSubject');if(field&&(core.getData().subjects||[]).some(s=>s.id===subjectChoice.dataset.quickSubject)){field.value=subjectChoice.dataset.quickSubject;remember();refreshAssist();}return;}
+ const help=e.target.closest('#quickRescue [data-rescue]')?.dataset.rescue;
+ if(help==='retry'){remember();core.toast(kept?'Draft stored.':'Still not stored. Copy or download your writing.');}
+ if(help==='leave'&&confirm('Discard this writing? It has not been saved anywhere.')){discarding=true;core.closeModal();}
  const action=e.target.closest('[data-quick]')?.dataset.quick;
  if(action==='note'){e.preventDefault();submit(false);}
  if(action==='sticky'){e.preventDefault();submit(true);}
+});
+window.addEventListener?.('psychdesk:before-modal-close',event=>{
+ const text=$('#quickNoteText');if(!text)return;
+ if(!kept&&!discarding)remember();
+ if(!kept&&!discarding&&!event.force){event.preventDefault();$('#quickRescue')?.scrollIntoView?.({block:'nearest'});return;}
+ history()?.setRisk?.('quick-note',false);
 });
 document.addEventListener('input',e=>{if(['quickNoteText','quickNoteTitle'].includes(e.target.id))remember();if(e.target.id==='quickNoteText')refreshAssist();});
 document.addEventListener('change',e=>{if(e.target.id==='quickNoteSubject'){remember();refreshAssist();}});

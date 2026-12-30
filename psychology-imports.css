@@ -1,5 +1,5 @@
 /* Dense indexes are represented by small results, never a million DOM nodes. */
-.psy-pack-utility{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:16px 18px;margin:0 0 9px;border:1px solid var(--psy-line);border-radius:15px;background:var(--psy-panel)}
+.psy-pack-utility{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:16px 18px;margin:0 0 17px;border:1px solid var(--psy-line);border-radius:15px;background:var(--psy-panel)}
 .psy-pack-summary{display:grid;gap:5px;min-width:205px;flex:1}
 .psy-pack-summary strong{font:750 13px var(--font-ui);color:var(--psy-ink)}
 .psy-pack-summary small{font:400 12px/1.5 var(--font-ui);color:var(--psy-muted)}
@@ -8,6 +8,7 @@
 .psy-pack-controls button{padding:9px 13px;border:1px solid var(--psy-line);background:var(--psy-panel-soft);color:var(--psy-ink);border-radius:10px;font:750 12px var(--font-ui)}
 .psy-pack-controls button:disabled{opacity:.4;cursor:wait}
 .psy-pack-status{margin:0 0 17px;color:var(--psy-muted);font:400 12px/1.65 var(--font-ui)}
+.psy-pack-status:empty{display:none}
 .psy-pack-error{color:#e99b9b}
 .psy-imported-results{display:grid;gap:8px;border-top:1px solid var(--psy-line);padding-top:14px;margin-top:7px}
 .psy-pack-results-label{font:800 12px/1.7 var(--font-ui);letter-spacing:1px;color:var(--psy-muted)}
