@@ -26,3 +26,5 @@ npx esbuild entry.js --bundle --minify --format=iife --global-name=PsychDeskSpri
 ```
 
 The three.js subset is built the same way, with `--format=esm`, from the names imported at the top of `shelf-3d.js` and `concept-scene.js`.
+
+The sources and licences of the Concept Lab's 3D models are in `concepts/models/README.md`.
