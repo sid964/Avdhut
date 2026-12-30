@@ -6,11 +6,13 @@ const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwr
 const {draw}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
 const ASSETS={'biological-psychology-14e':'biological-psychology-assets/comprehensive-20261122'};
 const BOOKS=['biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','counseling-psychotherapy-corey-9e'];
-// Pictures chosen by hand: a drawing made for another book on the same topic, or a model of the
-// very thing. No picture is given to two concepts of one book.
+// Drawings chosen by hand, made for another book on the same topic. No picture is given to two concepts of one book.
 //   book | concept | its title | drawing | book it was drawn for | title of the drawing
-//   book | concept | its title | model | name, or name:part
 const chosen=new Map(fs.readFileSync(path.join(__dirname,'concept-pictures.txt'),'utf8').trim().split('\n').map(l=>l.split(' | ')).map(([b,k,,...rest])=>[b+'|'+k,rest]));
+// The scene of 3D models that each concept opens with, and what it says. The names are files in concepts/models.
+//   book | concept | its title | models | caption      a b: side by side, a>b: one leads to the other,
+//   a vs b: one against the other, a*3: three of them, brain:frontal: one part in colour
+const scenes=new Map(fs.readFileSync(path.join(__dirname,'concept-models.txt'),'utf8').trim().split('\n').map(l=>l.split(' | ')).map(([b,k,,m,w])=>[b+'|'+k,[m.replace(' vs ','|'),w]]));
 const drawing=(book,title)=>{const l=fs.readFileSync(path.join(__dirname,'../study-notes/diagrams',book+'.txt'),'utf8').split('\n').map(x=>x.split(' | ')).find(x=>x[2]===title);if(!l)throw Error('No drawing called '+title);const {svg,words}=draw(l[1],l.slice(3).join(' | '),title,art);return {t:title,a:words,c:'',svg};};
 /* The first study diagrams were drawn wide, with small print. Read back what they say and draw it
    again at a size that can be read beside the text. */
@@ -55,7 +57,8 @@ function redraw(d){
    for(const c of book.concepts)c.g=c.g.map(([number,title,image,w,h])=>{const at=whole.indexOf(image);if(at<0)throw Error('Figure '+number+' is not in the files');return [number,title,at,image.length,w,h];});
   }
   for(const c of book.concepts){
-   const pick=chosen.get(id+'|'+c.k);if(pick){chosen.delete(id+'|'+c.k);if(c.d.length||c.g.length)throw Error('Has a picture already: '+c.t);if(pick[0]==='model')c.m=pick[1];else c.d=[drawing(pick[1],pick[2])];}
+   const pick=chosen.get(id+'|'+c.k);if(pick){chosen.delete(id+'|'+c.k);if(c.d.length||c.g.length)throw Error('Has a picture already: '+c.t);c.d=[drawing(pick[1],pick[2])];}
+   [c.m,c.w]=scenes.get(id+'|'+c.k)||[];
    for(const key of ['r','d','g'])if(!c[key].length)delete c[key];
    for(const d of c.d||[]){if(d.svg.startsWith('data:'))again+=redraw(d)?1:0;else d.svg=','+Buffer.from(d.svg).toString('base64');d.f=['b','p','s','d','c'][b]+(++drawn)+'.svg';const svg=Buffer.from(d.svg.split(',')[1],'base64');fs.writeFileSync(path.join(out,'diagrams',d.f),svg);const box=svg.toString().match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);d.w=Math.round(box[1]);d.h=Math.round(box[2]);delete d.svg;}
   }

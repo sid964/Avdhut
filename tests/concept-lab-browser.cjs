@@ -28,7 +28,9 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
   assert.equal(await spill(),0,'experiment '+i+' overflows at '+width);assert(await page.textContent('.clab-lead'));await page.goBack();await page.waitForSelector('.clab-story');}
  // The number keys answer the memory game.
  await page.evaluate(()=>PsychDeskConcepts.openLab(2));await page.waitForSelector('.clab-keys');await page.click('[data-act=hold]');await page.waitForFunction(()=>/number keys/.test(document.querySelector('.clab-say').textContent),null,{timeout:15000});for(let k=0;k<4;k++)await page.keyboard.press('5');await page.waitForFunction(()=>/It was|Correct/.test(document.querySelector('.clab-panel dl').textContent));
- // Three kinds of picture: a region of the brain, a figure of the book, a drawing.
+ // Every concept opens with its own models, and they are drawn, not replaced by flat pictures.
+ for(const [b,n] of [[0,0],[1,25],[2,216],[3,85],[4,59]]){await page.evaluate(([b,n])=>PsychDeskConcepts.open(b,n),[b,n]);await page.waitForSelector('.is-model .clab-model');assert((await page.textContent('.is-model figcaption')).length>10);await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('.mesh')));await settle(900);assert.equal(await page.locator('.clab-flat').count(),0,b+':'+n+' has no 3D');assert.equal(await spill(),0);}
+ // Below them, a region of the brain is named, and a figure of the book or a drawing is shown.
  await page.evaluate(()=>PsychDeskConcepts.open(0,57));await page.waitForSelector('.is-model');assert.match(await page.textContent('.is-model figcaption'),/thalamus/);
  await page.evaluate(()=>PsychDeskConcepts.open(0,12));await page.waitForFunction(()=>document.querySelector('.is-print img')?.naturalWidth>100);
  await page.evaluate(()=>PsychDeskConcepts.open(4,60));await page.waitForFunction(()=>document.querySelector('.is-drawn img')?.naturalWidth>100);assert(await page.locator('.clab-points li').count()>0);assert.equal(await spill(),0,'a concept overflows at '+width);
