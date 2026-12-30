@@ -8,11 +8,13 @@
   const offset=book.pdfOffset||0,chapters=[],studyParts=[],used=new Set();
   const span=p=>({printedStart:p[0],printedEnd:p[1],pdfStart:p[0]+offset,pdfEnd:p[1]+offset});
   book.chapters.forEach((c,i)=>{
-   const id=book.id+'-ch'+String(i+1).padStart(2,'0'),module=id+'-m01',headings=[],notes=[],paragraphs=[];
+   const id=book.id+'-ch'+String(i+1).padStart(2,'0'),module=id+'-m01',headings=[],notes=[],paragraphs=[],figures=[];
    const add=text=>20000+paragraphs.push(text)-1;
    for(const t of c.topics){
     let key=id+'-'+slug(t.title);while(used.has(key))key+='-2';used.add(key);
     const place={printedPage:t.page,pdfPage:t.page+offset};
+    for(const f of t.pictures||[])figures.push({id:'diagram-'+(i+1)+'-'+(figures.length+1),headingId:key,number:(i+1)+'.'+(figures.length+1),title:f.title,caption:'',alt:f.title+'. '+f.says,
+     image:'data:image/svg+xml,'+encodeURIComponent(f.svg).replace(/'/g,'%27'),width:f.width,height:f.height,...place});
     headings.push({id:key,title:t.title,level:1,...place,coverage:'explained'});
     notes.push({headingId:key,title:t.title,level:1,parentId:null,...place,explanation:t.text,paragraphIndex:add(t.text),
      bullets:t.points.map(([label,text])=>({label,explanation:text,paragraphIndex:add(text)})),
@@ -21,7 +23,7 @@
    chapters.push({id,number:i+1,title:c.title,...span(c.pages),modules:[{id:module,number:(i+1)+'.1',title:c.title,...span(c.pages),headings,readingPartId:module}]});
    studyParts.push({id:module,chapterId:id,moduleId:module,moduleNumber:(i+1)+'.1',title:c.title,...span(c.pages),content:[{type:'paragraph',text:c.intro}],
     studySections:[],deepContentStart:1,deepTopics:[],topicNotes:[],selfCheck:c.topics.map(t=>({question:t.ask[0],answer:t.ask[1]})),classroomNotes:notes,classroomParagraphs:paragraphs,
-    classroomFigures:[],keyVocabulary:[],learningObjectives:[],chapterSummary:[],coverageSummary:{factNotes:c.topics.reduce((n,t)=>n+t.points.length,0)}});
+    classroomFigures:figures,keyVocabulary:[],learningObjectives:[],chapterSummary:[],coverageSummary:{factNotes:c.topics.reduce((n,t)=>n+t.points.length,0)}});
   });
   return {slug:book.id,storageKey:'psychdesk-reader:'+book.id,metadata:{title:book.title,authors:book.authors},pageMapping:{viewerPages:9999},chapters,appendices:[],backMatter:[],studyParts,
    coverage:{indexedChapterHeadings:book.topics,indexedTopicHeadings:book.topics,detailedFactPoints:book.points}};

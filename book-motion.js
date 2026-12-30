@@ -24,7 +24,7 @@
   if(shelf){shelf.attach();return;}
   if(trying)return;trying=true;
   try{
-   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=4');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
+   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=5');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
   }catch(error){engine.no3D();console.warn('3D shelf unavailable; using the standard shelf.',error);}
   if(!shelf){const room=main.querySelector('.desktop-bookshelf.has-shelf3d');room?.classList.remove('has-shelf3d','is-arriving');room?.querySelector('.shelf3d-wait')?.remove();}
   trying=false;

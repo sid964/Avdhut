@@ -71,7 +71,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  .app-shell .topbar .drive-status-dot {position:absolute!important;right:7px!important;bottom:8px!important;width:8px!important;height:8px!important;margin:0!important;border:2px solid var(--nav)}
  .academic-rail-collapsed .desktop-rail {padding-bottom:210px!important}
  .app-shell.academic-rail-collapsed .topbar {flex-direction:column!important;padding:12px 8px!important}
- .app-shell.academic-rail-collapsed .topbar .account-chip {flex:none!important;width:58px!important;height:40px!important;padding:0 4px!important;font-size:12px!important}
+ .app-shell.academic-rail-collapsed .topbar .account-chip {flex:none!important;width:60px!important;height:44px!important;padding:0!important;font-size:12px!important;line-height:1.2!important;white-space:normal!important;text-align:center}
  .app-shell.companion-focused :is(.desktop-rail,.topbar) {display:none!important}
  .app-shell #main {grid-area:1/2!important;display:grid!important;grid-template-columns:repeat(var(--columns),minmax(0,1fr))!important;column-gap:var(--gutter)!important;align-content:start!important;width:100%!important;max-width:1480px!important;margin:0 auto!important;padding:56px var(--edge) 96px!important}
  .app-shell #main[hidden] {display:none!important}
@@ -214,7 +214,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main .shelf3d-title {font:300 clamp(40px,4vw,72px)/.98 var(--font-display)!important;letter-spacing:-.04em!important;text-wrap:balance}
 #main .shelf3d-title.is-long {font-size:clamp(30px,3vw,46px)!important;line-height:1.04!important}
 #main .shelf3d-meta {font:500 13px/1.4 var(--font-ui)!important}
-#main .shelf3d .shelf3d-about {display:block!important;position:static!important;width:auto!important;max-width:44ch!important;margin:12px 0 0!important;font:400 15px/1.5 var(--font-ui)!important;color:var(--muted)!important}
+#main .shelf3d .shelf3d-about {display:block!important;position:static;width:auto;max-width:44ch!important;font:400 15px/1.5 var(--font-ui)!important;color:var(--muted)!important}
 .shelf3d-go {display:flex;gap:8px;margin-top:18px;pointer-events:auto}
 #main .shelf3d-go button {min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:600 14px/1 var(--font-ui)}
 .desktop-bookshelf .shelf3d canvas {transition:opacity .5s ease}
@@ -306,7 +306,7 @@ html[data-theme=dark] .app-shell .desktop-rail .rail-link.active {background:#1d
 @layer polish {
 .shelf3d .shelf3d-info {display:flex!important;flex-direction:column}
 #main .shelf3d .shelf3d-meta {order:2;margin:14px 0 0!important}
-#main .shelf3d .shelf3d-about {order:3;margin:6px 0 0!important}
+#main .shelf3d .shelf3d-about {order:3;margin:6px 0 0}
 .shelf3d-go {order:4}
 #psychdeskTour .tour-progress-head,#psychdeskTour .tour-welcome-meta {letter-spacing:0!important;font-weight:600!important}
 /* The welcome card sits in the empty part of the sidebar, so it covers nothing */
@@ -374,4 +374,11 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
 @layer polish {
  .app-shell.companion-reading {--rail:0px!important}
  .app-shell.companion-reading :is(.desktop-rail,.topbar) {display:none!important}
+}
+/* The books stand on a shelf: their titles are on the spines, so the row gets the height and the label goes. */
+.shelf3d.is-line .shelf3d-tag {display:none}
+@media (min-width:1100px) {
+ .shelf3d.is-line .shelf3d-info {right:var(--edge)!important;width:auto!important}
+ #main .shelf3d.is-line .shelf3d-about {position:absolute;right:0;bottom:62px;width:min(34%,400px);margin:0}
+ #main .shelf3d.is-line .shelf3d-title {max-width:64%}
 }

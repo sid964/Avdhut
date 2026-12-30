@@ -16,7 +16,7 @@
 .shelf3d-meta b {color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 #main .shelf3d-title {margin:0;font:600 clamp(32px,4.9vw,72px)/1 var(--font-ui);letter-spacing:-.05em;color:var(--ink);text-shadow:0 0 28px var(--bg),0 0 8px var(--bg)}
 #main .shelf3d-title.is-long {font-size:clamp(24px,2.7vw,40px);line-height:1.06}
-.shelf3d-about {position:absolute;right:var(--edge);bottom:76px;width:300px;margin:0;font-size:13px;line-height:1.5;color:var(--muted);pointer-events:none;text-shadow:0 0 12px var(--bg)}
+.shelf3d-about {margin:0;font-size:13px;line-height:1.5;color:var(--muted);pointer-events:none;text-shadow:0 0 12px var(--bg)}
 /* Beside the spines there is room for the description; in the wave it would sit on a book. */
 .shelf3d:not(.is-line) .shelf3d-about {display:none}
 .shelf3d-tools {position:absolute;right:var(--edge);bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-1)}

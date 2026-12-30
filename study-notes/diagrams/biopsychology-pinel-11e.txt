@@ -1,0 +1,72 @@
+Types of research | compare | Three ways to study a question | Experiment = random groups, researcher sets the condition, can show cause ; Quasiexperiment = groups already differ, other differences may explain it ; Case study = one person in depth, hard to generalise
+Six divisions | tree | Six ways into the brain | Biopsychology :: Physiological = brain is changed directly in animals ; Psychopharmacology = drugs and their effects ; Neuropsychology = human brain damage ; Psychophysiology = signals from the body surface ; Cognitive neuroscience = images of the working brain ; Comparative = across species
+Converging operations and inference | flow | How scientists study what they cannot see | Something unseen = such as a brain process > Observe its effects = by several different methods > Compare the results = each method covers another's weakness > Infer the hidden process
+Critical thinking | decide | Choosing an explanation | Is there a simpler explanation that fits? => Prefer it = Morgan's Canon ; Was the claim tested with a proper comparison? => Weigh the evidence ; => Do not accept it yet
+Beyond the dichotomies | cycle | Behaviour comes from an interaction | Genes = shaped by evolution > Brain and body = built from genes and experience > Behaviour = meets the present situation > Experience = changes how genes are expressed
+Evolution | flow | Natural selection | Members of a species differ > Some traits help survival and mating > Those members have more young > The helpful traits become common
+Fundamental genetics | flow | From gene to protein | DNA in the nucleus > Transcription = a strand of messenger RNA is copied > Ribosome reads the message > Translation = amino acids join into a protein
+Divisions | tree | Divisions of the nervous system | Nervous system :: Central = brain, spinal cord ; Peripheral: somatic = senses, skeletal muscles ; Peripheral: autonomic = sympathetic: prepare for action, parasympathetic: rest and digest
+Protection | flow | Layers that protect the brain | Skull > Dura mater = tough outer membrane > Arachnoid membrane = web-like middle layer > Cerebrospinal fluid = cushions the brain > Pia mater = lies on the brain itself
+Neurons and glia | art | Parts of a neuron | neuron
+Major structures | art | Lobes of the cortex | lobes
+Major structures | art | Inside the brain | inside
+Resting potential | compare | Why the resting neuron is negative | Outside the neuron = more sodium, more chloride, pump sends out 3 sodium ions ; Inside the neuron = more potassium, negative proteins, pump brings in 2 potassium ions
+Postsynaptic potentials | compare | Two kinds of input | EPSP = depolarises, moves towards threshold, makes firing more likely ; IPSP = hyperpolarises, moves away from threshold, makes firing less likely
+Action potentials | art | One action potential | impulse
+Action potentials | art | Why myelin speeds the signal | jump
+Synaptic transmission | art | Across the synapse | synapse
+Neurotransmitters | tree | Families of neurotransmitter | Neurotransmitters :: Amino acids = glutamate excites, GABA inhibits ; Monoamines = dopamine, norepinephrine, epinephrine, serotonin ; Acetylcholine = works at muscles too ; Unconventional = gases such as nitric oxide, and endocannabinoids ; Neuropeptides = such as endorphins
+Neural Conduction and Synaptic Transmission / How drugs act | compare | Two directions | Agonists strengthen = cocaine blocks reuptake, benzodiazepines boost GABA ; Antagonists weaken = atropine blocks muscarinic receptors, curare blocks nicotinic receptors, Botox stops release of acetylcholine
+Imaging the living brain | tree | Which scan shows what? | Brain imaging :: CT = structure, by X-ray ; MRI = structure in fine detail ; Diffusion tensor MRI = the pathways between areas ; PET = activity, by a radioactive tracer ; fMRI = activity, by oxygen in the blood
+Stimulation and recording in humans | compare | Record or stimulate | Record = EEG: electrical waves, ERP: averaged responses, MEG: magnetic fields ; Stimulate = TMS: a magnetic pulse, shows whether an area is needed
+Neuropsychological testing | tree | Which test for which question? | Neuropsychological tests :: WAIS = general intelligence ; Token test = language problems ; Sodium amytal, dichotic listening = which side holds language ; Wisconsin Card Sorting = frontal-lobe damage
+Cognitive neuroscience and animal paradigms | flow | Paired-image subtraction | Scan the task = for example, reading words > Scan the control = looking at the words only > Subtract the second image > What is left = activity due to the extra process
+Light and the eye | art | The human eye | eye
+The retina | compare | Rods and cones | Rods = dim light, no colour, many share one ganglion cell, very sensitive ; Cones = bright light, colour and detail, few share one ganglion cell, crowded in the fovea
+From retina to cortex | flow | Path of a visual signal | Retina > Optic nerve > Optic chiasm = half the fibres cross over > Lateral geniculate nucleus = in the thalamus > Primary visual cortex = keeps a map of the retina
+Edges and receptive fields | art | Receptive fields | fields
+Colour vision | art | Two stages of colour vision | cones
+Higher visual areas | art | Two visual streams | twoStreams
+How sensory systems are organised | stairs | The sensory hierarchy | Receptors = turn energy into signals > Thalamus = relays most senses > Primary sensory cortex = first cortical analysis > Secondary sensory cortex = more complex analysis > Association cortex = joins the senses together
+Hearing | art | The ear | ear
+Touch and pain | compare | Two routes to the brain | Dorsal-column medial-lemniscus = touch and body position, crosses in the medulla ; Anterolateral system = pain and temperature, most fibres cross in the spinal cord
+Touch and pain | flow | Gate-control theory | Pain signal reaches the spinal cord > Gate in the spinal cord > Signals from the brain or from rubbing can close the gate > Less pain is felt
+Selective attention | compare | What guides attention? | Endogenous (top-down) = from within, you choose to look ; Exogenous (bottom-up) = from outside, a sudden noise or movement
+Three principles | flow | A movement, from plan to action | Association cortex = the goal > Secondary motor cortex = the programme > Primary motor cortex = the command > Brainstem and spinal circuits > Muscles = feedback from the senses corrects the movement
+Cerebellum, basal ganglia and pathways | compare | Two sets of motor pathways | Dorsolateral = limbs, independent movements of the fingers ; Ventromedial = posture, whole-body movements
+Spinal circuits and motor programmes | art | The withdrawal reflex | reflex
+Five phases of development | stairs | How a nervous system is built | Induction = the neural plate forms > Proliferation = cells multiply > Migration and aggregation = cells travel and group > Axon growth = growth cones find their targets > Synapse formation = connections are made
+Neuron death and rearrangement | compare | Two kinds of cell death | Apoptosis = planned, clean, no inflammation ; Necrosis = passive, after injury, causes inflammation
+Experience in development | flow | Use it or lose it | More neurons and synapses than needed > Experience activates some > Active ones win > Unused ones are lost
+Tumours and strokes | tree | Two kinds of stroke | Stroke :: Haemorrhage = a vessel bursts, blood damages tissue ; Ischaemia = a vessel is blocked, thrombosis or embolism, too little blood
+Tumours and strokes | flow | Excitotoxicity: how a stroke kills neurons | Blood supply is blocked > Neurons release too much glutamate > Receptors are overactivated > Sodium and calcium flood in > Neurons die
+Epilepsy and Parkinson's disease | flow | Parkinson's disease | Cells in the substantia nigra die > Less dopamine reaches the striatum > Tremor, stiffness and slow movement > L-dopa helps for a time
+Neural responses to damage and recovery | tree | After a neuron is damaged | Neural responses :: Degeneration = anterograde: from the cut to the ends, retrograde: from the cut back to the cell body, transneuronal: spreads to linked cells ; Regeneration = good in peripheral nerves, poor in the central nervous system ; Reorganisation = existing connections strengthen, new ones sprout
+H.M. and medial temporal lobe amnesia | compare | What H.M. lost and kept | Lost = new long-term explicit memories, some memories from before surgery ; Kept = short-term memory, intelligence, skills such as mirror drawing
+Consolidation | cycle | A memory is never quite finished | Experience > Active circuits = reverberating activity > Consolidated memory = structural change at synapses > Recall = the memory is open to change > Reconsolidation = stored again, perhaps altered
+Object recognition and place memory | compare | Cells that map space | Place cells = in the hippocampus, fire in one place ; Grid cells = in the entorhinal cortex, fire in an evenly spaced pattern
+Where memories are stored | tree | Different places, different memories | Memory storage :: Inferotemporal cortex = visual patterns ; Amygdala = emotional meaning ; Prefrontal cortex = order of events and working memory ; Cerebellum = learned movements ; Striatum = habits
+Long-term potentiation | flow | How a synapse gets stronger | Glutamate is released, and the receiving neuron is already active > NMDA receptors open > Calcium enters > Proteins are made and the synapse changes > The same signal now has more effect
+Digestion and energy | cycle | Three phases of energy use | Cephalic = sight or smell of food; insulin rises > Absorptive = food energy enters the blood > Fasting = glucagon rises; stored fat is used
+Set points and incentive | compare | Why do we start eating? | Set-point theory = energy falls below a fixed level, hunger corrects it, does not fit how people eat ; Positive-incentive theory = we expect pleasure, taste, company and time of day count
+Body weight | cycle | Why weight settles | Eat more > Gain weight > Body burns more energy = heat and movement cost more > Weight settles at a new point
+The neuroendocrine system | flow | Control of the gonads | Hypothalamus = releasing hormones > Anterior pituitary = tropic hormones such as gonadotropins > Testes or ovaries = androgens, oestrogens, progestins > Body and brain = feedback, mostly negative, keeps levels steady
+Sexual differentiation of the body | decide | Early development of the body | Is the Sry gene active? => Testes develop ; Do the testes release testosterone? => Wolffian ducts develop = male internal organs ; => Müllerian ducts develop = female internal organs
+Stages of sleep | art | A night of sleep | night
+Theories of sleep and dreams | compare | Why do we sleep? | Recuperation theories = being awake disturbs the body, sleep repairs it ; Adaptation theories = sleep saves energy, keeps animals safe at risky times
+Circadian rhythms | cycle | The daily clock | Morning light = a zeitgeber > Suprachiasmatic nuclei = the main clock is reset > Body rhythms = temperature, hormones, alertness > Darkness = melatonin rises, sleep comes
+Drug Use, Drug Addiction, and the Brain's Reward Circuits / How drugs act | flow | How tolerance leads to withdrawal | Drug taken again and again > The body adjusts to oppose its effect = tolerance > Drug is stopped > The adjustments remain = withdrawal, opposite to the drug effect
+Contingent and conditioned tolerance | flow | Siegel: why a new place is dangerous | Drug is always taken in one place > The place itself triggers a protective response > Same dose in a new place > No protective response = risk of overdose
+Theories of addiction | compare | Wanting is not liking | Liking = the pleasure itself, often falls with use ; Wanting = craving set off by cues, grows with use
+Reward circuits | art | The brain's reward path | reward
+Relapse | tree | What brings a relapse | Relapse :: Stress = a strong trigger ; Drug priming = one use after abstinence ; Cues = people, places, objects
+The split brain | art | What a split-brain patient sees | splitBrain
+Differences between the hemispheres | compare | What each side does better | Left hemisphere = language, complex movements, finds an explanation ; Right hemisphere = space, emotion, music
+The Wernicke-Geschwind model | art | The language circuit | languageLoop
+Theories of emotion | compare | Which comes first? | James-Lange = see the bear, body reacts, then feel fear ; Cannon-Bard = see the bear, body and feeling respond, both at once ; Modern view = situation, body and feeling, each affects the others
+Fear, defence and aggression | flow | Fear conditioning in the brain | Tone, then shock > Auditory thalamus > Lateral amygdala = straight from the thalamus, or by way of the cortex > Central amygdala > Freezing, raised heart rate and blood pressure
+Stress | tree | Two stress systems | Stressor :: Slow: pituitary-adrenal = anterior pituitary, adrenal cortex, glucocorticoids ; Fast: sympathetic = sympathetic nerves, adrenal medulla, epinephrine and norepinephrine
+Immunity and health | compare | Two lines of defence | Innate immunity = fast, general, inflammation ; Adaptive immunity = slower, aimed at one invader, B cells make antibodies, T cells kill, remembers
+Schizophrenia | flow | How the dopamine theory grew | Drugs that calm psychosis also cause Parkinson-like signs > So they must reduce dopamine activity > Drugs that raise dopamine can cause psychosis > Theory: too much activity at dopamine receptors > But newer drugs act on other receptors too
+Depression | tree | Explaining depression | Depression :: Monoamine theory = low serotonin and norepinephrine activity, but drugs take weeks ; Neuroplasticity theory = less plasticity, treatment restores it
+Developing new drugs | stairs | Three phases of human trials | Phase 1 = is it safe? healthy volunteers > Phase 2 = what dose, and does it seem to help? a few patients > Phase 3 = does it beat a placebo? large double-blind trials
