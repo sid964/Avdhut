@@ -2,24 +2,9 @@
 /* PsychDesk AMOLED 2026 — presentation-only override.
    Loaded after library.css. No changes to Firebase, storage, data or markup. */
 html[data-theme="dark"] {
-  color-scheme:dark;
-  --bg:#000;
-  --paper:#111;
-  --nav:#000;
-  --ink:#edf4f0;
-  --muted:#a4b5ad;
-  --line:#23322d;
-  --green:#9ce3bc;
-  --greenlight:#182d22;
-  --amber:#e6b77b;
   --rose:#f19f96;
   --shadow:0 15px 50px #0009;
   background:#000;
-}
-html[data-theme="dark"] body,
-html[data-theme="dark"] .app-shell {
-  background:#000!important;
-  color:var(--ink);
 }
 html[data-theme="dark"] body::before {background-image:none!important;opacity:0!important}
 html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail,.modal,.modal-overlay .modal) {
@@ -77,10 +62,6 @@ html[data-theme="dark"] :is(.chart-bar,.chart-bar.current){background:#338562}
 html[data-theme="dark"] :is(.gemini-shell,.gemini-topline,.gemini-compose,.gemini-transcript,.chat-bubble,.gemini-welcome,.gemini-followup,.gemini-input-row,.gemini-tools,.prompt-presets button,.resource-icon,.rail-section-label,.library-toolbar) {
   border-color:#274333;
 }
-html[data-theme="dark"] :is(.gemini-shell,.gemini-topline,.gemini-compose,.gemini-transcript,.gemini-welcome,.gemini-followup){background:#111!important;color:var(--ink)}
-html[data-theme="dark"] :is(.chat-bubble,.prompt-presets button){background:#152118!important;color:#e0f0e7!important;border:1px solid #274333}
-html[data-theme="dark"] .chat-user .chat-bubble{background:#182d22!important;color:#e9ffef!important}
-html[data-theme="dark"] .gemini-orbit{color:#a9f2c9}
 html[data-theme="dark"] .dashboard-page .hero::after{color:#2c6545!important;opacity:.26}
 html[data-theme="dark"] :is(.subject-card::after,.banner::after){opacity:.16}
 html[data-theme="dark"] :is(.material-card,.subject-card,.note-card,.task-row,.card,.stat){
@@ -108,10 +89,7 @@ html[data-theme="dark"] ::selection{background:#367755;color:#fff}
 
 
 /* AMOLED V2 — true black throughout navigation, workspace and reading surfaces */
-html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] #main,html[data-theme=dark] main,
-html[data-theme=dark] .app-shell,html[data-theme=dark] .dashboard-page,
-html[data-theme=dark] .dashboard-content,html[data-theme=dark] .dashboard-primary,
-html[data-theme=dark] .dashboard-secondary {background-color:#000!important;background-image:none!important}
+html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] #main,html[data-theme=dark] main,html[data-theme=dark] .app-shell,html[data-theme=dark] .dashboard-page {background-color:#000!important;background-image:none!important}
 html[data-theme=dark] :is(.topbar,.desktop-rail,.bottom-nav,.rail-brand,.rail-section-label,.desktop-crumb) {
  background-color:#000!important;background-image:none!important;box-shadow:none!important;
 }
@@ -138,29 +116,18 @@ html[data-theme=dark] :is(.stat .number,.task-name,.material-card h3,.subject-ca
 html[data-theme=dark] :is(.eyebrow,.link-btn,.resource-arrow,.subject-resource-btn,.subject-edit-btn,.material-type){
  color:#a9f2c9!important;
 }
-html[data-theme=dark] :is(.tag,.tag:not(.overdue),.material-type,.library-summary span,.filter.active,.select-strip button.active){
- background:#152118!important;color:#b9efce!important;border-color:#365d48!important;
-}
 html[data-theme=dark] .rail-link{color:#b8c7bd!important}
-@media(hover:hover) and (pointer:fine){html[data-theme=dark] .rail-link:hover{background:#07120d!important;color:#fff!important}}
+@media(hover:hover) and (pointer:fine){html[data-theme=dark] .rail-link:hover{color:#fff!important}}
 html[data-theme=dark] .rail-link.active{background:#152118!important;color:#d5fae3!important;box-shadow:none!important}
 html[data-theme=dark] .nav-item{color:#a4b5ad!important}
 html[data-theme=dark] .nav-item.active{color:#b9efce!important;background:transparent!important}
-html[data-theme=dark] :is(.resource-icon,.modal .close,.subject-card .subject-resource-btn){
- background:#152118!important;color:#b9efce!important;
-}
 html[data-theme=dark] .banner{background:linear-gradient(125deg,#0d241b,#000 78%)!important;border-color:#38533e!important}
-html[data-theme=dark] .pill-btn{background:#e9ffef!important;color:#173b29!important}
 html[data-theme=dark] :is(.progress,.progress-track,.daily-progress,.chart){background-color:transparent}
 html[data-theme=dark] :is(.task-sub,.note-meta,.resource-copy small,.hero p,.note,.tiny,.account-meta,.muted,.chart-label){
  color:#afb5b1!important;
 }
-html[data-theme=dark] :is(.primary,.gemini-send){background:#1c704a!important;border-color:#319967!important;color:#fff!important}
-html[data-theme=dark] :is(.account-chip,.account-chip[data-state=synced]){
- background:#152118!important;color:#b9efce!important;border-color:#21573d!important;
-}
-html[data-theme=dark] .stat::before{background:#4a9b67!important;opacity:.52}
-html[data-theme=dark] #toast{background:#152118!important;border:1px solid #38533e!important}
+html[data-theme=dark] .stat::before{opacity:.52}
+html[data-theme=dark] #toast{border:1px solid #38533e!important}
 html[data-theme=dark] .modal-overlay{background:rgba(0,0,0,.84)!important}
 html[data-theme=dark] .brand-mark{background:#173b29!important;color:#d5fae3!important;box-shadow:none!important}
 html[data-theme=dark] body::before,html[data-theme=dark] .app-shell::before{display:none!important}
@@ -243,14 +210,8 @@ html[data-theme=dark] :is(input,textarea,select,.note-editor){
 html[data-theme=dark] :is(button,input,textarea,select,a):focus-visible{
  outline:2px solid #ddd!important;outline-offset:3px;
 }
-html[data-theme=dark] :is(.gemini-shell,.gemini-topline,.gemini-compose,.gemini-transcript,.gemini-welcome,.gemini-followup){
- background:#000!important;border-color:#333!important;
-}
-html[data-theme=dark] :is(.chat-bubble,.prompt-presets button,.chat-user .chat-bubble){
- background:#1b1b1b!important;border-color:#333!important;color:#eee!important;
-}
 html[data-theme=dark] #toast{background:#222!important;border-color:#444!important;color:#eee!important}
-html[data-theme=dark] .dot:not([style]),html[data-theme=dark] .gemini-status-dot{background:#c5c5c5!important}
+html[data-theme=dark] .dot:not([style]){background:#c5c5c5!important}
 html[data-theme=dark] button,html[data-theme=dark] a{
  -webkit-tap-highlight-color:transparent;
 }

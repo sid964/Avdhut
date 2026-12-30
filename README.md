@@ -35,7 +35,7 @@ The optional handwriting polishing, handwriting recognition, and automatic conve
 
 ## November 2026 functional and responsive audit
 
-A repeatable Chromium browser audit is included at `tests/browser-audit.cjs`, executed by `.github/workflows/browser-audit.yml`. It checks the real GitHub Pages site read-only and serves the PR branch locally for interactive smoke tests at 320, 360, 390, 768 and 1440 px. Reports and viewport screenshots are available as GitHub Actions artifacts. Browsing the live site does not sign in or alter anyone's saved study data.
+Browser tests are `tests/*-browser.cjs`. Serve the site with `python3 -m http.server 8765`, then run one with `node`; they need `playwright` and `axe-core`. `site-screens-browser.cjs` opens every screen at six widths, `data-safety-browser.cjs` covers two open tabs, hostile backups and offline books, and `.github/workflows/browser-audit.yml` runs the main ones on each pull request.
 
 Audit improvements:
 - Mobile topbar controls now stay in a compact row on narrow displays; notebook actions fit without awkward word wrapping, with readable light-theme quick notes and neutral AMOLED accents.
@@ -232,13 +232,6 @@ The sequence encourages retrieval before rereading, spaced flashcard review,
 and comparison/application of ideas. Further reading is linked in each workspace;
 it is not a claim that a particular interface layout improves exam results.
 
-With the local server running, verify the syllabus flows with:
-`NODE_PATH=/workspace/psychdesk-tools/node_modules CHROMIUM_PATH=/usr/bin/chromium node tests/preparation-browser.cjs`.
-This checks all 20 units, adding one topic, persistence after reload, scheduling,
-completion and overflow at four viewport sizes. Screenshots go to
-`/tmp/psychdesk-preparation`. The existing full browser audit also visits both
-preparation workspaces at all six viewport sizes.
-
 The preparation layout research and the scope of the follow-up refinement are
 documented in [STUDY-LAYOUT-RESEARCH.md](STUDY-LAYOUT-RESEARCH.md).
 
@@ -246,7 +239,7 @@ Navigation now keeps five mobile destinations (Today, Plan, Notes, Focus, Tools)
 The desktop rail groups preparation and daily study; secondary features remain
 available in the purpose-grouped Tools screen. Check reachability and selected
 navigation at four widths with
-`NODE_PATH=/workspace/psychdesk-tools/node_modules CHROMIUM_PATH=/usr/bin/chromium node tests/navigation-browser.cjs`.
+`NODE_PATH=/workspace/psychdesk-tools/node_modules CHROMIUM_PATH=/usr/bin/chromium node tests/site-screens-browser.cjs`.
 
 The subsequent accessibility, planner and flashcard improvements, with checks and
 limitations, are recorded in [AUDIT-USABILITY-2026-11-03.md](AUDIT-USABILITY-2026-11-03.md).
@@ -256,19 +249,12 @@ entry point), both preparation paths, a Psychometrics practice prompt, a noteboo
 shortcut and recall access. Study-topic actions open Focus with that topic’s
 subject and preserve an already-running timer. Progress totals are secondary.
 The prompt is a fixed starter exercise, not a personalized recommendation.
-Run `tests/study-desk-browser.cjs` with the same Playwright environment as the
-other browser checks to exercise the entry flow at four viewport widths.
 
 Typed notes now open as a writing-first notebook page. The editor focuses the
 writing area immediately; titles, subjects and tags are optional details below
 it. Existing metadata and version history remain intact, and the existing draft,
 autosave and close-flush protection still applies. “Just start writing” opens the
 same editor from the study desk. Quick capture remains available in the header.
-
-`tests/notebook-writing-browser.cjs` checks both themes at four widths, including
-initial focus, collapsed details, close-save, metadata preservation, reload and
-axe checks for the open editor. Use the Playwright/axe environment documented in
-the usability audit.
 
 See [STUDIO-LAYOUTS.md](STUDIO-LAYOUTS.md) for the section-by-section interactive
 layout changes, data behavior and browser checks.

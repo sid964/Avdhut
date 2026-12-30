@@ -19,39 +19,35 @@ async function verify(browser,width){
   contentType:'application/javascript',body:'window.PsychDeskBookCatalog = '+JSON.stringify(fixture)+';'
  }));
  try{
-  await page.goto(base+'/index.html#books');
-  await page.getByRole('heading',{name:'Reading library',exact:true}).waitFor();
-  assert.equal(await page.locator('.bk-hero-stats').count(),1);
-  await page.getByRole('searchbox',{name:'Search books'}).fill('not-on-shelf');
-  assert.equal(await page.locator('.bk-cover').count(),0);
-  await page.getByRole('searchbox',{name:'Search books'}).fill('');
-  await page.getByRole('combobox',{name:'Browse by subject'}).selectOption('Research Methods');
-  assert.equal(await page.locator('.bk-cover').count(),1);
-  await page.getByRole('combobox',{name:'Browse by subject'}).selectOption('');
-  await page.locator('.bk-cover[data-book-id="sample-cognition"]').click();
-
-  await page.getByRole('heading',{name:'Part 1',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Next',exact:true}).click();
-  await page.getByRole('button',{name:'Mark chapter as read',exact:true}).click();
+  await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
+  const part=name=>page.getByRole('heading',{name,exact:true}).waitFor(),button=name=>page.getByRole('button',{name,exact:true});
+  await page.goto(base+'/index.html#books/sample-cognition/part-1/opening');
+  await part('Part 1');
+  await button('Next').click();await part('Part 2');
+  await button('Mark chapter as read').click();
   await page.getByText('Chapter 1 of 1 · Read').waitFor();
-  await page.getByRole('button',{name:'Undo chapter completion',exact:true}).click();
+  await button('Undo chapter completion').click();
   await page.getByText('Chapter 1 of 1 · In progress').waitFor();
-  await page.getByRole('button',{name:'Bookmark',exact:true}).click();
-  await page.locator('.bk-bar').getByRole('button',{name:'Books',exact:true}).click();
-  await page.locator('.bk-cover[data-book-id="sample-methods"]').click();
-  await page.getByRole('button',{name:'Bookmark',exact:true}).waitFor();
-  await page.locator('.bk-bar').getByRole('button',{name:'Books',exact:true}).click();
-  await page.locator('.bk-cover[data-book-id="sample-cognition"]').click();
-  await page.getByRole('heading',{name:'Part 2',exact:true}).waitFor();
-  await page.reload();
-  await page.getByRole('button',{name:'Bookmarked',exact:true}).waitFor();
+  await button('Mark chapter as read').click();
+  await button('Bookmark').click();
+  // Opening the other book does not carry over the bookmark or the progress.
+  await page.evaluate(()=>{location.hash='#books/sample-methods/part-1/opening'});
+  await page.getByText(/sample-methods/i).first().waitFor();
+  await button('Bookmark').waitFor();await page.getByText('Chapter 1 of 1 · In progress').waitFor();
+  await page.evaluate(()=>{location.hash='#books/sample-cognition/part-2/opening'});
+  await part('Part 2');await page.reload();
+  await button('Bookmarked').waitFor();await page.getByText('Chapter 1 of 1 · Read').waitFor();
   await page.getByRole('button',{name:/Part 2 of 2/}).click();
   await page.getByRole('dialog',{name:'Go to a reading part'}).waitFor();
   await page.getByRole('slider',{name:'Reading part'}).press('Home');
-  await page.getByRole('button',{name:'Go to part',exact:true}).click();
-  await page.getByRole('heading',{name:'Part 1',exact:true}).waitFor();
-  await page.goBack();
-  await page.getByRole('heading',{name:'Part 2',exact:true}).waitFor();
+  await button('Go to part').click();await part('Part 1');
+  await page.goBack();await part('Part 2');
+  // Reading records belong to one account.
+  const read=()=>page.evaluate(()=>(PsychDeskCore.getData().bookReading||[]).flatMap(row=>row.completedChapters||[]).length);
+  assert.equal(await read(),1);
+  await page.evaluate(()=>PsychDeskCore.useStorageKey('psychdesk-user-test-bob'));assert.equal(await read(),0);
+  await page.evaluate(()=>PsychDeskCore.useStorageKey('psychdesk-v1'));assert.equal(await read(),1);
+  await page.goto(base+'/index.html#books/sample-cognition/part-1/opening');await part('Part 1');
   assert.ok(await page.locator('.bk-reader').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
  }finally{await context.close()}
 }

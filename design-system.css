@@ -28,15 +28,10 @@
   --studio-display: var(--pd-font);
 }
 html[data-theme="dark"] {
-  --bg: #000; --paper: #111; --nav: #131209;
-  --ink: #eee; --muted: #b3b0aa; --line: #333;
-  --green: #a8c9a3; --greenlight: #292929;
   color-scheme: dark;
 }
 html[data-theme="light"] {
   --bg: #f6f3eb; --paper: #fffcf6; --nav: #f6f3eb;
-  --ink: #292d28; --muted: #59635a; --line: #dcded4;
-  --green: #496c52; --greenlight: #e1e9dd;
   color-scheme: light;
 }
 body, button, input, textarea, select, option, summary {
@@ -58,8 +53,7 @@ body :is(.card,.stat,.subject-card,.note-card,.task-row,.material-card,.garden-n
 html[data-theme="dark"] :is(body,.app-shell){background:#000!important}
 html[data-theme="light"] :is(body,.app-shell){background:#f6f3eb!important}
 body::before{display:none}
-html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail){
-  background:#131209!important;border-color:#292929!important;
+html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail){border-color:#292929!important;
 }
 html[data-theme="light"] :is(.topbar,.bottom-nav){background:#f6f3eb!important}
 html[data-theme="light"] .desktop-rail{background:#f6f3eb!important;border-color:#dcded4!important;color:#292d28!important}
@@ -76,71 +70,27 @@ html[data-theme="light"] .desktop-rail .rail-link.active{
   padding:12px 16px;
   transition:transform 500ms var(--pd-ease),background-color 300ms var(--pd-ease),color 300ms var(--pd-ease);
 }
-.desktop-rail .rail-section-label{font-size:12px;line-height:16px;letter-spacing:.06em}
 .desktop-rail .rail-brand strong{font-size:20px;line-height:28px}
-.desktop-rail .rail-quote{font-size:24px;line-height:32px}
-.desktop-rail .rail-caption{font-size:14px;line-height:20px}
-.desktop-rail .rail-lower{padding-bottom:16px}
 .garden-home{width:100%;min-width:0}
-.garden-home .garden-landing{
-  border-radius:24px;
-  box-shadow:none;
-}
-html[data-theme="dark"] .garden-home .garden-landing{
-  background:#131209!important;border-color:#333!important;
-}
-html[data-theme="light"] .garden-home .garden-landing{
-  background:#edf4e9!important;border-color:#d0d9cd!important;
-}
-.garden-home .garden-ambient{background:none!important}
-.garden-home .garden-landing::before{display:none}
-.garden-home .garden-heading{max-width:680px}
 .garden-home .garden-heading h1{
   font-family:var(--font-ui)!important;
-  font-size:var(--pd-heading-1)!important;
-  line-height:1!important;
   font-weight:600!important;
-  letter-spacing:-.04em!important;
   text-wrap:balance;
-  max-width:680px;
 }
-.garden-home .garden-heading h1 em{font-family:inherit;font-style:normal!important;font-weight:inherit}
-.garden-home .garden-heading p{
-  font-size:16px!important;line-height:24px!important;
-  max-width:43ch!important;text-wrap:pretty;
+.garden-home .garden-heading h1 em{font-family:inherit;font-weight:inherit}
+.garden-home .garden-heading p{text-wrap:pretty;
 }
-.garden-home .garden-heading .studio-kicker{
-  font-size:12px!important;line-height:16px!important;
-  letter-spacing:.08em!important;
-}
-.garden-home .garden-entry{gap:8px;margin-top:24px}
-.garden-home .garden-entry button{
-  border-radius:12px!important;
-  font-size:16px!important;line-height:24px!important;
-  font-weight:600!important;min-height:44px;
-  padding:8px 12px!important;
-  transition:transform 500ms var(--pd-ease),background-color 300ms var(--pd-ease),color 300ms var(--pd-ease),border-color 300ms var(--pd-ease);
-}
-.garden-home .garden-entry button:active,
 .garden-home .garden-bloom-line button:active,
 .garden-home :is(.garden-text-btn,.studio-explore,.studio-save):active{transform:scale(.98)}
-html[data-theme="dark"] .garden-home .garden-main-btn{background:#a8c9a3;color:#101911;border-color:#a8c9a3}
 html[data-theme="light"] .garden-home .garden-main-btn{background:#496c52;color:#fff;border-color:#496c52}
-html[data-theme="dark"] .garden-home .garden-soft-btn{background:#222;color:#eee;border-color:#333}
-html[data-theme="light"] .garden-home .garden-soft-btn{background:#fffcf6;color:#38533e;border-color:#b8c8b7}
 html[data-theme="dark"] .garden-home :is(.garden-notebook,.garden-seed){
   background:#111!important;color:#eee!important;border-color:#333!important;
 }
 html[data-theme="light"] .garden-home :is(.garden-notebook,.garden-seed){
   background:#fffcf6!important;color:#292d28!important;border-color:#dcded4!important;
 }
-.garden-home :is(.garden-notebook,.garden-seed){border-radius:16px!important;padding:24px}
-.garden-home .garden-notebook h3{
-  font-size:24px!important;line-height:32px!important;letter-spacing:-.025em!important;
-  margin:16px 0 12px;
-}
-.garden-home .garden-seed h2{
-  font-size:24px!important;line-height:32px!important;letter-spacing:-.025em!important;
+.garden-home :is(.garden-notebook,.garden-seed){border-radius:16px!important}
+.garden-home .garden-notebook h3{letter-spacing:-.025em!important;
 }
 .garden-home :is(.garden-notebook-copy p,.studio-feature-definition){
   font-size:16px!important;line-height:24px!important;
@@ -159,15 +109,11 @@ html[data-theme="light"] .garden-home :is(.garden-notebook,.garden-seed){
   border-radius:8px;
   transition:transform 500ms var(--pd-ease),background-color 300ms var(--pd-ease),color 300ms var(--pd-ease);
 }
-.garden-home .garden-path-marker{font-size:12px;line-height:16px;margin-block:24px 16px}
-.garden-home .garden-stories{gap:16px}
 .garden-home .garden-bloom-line{gap:16px;padding-block:24px}
-.garden-home .garden-bloom-line h3{font-size:24px;line-height:32px}
 .garden-home .garden-bloom-line p{font-size:14px;line-height:20px}
 .garden-home .garden-scene-footer{font-size:12px;line-height:16px}
 .garden-home .garden-scene-footer span:last-child{font-size:12px}
 .garden-home .garden-tool-drawer summary{font-size:14px;line-height:20px}
-.garden-home .studio-home-signoff{font-size:12px;line-height:16px;font-style:normal}
 body :is(button,a,input,select,textarea,summary):focus-visible{
   outline:3px solid #a8c9a3!important;outline-offset:3px!important;
 }
@@ -177,8 +123,7 @@ html[data-theme="light"] body :is(button,a,input,select,textarea,summary):focus-
 .bottom-nav .nav-item[aria-current="page"]{color:var(--green)}
 .desktop-rail .rail-link[aria-current="page"]{font-weight:700}
 @media (min-width:900px){
-  .garden-home .garden-heading{padding-left:24px;padding-right:0}
-  .garden-home .garden-stories{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .garden-home .garden-heading{padding-right:0}
 }
 @media (min-width:571px) and (max-width:899px){
   .garden-home .garden-heading h1{font-size:48px!important;line-height:1!important}
@@ -186,36 +131,18 @@ html[data-theme="light"] body :is(button,a,input,select,textarea,summary):focus-
 }
 @media (max-width:570px){
   main{padding-inline:16px}
-  .garden-home .garden-landing{padding:16px!important;border-radius:16px}
-  .garden-home .garden-heading h1{
-    font-size:40px!important;line-height:40px!important;
-    max-width:17ch;margin:12px 0 12px!important;
-    letter-spacing:-.035em!important;
-  }
-  .garden-home .garden-heading p{font-size:16px!important;line-height:24px!important;max-width:38ch!important}
-  .garden-home .garden-entry{margin-top:16px;gap:8px;flex-wrap:wrap}
-  .garden-home .garden-entry button{white-space:normal}
-  .garden-home .garden-art-wrap{width:min(85%,330px)!important;margin:8px auto 0}
   .garden-home .garden-scene-footer{gap:8px;flex-wrap:wrap}
-  .garden-home :is(.garden-notebook,.garden-seed){padding:16px!important}
-  .garden-home .garden-notebook h3{margin:12px 0}
   .garden-home .studio-feature-body{padding:16px 0}
-  .garden-home .garden-stories{grid-template-columns:minmax(0,1fr);gap:12px}
   .garden-home .garden-book-actions{gap:12px}
   .garden-home .garden-bloom-line{align-items:flex-start}
-  .topbar{gap:4px!important;padding-inline:12px!important}
+  .topbar{padding-inline:12px!important}
   .topbar .account-chip{max-width:78px}
 }
 @media (max-width:390px){
-  .topbar .quick-label,.topbar .drive-chip-label{display:none}
-  .topbar .quick-note-launch{min-width:38px;padding-inline:8px}
+  .topbar .drive-chip-label{display:none}
   .topbar .icon-btn{width:38px;height:38px}
-  .topbar .account-chip{max-width:70px;padding-inline:6px}
+  .topbar .account-chip{padding-inline:6px}
   .garden-home .garden-scene-footer span:last-child{display:none}
-}
-@media (max-width:360px){
-  .garden-home .garden-heading h1{font-size:32px!important;line-height:36px!important}
-  .garden-home .garden-entry button{font-size:14px!important;line-height:20px!important}
 }
 @media (prefers-reduced-motion:reduce){
   .garden-home :is(button,.garden-text-btn,.studio-explore,.studio-save),
@@ -253,29 +180,19 @@ html[data-theme="light"] .garden-home .studio-feature-footer{border-color:#dcded
 .garden-home .garden-landing{isolation:isolate}
 .garden-home .garden-heading{z-index:3}
 .garden-home .garden-heading h1{
-  max-width:680px;
   text-wrap:balance;
 }
 html[data-theme="dark"] .garden-home .garden-heading h1{
-  color:#fff!important;
   background-image:linear-gradient(90deg,#fff,#bbb);
-  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;-webkit-background-clip:text;
 }
 html[data-theme="light"] .garden-home .garden-heading h1{
-  color:#000!important;
   background-image:linear-gradient(90deg,#111,#636760);
-  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-html[data-theme="dark"] .garden-home .garden-heading h1 em{
-  color:#a8c9a3!important;-webkit-text-fill-color:#a8c9a3;
-}
-html[data-theme="light"] .garden-home .garden-heading h1 em{
-  color:#496c52!important;-webkit-text-fill-color:#496c52;
+  background-clip:text;-webkit-background-clip:text;
 }
 .garden-home .garden-heading p{color:var(--muted)!important}
-.garden-home .garden-stories{align-items:stretch}
-.garden-home .garden-notebook,.garden-home .garden-seed{min-height:280px}
-.garden-home .garden-notebook h3,.garden-home .garden-seed h2{max-width:22ch;text-wrap:balance}
+.garden-home .garden-notebook{min-height:280px}
+.garden-home .garden-notebook h3{text-wrap:balance}
 .garden-home .garden-notebook-copy p,
 .garden-home .studio-feature-definition{max-width:58ch;text-wrap:pretty}
 html[data-theme="dark"] .garden-home :is(.garden-notebook-copy p,.studio-feature-definition){
@@ -284,12 +201,8 @@ html[data-theme="dark"] .garden-home :is(.garden-notebook-copy p,.studio-feature
 html[data-theme="light"] .garden-home :is(.garden-notebook-copy p,.studio-feature-definition){
   color:#59635a!important;
 }
-.garden-home .garden-path-marker{color:var(--muted)!important;letter-spacing:.08em;font-weight:600}
 .garden-home .garden-scene-footer{color:var(--muted)!important;letter-spacing:.025em}
 .garden-home .garden-scene-footer span:last-child{font-weight:600}
-.garden-home .garden-book-icon{opacity:.42;transform:rotate(8deg) scale(.8);transform-origin:top right}
-.garden-home .garden-seed .studio-concept{font-size:14px;line-height:20px;margin-bottom:12px}
-.garden-home .garden-seed .studio-story-mark{animation:none}
 .garden-home .studio-feature-footer{margin-top:16px}
 .garden-home .garden-bloom-line{margin:8px 0 0}
 .garden-home .garden-bloom-line h3{font-size:20px;line-height:28px;margin:8px 0 4px}
@@ -347,7 +260,6 @@ html[data-theme="light"] .garden-home .study-flow-entry-primary{color:#fff}
   .garden-home .garden-art-wrap{min-width:0}
 }
 @media (hover:hover) and (pointer:fine){
-  .garden-home .garden-entry button:hover{transform:translateY(-2px)}
   .garden-home .garden-tool-drawer button:hover{border-color:var(--green)}
   .garden-home .study-flow-entry-actions button:hover{transform:translateY(-2px)}
 }
@@ -368,14 +280,9 @@ html[data-theme="light"] .garden-home .study-flow-entry-primary{color:#fff}
     flex:0 0 38px;width:38px;min-width:38px;height:38px;
     margin:0!important;padding:0!important;border-radius:10px;
   }
-  .topbar .quick-note-launch{gap:0!important}
-  .topbar .quick-plus{line-height:1}
-  .topbar .quick-label,.topbar .drive-chip-label{display:none}
+  .topbar .drive-chip-label{display:none}
   .topbar .drive-status-chip>span:first-child{font-size:18px;line-height:1}
   /* Connection feedback is a steady status, not a perpetual spinning decoration. */
-  .topbar .drive-status-chip[data-state="ready"] .drive-orbit-ring{animation:none!important}
-  .topbar .drive-status-chip[data-state="ready"] .drive-orbit{color:#a8c9a3}
-  html[data-theme="light"] .topbar .drive-status-chip[data-state="ready"] .drive-orbit{color:#496c52}
   .topbar .account-chip{
     position:relative;display:grid;place-items:center;
     font-size:0!important;line-height:0!important;
@@ -409,7 +316,6 @@ html[data-theme="light"] .garden-home .study-flow-entry-primary{color:#fff}
   html[data-theme="light"] .topbar #quickNoteBtn{
     background:#496c52!important;border-color:#496c52!important;color:#fff!important;
   }
-  .garden-home .garden-notebook,.garden-home .garden-seed{min-height:0}
   .garden-home .garden-scene-footer{font-size:12px}
   .garden-home .study-flow-entry{padding:16px;margin-top:16px}
   .garden-home .garden-bloom-line{gap:12px}
@@ -428,7 +334,6 @@ html[data-theme="light"] .garden-home .study-flow-entry-primary{color:#fff}
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .garden-home .garden-entry button,
   .garden-home .study-flow-entry-actions button{transform:none!important;transition:none!important}
 }
 
@@ -436,27 +341,15 @@ html[data-theme="light"] .garden-home .study-flow-entry-primary{color:#fff}
 /* Mobile garden composition — 2026-11-09 visual fix.
    Compact the first screen without turning the interactive SVG into wallpaper.
    Scoped to home: no auth, study data, notes, reader or ink selectors change. */
-html[data-theme="dark"] .garden-home .garden-landing {
-  background:radial-gradient(ellipse 68% 46% at 53% 78%,rgba(90,137,91,.14),transparent 80%),#111!important;
-  border-color:#3a4038!important;
-}
 html[data-theme="dark"] .garden-home .garden-heading h1 {
   background:none!important;
   -webkit-text-fill-color:#f6f3eb!important;
   color:#f6f3eb!important;
 }
-html[data-theme="dark"] .garden-home .garden-heading h1 em {
-  -webkit-text-fill-color:#a8c9a3!important;
-  color:#a8c9a3!important;
-}
 html[data-theme="light"] .garden-home .garden-heading h1 {
   background:none!important;
   -webkit-text-fill-color:#29362d!important;
   color:#29362d!important;
-}
-html[data-theme="light"] .garden-home .garden-heading h1 em {
-  -webkit-text-fill-color:#496c52!important;
-  color:#496c52!important;
 }
 html[data-theme="dark"] .garden-home .garden-heading p {color:#c5cfc8!important}
 html[data-theme="dark"] .garden-home .garden-art {filter:brightness(.96) saturate(1.10)!important}
@@ -464,16 +357,13 @@ html[data-garden-time="night"][data-theme="dark"] .garden-home .garden-art {
   filter:brightness(.88) saturate(.98)!important;
 }
 .garden-home .garden-world-caption {display:none!important}
-.garden-home .garden-path-marker{font-size:12px;letter-spacing:.08em}
 @media (max-width:570px) {
   .garden-home .garden-landing {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:auto auto!important;
     min-height:0!important;
-    padding:20px 18px 14px!important;
     gap:0!important;
-    border-radius:18px!important;
   }
   .garden-home .garden-heading {
     grid-column:1!important;grid-row:1!important;
@@ -486,48 +376,23 @@ html[data-garden-time="night"][data-theme="dark"] .garden-home .garden-art {
     letter-spacing:.075em!important;
   }
   .garden-home .garden-heading h1 {
-    font-size:clamp(28px,8vw,32px)!important;
     line-height:1.13!important;
     letter-spacing:-.045em!important;
-    margin:10px 0 8px!important;
-    max-width:none!important;
   }
   .garden-home .garden-heading p{
-    font-size:14px!important;
-    line-height:20px!important;
     max-width:39ch!important;
     margin:0!important;
-  }
-  .garden-home .garden-entry{
-    display:flex;flex-wrap:wrap;gap:8px;
-    margin-top:16px!important;
-    align-items:center;
-  }
-  .garden-home .garden-entry button{
-    min-height:44px!important;
-    padding:9px 12px!important;
-    font-size:14px!important;line-height:20px!important;
-    border-radius:11px!important;
   }
   .garden-home .garden-art-wrap {
     grid-column:1!important;grid-row:2!important;
     position:relative!important;inset:auto!important;
-    width:min(87%,295px)!important;
     max-width:100%!important;
-    margin:2px auto -9px!important;
     justify-self:center!important;
     align-self:center!important;
   }
   .garden-home .garden-world{width:100%!important;aspect-ratio:660/480!important}
   .garden-home .garden-scene-footer{display:none!important}
-  .garden-home .garden-path-marker{
-    gap:12px!important;
-    margin:16px 0 12px!important;
-  }
-  .garden-home .garden-stories{gap:12px}
-  .garden-home .garden-notebook{min-height:0!important}
-  .garden-home .garden-notebook h3{
-    font-size:24px!important;line-height:30px!important;
+  .garden-home .garden-notebook h3{line-height:30px!important;
     margin:12px 0 9px!important;
   }
   .garden-home .garden-notebook-copy{padding-top:0}
@@ -537,18 +402,6 @@ html[data-garden-time="night"][data-theme="dark"] .garden-home .garden-art {
   .garden-home .garden-book-actions{
     margin-top:18px!important;
     padding-top:12px!important;
-  }
-  .garden-home .garden-book-icon{
-    opacity:.34;
-    transform:rotate(8deg) scale(.7);
-  }
-  .garden-home .garden-seed{
-    min-height:0!important;
-    padding-block:18px!important;
-  }
-  .garden-home .garden-seed .studio-feature-body{padding:16px 0!important}
-  .garden-home .garden-seed .studio-feature-definition{
-    font-size:14px!important;line-height:21px!important;
   }
   .bottom-nav {
     height:72px!important;
@@ -561,10 +414,6 @@ html[data-garden-time="night"][data-theme="dark"] .garden-home .garden-art {
   .garden-home .garden-landing{padding:17px 15px 12px!important}
   .garden-home .garden-heading h1{font-size:28px!important;line-height:34px!important}
   .garden-home .garden-art-wrap{width:min(88%,275px)!important}
-  .garden-home .garden-entry button{font-size:13px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .garden-home .garden-art *{animation:none!important}
 }
 
 /* Personal desk: actual last reading/note details and a purposeful, saved-idea garden.
@@ -576,9 +425,8 @@ html[data-garden-time="night"][data-theme="dark"] .garden-home .garden-art {
 }
 html[data-theme="dark"] .garden-home .garden-heading p strong{color:#edf4f0}
 .garden-home .studio-garden-context{
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;
   width:100%;min-width:0;gap:0;
-  margin:12px 0 16px!important;
   padding:0;
   font-size:14px;line-height:20px;
   letter-spacing:normal!important;
@@ -588,9 +436,7 @@ html[data-theme="dark"] .garden-home .garden-heading p strong{color:#edf4f0}
 .garden-home .studio-garden-context .studio-garden-open{
   display:inline-flex;align-items:center;justify-content:center;
   flex-wrap:wrap;gap:8px;
-  border:1px solid var(--line);
   color:var(--ink);
-  background:var(--paper);
   border-radius:12px;
   font-size:14px;line-height:20px;font-weight:600;
   min-height:44px;padding:8px 12px;
@@ -611,16 +457,13 @@ html[data-theme="dark"] .garden-home .garden-heading p strong{color:#edf4f0}
   display:block;height:auto;flex:none;
   background:none;max-width:100%;
   color:var(--muted);
-  text-align:center;
   font-size:14px;line-height:20px;
   letter-spacing:normal;font-weight:500;
 }
 .garden-home .garden-notebook-copy :is(h3,p){overflow-wrap:anywhere}
 .garden-home .garden-notebook .studio-kicker{font-size:12px;letter-spacing:.065em}
-.garden-home .garden-seed .studio-kicker{font-size:12px;letter-spacing:.065em}
 @media(max-width:570px){
   .garden-home .studio-garden-context{
-    margin:8px 0 12px!important;
     justify-content:center;
   }
   .garden-home .studio-garden-context .studio-garden-open{
@@ -639,7 +482,6 @@ html[data-theme="dark"] .garden-home .garden-heading p strong{color:#edf4f0}
 }
 
 /* A small, optional memory postcard only when a previously saved idea exists. */
-.garden-home .studio-memory-postcard-slot:empty{display:none}
 .garden-home .studio-postcard{
   display:flex;align-items:center;justify-content:space-between;
   gap:16px;margin:16px 0 0;padding:20px 24px;

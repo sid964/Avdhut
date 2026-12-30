@@ -15,9 +15,14 @@ html{scroll-behavior:auto;overflow-x:clip}
 #main :not(.garden-landing):not(.garden-landing *),
 #main :not(.garden-landing):not(.garden-landing *)::before,
 #main :not(.garden-landing):not(.garden-landing *)::after,
-.rail-motif,.desktop-rail::before,
-:is(#modalRoot,.modal-exit) .modal,:is(#modalRoot,.modal-exit) .modal-overlay,.motion-dismiss-layer,.motion-dismiss-layer .modal,
-.sticky-hero h1 span,.setup-panel,.setup-icon{animation:none!important}
+.desktop-rail::before,
+:is(#modalRoot,.modal-exit) .modal,
+:is(#modalRoot,.modal-exit) .modal-overlay,
+.motion-dismiss-layer,
+.motion-dismiss-layer .modal,
+.sticky-hero h1 span,
+.setup-panel,
+.setup-icon{animation:none!important}
 .desktop-rail::before,.dashboard-page .hero::after{transform:none!important;pointer-events:none}
 .app-shell,body.modal-open .app-shell{opacity:1;transition:none!important}
 #main{min-width:0;isolation:isolate}

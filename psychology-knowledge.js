@@ -128,7 +128,7 @@ function renderTimeline(){
  const events=timelineEntries();
  if(!events.some(x=>x.id===timelineSelected))timelineSelected=events[0]?.id||'';
  const first=history()[0]?.year||1859,last=history().slice(-1)[0]?.year||1988;
- return '<section class="hero psy-hero page-head"><h1>Timeline</h1><p>'+(corpus.timeline.length+list('timelineEvents').length)+' milestones in psychology, '+first+' to '+last+'.</p></section>'+
+ return '<section class="hero psy-hero page-head"><h1>Timeline</h1><p>'+(corpus.timeline.length+list('timelineEvents').length)+' milestones in psychology, '+h(first)+' to '+h(last)+'.</p></section>'+
  '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the timeline</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
  '<button type="button" data-psy="addEvent" class="primary">Add a milestone</button></div>'+
  '<div class="psy-tabs">'+eras.map(([id,label])=>'<button data-psy="era" data-value="'+id+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
