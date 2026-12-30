@@ -59,8 +59,17 @@
     }
     for (const option of document.querySelectorAll('[data-rail]')) option.setAttribute('aria-pressed', String(option.dataset.rail === state));
   }
+  // Beside an open book the names give way to the book's own contents. The saved choice is not touched.
+  let railLent = false;
+  function lendRail(on) {
+    if (on ? railState() !== 'open' : !railLent) return;
+    railLent = on;
+    shell.classList.toggle('academic-rail-collapsed', on);
+    paintRail();
+  }
   function setRail(state, move = true) {
-    if (railState() !== 'hidden') railBefore = railState();
+    if (railState() !== 'hidden') railBefore = railLent ? 'open' : railState();
+    railLent = false;
     shell.classList.toggle('academic-rail-collapsed', state === 'closed');
     shell.classList.toggle('rail-hidden', state === 'hidden');
     try { localStorage.setItem('psychdesk-rail', state); } catch {}
@@ -287,6 +296,7 @@
     }
     host.hidden = false;
     main.hidden = true;
+    if (wasHidden) lendRail(true);
     shell?.classList.add('companion-open');
     title.textContent = books[target.id];
     if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
@@ -311,7 +321,7 @@
   function hide() {
     if (host.hidden) return;
     clearInterval(routePoll);
-    const surface = host.getBoundingClientRect(), returning = active?.id;
+    const page = host.getBoundingClientRect(), returning = active?.id;
     // Leaving before the book has opened sends the closed book straight back.
     const closed = opening && !host.classList.contains('is-unfolding') ? motion()?.whereabouts(desk) : null;
     settle();
@@ -321,6 +331,10 @@
     host.hidden = true;
     main.hidden = false;
     shell?.classList.remove('companion-open');
+    lendRail(false);
+    // The page folds away beside the sidebar at the width it returns to, never across its names.
+    const edge = Math.max(page.left, document.querySelector('.desktop-rail')?.getBoundingClientRect().right || 0);
+    const surface = new DOMRect(edge, page.top, page.right - edge, page.height);
     const crumb = document.getElementById('railCurrentSection');
     if (crumb && active && crumb.textContent === books[active.id]) crumb.textContent = previousCrumb;
     requestAnimationFrame(() => {

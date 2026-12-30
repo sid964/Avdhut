@@ -82,3 +82,157 @@ body[data-screen=reader] .classroom-topic>summary .classroom-page {padding-right
  .is-embedded body>header :is(.top-start,.top-end),.is-embedded #topbar :is(.top-start,.top-end) {flex-wrap:nowrap!important;flex:none}
 }
 @media (max-width:649px) {.is-embedded[data-book=dsm5-2013] body>header>div {display:flex!important;flex-wrap:nowrap!important;flex:none} .is-embedded[data-book=dsm5-2013] body>header button {padding:0 6px!important;min-width:32px!important}}
+
+/* ---- The reading page, on a computer: one layout for all five books -------------------
+   The notes begin near the top, one contents list sits beside them, and Learn, Revise and
+   Recall stay in the header. reader-frame.js adds the pd- controls inside PsychDesk. */
+.pd-modes,.pd-mark,.pd-act,.pd-spot {display:none}
+@media (min-width:900px) {
+ .is-embedded {--study-side-width:272px;--foot:56px;--column:min(calc(var(--measure) + 20px),100%)}
+ .is-embedded body :is(.topbar,header):is(#topbar,body>header) {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;padding:0 16px!important}
+ .is-embedded .top-caption {flex:0 1 auto;justify-content:flex-start;margin-left:8px;padding:8px 0;cursor:pointer;text-align:left}
+ .is-embedded .pd-back {flex:none}
+ .is-embedded .top-caption strong {flex:0 1 auto;min-width:0}
+ .is-embedded .top-caption small {flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px!important}
+ .is-embedded :is(.top-start,body>header>div:first-child) {flex-wrap:nowrap!important;min-width:0;overflow:hidden}
+ .is-embedded :is(.top-end,body>header>div:last-child) {grid-column:3;flex-wrap:nowrap!important;gap:2px!important}
+ .is-embedded :is(.top-end,body>header>div:last-child) button,.is-embedded .top-start [data-open=contents],.is-embedded #toggleContents {flex:none;width:40px!important;padding:0!important}
+
+ .is-embedded .pd-modes:not([hidden]) {display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--soft)}
+ .is-embedded .pd-modes button {width:auto!important;min-width:76px!important;height:34px!important;padding:0 14px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important;font:600 13px/1 var(--pd-ui)!important;cursor:pointer}
+ .is-embedded .pd-modes button[aria-pressed=true] {background:var(--ink)!important;color:var(--paper)!important}
+ .is-embedded.pd-reading :is(#coreyModes,#learningModes),.is-embedded .modebar [data-mode] {display:none!important}
+
+ /* DSM-5 names its buttons in words; here they carry the same signs as the other books. */
+ [data-book=dsm5-2013].is-embedded body>header :is(#toggleContents,#bookmarkBtn,#notesBtn,#settingsBtn,#pdfBtn) {font-size:0!important;gap:0!important}
+ [data-book=dsm5-2013].is-embedded body>header :is(#toggleContents,#bookmarkBtn,#notesBtn,#settingsBtn,#pdfBtn)::before {content:'';width:20px;height:20px;background:currentColor;-webkit-mask:var(--sign) center/20px no-repeat;mask:var(--sign) center/20px no-repeat}
+ [data-book=dsm5-2013] #toggleContents {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E")}
+ [data-book=dsm5-2013] #bookmarkBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='m12 2 3 6.4 7 .9-5.1 5 .9 7.1-5.8-3.4-5.8 3.4.9-7.1-5.1-5 7-.9z'/%3E%3C/svg%3E")}
+ .is-embedded body>header #bookmarkBtn[aria-pressed=true] {color:var(--warm)!important}
+ .is-embedded body>header #bookmarkBtn:disabled {display:none!important}
+ [data-book=dsm5-2013] #notesBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E")}
+ [data-book=dsm5-2013] #settingsBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 17h16M9 4v6M15 14v6'/%3E%3C/svg%3E")}
+ [data-book=dsm5-2013] #pdfBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h9l5 5v15H6zM15 2v5h5M9 15h8'/%3E%3C/svg%3E")}
+
+ /* Title: one line of facts, one heading, then the notes. */
+ .is-embedded.pd-reading #viewport :is(.reader-shell,.reader) {width:100%;max-width:var(--column)!important;margin-inline:auto!important;padding-top:32px!important;padding-bottom:120px!important}
+ .is-embedded :is(.reader-meta-row,.reader>.meta).pd-dressed {display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;gap:4px 14px!important;min-height:32px;margin:0 0 8px!important;color:var(--muted);font:500 13px/1.4 var(--pd-ui)}
+ .is-embedded .pd-dressed :is(.source-pill,.pill) {padding:0!important;border:0!important;background:none!important;color:var(--muted)!important;font-weight:500!important}
+ .is-embedded .reader>.meta.pd-dressed .pill:not(:only-child) {display:none}
+ .is-embedded .pd-dressed .pd-act,.is-embedded .pd-dressed>button[data-pdf] {display:inline-flex;align-items:center;width:auto!important;min-width:0!important;height:32px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--muted)!important;font:600 13px/1 var(--pd-ui)!important}
+ .is-embedded .pd-dressed>button:nth-of-type(1) {margin-left:auto}
+ .is-embedded .pd-dressed>button+button {margin-left:-10px}
+ .is-embedded .pd-dressed>button:last-child {margin-right:-10px}
+ .is-embedded.pd-reading :is(.reader-title,.reader>h1) {max-width:none!important;margin:0 0 10px!important;font-size:clamp(34px,3.2vw,46px)!important;line-height:1.08!important;font-variation-settings:normal;text-wrap:balance}
+ .is-embedded .reader-subtitle {margin:0 0 18px!important;font-size:15px!important}
+ .is-embedded .classroom-toolbar {display:none!important}
+ .is-embedded .reader-copy .reader-opening {margin:18px 0 8px!important;padding:0!important;border:0!important;background:none!important}
+ /* In two books the opening lines only say how to use the notes. */
+ .is-embedded:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]).pd-reading .reader-opening {margin:6px 0 4px!important}
+ .is-embedded:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]).pd-reading .reader-opening p {display:inline;margin:0!important;font:500 14px/1.55 var(--pd-ui)!important;color:var(--muted)!important}
+ .is-embedded:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]).pd-reading .reader-opening {font:500 14px/1.55 var(--pd-ui)}
+ .is-embedded:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]).pd-reading .reader-opening p+p::before {content:' '}
+
+ /* One text column. Topic numbers hang in the margin, so headings and text share an edge. */
+ .is-embedded body[data-screen=reader] .classroom-module {margin-top:14px}
+ .is-embedded body[data-screen=reader] .classroom-topic,.is-embedded body[data-screen=reader] .classroom-topic[data-depth="2"] {margin-left:0;padding-left:0;scroll-margin-top:76px}
+ .is-embedded body[data-screen=reader] .classroom-topic>summary {position:relative;grid-template-columns:minmax(0,1fr) auto 16px!important;padding:24px 0 14px!important;font-size:clamp(23px,2vw,28px)}
+ .is-embedded body[data-screen=reader] .classroom-topic[data-depth="2"]>summary {font-size:clamp(20px,1.6vw,23px)}
+ .is-embedded body[data-screen=reader] .classroom-counter {position:absolute;right:100%;top:0;width:auto;margin-right:16px;padding-top:32px;line-height:1!important;color:var(--muted)!important}
+ .is-embedded body[data-screen=reader] .classroom-topic[data-depth="2"] .classroom-counter {padding-top:29px}
+ .is-embedded body[data-screen=reader] .classroom-topic .classroom-topic-body {padding:0 0 34px!important}
+ .is-embedded body[data-screen=reader] .classroom-topic-body>p {max-width:none}
+ .is-embedded body[data-screen=reader] .topic-study-grid.has-figure {display:block}
+ .is-embedded body[data-screen=reader] .topic-study-figures:not(:empty) {margin-top:24px}
+ .is-embedded .reader-copy .module-diagrams {margin-top:28px;scroll-margin-top:76px}
+ .is-embedded .workspace #viewport .reader article>h2:first-child {margin-top:26px}
+
+ /* Contents: a single list in the same place and size everywhere. */
+ .is-embedded .workspace {grid-template-columns:var(--study-side-width) minmax(0,1fr);min-height:calc(100dvh - 60px)}
+ .is-embedded.pd-reading .workspace>#viewport {padding:0 clamp(28px,4vw,66px)!important}
+ .is-embedded.pd-reading .workspace>#viewport {background:var(--study-matte)}
+ .is-embedded .workspace>aside {height:calc(100dvh - 60px);padding:18px 14px 24px!important}
+ .is-embedded :is(.study-side-head,.study-sidebar-toggle,.sidebook .kicker) {display:none!important}
+ .is-embedded :is(.study-side-book,.sidebook) {display:grid;gap:4px;margin:0;padding:18px 22px 14px;border:0}
+ .is-embedded .sidebook {padding:0 8px 14px}
+ .is-embedded :is(.study-side-book,.sidebook) strong {font:600 15px/1.35 var(--pd-ui)!important}
+ .is-embedded :is(.study-side-book,.sidebook) span {font:500 13px/1.4 var(--pd-ui)}
+ .is-embedded .study-chapter-list {padding:0 12px 24px}
+ .is-embedded :is(.study-chapter,details.chapter) {border:0;padding:0}
+ .is-embedded .study-chapter>summary {gap:2px;padding:9px 30px 9px 10px;border-radius:8px}
+ .is-embedded .study-chapter>summary::after {top:14px}
+ .is-embedded .study-sidebar .study-chapter-label {display:block;color:var(--muted)!important;font:500 12px/1.4 var(--pd-ui)!important;text-transform:lowercase!important}
+ .is-embedded .study-sidebar .study-chapter-label::first-letter {text-transform:uppercase!important}
+ .is-embedded details.chapter>summary {position:relative;list-style:none}
+ .is-embedded details.chapter>summary::-webkit-details-marker {display:none}
+ .is-embedded details.chapter>summary::after {content:'⌄';position:absolute;right:10px;top:7px;color:var(--muted);font:14px/1.4 var(--pd-ui)}
+ .is-embedded details.chapter[open]>summary::after {content:'⌃'}
+ .is-embedded .study-module[open]>summary {background:none;font-weight:600!important}
+ .is-embedded .study-chapter-title,.is-embedded details.chapter>summary {max-width:none;font:600 14px/1.4 var(--pd-ui)!important}
+ .is-embedded details.chapter>summary {padding:9px 30px 9px 10px}
+ .is-embedded .workspace .section-label {margin:18px 10px 6px}
+ .is-embedded #sideCount {padding:8px 10px 0}
+ .is-embedded .topic .state {display:inline;margin-left:4px;font-weight:500}
+ .is-embedded .pd-single .study-module>summary {display:none}
+ .is-embedded .study-chapter.pd-single:has(.study-check) .study-chapter-label::after {content:' · studied'}
+ .is-embedded .pd-single :is(.study-module-open,.study-topic-list) {margin-left:0}
+ .is-embedded .study-module>summary {font:500 13px/1.45 var(--pd-ui);padding:8px 10px}
+ .is-embedded .study-topic-list {margin:0 0 10px;padding:0;border:0}
+ .is-embedded .study-topic-dot {display:none}
+ .is-embedded :is(.study-topic,.topic,.study-module-open) {display:block;width:100%;margin:0;padding:7px 10px;border-radius:8px;color:var(--muted);font:500 13px/1.45 var(--pd-ui)!important}
+ .is-embedded :is(.study-topic,.topic)[aria-current=true] {background:var(--study-active,var(--soft));color:var(--warm);font-weight:600!important}
+ .is-embedded .study-side-footer {display:none}
+
+ /* Foot of the page: where you are on the left, what to do next on the right. */
+ .is-embedded :is(.footerbar,.footer) {height:var(--foot)!important;padding:0 24px!important;background:var(--study-matte,var(--paper))!important;border-top:1px solid var(--hair)!important}
+ .is-embedded .footer:not([hidden]) {left:var(--study-side-width);display:flex!important;align-items:center;justify-content:flex-end!important;gap:6px}
+ .is-embedded .sidebar-collapsed .footer {left:0}
+ .is-embedded .pd-spot {display:block;margin-right:auto}
+ .is-embedded :is(.pd-spot,.position-info) {color:var(--muted);font:500 13px/1.4 var(--pd-ui)!important}
+ .is-embedded .foot-controls {display:flex;align-items:center;gap:6px}
+ .is-embedded :is(.foot-controls,.footer) button {display:inline-flex;align-items:center;gap:6px;width:auto;min-width:0;height:38px;min-height:0;padding:0 14px;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink)!important;font:600 13px/1 var(--pd-ui)!important}
+ .is-embedded :is(.pd-mark,#markBtn) {box-shadow:inset 0 0 0 1px var(--hair)}
+ .is-embedded :is(.pd-mark[aria-pressed=true]) {color:var(--muted)!important}
+ .is-embedded #nextBtn {background:var(--ink)!important;color:var(--paper)!important}
+ .is-embedded :is(.foot-controls,.footer) button:disabled {opacity:.4}
+ @media (hover:hover) {
+  .is-embedded .pd-modes button:not([aria-pressed=true]):hover {color:var(--ink)!important}
+  .is-embedded :is(.foot-controls,.footer) button:not(#nextBtn,:disabled):hover,.is-embedded .pd-dressed>button:hover {background:var(--soft)!important;color:var(--ink)!important}
+ }
+
+ /* DSM-5: Highlight waits until some text is selected. */
+ .is-embedded .modebar {display:contents!important}
+ .is-embedded #highlightBtn {display:none}
+ .is-embedded.pd-selecting #highlightBtn:not(:disabled) {position:fixed;z-index:27;bottom:calc(var(--foot) + 20px);left:calc(50% + var(--study-side-width)/2);transform:translateX(-50%);display:block;height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:600 13px/1 var(--pd-ui);box-shadow:0 9px 30px #0005}
+
+ /* Revise and Recall in the two books that had no such modes. */
+ [data-pd-mode=revise] :is(.self-check,.reader-opening,.module-diagrams,.classroom-source-extra,.module-objectives,.glossary-deep,.module-recap:not(.pd-revision),.classroom-research,.topic-study-figures,.classroom-source,.classroom-label),
+ [data-pd-mode=revise] .classroom-topic-body>p,[data-pd-mode=revise] .has-revision .classroom-module,
+ [data-pd-mode=recall] .reader-copy,
+ .pd-reading:not(.pd-learn) .pd-act {display:none!important}
+ [data-pd-mode=revise] .pd-revision>summary {display:none!important}
+ .pd-reading:not(.pd-learn) .self-check {margin-top:18px;padding-top:0;border:0}
+ .pd-reading:not(.pd-learn) :is(.self-check .study-eyebrow) {display:none}
+ .is-embedded .classroom-bullets li::before {top:-.3em}
+ .is-embedded .workspace .q {padding:0;border-radius:10px;background:none}
+ .is-embedded .workspace .q summary {position:relative;padding:18px 48px 18px 18px;list-style:none;font:500 15px/1.5 var(--pd-ui)}
+ .is-embedded .workspace .q summary::-webkit-details-marker {display:none}
+ .is-embedded .workspace .q summary::after {content:'+';position:absolute;right:20px;top:17px;color:var(--ink)}
+ .is-embedded .workspace .q[open] summary::after {content:'−'}
+ .is-embedded .workspace .q p {margin:0;padding:0 18px 18px}
+}
+/* Narrower windows: the header keeps one name, and the buttons stay together. */
+@media (min-width:900px) and (max-width:1300px) {.is-embedded .top-caption small {display:none!important}}
+@media (min-width:900px) and (max-width:1600px) {.is-embedded.pd-passed .top-caption small {display:none!important}}
+/* The book's contents need room beside them; below this the button opens them as a panel. */
+@media (min-width:1040px) {
+ .is-embedded body[data-screen=reader] .study-sidebar:not([hidden]) {top:60px!important;bottom:0;height:auto!important}
+ .is-embedded body[data-screen=reader]:not(.sidebar-collapsed,.focus) .footerbar {left:var(--study-side-width)}
+}
+/* Focus mode leaves the page alone on the screen. */
+@media (min-width:900px) {
+ .is-embedded.pd-focused :is(.study-sidebar,.workspace>aside,#toggleContents,.top-start [data-open=contents]) {display:none!important}
+ .is-embedded.pd-focused .workspace {grid-template-columns:minmax(0,1fr)}
+ .is-embedded.pd-focused body[data-screen=reader] #viewport {width:100%;margin-left:0}
+ .is-embedded.pd-focused body :is(.footerbar,.footer) {left:0!important}
+}
