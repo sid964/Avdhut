@@ -22,7 +22,7 @@ const tell=(name,value)=>{try{if(parent!==window)parent.PsychDeskCompanion?.[nam
   // Keep the approved reader intact; augment only book content before it initializes.
   const enhanced=html.replace(marker,diagrams+'\n'+marker);
   // Presentation only: the study text above is written unchanged.
-  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./fonts.css?v=2"><link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><link rel="stylesheet" href="./reader-theme.css?v=5"><link rel="stylesheet" href="./reader-page.css?v=2"><script src="./reader-frame.js?v=4"><\/script><script src="./reader-type.js?v=1"><\/script><script src="./silk-reader.js?v=silk-2"><\/script>'+enhanced.slice(at);
+  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./fonts.css?v=2"><link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><link rel="stylesheet" href="./reader-theme.css?v=5"><link rel="stylesheet" href="./reader-page.css?v=2"><script src="./reader-frame.js?v=5"><\/script><script src="./reader-type.js?v=1"><\/script><script src="./silk-reader.js?v=silk-2"><\/script>'+enhanced.slice(at);
   document.open();document.write(page);document.close();
  }catch(error){
   const main=document.querySelector('#loadStatus');

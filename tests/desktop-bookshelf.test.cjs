@@ -28,14 +28,16 @@ test('bookshelf renders curated reference titles without exposing private Drive 
  const core={esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),getData:()=>data};
  const window={PsychDeskCore:core,PsychDeskBookCatalog:[],addEventListener(){}};
  const document={addEventListener(){}};
+ vm.runInNewContext(src('textbooks-data.js'),{window});
  vm.runInNewContext(src('book-reader.js'),{window,document,location:{hash:''},setTimeout,clearTimeout,history:{}});
  const html=window.PsychDeskBooks.renderHome();
  assert.match(html,/<h1>Bookshelf<\/h1>/);
- assert.match(html,/Five psychology textbooks/);
- assert.match(html,/All five books/);
+ assert.match(html,/Twelve psychology textbooks/);
+ assert.match(html,/<h2 id="deskBooks">Books<\/h2>/);
+ assert.match(html,/<h2 id="deskAllBooks">Notes<\/h2>/);
  assert.match(html,/Biological Psychology/);
  assert.match(html,/biological-psychology-14e\.html/);
- for(const file of ['biological-psychology-14e.webp','psychopathology-9e.webp','dsm5-2013.webp','singh-research-methods.webp','counseling-psychotherapy-corey-9e.webp']){
+ for(const file of ['biological-psychology-14e.webp','psychopathology-9e.webp','dsm5-2013.webp','singh-research-methods.webp','counseling-psychotherapy-corey-9e.webp',...JSON.parse(src('study-notes/books.json')).map(b=>b.id+'.webp')]){
   assert.ok(html.includes('src="./book-covers/'+file+'"'),file+' missing from bookshelf');
   const bytes=fs.readFileSync(path.join(__dirname,'..','book-covers',file));
   assert.equal(bytes.toString('ascii',0,4),'RIFF');

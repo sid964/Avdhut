@@ -41,7 +41,7 @@
   sync();
  }
  // --- Reading page ---------------------------------------------------------
- // One layout for five books. Nothing here rewrites the notes or what the reader saved:
+ // One layout for every book. Nothing here rewrites the notes or what the reader saved:
  // each new control presses the book's own, and those keep doing the work.
  const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],MODES=['Learn','Revise','Recall'];
  const view=$('#viewport'),wide=matchMedia('(min-width:900px)');
@@ -54,7 +54,7 @@
  const mode=()=>native().length?nameOf(native().find(b=>b.getAttribute('aria-pressed')==='true')||native()[0]):own;
  // The page of notes labels its controls in words, like the edge of a proof sheet.
  const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-tools','Tools'],['.pd-focus','Focus']];
- function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q))if(b.dataset.word!==word)b.dataset.word=word;}
+ function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q)){const say=b.dataset.says||word;if(b.dataset.word!==say)b.dataset.word=say;}}
  function setMode(next){
   const now=mode();if(next===now)return;
   spots[now]=scrollY;

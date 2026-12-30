@@ -33,12 +33,13 @@ const residue = page => page.evaluate(() => document.querySelectorAll('.silk-wor
 async function books(browser, width) {
   const {ctx,page} = await context(browser,width,{hasTouch:width<650});
   await page.goto(base); await page.locator('.book3d').first().waitFor();
-  assert.equal(await page.locator('.book3d').count(), 5);
+  assert.equal(await page.locator('.book3d').count(), 12);
   await page.waitForFunction(() => !!window.Flip && !!window.CustomEase && !!window.PsychDeskSpring);
   await page.waitForTimeout(1200);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const angle = () => page.evaluate(() => { const v=/rotateY\((-?[\d.]+)deg/.exec(document.querySelector('.book3d').style.transform); return v ? Number(v[1]) : null; });
   if (width >= 900) {
+    await page.locator('.desk-book-cover').first().scrollIntoViewIfNeeded(); // The chapter list comes first.
     const box = await page.locator('.desk-book-cover').first().boundingBox();
     await page.mouse.move(box.x+box.width*.95, box.y+box.height/2, {steps:3}); await page.waitForTimeout(900);
     const right = await angle();
@@ -51,6 +52,7 @@ async function books(browser, width) {
   const cover = page.locator('.desk-book-cover[href$="corey-9e.html"]');
   if (width < 650) {
     // A scroll gesture that begins on a book must neither tilt nor open it.
+    await page.locator('.desk-book-cover').first().scrollIntoViewIfNeeded();
     const at = await page.locator('.desk-book-cover').first().boundingBox();
     const client = await ctx.newCDPSession(page);
     await client.send('Input.synthesizeScrollGesture',{x:at.x+40,y:at.y+60,yDistance:-160,gestureSourceType:'touch'});

@@ -152,7 +152,14 @@
   {id:'psychopathology-9e',title:'Psychopathology',spine:'Psychopathology',words:['Psychopathology','Assessment','Diagnosis','Anxiety','Mood','Treatment'],by:'Barlow, Durand & Hofmann · 9th edition',board:'#12586b',about:'588 topics in 16 chapters, with original diagrams.',checking:true},
   {id:'singh-research-methods',title:'Tests, Measurements and Research Methods in Behavioural Sciences',spine:'Research Methods',words:['Research','Methods','Measurement','Reliability','Validity','Sampling'],by:'A. K. Singh',board:'#24444f',about:'222 topics in 24 chapters, with worked examples.',checking:true},
   {id:'dsm5-2013',title:'DSM-5',spine:'DSM-5',words:['DSM-5','Diagnosis','Criteria','Disorders','Assessment','Manual'],by:'American Psychiatric Association · 2013',board:'#ece6d8',ink:'#26282a',about:'428 topics from the 2013 manual. For study, not diagnosis.',checking:true},
-  {id:'counseling-psychotherapy-corey-9e',title:'Theory and Practice of Counseling and Psychotherapy',spine:'Counseling and Psychotherapy',words:['Counseling','Psychotherapy','Theory','Practice','Therapy','Person'],by:'Gerald Corey · 9th edition',board:'#2f5446',about:'236 topics in 16 chapters, from psychoanalysis to family therapy.',checking:true}
+  {id:'counseling-psychotherapy-corey-9e',title:'Theory and Practice of Counseling and Psychotherapy',spine:'Counseling and Psychotherapy',words:['Counseling','Psychotherapy','Theory','Practice','Therapy','Person'],by:'Gerald Corey · 9th edition',board:'#2f5446',about:'290 topics in 16 chapters, from psychoanalysis to family therapy.',checking:true},
+  {id:'abnormal-psychology-butcher',title:'Abnormal Psychology',spine:'Abnormal Psychology',words:['Abnormal','Psychology','Assessment','Stress','Therapy','Causes'],by:'Butcher, Hooley, Mineka & Dwivedi · 2017',board:'#6a2733',about:'90 topics in 17 chapters, from assessment and the causes of disorder to therapy and the law.'},
+  {id:'social-psychology-branscombe-baron-14e',title:'Social Psychology',spine:'Social Psychology',words:['Social','Psychology','Attitudes','Groups','Influence','Self'],by:'Branscombe & Baron · 14th edition',board:'#a8482a',about:'71 topics in 12 chapters, from social cognition and attitudes to groups and well-being.'},
+  {id:'cognitive-psychology-sternberg-6e',title:'Cognitive Psychology',spine:'Cognitive Psychology',words:['Cognitive','Psychology','Attention','Memory','Language','Reasoning'],by:'Sternberg & Sternberg · 6th edition',board:'#3b3166',about:'71 topics in 12 chapters, from perception and memory to language and reasoning.'},
+  {id:'biopsychology-pinel-11e',title:'Biopsychology',spine:'Biopsychology',words:['Biopsychology','Synapse','Vision','Hormones','Sleep','Memory'],by:'Pinel & Barnes · 11th edition',board:'#191c22',about:'100 topics in 18 chapters, from the neuron to hunger, sleep, language and psychiatric disorder.'},
+  {id:'psychology-ciccarelli-5e',title:'Psychology',spine:'Psychology',words:['Psychology','Learning','Memory','Development','Emotion','Therapy'],by:'Ciccarelli & White · 5th edition',board:'#dda63f',ink:'#22252b',about:'89 topics in 15 chapters, from research methods to therapy.'},
+  {id:'icd-11-cddr',title:'ICD-11 Clinical Descriptions and Diagnostic Requirements',spine:'ICD-11 CDDR',words:['ICD-11','Features','Boundaries','Mood','Anxiety','Diagnosis'],by:'World Health Organization · 2024',board:'#dfe6e6',ink:'#1d2a33',about:'74 topics in 20 sections, with essential features and boundaries for each group of disorders. For study, not diagnosis.'},
+  {id:'short-textbook-psychiatry-ahuja-7e',title:'A Short Textbook of Psychiatry',spine:'A Short Textbook of Psychiatry',words:['Psychiatry','History','Mood','Psychosis','Treatment','Law'],by:'Niraj Ahuja · 7th edition',board:'#54402f',about:'105 topics in 21 chapters, from history taking to treatment and the law. This edition uses ICD-10 names. For study, not diagnosis.'}
  ];
  const boards=b=>'--board:'+b.board+(b.ink?';--board-ink:'+b.ink:'');
  const printed=(b,lazy)=>hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(lazy?'lazy':'eager')+'" decoding="async" width="506" height="648">');
@@ -163,14 +170,23 @@
   try{const v=JSON.parse(localStorage.getItem('psychdesk-last-read')||'null'),book=v&&SHELF.find(b=>b.id===v.id);
    return book&&typeof v.anchor==='string'&&/^read=[\w%.-]+$/.test(v.anchor)&&typeof v.title==='string'?{book,anchor:v.anchor,title:v.title.slice(0,140)}:null;}catch{return null;}
  }
+ // The books themselves, chapter by chapter. The text comes from the reader's own files (textbooks.js).
+ function renderBooks(){
+  const books=window.PsychDeskTextbooks||[];if(!books.length)return '';
+  let have={};try{have=JSON.parse(localStorage.getItem('psychdesk-textbooks-have')||'{}')||{};}catch{}
+  const ready=books.filter(b=>have[b.id]).length;
+  return '<section class="desk-bookshelf-section desk-chapters" aria-labelledby="deskBooks"><h2 id="deskBooks">Books</h2><p class="desk-section-lead">All '+books.reduce((n,b)=>n+b.chapters.length,0)+' chapters of the twelve books. '+(ready?ready+' of '+books.length+' books are ready to read in this browser.':'Add your own book files once to read them here; they stay in this browser.')+' <a href="./textbooks.html#add">'+(ready?'Manage files':'Add book files')+'</a></p>'+
+   books.map(b=>'<details><summary><i style="background:'+(SHELF.find(x=>x.id===b.id)?.board||'')+'" aria-hidden="true"></i><strong>'+esc(b.title)+'</strong><span>'+esc(b.by)+'</span><small>'+b.chapters.length+' chapters</small></summary><ol>'+b.chapters.map(([title],i)=>'<li><a href="./textbooks.html#'+b.id+'/c'+(i+1)+'">'+esc(title)+'</a></li>').join('')+'</ol></details>').join('')+'</section>';
+ }
  function renderHome(){
   const last=lastRead(),solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
   return '<section class="desktop-bookshelf'+(solid?' has-shelf3d is-arriving':'')+'" aria-label="Bookshelf">'+
-   '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Five psychology textbooks, rewritten as study notes you can read, search and test yourself on.</p></header>'+
+   '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
-   (solid?'<div class="shelf3d shelf3d-wait"><div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / 05</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
+   (solid?'<div class="shelf3d shelf3d-wait"><div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
    (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
-   '<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">All five books</h2>'+
+   renderBooks()+
+   '<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">Notes</h2><p class="desk-section-lead">Every topic explained in short, with key points and questions.</p>'+
    '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
     '<a class="desk-book-cover desk-original-cover" style="'+boards(b)+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+printed(b,solid)+'</a>'+
     '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html">Open study notes</a></div></article>').join('')+'</div></section>'+

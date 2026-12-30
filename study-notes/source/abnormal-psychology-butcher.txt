@@ -1,0 +1,678 @@
+# Abnormal Psychology: An Overview
+> Deciding what counts as abnormal is a judgement that depends on several clues taken together. This chapter covers those clues, how common disorders are, who treats them, and how researchers study them.
+@ What makes behaviour abnormal
+No single sign proves that someone has a disorder. Clinicians look for a cluster of indicators, and the more of them that are present, the more confident the judgement becomes.
+- Common indicators: Subjective distress, maladaptiveness, statistical deviancy, violation of society's standards, social discomfort, irrationality and unpredictability, and dangerousness.
+- Why one is not enough: Genius is statistically rare but not disordered, and most people with a disorder are not dangerous.
+- Role of culture: What a society approves of changes over time and place, so the judgement always involves values.
+? Why is statistical rarity a poor definition of disorder? = Rare qualities can be valued, such as exceptional talent, while common problems such as anxiety can still be harmful.
+@ The DSM-5 idea of mental disorder
+DSM-5 describes a mental disorder as a syndrome that involves a clinically significant disturbance in behaviour, emotion regulation or cognition, reflecting a dysfunction in underlying processes.
+- Distress or disability: The syndrome usually causes marked distress or impairs important activities.
+- What is excluded: Expected responses to a loss, and conflicts between a person and society, are not disorders unless they arise from a dysfunction in the person.
+- Why classify: Shared names organise information, support communication and guide research and treatment.
+- Costs of classifying: Information is lost, and labels can bring stigma and stereotyping.
+? How can a diagnosis be made without labelling the person? = Classify the disorder, not the individual: say "a person with schizophrenia" rather than "a schizophrenic".
+@ How common are mental disorders?
+Epidemiology studies how disorders are distributed in a population. Its figures depend on which period is counted.
+- Point prevalence: The proportion of active cases at one point in time.
+- One-year and lifetime prevalence: Everyone affected during a year, or at any time in life, including those who have recovered.
+- Incidence: New cases that appear over a given period, usually one year.
+- Comorbidity: Two or more disorders in the same person; it is more common when a disorder is severe.
+? Why is incidence normally lower than prevalence? = Incidence counts only new cases, while prevalence also counts cases that began earlier.
+@ Sources of information in research
+Researchers gather information through case studies, direct observation and self-report. Each has a characteristic weakness.
+- Case study: Rich detail and good ideas for hypotheses, but one observer's bias and low generalisability.
+- Self-report: Quick and useful, but answers may be inaccurate or misleading.
+- Observation: Records behaviour directly, including biological measures such as brain imaging.
+- Sampling: A representative sample mirrors the wider population; random selection gives everyone an equal chance of being chosen.
+? What is the main limit of a case study? = Its conclusions may not apply to other people, however detailed the material is.
+@ Correlation and experiment
+Correlational designs study variables as they occur naturally. Experiments manipulate one variable and can show cause.
+- Correlation is not causation: A third variable may explain the link, or the direction may be the reverse.
+- Retrospective and prospective designs: One looks back and risks biased memory; the other follows people forward, often those at high risk.
+- Independent and dependent variables: The researcher changes the first and measures the effect on the second.
+- Treatment studies: Random assignment makes groups comparable, and double-blind procedures control expectations.
+- Single-case design: In an ABAB design treatment is introduced, withdrawn and reintroduced to see whether behaviour follows it.
+? What gives an experiment its power over a correlational study? = Manipulating the independent variable with everything else held constant allows a causal conclusion.
+
+# Historical and Contemporary Views of Abnormal Behavior
+> Explanations of abnormal behaviour have moved between spirits, the body and the mind. Knowing that history helps explain present-day treatments and stigma.
+@ From spirits to the four humours
+Early societies often explained disturbed behaviour by gods or demons. Hippocrates argued instead for natural causes and saw the brain as the central organ of intellectual activity.
+- Demonology: Good or evil possession was inferred from the person's symptoms, and exorcism was a common treatment.
+- Hippocrates: Classified mental disorders as mania, melancholia and phrenitis.
+- Four humours: Blood, phlegm, bile and black bile; imbalance was thought to shape temperament and illness.
+- Galen: Divided causes of disorder into physical and mental ones.
+? What was new in Hippocrates' approach? = He denied that gods or demons caused illness and looked for natural, bodily causes that could be treated.
+@ The Middle Ages and early asylums
+Scientific enquiry survived mainly in Islamic countries, where the first mental hospital was set up in Baghdad in 792. In Europe, supernatural explanations were common.
+- Avicenna: The Islamic physician whose work discussed conditions such as hysteria, epilepsy, manic reactions and melancholia.
+- Mass madness: Outbreaks of shared disturbance, including dancing manias known as tarantism and Saint Vitus's dance.
+- Asylums: From the sixteenth century special institutions grew in number, but many, such as Bedlam in London, became places of confinement in terrible conditions.
+? Why should early asylums not be seen as hospitals in the modern sense? = They mainly removed troublesome people from society and offered confinement and harsh methods rather than care.
+@ Humanitarian reform
+In the late eighteenth century reformers began to treat patients as sick people who deserved kindness.
+- Pinel: Removed chains from patients at La Bicêtre in Paris, with striking improvement.
+- Tuke: Founded the York Retreat, a pleasant country house run with Quaker kindness.
+- Moral management: Rehabilitation of character through humane treatment and useful activity, later weakened by overcrowding and by faith in purely medical cures.
+- Dorothea Dix: Campaigned for better care and helped establish many mental hospitals.
+? Name one reason moral management declined. = Growing hospital size, immigration and prejudice, and the belief that biomedical advances alone would cure disorders all reduced it.
+@ Biological discoveries and classification
+Finding the cause of general paresis showed that a mental disorder could come from brain disease, and gave great hope to biological research.
+- General paresis: Caused by syphilis; malarial fever therapy by Wagner-Jauregg in 1917 was an early success.
+- Kraepelin: Grouped symptoms that occur together and laid the basis for modern classification.
+- Later lessons: Lobotomy showed the danger of adopting treatments before they are tested.
+? Why did general paresis matter so much? = It gave the first clear link between a mental disorder and a specific brain disease with a known cause.
+@ The rise of psychological views
+Psychological explanations grew from hypnosis, the clinic and the laboratory.
+- Mesmer and the Nancy School: Hypnosis and hysteria were both linked to suggestion, against Charcot's early view that hysteria was due to degenerative brain changes.
+- Freud and Breuer: Used hypnosis for emotional release, or catharsis; Freud then developed free association and dream analysis.
+- Wundt and Witmer: The first psychology laboratory in 1879 and the first psychological clinic in 1896.
+- Behaviourism: Pavlov, Watson, Thorndike and Skinner explained behaviour through conditioning.
+? What did the Nancy School add to the understanding of hysteria? = That it is a form of self-hypnosis, so psychological factors can cause disorder.
+
+# Causal Factors and Viewpoints
+> Disorders rarely have one cause. This chapter explains how causes combine and compares biological, psychological and sociocultural viewpoints.
+@ Types of cause and the diathesis-stress model
+A cause can be necessary, sufficient or contributory, and causes may lie far back in life or close to the onset.
+- Necessary: Must be present for the disorder to occur.
+- Sufficient: Guarantees that the disorder occurs.
+- Contributory: Raises the probability but is neither necessary nor sufficient.
+- Diathesis and stress: A predisposition is a relatively distal cause; the stressor is more proximal. Disorder appears when stress exceeds what the person can manage.
+- Protective factors: Influences such as a warm relationship with an adult reduce risk and support resilience.
+? How do the additive and interactive models differ? = In the additive model diathesis and stress simply add up; in the interactive model some diathesis must be present before stress has any effect.
+@ The biological viewpoint
+Mental disorders are viewed as disorders of the brain and body, with several interacting mechanisms.
+- Neurotransmitters and hormones: Problems of release, breakdown, reuptake or receptors, and of systems such as the hypothalamic-pituitary-adrenal axis.
+- Genes: Most disorders are polygenic, and genes act through interaction and correlation with the environment.
+- Research methods: Family history, twin and adoption studies separate genetic from environmental influence.
+- Temperament: Early differences in reactivity and self-regulation, such as behavioural inhibition, shape later risk.
+- Neural plasticity: Experience can change brain organisation, before and after birth.
+? Why is "chemical imbalance" too simple an explanation? = Several transmitter systems interact, and a change in chemistry may result from a disorder or experience as well as cause it.
+@ The psychodynamic perspective
+Freud stressed unconscious motives and the conflict between parts of personality.
+- Id, ego and superego: The id follows the pleasure principle, the ego the reality principle, and the superego holds moral standards.
+- Defence mechanisms: Ways of lowering anxiety that distort reality, such as repression, projection and displacement.
+- Newer views: Ego psychology, object-relations theory, attachment theory and the interpersonal approach put relationships at the centre.
+? What did attachment theory add? = Bowlby stressed that the quality of early relationships gives a foundation for later functioning.
+@ Behavioural and cognitive-behavioural perspectives
+Here maladaptive behaviour is learned, or results from the way events are interpreted.
+- Classical conditioning: A neutral stimulus gains the power to trigger a response through pairing.
+- Instrumental conditioning: Behaviour is strengthened by reward or by escape from something unpleasant.
+- Observational learning: Fears and habits can be acquired by watching others.
+- Schemas: Underlying representations of knowledge that guide attention and can distort it; Beck saw maladaptive schemas as central.
+- Attributions: The causes we assign to events, for instance blaming ourselves for failure.
+? How does Beck explain a persistent disorder? = Maladaptive schemas bias what people attend to and conclude, so distorted thinking keeps confirming itself.
+@ Social and cultural influences
+Relationships and social conditions add risk, and culture shapes which disorders appear and how they look.
+- Early deprivation or trauma: Institutionalisation, neglect and abuse can disturb attachment and development.
+- Parenting styles: Authoritative parents, warm and with clear limits, have the best-adjusted children on average.
+- Other social factors: Marital discord, divorce, peer rejection, low socioeconomic status, discrimination and violence.
+- Culture: Some disorders look similar everywhere; others are shaped by local beliefs.
+? Which parenting style is linked to the best outcomes, and why? = Authoritative: high warmth with reasonable limits builds competence and secure attachment.
+
+# Clinical Assessment and Diagnosis
+> Assessment gathers information about a client; diagnosis applies a classification to it. Both need reliable tools and good rapport.
+@ Foundations of assessment
+Clinical assessment is an ongoing process that uses tests, observation and interviews to build a picture of the client's problems.
+- Reliability: The tool gives consistent results.
+- Validity: The tool measures what it is supposed to measure.
+- Standardisation: The same procedure for everyone, so that a score can be compared with a norm group.
+- Presenting problem: The assessment starts with why the person has come and what they want.
+- Rapport: Trust and confidentiality make people more willing to give truthful information.
+? Can a test be reliable but not valid? = Yes. It may give the same score every time while measuring the wrong thing.
+@ Physical and neuropsychological examination
+Because medical illness can produce psychological symptoms, a physical check may be needed.
+- EEG: Records brain-wave patterns and can reveal irregular rhythms.
+- CT and MRI: Show structure; MRI avoids X-rays and gives clearer images of soft tissue.
+- PET and fMRI: Show activity, through metabolism or blood oxygen.
+- Neuropsychological tests: The Halstead-Reitan battery measures performance that suggests where damage may lie.
+? Why add neuropsychological testing to a brain scan? = Behavioural and cognitive impairment can appear before a scan shows damage, and tests describe its effect on performance.
+@ Interview and observation
+Interviews range from loosely structured conversation to fixed questions with fixed scoring.
+- Structured interviews: More reliable, but less flexible.
+- Unstructured interviews: Follow the client's lead, but depend on the clinician's skill and bias.
+- Mental status: Appearance and behaviour are observed directly for clues.
+- Rating scales: Such as the Brief Psychiatric Rating Scale, which turn observation into comparable scores.
+? What is gained and lost with a structured interview? = Reliability is gained; freedom to follow up unexpected material is lost.
+@ Projective and objective tests
+Projective tests use ambiguous material; objective tests use fixed questions that can be scored by rule.
+- Rorschach and TAT: Inkblots and pictures onto which people are thought to project their needs and conflicts; scoring is demanding and validity is debated.
+- Sentence completion: Asks the person to finish a series of sentence beginnings.
+- MMPI-2: A self-report inventory with clinical scales and validity scales that detect careless or dishonest answers.
+- Intelligence tests: The Wechsler scales for children and adults.
+? What is the purpose of validity scales in the MMPI-2? = To show whether the person answered honestly and carefully, so that the clinical scales can be trusted.
+@ Models of classification
+A diagnosis can place people in categories, on dimensions, or near a typical example.
+- Categorical: Disorders are separate from each other and from health.
+- Dimensional: People differ in degree along traits or symptoms.
+- Prototypal: Cases resemble an ideal pattern to a greater or lesser extent.
+- Symptoms and signs: A symptom is reported by the patient; a sign is observed by the clinician.
+- Labelling: A diagnosis describes a pattern of behaviour; it does not explain the person.
+? Which model best fits the overlap seen in clinics? = Dimensional or prototypal models, because real cases are often mixed and vary in severity.
+
+# Stress and Physical and Mental Health
+> Stress is the body's and mind's response to demands that tax a person's resources. It affects physical illness as well as disorders such as PTSD.
+@ Stressors, coping and resilience
+Stressors are external demands, stress is the effect they create, and coping strategies are the efforts to deal with it.
+- What makes a stressor worse: Severity, long duration, poor timing, closeness to one's own life, and lack of control.
+- Appraisal: Whether an event is seen as a threat or a challenge changes its effect.
+- Resilience: Healthy functioning after a potentially traumatic event; it is a common response.
+- Allostatic load: The wear on the body produced by adapting to stress.
+? Why can the same event harm one person and not another? = Appraisal, coping resources, social support and earlier experience all alter its effect.
+@ The stress response and immunity
+Two systems respond to stress: the sympathetic-adrenomedullary system and the slower hypothalamus-pituitary-adrenal system.
+- SAM system: The fight-or-flight response, with adrenaline and noradrenaline.
+- HPA system: Leads to release of cortisol, which mobilises energy but can damage the body when it stays high.
+- Cytokines: Chemical messengers of the immune system that also signal to the brain.
+- Psychoneuroimmunology: The study of links between the nervous system and the immune system.
+? How might long-term stress make someone ill? = It disturbs immune regulation and inflammation, which slows healing and raises vulnerability to disease.
+@ Stress and the heart
+Hypertension and coronary heart disease show how emotion and disease interact.
+- Type A behaviour: Of its features, hostility is the one most closely related to heart disease.
+- Type D personality: A tendency to negative emotion together with inhibition in social situations.
+- Depression: Raises the risk of heart disease and worsens outcome after a heart attack.
+- Interventions: Emotional disclosure, biofeedback, relaxation and cognitive-behaviour therapy can help alongside medicine.
+? Which part of Type A behaviour matters most? = Hostility, rather than hurry or ambition in general.
+@ Adjustment, acute stress and PTSD
+The diagnosis depends on the type of stressor and how long symptoms last.
+- Adjustment disorder: A response to a common stressor that begins within 3 months of it, is out of proportion or impairing, and fades when the stressor ends.
+- Acute stress disorder: Develops after a traumatic event and lasts between 3 days and 4 weeks.
+- PTSD: Symptoms last more than 1 month: intrusion, avoidance, negative cognitions and mood, and arousal and reactivity.
+? Someone has flashbacks 2 weeks after an assault. Which diagnosis is considered first? = Acute stress disorder; PTSD can be diagnosed only once symptoms have lasted more than a month.
+@ Risk factors and treatment of PTSD
+Most people exposed to trauma do not develop PTSD. Risk depends on the event, the person and what happens afterwards.
+- Before and during trauma: Female sex, earlier problems, low social support, and events caused by other people raise risk.
+- Biology: Differences in the stress system and reduced hippocampal volume have been reported.
+- Prolonged exposure: The person repeatedly recounts and confronts the feared memory and situations.
+- Cognitive therapy: Works on excessive negative appraisals of the trauma.
+- Debriefing: Single-session psychological debriefing straight after trauma lacks good support.
+? What is the core of prolonged exposure? = Facing the trauma memory and avoided situations repeatedly and safely, so that fear decreases and the memory loses its power.
+
+# Panic, Anxiety, Obsessions, and Their Disorders
+> Fear is a response to immediate danger; anxiety looks ahead. These disorders are common and respond well to exposure-based treatment.
+@ Fear, anxiety and panic
+Fear is an alarm reaction to present danger. Anxiety is a blend of unpleasant emotions and thoughts directed at the future.
+- Panic attack: The fear response occurring without obvious external danger.
+- Three components: Cognitive or subjective, physiological, and behavioural.
+- Shared causes: Genetic contribution, neuroticism, limbic structures, GABA, noradrenaline and serotonin, and early experiences of uncontrollability.
+- Shared treatment: Graduated exposure is the most powerful ingredient, often with cognitive restructuring.
+? What is the key difference between fear and anxiety? = Fear is an immediate reaction to present danger; anxiety anticipates possible future danger.
+@ Specific and social phobias
+A phobia is a persistent fear out of proportion to the danger, with avoidance.
+- Specific phobia: Includes animal, natural environment, situational and blood-injection-injury types; the last often involves a drop in blood pressure and fainting.
+- Learning: Direct conditioning, vicarious conditioning by watching others, and individual differences in experience.
+- Preparedness: We learn to fear objects that threatened our ancestors more easily than modern dangers.
+- Social phobia: Fear of being judged negatively in social situations.
+- Treatment: Exposure, often with participant modelling; cognitive therapy helps in social phobia.
+? Why are snakes feared more often than electric outlets? = Evolution seems to have prepared us to associate ancient threats with fear more readily.
+@ Panic disorder and agoraphobia
+Panic disorder involves recurrent, unexpected attacks followed by at least a month of worry about more attacks or a change in behaviour. Agoraphobia is fear of places from which escape might be difficult.
+- Biology: The amygdala appears central to the fear network, and biological challenges can provoke attacks.
+- Cognitive theory: Bodily sensations are misinterpreted catastrophically, which produces more sensations.
+- Learning theory: Internal bodily cues become conditioned to panic.
+- Safety behaviours: They prevent people from discovering that the feared disaster does not happen.
+- Treatment: Interoceptive exposure and cognitive restructuring; SSRIs and other drugs help, but relapse is common when some are stopped.
+? How does a misinterpretation turn into a panic attack? = A sensation is read as a sign of catastrophe, anxiety rises, sensations grow stronger, and the circle ends in panic.
+@ Generalized anxiety disorder
+GAD is chronic, excessive and uncontrollable worry about many things on more days than not for at least 6 months.
+- Associated symptoms: Three or more of restlessness, fatigue, poor concentration, irritability, muscle tension and sleep disturbance.
+- Function of worry: It may feel protective and dampens emotional and physical arousal, so it is reinforced.
+- Biology: Functional deficiency of GABA; the hormone CRH also plays a part.
+- Treatment: Cognitive-behaviour therapy with muscle relaxation; benzodiazepines carry a risk of dependence, and antidepressants are also used.
+? Why does worry continue if it is unpleasant? = It reduces physical arousal and seems to prevent feared events, which negatively reinforces it.
+@ OCD and related disorders
+Obsessions are intrusive, unwanted thoughts or images; compulsions are repetitive acts performed to reduce the distress or prevent a feared event.
+- Mowrer's two-process theory: Fear is acquired by classical conditioning and the compulsion is kept up because it reduces anxiety.
+- Thought suppression: Trying to push the thought away can make it return more often.
+- Brain: Overactivity in cortico-basal-ganglionic circuits; the orbital frontal cortex and caudate nucleus are involved.
+- Treatment: Exposure and response prevention, and drugs that affect serotonin.
+- Related disorders: Body dysmorphic disorder, hoarding disorder and trichotillomania.
+? What is response prevention? = After exposure to the feared cue, the person refrains from the ritual, and learns that anxiety falls without it.
+
+# Mood Disorders and Suicide
+> Mood disorders involve severe changes in mood for long periods. The first question is whether the person has ever had a manic or hypomanic episode.
+@ Unipolar depressive disorders
+Major depressive disorder needs a depressive episode of at least 2 weeks with depressed mood or loss of interest and other symptoms.
+- Persistent depressive disorder: Depressed mood on more days than not for at least 2 years.
+- Sex difference: Women are affected about twice as often as men, starting in adolescence.
+- Course: Untreated episodes last about 6 to 9 months; relapse and recurrence are different things.
+- Specifiers: Melancholic, psychotic, atypical and catatonic features, and seasonal pattern.
+? How do relapse and recurrence differ? = Relapse is a return of symptoms within the same episode; recurrence is a new episode after recovery.
+@ Causes of depression
+Biological vulnerability, stress and ways of thinking combine.
+- Biology: A moderate genetic contribution, monoamine systems, high cortisol, sleep changes such as shorter REM latency, and lower activity in the left prefrontal cortex.
+- Beck's theory: Depressogenic schemas produce the negative cognitive triad, about the self, the world and the future.
+- Hopelessness theory: Negative events plus a pessimistic attributional style lead to an expectation that nothing will improve.
+- Rumination: Repetitive focus on distress prolongs it and is more common among women.
+- Interpersonal factors: Poor support, and behaviour that leads others to withdraw.
+? What are the three parts of Beck's triad? = Negative thoughts about the self, about the world, and about the future.
+@ Bipolar and related disorders
+What separates bipolar from unipolar disorder is a manic or hypomanic episode.
+- Manic episode: Elevated, expansive or irritable mood for at least a week with marked impairment.
+- Hypomania: A milder form lasting at least 4 days.
+- Bipolar I and II: Full mania in the first; hypomania with major depression in the second.
+- Cyclothymic disorder: Repeated mild highs and lows for at least 2 years.
+- Rapid cycling: Four or more episodes in a year.
+- Causes: Strong genetic influence, along with stress and disturbed biological rhythms.
+? Why should earlier hypomania be checked in a depressed patient? = It changes the diagnosis to bipolar disorder, and antidepressants alone may trigger mania.
+@ Treating mood disorders
+Many people improve with medication, psychotherapy or both.
+- Antidepressants: MAOIs, tricyclics and SSRIs; they usually need several weeks to work.
+- Mood stabilisers: Lithium for bipolar disorder, with regular blood checks because of toxicity, and anticonvulsants.
+- Other biological treatment: ECT, transcranial magnetic stimulation, deep brain stimulation and bright light therapy.
+- Psychotherapy: Cognitive-behaviour therapy, behavioural activation, interpersonal therapy, and family therapy.
+? What advantage does cognitive therapy have over stopping medication? = Its effects last longer, so relapse after treatment is less frequent.
+@ Suicide
+Suicide risk rises in nearly all disorders, and depression is the most common link. It must be asked about directly.
+- Who is at risk: Women attempt more often, men die more often, and older people with illness or isolation are also at risk.
+- Psychological factors: Hopelessness, impulsivity, aggression and feeling trapped.
+- Biology: Reduced serotonin function is associated with suicide.
+- Warning signs: Many people communicate their intent beforehand.
+- Prevention: Crisis intervention, treating the disorder, and work with high-risk groups.
+? Does asking about suicide put the idea in someone's head? = No. Asking openly helps identify danger and lets the person get help.
+
+# Somatic Symptom and Dissociative Disorders
+> In the first group people are distressed by bodily symptoms; in the second, memory, identity or awareness is disrupted. Both were once called neuroses.
+@ Somatic symptom and illness anxiety disorder
+DSM-5 focuses on how people respond to bodily symptoms and not only on the lack of a medical explanation.
+- Somatic symptom disorder: One or more distressing symptoms with excessive thoughts, feelings or behaviour, usually for more than 6 months.
+- Illness anxiety disorder: Strong preoccupation with having a serious illness although symptoms are absent or mild.
+- Cognitive model: Attention is drawn to the body, sensations are misread, and reassurance is sought.
+- Treatment: Cognitive-behaviour therapy, and care by one physician who limits unnecessary tests.
+? What distinguishes illness anxiety disorder? = The person fears having an illness while having few or no physical symptoms.
+@ Conversion disorder
+Symptoms or deficits in movement or sensation suggest a neurological condition but do not fit with one.
+- Types: Sensory, motor, seizures and mixed presentations.
+- Primary and secondary gain: Escape from an intolerable situation, and benefits that follow from being ill.
+- Clues: Symptoms that do not match anatomy, or that vary under hypnosis or sleep.
+- Not deliberate: This separates it from malingering and factitious disorder.
+? How does conversion disorder differ from malingering? = The person is not producing the symptom intentionally or for a conscious external reward.
+@ Factitious disorder and malingering
+Both involve deliberate production of symptoms; the motive separates them.
+- Malingering: The aim is an external gain, such as money or avoiding work.
+- Factitious disorder: The aim is the sick role, without an obvious external reward.
+- Imposed on another: A caregiver produces illness in someone else, usually a child.
+? Which question separates the two? = What is gained: an external incentive points to malingering, the patient role to factitious disorder.
+@ Depersonalisation and dissociative amnesia
+Dissociation is a disruption in the normally integrated functions of consciousness, memory, identity or perception.
+- Depersonalisation and derealisation: Feeling detached from oneself or from the surroundings, while reality testing stays intact.
+- Dissociative amnesia: Loss of autobiographical memory, usually about a stressful period, not due to ordinary forgetting.
+- Fugue: Travel away from home with amnesia; it is now a subtype of dissociative amnesia.
+? What usually remains intact in dissociative amnesia? = General knowledge and skills; it is mostly episodic, autobiographical memory that is lost.
+@ Dissociative identity disorder
+Two or more distinct personality states recurrently take control, with gaps in memory.
+- Host and alters: The host is the identity most often encountered; alters may differ in age, gender and manner.
+- Posttraumatic theory: Dissociation began as a way of coping with severe childhood abuse.
+- Sociocognitive theory: Suggestible patients learn the role, partly through clinicians and the media.
+- Treatment: Aims at integration of the identities; controlled research is scarce.
+? What is the main disagreement about DID? = Whether it results from childhood trauma or from suggestion and social learning; elements of both may be present.
+
+# Eating Disorders and Obesity
+> Eating disorders combine disturbed eating with intense concern about weight. Obesity is not a disorder in DSM-5 but brings major health risks.
+@ Anorexia nervosa
+Restriction of intake leads to a significantly low body weight, with intense fear of gaining weight and a distorted view of weight or shape.
+- Subtypes: Restricting, and binge-eating/purging.
+- Medical danger: Low blood pressure, heart arrhythmias, bone loss and kidney damage; it has one of the highest death rates of any psychiatric disorder.
+- Attitude: Many people deny that there is a problem.
+? How is binge-purge anorexia distinguished from bulimia? = By body weight: the person with anorexia is severely underweight.
+@ Bulimia and binge-eating disorder
+Bulimia involves binge eating and inappropriate ways of preventing weight gain, at least once a week for 3 months.
+- Binge: An unusually large amount of food with loss of control.
+- Compensation: Vomiting, laxatives, fasting or excessive exercise.
+- Binge-eating disorder: Bingeing without regular compensation; often linked with overweight.
+- Feelings: People with bulimia are usually ashamed and distressed by their behaviour.
+? What is missing in binge-eating disorder that is present in bulimia? = Regular compensatory behaviour such as purging or fasting.
+@ Causes of eating disorders
+Biological vulnerability meets social pressure and personal traits.
+- Biology: Eating disorders run in families, and serotonin is implicated.
+- Sociocultural pressure: Media images and the thin ideal, which is internalised by some people.
+- Individual factors: Dieting, body dissatisfaction, perfectionism, negative affect and childhood sexual abuse.
+- Family: Families may stress thinness and appearance, though family problems may also be an effect of the illness.
+? Why is dieting considered a risk factor? = Restriction increases hunger and preoccupation with food, which can lead to bingeing and to more rigid control.
+@ Treatment
+Priority in anorexia is restoring weight; in bulimia, breaking the cycle of dieting and bingeing.
+- Family therapy: The treatment of choice for adolescents with anorexia, known as the Maudsley model.
+- CBT for bulimia: Normalises eating and changes beliefs about shape and weight; it works better than medication alone.
+- Antidepressants: Can reduce bingeing in bulimia; they help little in anorexia.
+? Why are parents given a central role in the Maudsley model? = They first take charge of refeeding, then hand control back as the adolescent recovers.
+@ Obesity
+Obesity is defined by a body mass index of 30 or more and results from genes, biology and environment together.
+- Hormones: Leptin signals fat stores and reduces eating, while ghrelin stimulates appetite.
+- Environment: Large portions, cheap energy-dense food and inactivity.
+- Learning: Eating is reinforced and may be used to relieve negative emotion.
+- Treatment: Lifestyle change, medication, and bariatric surgery for severe obesity; maintenance is the hardest part.
+? How do leptin and ghrelin differ? = Leptin from fat cells tends to lower intake; ghrelin from the stomach increases appetite.
+
+# Personality Disorders
+> A personality disorder is a long-standing, inflexible pattern that departs from cultural expectations and causes distress or impairment.
+@ General features and problems of diagnosis
+The pattern is stable, pervasive and begins by adolescence or early adulthood. Others may be more troubled by it than the person.
+- Clusters: A is odd or eccentric, B dramatic or erratic, and C anxious or fearful.
+- Diagnosis is difficult: Criteria are less precise, categories overlap, and people often meet criteria for more than one disorder.
+- Five-factor model: Describes personality disorders as extreme variants of neuroticism, extraversion, openness, agreeableness and conscientiousness.
+? Why do many researchers favour a dimensional system? = Traits vary by degree and disorders overlap, so fixed categories lose information.
+@ Cluster A
+These people seem odd or detached and often distrust others.
+- Paranoid: Pervasive suspicion and a tendency to blame others, without clear psychosis.
+- Schizoid: Little interest in relationships and restricted emotion.
+- Schizotypal: Social deficits with odd beliefs, perceptions and speech; it is part of the schizophrenia spectrum.
+? What separates schizoid from schizotypal personality? = Schizotypal personality adds cognitive and perceptual distortions and eccentricity.
+@ Cluster B
+These patterns are dramatic, emotional or erratic.
+- Histrionic: Excessive attention-seeking and emotionality.
+- Narcissistic: Grandiosity, need for admiration and lack of empathy.
+- Antisocial: Disregard for others' rights since age 15, with conduct disorder before that; the person must be at least 18.
+- Borderline: Instability in relationships, self-image and mood, with impulsivity and often self-injury.
+? Why do people with borderline personality disorder need careful risk assessment? = Self-harm is common, and a proportion eventually die by suicide.
+@ Cluster C
+Anxiety and fearfulness are at the centre here.
+- Avoidant: Wants contact but avoids it because of fear of criticism or rejection.
+- Dependent: Extreme need to be cared for, with clinging and submissive behaviour.
+- Obsessive-compulsive: Perfectionism and excessive concern with order and control; without the true obsessions and rituals of OCD.
+? How does avoidant personality differ from schizoid? = The avoidant person wants relationships but fears rejection; the schizoid person lacks the desire.
+@ Treatment of personality disorders
+Rigid patterns and strained relationships make therapy harder, and many people come only because others insist.
+- Dialectical behaviour therapy: Developed by Linehan for borderline personality disorder; teaches mindfulness, emotion regulation, distress tolerance and interpersonal skills.
+- Other approaches: Transference-focused therapy and mentalization.
+- Medication: May ease particular symptoms but does not change the pattern.
+? What is the first priority in DBT? = Reducing suicidal and self-injurious behaviour.
+@ Psychopathy and antisocial personality
+Psychopathy overlaps with antisocial personality disorder but gives more weight to personality traits.
+- Hare's checklist: The PCL-R covers interpersonal and affective traits, and an antisocial, impulsive lifestyle.
+- Cleckley: Described charm, lack of remorse and poor judgement.
+- Low fear: Weak conditioning of anxiety makes learning from punishment difficult.
+- Development: Early conduct problems, ADHD and callous-unemotional traits increase risk.
+? How could low fear lead to repeated offending? = Punishment cues create little anxiety, so the person does not learn to avoid the behaviour.
+
+# Substance-Related Disorders
+> Addictive disorders involve continued use despite harm. Alcohol and nicotine cause most damage, although illegal drugs receive most attention.
+@ Terms and alcohol's effects
+Tolerance is the need for more of a substance to obtain the same effect, and withdrawal is the physical reaction when it is reduced.
+- Substance use disorder: DSM-5 joined abuse and dependence into one diagnosis with levels of severity.
+- Alcohol: Depresses higher brain centres, impairs judgement and coordination, and at low levels releases endogenous opioids.
+- Physical damage: Cirrhosis, malnutrition, and fetal alcohol syndrome in pregnancy.
+- Alcohol withdrawal delirium: Follows a reduction after long, heavy drinking; can be life threatening.
+- Alcohol amnestic disorder: Korsakoff's syndrome, with memory loss linked to thiamine deficiency.
+? Why is sudden withdrawal from alcohol dangerous? = It can bring delirium, seizures and cardiovascular complications and needs medical supervision.
+@ Causes of alcohol dependence
+Genes, learning, expectation and culture all contribute.
+- Reward pathway: The mesocorticolimbic dopamine pathway is activated by addictive drugs.
+- Genetics: Children of parents with alcoholism have higher risk, even when adopted away.
+- Tension reduction and expectancy: People drink to relax and because they expect social and sexual benefits.
+- Families: Poor parental supervision and a parent who abuses substances raise risk.
+? What do adoption studies show? = Having a biological parent with alcoholism raises risk even in children brought up by nonalcoholic families, which supports a genetic contribution.
+@ Treatment of alcohol problems
+Treatment includes detoxification, medication, psychological therapy and support against relapse.
+- Medication: Disulfiram (Antabuse) causes vomiting after drinking; naltrexone reduces craving.
+- Psychological treatment: Group and family therapy, coping skills, aversive conditioning, and motivational approaches.
+- Controlled drinking: A debated goal; abstinence is safer for people with severe problems.
+- Alcoholics Anonymous: Self-help with total abstinence and mutual support.
+- Relapse prevention: Teaches how to recognise high-risk situations and avoid the abstinence violation effect.
+? What is the abstinence violation effect? = After one lapse a person feels guilt and loss of control and so continues drinking heavily.
+@ Opiates and sedatives
+Both slow the central nervous system and lead to tolerance and withdrawal.
+- Opiates: Morphine and heroin act on receptors for the body's own endorphins and produce euphoria.
+- Withdrawal: Begins roughly 8 hours after the last dose of heroin, with flu-like symptoms.
+- Methadone: Satisfies craving without serious impairment, given together with counselling.
+- Barbiturates: Now largely replaced by benzodiazepines; overdose can be fatal, particularly with alcohol.
+? Why is methadone used although it is itself addictive? = It prevents craving and withdrawal at a stable dose, so the person can function and engage in treatment.
+@ Stimulants, hallucinogens and cannabis
+These drugs differ in effect but may all produce harmful use.
+- Cocaine: Blocks reuptake of dopamine and produces brief euphoria.
+- Amphetamines: Increase alertness; heavy use can lead to a psychosis similar to paranoid schizophrenia.
+- Nicotine: Highly addictive; replacement therapy and counselling aid quitting.
+- LSD: Alters perception; flashbacks can recur later.
+- Cannabis: Mild euphoria and slowed time; heavy use is linked with psychosis in vulnerable people.
+- Gambling disorder: An addiction without a substance, with a similar loss of control.
+? Which stimulant effect can be mistaken for schizophrenia? = Amphetamine psychosis, with paranoid ideas and hallucinations.
+
+# Sexual Variants, Abuse, and Dysfunctions
+> Judgements about sexuality change with culture and time. DSM-5 limits diagnosis to patterns that cause distress, impairment or harm.
+@ Cultural influence on sexual standards
+History shows how social values shape ideas about what is normal.
+- Changing views: Masturbation was once believed to cause illness.
+- Homosexuality: It was removed from the DSM in 1973; it is a normal variation and not a disorder.
+? What does the removal of homosexuality from DSM show? = That classification reflects evidence and social values, and must be open to correction.
+@ Paraphilic disorders
+A paraphilia is a persistent, intense and unusual pattern of arousal. It becomes a disorder when it causes distress, impairment or harm to others.
+- Examples: Fetishistic, transvestic, voyeuristic, exhibitionistic, frotteuristic, sadism and masochism disorders.
+- Who: Nearly all people with paraphilias are male, and several often occur together.
+- Learning: Arousal may be conditioned to unusual stimuli and then strengthened through masturbation.
+- Treatment: Aversion methods, cognitive restructuring and social-skills training, and drugs that lower testosterone.
+? When does a paraphilia become a paraphilic disorder? = When it brings distress or impairment, or when satisfying it involves harm or risk of harm to others.
+@ Gender dysphoria
+Gender dysphoria is discomfort with one's sex-relevant physical characteristics or assigned gender.
+- In children: Strong preferences and statements about being the other gender; only some continue to have dysphoria in adulthood.
+- In adults: Psychotherapy alone does not remove the dysphoria; hormonal and surgical treatment help many carefully assessed people.
+- Diagnosis: The emphasis is on distress and not on identity itself.
+? Why was the name changed from gender identity disorder? = To focus on the distress and avoid suggesting that the person's identity is itself disordered.
+@ Childhood sexual abuse and paedophilia
+Sexual abuse of children is more common than once assumed and can have lasting effects.
+- Consequences: Fear, posttraumatic symptoms, sexual inappropriateness and depression; no single symptom identifies it.
+- Children's testimony: Can be accurate, but repeated leading questions produce errors.
+- Offenders: Most are male and usually known to the child.
+- Incest: Sexual relations between close relatives; brother-sister incest is the most common form.
+? How should a child be interviewed about possible abuse? = With open, neutral questions and without repeated suggestion, to protect the accuracy of the account.
+@ Rape
+Rape is sexual activity obtained through force or threat, or without consent.
+- Motives: Most research points to a mixture of sexual and aggressive motives.
+- Aftermath: Fear, self-blame, posttraumatic symptoms and problems in relationships.
+- Offenders: Often young, with impulsivity, hostility and deficits in social cognition.
+- Myth: The idea that victims provoke it adds to their harm.
+? Why are rape statistics lower than the real number? = Many victims do not report it because of shame, fear or expected disbelief.
+@ Sexual dysfunctions
+Dysfunctions are problems in desire, arousal, orgasm or pain, and must be persistent and distressing.
+- Phases: Desire, excitement, orgasm and resolution.
+- Common types: Erectile disorder, early ejaculation, female orgasmic disorder and genito-pelvic pain/penetration disorder.
+- Causes: Anxiety and distraction, relationship problems, illness and medication.
+- Treatment: Sensate focus, communication and education; drugs such as sildenafil (Viagra) for erectile problems.
+? How does performance anxiety disturb sexual response? = Attention moves from pleasure to worry about failing, which reduces arousal and confirms the worry.
+
+# Schizophrenia and Other Psychotic Disorders
+> Schizophrenia involves a loss of contact with reality and affects just under 1 percent of people at some time. It is neither split personality nor a single, simple illness.
+@ Clinical picture
+Symptoms are grouped as positive, negative and disorganised.
+- Delusions: Fixed false beliefs held in spite of evidence.
+- Hallucinations: Perceptions without a stimulus; hearing voices is most common.
+- Disorganised speech and behaviour: Loose associations, and difficulty with goal-directed activity.
+- Negative symptoms: Reduced expression, alogia, and avolition; they predict poorer functioning.
+? Why is schizophrenia not "split personality"? = The split is within thinking, emotion and reality, not between separate personalities.
+@ Diagnosis and related psychoses
+DSM-5 requires two or more key symptoms for a month and signs of disturbance for at least 6 months.
+- Schizoaffective disorder: Psychosis together with severe mood disorder.
+- Schizophreniform disorder: Similar symptoms lasting between 1 and 6 months.
+- Brief psychotic disorder: From one day up to one month, often after stress.
+- Delusional disorder: Delusions without other marked problems of functioning.
+? What separates schizophreniform disorder from schizophrenia? = Duration: less than 6 months.
+@ Onset and epidemiology
+Onset is usually in late adolescence or early adulthood, earlier in men than in women.
+- Sex differences: Men tend to have a more severe form; oestrogen may protect women.
+- Raised risk: Older fathers, childhood migration and birth to a parent with the disorder.
+? What may explain the milder course in women? = One proposal is the protective effect of oestrogen.
+@ Genetic and developmental causes
+Risk rises with genetic closeness, but identical twins are often discordant, so genes are not the whole explanation.
+- Twin and adoption studies: Concordance in identical twins is much higher than in fraternal twins; adopted-away children of affected mothers also have more risk.
+- Prenatal factors: Maternal influenza, famine and early birth complications.
+- Neurodevelopmental view: An early lesion shows itself only as the brain matures.
+- Early signs: Motor abnormalities and social differences are visible in childhood films.
+? What does the discordance of identical twins tell us? = Shared genes create vulnerability but environment also decides whether the disorder develops.
+@ Brain and neurotransmitters
+Findings are of average differences and are not a diagnostic test.
+- Structure: Enlarged ventricles and reduced grey matter, particularly in frontal and temporal areas.
+- Dopamine hypothesis: Based on the action of antipsychotic drugs and amphetamine; current versions stress D2 receptors and salience.
+- Glutamate: PCP and ketamine, which block NMDA receptors, can produce similar symptoms.
+- Cognition: Deficits in attention and working memory.
+? What evidence supports the dopamine hypothesis? = Drugs that block dopamine receptors reduce psychosis, and drugs that increase dopamine can provoke it.
+@ Social factors and treatment
+Families do not cause schizophrenia, but stress affects its course.
+- Expressed emotion: Criticism, hostility and emotional overinvolvement predict relapse.
+- Other risk: Urban upbringing, migration and cannabis use.
+- First-generation antipsychotics: Relieve positive symptoms but may cause movement problems, including tardive dyskinesia.
+- Second-generation antipsychotics: Fewer movement effects but weight gain and diabetes; clozapine requires blood checks because of agranulocytosis.
+- Psychosocial care: Family therapy, case management, social-skills training and CBT.
+? Why is family intervention offered? = Lowering expressed emotion and improving communication reduces relapse.
+
+# Neurocognitive Disorders
+> These disorders involve a decline in cognitive ability caused by brain damage or disease. Age is a major risk factor, but they are not a normal part of ageing.
+@ How brain damage affects behaviour
+The effects depend on place, extent and cause of damage, and on the person's earlier abilities and support.
+- Diffuse and focal damage: Diffuse damage affects general functions such as attention; focal damage impairs particular functions.
+- Common signs: Problems of memory, orientation, learning, control of emotion, planning and language.
+- Hardware and software: Neurological disorders are compared with hardware faults, and psychological ones with software problems.
+? Can psychological disorder follow brain damage? = Yes. Depression and personality change are common, and they reflect both the injury and the person's reaction.
+@ Delirium
+Delirium is an acute state of confusion that lies between normal wakefulness and coma.
+- Features: Sudden onset, fluctuating awareness, poor attention, disturbed memory and sleep.
+- Who: Older adults, particularly after surgery, and patients on medication.
+- Causes: Drug toxicity or withdrawal, infection, head injury.
+- Management: A medical emergency; treat the cause and keep the environment calm.
+? Which two features best separate delirium from dementia? = Rapid onset with fluctuation, and disturbed attention and awareness.
+@ Major and mild neurocognitive disorder
+DSM-5 uses these terms in place of dementia. Decline is from an earlier level and occurs in one or more cognitive areas.
+- Major: The decline interferes with independence.
+- Mild: The decline is modest and independence is kept, with extra effort.
+- Parkinson's and Huntington's disease: Movement disorders in which cognitive decline may follow.
+- Other causes: Vascular disease, HIV, Lewy bodies and head injury.
+? What separates major from mild? = Whether the decline interferes with independent everyday functioning.
+@ Alzheimer's disease
+The most common cause of dementia begins gradually, usually with memory of recent events.
+- Brain changes: Amyloid plaques, neurofibrillary tangles containing tau, and atrophy.
+- Neurotransmitter: Early loss of acetylcholine.
+- Genetics: Rare early-onset forms involve APP and presenilin genes; the APOE-E4 allele raises the risk of late onset.
+- Treatment: No cure; donepezil and memantine have modest effects.
+- Caregivers: Depression is common, so their support is part of care.
+? What are the two microscopic signs? = Amyloid plaques between neurons and neurofibrillary tangles within them.
+@ Amnesia and head injury
+Some conditions affect memory or follow physical injury and may partly recover.
+- Amnestic disorder: Severe loss of recent memory with other functions preserved; Korsakoff's syndrome is one cause.
+- Retrograde and anterograde amnesia: Loss of memory before the injury, and difficulty storing new information after it.
+- Personality change: Damage to the frontal lobes may lead to impulsivity, as with Phineas Gage.
+- Rehabilitation: Aims at restoring function and compensating for loss.
+? A patient cannot remember events since the accident. What is this called? = Anterograde amnesia.
+
+# Disorders of Childhood and Adolescence (Neurodevelopmental Disorders)
+> Children's problems must be judged against their age. What is normal at one stage can be a sign of trouble at another.
+@ Special features of childhood disorders
+Developmental psychopathology studies disorder in the context of normal growth.
+- Vulnerability: Children have less understanding, depend on adults, and may take small problems as disasters.
+- Classification: Externalising problems are directed outward, internalising ones inward.
+- Referral: Children rarely ask for help themselves, so adults decide.
+? Why can a symptom not be judged without knowing the child's age? = Behaviour that is typical at 2, such as tantrums, may signal a problem at a later age.
+@ Attention-deficit/hyperactivity disorder
+ADHD is a persistent pattern of inattention, or hyperactivity and impulsivity, that interferes with functioning.
+- Features: Poor attention, excessive motor activity, impulsive actions and difficulty at school.
+- Who: Diagnosed more often in boys; it may continue into adulthood.
+- Treatment: Stimulants such as methylphenidate (Ritalin) reduce overactivity and improve attention; behavioural methods are added.
+? What does behavioural treatment add to medication? = It teaches organisation and social behaviour through rewards and structure, and helps parents and teachers.
+@ Oppositional defiant and conduct disorder
+These involve aggressive or antisocial behaviour, of increasing severity.
+- Oppositional defiant disorder: Angry mood, argumentative and defiant behaviour for at least 6 months.
+- Conduct disorder: Repeated violation of rules and of others' rights, including aggression and theft.
+- Development: Early onset is linked to later antisocial personality.
+- Family: Harsh, inconsistent discipline and a cycle of coercion.
+- Treatment: Parent training and the cohesive family model.
+? Which children with conduct problems have the highest long-term risk? = Those whose problems begin early in childhood.
+@ Anxiety and depression in children
+Anxious and depressed children are easily overlooked because they do not disturb others.
+- Separation anxiety disorder: Excessive fear of being apart from attachment figures.
+- Selective mutism: Consistent failure to speak in particular social situations despite the ability.
+- Depression: Irritability may replace sadness; parental depression raises risk.
+- Treatment: Cognitive-behaviour therapy; antidepressants require monitoring for suicidal thoughts.
+? How may depression look different in a child? = Irritability, bodily complaints and school problems may be more visible than sadness.
+@ Autism spectrum disorder
+Autism involves deficits in social communication together with restricted, repetitive behaviour from early development.
+- Social deficits: Less attention to people and difficulty in understanding others' minds.
+- Speech: May be absent or echo what is heard, which is called echolalia.
+- Sameness: Distress when routines are changed.
+- Causes: Strong heritability and brain development; vaccines are not a cause.
+- Treatment: Intensive early behavioural programmes such as Lovaas's.
+? What are the two symptom areas in DSM-5? = Social communication and interaction, and restricted, repetitive patterns of behaviour.
+@ Tics, learning disorders and intellectual disability
+These neurodevelopmental conditions begin early and may affect schooling and independence.
+- Tourette's disorder: Multiple motor tics and one or more vocal tics.
+- Specific learning disorder: Achievement below what is expected for age in reading, writing or mathematics; dyslexia is best known.
+- Intellectual disability: Deficits in intellectual and adaptive functioning; levels are mild, moderate, severe and profound.
+- Known causes: Down syndrome, phenylketonuria, infection, injury and deprivation.
+? Why must adaptive functioning be assessed as well as IQ? = Support needs depend on everyday skills, and the diagnosis requires deficits in both.
+
+# Therapy
+> Biological and psychological treatments both work for many disorders. The question is which treatment helps which problem, and how we know.
+@ Who seeks therapy and what helps
+People come because of crises, long-standing distress, referral or a wish to grow. Therapists share certain helpful qualities.
+- Therapeutic alliance: Working together on agreed goals with an emotional bond; it is a consistent predictor of outcome.
+- Client's motivation: The patient's active participation matters greatly.
+- Measuring change: Therapist's and client's impressions, tests, ratings by others and changes in behaviour each give part of the picture.
+- Would change occur anyway?: Many people improve without treatment, but therapy speeds and strengthens improvement.
+? Why not rely only on the client's own report of success? = People may want to please the therapist or justify the effort, so independent measures are needed.
+@ Evaluating treatments
+Randomised controlled trials test efficacy, but clinical practice is more varied.
+- Efficacy and effectiveness: The first is benefit under controlled conditions, the second benefit in ordinary practice.
+- Placebo and double-blind: Control the influence of expectation.
+- Manualised therapy: Standardised so that everyone receives the same treatment.
+- Combined treatment: Medication with psychotherapy may work better for some severe conditions.
+? Why use manuals in psychotherapy research? = They make treatment consistent, so an effect can be linked to that method.
+@ Drug treatments
+Psychopharmacology relieves symptoms and has allowed many people to live outside hospital.
+- Antipsychotics: Mainly act by blocking dopamine receptors.
+- Antidepressants: SSRIs, SNRIs, MAOIs and tricyclics.
+- Anxiolytics: Benzodiazepines work fast but can cause dependence.
+- Lithium: Used in mania and prevention of recurrences; blood levels must be monitored.
+- Half-life: The time for the active drug level to fall by half; it determines how often doses are needed.
+? What does a short half-life mean in practice? = The drug must be taken more often, and withdrawal symptoms may appear sooner.
+@ Nondrug biological treatments
+These are generally used when other treatment has not worked.
+- ECT: A brief current induces a seizure under anaesthesia; effective for severe depression, with memory problems as the main side effect.
+- Transcranial magnetic stimulation: Magnetic pulses stimulate the cortex without anaesthesia.
+- Deep brain stimulation: Electrodes are implanted, reserved for severe, resistant cases.
+- Neurosurgery: Rare and used only as a last resort.
+? When is ECT considered? = For severe depression, particularly with psychosis or urgent suicide risk, or where medication has failed.
+@ Psychological approaches
+Therapies differ in their view of what changes people.
+- Behaviour therapy: Exposure, modelling, systematic reinforcement and token economies.
+- Cognitive therapy: Ellis's rational emotive therapy disputes irrational beliefs; Beck's tests thoughts against evidence.
+- Humanistic therapy: Client-centred therapy, motivational interviewing and Gestalt therapy.
+- Psychodynamic therapy: Free association, dreams, resistance and transference.
+- Couple and family therapy: Treat the relationship or the system, not one person.
+? How do Ellis and Beck differ in method? = Ellis directly disputes irrational beliefs; Beck guides the client to test beliefs as hypotheses.
+@ Culture and therapy
+Social values enter treatment, and access is not equal.
+- Values: Therapists must avoid imposing their own standards.
+- Minorities: Less likely to receive adequate care, and often underrepresented in research.
+- Matching: Ethnic matching can help with trust, though the quality of the alliance is more important.
+? What does culturally competent therapy need? = Awareness of the client's background, language and values, and willingness to adapt methods.
+
+# Contemporary and Legal Issues in Abnormal Psychology
+> The final chapter looks at prevention, hospitals and community care, and the law about commitment and responsibility.
+@ Prevention
+Prevention programmes aim to stop problems before they begin or before they become severe.
+- Universal: Directed at the whole population.
+- Selective: Directed at groups at higher risk, such as adolescents in certain settings.
+- Indicated: Directed at individuals with early signs of a problem.
+? A programme for every student in a country is which type? = Universal prevention.
+@ Inpatient care and deinstitutionalisation
+Modern hospitals aim at short stays and return to the community.
+- Milieu therapy: The whole ward environment is part of treatment, with staff expectations and patient participation.
+- Social learning programmes: Use learning principles; effective for patients with long illness.
+- Deinstitutionalisation: Large mental hospitals were emptied; community services did not grow enough, so some became homeless or imprisoned.
+- Aftercare: Halfway houses and community support reduce readmission.
+? Why has deinstitutionalisation been called a partial failure? = Patients left hospital faster than community care was built to support them.
+@ Civil commitment and dangerousness
+A person may be committed to hospital against their will only under strict conditions.
+- Conditions: Danger to self or others, inability to care for oneself, or need of treatment.
+- Predicting violence: Difficult, with false positives common, because violence is rare and depends on situations.
+- Best predictor: Past violence, along with substance abuse and antisocial traits.
+? Why do clinicians tend to overpredict violence? = Missing a dangerous person has serious consequences, so they err on the side of caution.
+@ Duty to protect
+Confidentiality has limits when someone else is in danger.
+- Tarasoff decision: The California court case that led to a duty to protect a person who is threatened.
+- In practice: Warn the victim, notify the police or arrange hospital care.
+? What principle came from the Tarasoff case? = The duty to protect an identifiable victim can override confidentiality.
+@ The insanity defence and competence
+Insanity is a legal term about responsibility at the time of the crime and not a diagnosis.
+- M'Naghten rule: The person did not know the nature of the act or that it was wrong.
+- Irresistible impulse and Durham: Later rules that added loss of control, or the act as a product of mental disease.
+- Guilty but mentally ill: The person is sentenced and may be treated.
+- Competence to stand trial: Concerns the present ability to understand the charges and help in the defence.
+? How do insanity and competence differ in time? = Insanity concerns the time of the offence; competence concerns the time of the trial.

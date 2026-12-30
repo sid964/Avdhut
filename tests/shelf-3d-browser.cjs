@@ -12,7 +12,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await still(); // the loop stops when nothing moves
   const canvas=page.locator('.shelf3d canvas');
   await canvas.press('ArrowRight');await still();assert.equal((await state()).active,1);
-  await canvas.press('ArrowLeft');await canvas.press('ArrowLeft');await still();assert.equal((await state()).active,4,'the row is endless');
+  await canvas.press('ArrowLeft');await canvas.press('ArrowLeft');await still();assert.equal((await state()).active,11,'the row is endless');
   // An ordinary wheel over the books scrolls the page.
   const box=await canvas.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,300);await page.waitForTimeout(300);
   assert.ok(await page.evaluate(()=>scrollY)>100);await page.evaluate(()=>scrollTo(0,0));

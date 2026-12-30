@@ -1,7 +1,7 @@
 /* The page of notes inside PsychDesk, on a computer.
    Laid out after "On-Scroll Blur Reveal Animations" by Codrops (MIT),
    https://github.com/codrops/ScrollBlurTypography: one large thought at a time on black with a
-   little grain, small typewriter labels at the edges, and nothing else. Same page for all five books.
+   little grain, small typewriter labels at the edges, and nothing else. Same page for every book.
    reader-frame.js supplies the pd- controls, reader-type.js brings the letters into focus. */
 @media (min-width:900px) {
  .pd-reading {--type:'Instrument Sans',Manrope,'UI Fallback',system-ui,sans-serif;--pd-read:var(--type);--mono:'Geist Mono',ui-monospace,Consolas,monospace;--edge:24px;

@@ -1,0 +1,544 @@
+# Social Psychology: The Science of the Social Side of Life
+> Social psychology studies how people think, feel and act in social situations. It uses scientific methods because common sense about people is often contradictory.
+@ What social psychology is
+Social psychology is the scientific field that seeks to understand the nature and causes of individual behaviour, feeling and thought in social situations.
+- Core values of science: Accuracy, objectivity, scepticism and open-mindedness.
+- Focus on individuals: Societies matter, but it is persons who think and act.
+- Why not common sense: Popular sayings contradict each other, and our own thinking is subject to many errors.
+? Which value asks scientists to accept findings only after they have been verified? = Scepticism.
+@ Causes of social behaviour
+Many factors act together on any social event.
+- Actions and characteristics of others: Someone's expression, appearance or behaviour changes ours.
+- Cognitive processes: Memories, beliefs and inferences about others.
+- Environmental variables: Heat, crowding or smells can alter mood and behaviour.
+- Biological factors: Evolutionary psychology looks at variation, inheritance and selection.
+? What are the three components of evolution? = Variation, inheritance and selection.
+@ New directions in the field
+Social thought and social behaviour are now treated as two sides of the same coin, and several topics have grown.
+- Emotion: Moods influence judgement, helping and creativity.
+- Relationships: Close ties are central to health and well-being.
+- Social neuroscience: Links brain activity to social thought and behaviour.
+- Implicit processes: People are often influenced by factors they are not aware of.
+- Multicultural perspective: Findings should take account of ethnicity, gender, age and other parts of identity.
+? Why is a multicultural perspective needed? = Results from one group may not hold for others, and identity influences social behaviour.
+@ Observation and correlation
+Systematic observation describes behaviour carefully; surveys ask many people about attitudes or behaviour.
+- Naturalistic observation: Behaviour is watched in its usual setting.
+- Survey: Quick and broad, but sampling and wording must be right.
+- Correlation: Shows how strongly two variables go together, from -1.00 to +1.00, but does not establish cause.
+? Ice-cream sales and aggression rise together. What does this show? = Only a correlation; a third factor such as hot weather may explain both.
+@ Experiments and theory
+In an experiment one variable is changed systematically and its effect on another is measured.
+- Random assignment: Every participant has an equal chance of being in any condition.
+- Confounding: If other factors vary along with the independent variable, the cause cannot be known.
+- Mediating variables: They explain how an independent variable has its effect.
+- Meta-analysis: Combines results of many studies statistically.
+- Theory: A framework of concepts and statements that produces testable predictions, and is changed or rejected if they fail.
+? What are two requirements for a sound experiment? = Random assignment to conditions and control of all other variables.
+@ Research ethics
+Researchers sometimes withhold information from participants because knowledge would change their behaviour.
+- Deception: Used only when needed and when the likely risks are small.
+- Informed consent: As much information as possible before people decide to take part.
+- Debriefing: A full explanation of the purpose afterwards, including the reasons for deception.
+? What does debriefing do? = It informs participants fully, corrects false beliefs and makes sure that they leave without harm.
+
+# Social Cognition: How We Think About the Social World
+> Social cognition is the way we interpret, remember and use information about the social world. Because our mental capacity is limited, we often use shortcuts.
+@ Heuristics
+Heuristics are simple rules for quick judgements. We use them mainly under conditions of uncertainty or information overload.
+- Representativeness: Judging by similarity to a prototype; it can lead to neglect of base rates.
+- Availability: What comes easily to mind seems frequent or important.
+- Anchoring and adjustment: We start from a value and do not adjust far enough.
+- Status quo: Objects and options that have existed longer are judged to be better.
+? Why might someone overestimate the danger of flying? = Air crashes are dramatic and easy to recall, so the availability heuristic makes them seem frequent.
+@ Schemas
+Schemas are mental frameworks built around a theme that help organise social information.
+- Effects: They guide attention, encoding and retrieval.
+- Priming: A recent experience makes a schema more available; the effect ends when it is expressed, which is called unpriming.
+- Perseverance effect: Beliefs remain even when evidence shows they are false.
+- Self-fulfilling prophecy: Expectations can bring about the behaviour expected.
+- Metaphor: Activated metaphors can shape attitudes and behaviour.
+? Which classic finding shows schemas becoming real? = Rosenthal and Jacobson's work, in which teachers' expectations improved the performance of pupils labelled as promising.
+@ Automatic and controlled thought
+Social thought works in two ways: fast and effortless, or slow, logical and demanding.
+- Automatic processing: Follows practice and can start social behaviour without intention.
+- Controlled processing: Used when a matter is important and we have time and motivation.
+- Benefit: Unconscious thought can sometimes improve complex decisions.
+? When are we likely to change from automatic to controlled processing? = When something unexpected or important happens and we have the capacity to think it through.
+@ Errors in social thought
+Our thinking departs from logic in predictable ways.
+- Overconfidence barrier: We have more confidence in our judgement than is justified.
+- Planning fallacy: We think we can do more in a given time than we really can.
+- Optimistic bias: We expect good things to happen to us more than to others.
+- Counterfactual thinking: Imagining "what might have been", upward or downward.
+- Magical thinking: Assumptions that do not stand up to rational analysis, for example that things that resemble each other share properties.
+- Terror management: Dealing with awareness of death by strengthening cultural beliefs.
+? How does upward counterfactual thinking affect mood? = Comparing with a better outcome can bring regret, though it may help improve later performance.
+@ Affect and cognition
+Feelings shape thinking, and thinking shapes feelings.
+- Mood congruence effects: We notice and remember material that fits our present mood.
+- Mood-dependent memory: What was learned in one mood is easier to recall in the same mood.
+- Two-factor theory: Schachter held that we label arousal by looking at the situation.
+- Affective forecasts: We predict poorly how strong or lasting our feelings will be.
+- Two brain systems: Studies distinguish a more emotional and a more reasoning system, involving limbic and prefrontal regions.
+? What is the difference between mood congruence and mood-dependent memory? = Congruence concerns material that matches the mood; mood dependence concerns being in the same mood at learning and recall.
+
+# Social Perception: Seeking to Understand Others
+> To deal with people we need to know what they are feeling, why they act as they do, and what they are like as a whole.
+@ Channels of nonverbal communication
+Much is expressed without words, through five basic channels.
+- Facial expressions: Several basic emotions are shown clearly and recognised fairly well in different cultures.
+- Eye contact: A high level usually signals liking; staring signals hostility.
+- Body language: Posture, movement and gestures, including emblems with fixed cultural meaning.
+- Touch: Its meaning depends on who touches, how and where.
+- Scent: Subtle body odours may carry information about others.
+? What is an emblem? = A gesture with a specific, agreed meaning in a given culture.
+@ Facial feedback and paralanguage
+Nonverbal cues influence us as well as those who watch us.
+- Facial feedback hypothesis: Expressions can strengthen or trigger the emotions they show.
+- Paralanguage: Vocal tone, volume, pitch and rhythm.
+? What does the facial feedback hypothesis claim? = That expressions on our own face can influence what we feel.
+@ Recognising deception
+People detect lies only slightly better than chance, partly because we usually assume that others tell the truth.
+- Microexpressions: Fleeting facial expressions lasting a few tenths of a second.
+- Interchannel discrepancies: Different channels do not match.
+- Eye contact: Liars may blink more, or look away or stare too much.
+- Exaggerated expression: Showing more emotion than is normal for the situation.
+- Linguistic style: Raised pitch, hesitation and repeated corrections.
+? Why is it hard to keep a lie hidden from every channel? = People can control some channels but seldom all of them at the same time.
+@ Theories of attribution
+Attribution is the effort to understand the causes of behaviour.
+- Correspondent inference: Jones and Davis: behaviour reveals traits when it is freely chosen, has noncommon effects and is low in social desirability.
+- Kelley's theory: Uses consensus, consistency and distinctiveness to decide between internal and external causes.
+- Other dimensions: Whether causes are stable and controllable, and whether an act is seen as intended.
+? In Kelley's theory, low consensus, high consistency and low distinctiveness point to what? = An internal cause, in the person.
+@ Errors in attribution
+We do not explain behaviour evenly.
+- Correspondence bias: Also called the fundamental attribution error: overestimating the role of disposition and underestimating the situation.
+- Actor-observer effect: We explain our own behaviour by the situation and others' behaviour by traits.
+- Self-serving bias: We take credit for success and blame failure on external factors.
+- Applications: Changing self-defeating attributions can help in depression and in how victims are judged.
+? How do depressed people often explain events? = In the reverse of the self-serving pattern: failures to lasting internal causes, successes to temporary external ones.
+@ Forming and managing impressions
+Impression formation joins separate information about a person into one view; impression management is our effort to look good.
+- Asch: Central traits such as "warm" and "cold" change the meaning of others.
+- Thin slices: Small amounts of information can yield fairly accurate first impressions.
+- Implicit personality theories: Beliefs about which traits go together.
+- Self-enhancement: Tactics that raise one's own appeal.
+- Other-enhancement: Tactics that make the target person feel good, such as praise; overuse can backfire.
+? What did Asch show with "warm" and "cold"? = Changing a single central trait altered the entire impression of the person.
+
+# The Self: Answering the Question Who Am I?
+> Our sense of self depends on the situation, on other people and on time. It guides what we do and how we feel.
+@ Self-presentation
+We try to influence how others see us, depending on the audience.
+- Self-verification: Wanting others to see us as we see ourselves, even when our self-view is negative.
+- Self-deprecating: Making oneself look less able in order to win favour.
+- Online: People may present different sides of themselves in digital settings.
+- Accuracy: Close others can sometimes predict our behaviour as well as or better than we can.
+? How does self-verification differ from self-enhancement? = Self-verification seeks confirmation of one's existing self-view; self-enhancement seeks a favourable view.
+@ Self-knowledge
+We learn about ourselves by looking inward and by seeing ourselves as others do.
+- Limits of introspection: We often do not know the real reasons for our behaviour or preferences.
+- Observer's view: Thinking of oneself in the past or future as an observer leads to more dispositional explanation.
+- Spending and happiness: Spending money on others often brings more happiness than people expect.
+? Why can introspection mislead us? = We have no access to many causes of our behaviour, so we produce plausible explanations instead.
+@ Personal and social identity
+At one moment we may think of ourselves as unique individuals, at another as members of groups.
+- Social identity theory: Describes how we respond when personal or social identity is salient.
+- Self-construal: How we define ourselves in a given context; it may stress independence or relations with others.
+- Salience: The identity that is active at the moment depends on context, importance and personal needs.
+- Treatment by others: Rejection because of group membership may strengthen identification.
+? What decides which identity is active? = The context, especially what makes us distinct in it, together with the identity's importance to us.
+@ Possible selves and self-control
+We think about past and future selves, and must often give up immediate rewards.
+- Possible selves: Images of what we may become can motivate change.
+- Autobiographical memory: Memory of ourselves in the past; we tend to believe that we are improving.
+- Self-control: Choosing long-term goals over short-term pleasures.
+- Ego-depletion: Self-control seems to weaken after it has been used.
+? What does ego-depletion predict about a second demanding task? = Performance will be worse after an earlier act of self-control.
+@ Social comparison
+When there is no objective standard, we evaluate ourselves by comparing with others.
+- Festinger: Began social comparison theory.
+- Downward comparison: With someone worse off; it usually lifts self-image.
+- Upward comparison: With someone better off; it can threaten or inspire.
+- Self-evaluation maintenance: Another's success hurts when it is close to us and in an area that matters.
+- Above average effect: Most people rate themselves better than average on most traits.
+? When does a friend's success threaten us most? = When we are close and the success is in an area important to our own self-image.
+@ Self-esteem and being a target of prejudice
+Self-esteem is the overall attitude we have towards ourselves.
+- Measurement: Rosenberg's scale is explicit; implicit self-esteem is measured without asking directly.
+- Low and high: High self-esteem has benefits but may also go with bullying and other problems.
+- Concealing identity: Hiding a stigmatised identity can reduce well-being.
+- Stereotype threat: Fear of confirming a negative stereotype about one's group can lower performance; it can be reduced by affirming other parts of the self.
+? How can stereotype threat lower test results? = Anxiety and distraction about confirming the stereotype use up capacity needed for the task.
+
+# Attitudes: Evaluating and Responding to the Social World
+> Attitudes are evaluations of almost any aspect of the social world. They influence behaviour, but not always, and they can be changed.
+@ How attitudes form
+Many attitudes are acquired from others through social learning.
+- Classical conditioning: A neutral object paired with something positive or negative takes on its value; this can happen below awareness.
+- Illusion of truth effect: Repeated information seems more correct because it is familiar.
+- Instrumental conditioning: Views that are rewarded with approval are strengthened.
+- Observational learning: Attitudes are taken over from models and reference groups.
+- Explicit and implicit attitudes: The first are conscious and can be reported; the second are automatic, as measured by the Implicit Association Test.
+? What does the mere exposure effect show? = That simply having encountered something before can make us like it more.
+@ When attitudes predict behaviour
+LaPiere's study in the 1930s showed a gap between what people say and what they do.
+- Social context: Norms can prevent people from showing an attitude; in pluralistic ignorance we misjudge what others believe.
+- Strength: Extreme, certain and personally important attitudes predict behaviour better.
+- Vested interest: Personal consequences strengthen the link.
+- Direct experience: Attitudes based on it are stronger than those learned second-hand.
+? What did LaPiere find? = Businesses almost all served a Chinese couple, although most later said in a survey that they would refuse.
+@ How attitudes guide behaviour
+Attitudes work through deliberate thought or through immediate reaction.
+- Theory of planned behaviour: Intention depends on attitude, subjective norms and perceived behavioural control.
+- Implementation intentions: A plan for how and when to act helps turn an intention into behaviour.
+- Attitude-to-behaviour process model: In fast situations an attitude is activated spontaneously and shapes how the event is seen.
+- Habit: Repeated behaviour can become automatic.
+? What did planned behaviour add to the theory of reasoned action? = Perceived behavioural control: whether the person believes that the action can be carried out.
+@ Persuasion
+Persuasion is the attempt to change attitudes through messages.
+- Communicator: Credible, attractive and trustworthy sources have more effect; the sleeper effect is a gain in influence over time after the source is forgotten.
+- Fear appeals: Work best when fear is moderate and people learn what they can do.
+- Systematic or central route: Careful thought about arguments.
+- Heuristic or peripheral route: Reliance on simple cues; used when motivation or ability is low.
+? When will the quality of arguments matter most? = When listeners have the motivation and ability to process the message systematically.
+@ Resisting persuasion
+People have several ways of protecting their attitudes.
+- Reactance: A negative reaction to threats to our freedom, which can produce the opposite of what is asked.
+- Forewarning: Knowing that persuasion is coming gives time to prepare counterarguments.
+- Selective avoidance: Turning away from information that challenges our views.
+- Inoculation: McGuire showed that exposure to weak, refuted arguments strengthens resistance.
+- Ego-depletion: Tiredness of self-control makes people easier to persuade.
+? How does inoculation work? = People practise refuting weak attacks and are then better able to resist strong ones.
+@ Cognitive dissonance
+Dissonance is the unpleasant state we feel when attitudes, or attitudes and behaviour, do not agree.
+- Induced compliance: Festinger and Carlsmith found that people paid $1 to lie later liked a dull task more than those paid $20.
+- Less-leads-to-more effect: Small rewards bring more attitude change because there is less outside justification.
+- Ways to reduce it: Change attitude or behaviour, add new justification, play down the matter, or affirm the self.
+- Hypocrisy: Making people aware of not practising what they preach can change behaviour.
+- Culture: Dissonance is found widely, though what causes it differs among cultures.
+? Why did the $1 group change more? = They had too little external justification for lying, so they reduced dissonance by changing their attitude.
+
+# Causes and Cures of Stereotyping, Prejudice, and Discrimination
+> The three terms are related but different: stereotypes are beliefs, prejudice is feeling and discrimination is behaviour.
+@ How groups see inequality
+Views of progress towards equality depend on whether change seems a loss or a gain.
+- Risk averse: People weigh possible losses more than equal gains, which is one reason why advantaged groups may resist change.
+- Legitimacy: Differences are more easily maintained when people see them as fair.
+? Why can two groups judge the same change differently? = One sees a loss of advantage, the other sees progress still to be made.
+@ Stereotypes
+A stereotype is a belief about the characteristics of a social group.
+- Gender stereotypes: Women are often seen as warm but less competent, men as competent.
+- Glass ceiling: A barrier that keeps women from top positions; the glass cliff is appointment when risk of failure is high.
+- Tokenism: Selecting only a few members of a group, which can maintain inequality.
+- Shifting standards: The same word means something different for different groups, so equal ratings may hide bias.
+- Objectification: Regarding a woman's body as an object for others' use.
+? Does equal rating always mean equal evaluation? = No. "Good, for a woman" uses another standard than the same word used about a man.
+@ Why stereotypes are formed
+Stereotypes save mental effort and can also justify social arrangements.
+- Schema function: Information that fits is processed faster and remembered better.
+- Subtyping: Members who do not fit are placed in a separate category, so the stereotype survives.
+- Illusory correlation: Unusual events seem connected with minority groups.
+- Out-group homogeneity: Members of other groups seem more alike than members of our own.
+- Change: Stereotypes change when the relations and roles of groups change.
+? How does subtyping protect a stereotype? = It treats counterexamples as exceptions rather than as evidence against the belief.
+@ Prejudice and its origins
+Prejudice is a negative feeling towards people because of their group membership.
+- Threat to self-esteem: Putting down another group can restore a threatened self-image.
+- Realistic conflict theory: Competition for scarce resources produces hostility; Sherif's Robbers Cave study showed it with boys.
+- Superordinate goals: Shared goals that need cooperation reduced the conflict.
+- Social categorisation: The division into "us" and "them" is enough to create favouritism, even in minimal groups.
+- Social identity theory: People gain esteem by seeing their own group as better.
+? What did the minimal group studies show? = Being placed in a group on a trivial basis is enough to favour one's own group.
+@ Discrimination
+Discrimination is differential, usually negative, behaviour towards members of a group.
+- Modern racism: Prejudice hidden in belief that discrimination no longer exists and demands go too far.
+- Implicit associations: Automatic links measured with priming methods may affect behaviour without awareness.
+- Microaggressions: Subtle acts that communicate lower worth.
+? Why is modern racism harder to detect? = It is expressed indirectly, in situations where another explanation is available.
+@ Reducing prejudice
+Prejudice is learned and can be reduced, although no single method is always effective.
+- Contact hypothesis: Increased contact reduces prejudice under favourable conditions such as equal status and cooperation.
+- Common in-group identity: Recategorisation turns "them" into part of a larger "us".
+- Guilt: Awareness of one's group's wrongs may reduce prejudice.
+- Practice in saying no: Training against stereotypes lowers automatic activation.
+- Social influence: Learning that others hold less prejudiced views can change one's own.
+? How does recategorisation reduce prejudice? = Former out-group members come to be seen as belonging to a shared in-group, and gain its favourable treatment.
+
+# Liking, Love, and Other Close Relationships
+> Attraction starts with needs and circumstances and develops through interaction. Close relationships are among the strongest sources of happiness.
+@ The need for affiliation and the role of mood
+People have a basic need to connect with others, though its strength differs.
+- Social exclusion: Rejection hurts and lowers self-control and mood.
+- Direct effect of affect: We like someone who makes us feel good.
+- Associated effect: We like someone who is merely present when we feel good.
+- Laughter: Shared laughter can create liking.
+? What is the associated effect? = Someone is liked because they were present when we felt good for another reason.
+@ Proximity and beauty
+External factors decide whom we meet and how we first react.
+- Proximity: Repeated contact usually increases liking, through mere exposure.
+- Physical attractiveness: Strongly affects first impressions; attractive people are assumed to have good traits.
+- What is beautiful: Childlike or mature features, and average, symmetrical faces.
+- Other cues: The colour red, body shape and even names can influence judgement.
+? Is "what is beautiful is good" accurate? = Mostly not, though attractive people do tend to have better social skills, probably because of how they are treated.
+@ Similarity, reciprocity and skill
+Once people interact, new factors matter.
+- Similarity: The higher the proportion of similar attitudes, the greater the attraction; Byrne tested this in many studies.
+- Repulsion: Dissimilarity lowers liking even more than similarity raises it.
+- Balance theory: Agreement with someone we like is pleasant; disagreement creates imbalance.
+- Reciprocal liking: We like those who like us.
+- Social skills: Social astuteness, adaptability and expressiveness help people to be liked.
+? Do opposites attract? = Generally no; similarity predicts liking far better, although complementary styles may help in some interactions.
+@ Love
+Love is stronger than friendship and takes several forms.
+- Passionate love: Intense emotion with arousal and longing.
+- Companionate love: Deep friendship with caring and commitment.
+- Triangular model: Sternberg's intimacy, passion and decision/commitment; all three make consummate love.
+- Unrequited love: Love that is not returned.
+- Jealousy: Fear of losing a partner to a rival; it can damage love.
+? Which kind of love is most important for long-lasting relationships? = Companionate love, with friendship, trust and commitment.
+@ What we want in a partner
+Preferences are partly shared and partly shaped by sex roles and circumstances.
+- Common preferences: Youth and attractiveness are valued, especially by men; women give more weight to resources and status in many studies.
+- Social role view: As women gain economic independence these differences become smaller.
+- Secret romances: Appear exciting but may lower satisfaction.
+? What evidence supports the social role view of partner preferences? = Preferences change when women's economic position and social roles change.
+@ Family and friends
+Early relationships set patterns that later ones may follow.
+- Attachment styles: Secure, fearful-avoidant, preoccupied and dismissing; they reflect trust and self-esteem.
+- Siblings: Usually mix affection and conflict.
+- Friends: Close friendship involves time together, self-disclosure and support.
+- Loneliness: Having fewer or poorer relationships than one wishes.
+? Which attachment style combines high self-esteem with high trust? = Secure attachment.
+
+# Social Influence: Changing Others' Behavior
+> Social influence includes conformity, compliance, obedience and the unintended influence that people have on each other.
+@ Conformity
+Conformity is changing behaviour to follow social norms, which are rules about what is appropriate.
+- Asch's line study: Many people agreed with an obviously wrong majority on at least one trial.
+- Sherif's autokinetic study: Showed how norms emerge when a situation is unclear.
+- Informational influence: Wanting to be right.
+- Normative influence: Wanting to be liked and accepted.
+? Which influence explains agreeing with a group that is clearly wrong? = Mainly normative influence, to avoid rejection.
+@ What affects conformity
+Not everyone conforms to the same degree.
+- Cohesiveness: The more we like a group and wish to belong, the more we conform.
+- Group size: Conformity rises with the number of influencing people, at least up to a point.
+- Descriptive and injunctive norms: What people do, and what they should do; injunctive norms work when they are in mind.
+- Nonconformity: Wish for individuality, power and unanimity being broken all reduce it.
+- Minority influence: A consistent and committed minority can change the majority.
+? How can a minority influence a majority? = By being consistent, not rigid, and in line with the general social trend.
+@ The danger of conformity
+Good people may do harmful things under strong situational pressure.
+- Zimbardo's prison study: Students playing guards became cruel and those playing prisoners became submissive.
+- Later research: A British replication by Reicher and Haslam gave different results; people act on roles they identify with.
+? What did the later BBC prison study question? = The claim that people automatically accept cruel roles, because shared identity and resistance also mattered.
+@ Compliance
+Compliance is getting others to say yes to a request. Cialdini identified basic principles.
+- Principles: Friendship or liking, commitment or consistency, scarcity, reciprocity, social validation and authority.
+- Foot-in-the-door: A small request, then a larger one.
+- Lowball: An attractive deal is made worse after acceptance.
+- Door-in-the-face: A large request is refused and a smaller one follows.
+- That's-not-all: An extra benefit is offered before the person decides.
+- Deadline technique: A limited time creates scarcity.
+? Which principle explains door-in-the-face? = Reciprocity: the requester has given way, so we feel we should too.
+@ Obedience
+In obedience one person orders others to do something. It is less common than conformity but can be powerful.
+- Milgram: About 65 percent of participants went on to the full 450 volts.
+- Why it happens: Authority takes responsibility, wears visible signs of status, commands escalate gradually, and events move quickly.
+- Resisting: Take personal responsibility, question the authority's motives, and see others disobey.
+- Later replications: Burger's study found similar levels of obedience.
+? Why does gradual escalation increase obedience? = Each step is only slightly worse than the last, so there is no clear point at which to refuse.
+@ Unintentional influence
+People affect us even when they do not try.
+- Emotional contagion: Feelings spread from person to person, often through imitation.
+- Symbolic social influence: Thinking about others changes our behaviour even in their absence.
+- Modelling: We learn from observing how others act.
+? How can an absent person influence behaviour? = Mental images of what they expect or would think activate goals and norms.
+
+# Prosocial Behavior: Helping Others
+> Prosocial behaviour means actions that help others, often with no immediate benefit to the helper. Research looks at why, when and whom we help.
+@ Motives for helping
+Several theories explain why people help; more than one may be correct.
+- Empathy-altruism: Batson suggested that empathy leads to help just because another is in need.
+- Negative-state relief: Helping reduces our own unpleasant feelings.
+- Empathic joy: Helpers enjoy seeing the effect of their help.
+- Competitive altruism: Helping raises status and reputation.
+- Kin selection: Helping relatives aids survival of shared genes.
+- Defensive helping: Helping an out-group to keep one's own group's superiority.
+? How does empathy-altruism differ from negative-state relief? = In the first, the goal is the other's welfare; in the second, it is improving one's own mood.
+@ Bystanders in emergencies
+The murder of Kitty Genovese led Darley and Latané to study why witnesses do not help.
+- Bystander effect: The more bystanders, the less likely and the slower the help.
+- Diffusion of responsibility: Each person feels less responsible when others are present.
+- Friends and shared group: People who know each other or share identity help more.
+? Why may one witness be better than ten? = One alone carries full responsibility; among ten it is divided.
+@ Five steps to helping
+Latané and Darley described decisions that must be made before help is given.
+- Notice: Being hurried makes people miss an emergency, as in the seminary student study.
+- Interpret as an emergency: Pluralistic ignorance makes others' calm seem like proof that all is well.
+- Take responsibility: Clear when someone has a role or is singled out.
+- Know what to do: Skills such as first aid are needed.
+- Decide to help: Fear of harm or embarrassment may prevent it.
+? How should someone in trouble get help from a crowd? = Point to one person and ask for a specific action, so that ambiguity and diffusion of responsibility disappear.
+@ What raises or lowers helping
+Characteristics of situation, victim and helper count.
+- Similarity: We help people like ourselves, or from our group.
+- Prosocial models: Seeing others help and playing prosocial games increase helping.
+- Gratitude: Feeling thanked and valued leads to more help.
+- Darkness and exclusion: Anonymity and rejection reduce it, as does time pressure.
+- Money: Thinking about the economic value of one's time can lower volunteering.
+? Why does social exclusion reduce helping? = It lowers empathy and trust and makes people keep emotional energy for themselves.
+@ Mood, gender and receiving help
+Feelings matter for giver and receiver.
+- Positive mood: Generally increases help; elevation, produced by watching kindness, does the same.
+- Gender: Women help more in caring relationships, men in risky or heroic situations.
+- Being helped: Help may threaten self-esteem, particularly when it comes from someone similar or implies inability.
+- Crowdfunding: People support projects or individuals online, often without a material return.
+? Why may help be resented? = It can imply that the receiver is less able, and so threaten self-esteem.
+@ Helping and aggression
+They seem to be opposites, but their motives can overlap.
+- Mixed motives: Both can be used for status or to serve one's group.
+- Same person: Popular youths may use both aggressive and helpful acts.
+? Are prosocial behaviour and aggression exact opposites? = No. The same act may help one person and harm another, and both can serve the same goal.
+
+# Aggression: Its Nature, Causes, and Control
+> Aggression is behaviour directed towards harming another person who wants to avoid it. It has many causes and can be reduced.
+@ Theories of aggression
+Views have moved from instincts to interacting influences.
+- Biological: Freud and Lorenz proposed innate drives; evolution, testosterone and serotonin are studied today.
+- Drive theories: Outside conditions, especially frustration, arouse a motive to harm.
+- Social learning: Aggression is learned from experience and from models.
+- General aggression model: Input from the situation and the person affects arousal, feelings and cognitions, which lead to appraisal and action.
+? What are the two kinds of input in the general aggression model? = Situational factors and personal factors.
+@ Frustration, provocation and media
+Social events can set off aggression.
+- Frustration-aggression hypothesis: In its original form it claimed too much: frustration is only one cause.
+- Provocation: Condescension, harsh criticism and teasing are strong triggers.
+- Emotional arousal: Excitation transfer carries arousal from one situation to the next.
+- Media violence: Exposure raises aggressive thoughts, feelings and behaviour, and reduces sensitivity.
+- Violent games: Effects have been found on aggressive cognition and behaviour.
+? What does excitation transfer mean? = Arousal left over from one event intensifies the emotional reaction to the next.
+@ Culture, personality and gender
+Some people and some cultures react with aggression more easily.
+- Cultures of honour: Insult demands a response in order to restore reputation.
+- Hostile attribution bias: Seeing hostile intent in unclear acts.
+- Narcissism: An inflated self-view reacts strongly to threat.
+- Gender: Men are more physically aggressive; the difference is smaller under strong provocation and for indirect aggression.
+- Precarious manhood: Threatened masculinity can lead to aggression.
+? Why do cultures of honour produce more argument-related violence? = Failure to answer an insult means loss of status, so aggression is expected.
+@ Situational causes
+Heat, alcohol and weapons change the likelihood of violence.
+- Heat: Aggression rises with temperature; at extreme levels it may fall as people try to escape.
+- Alcohol: Reduces controlled thought and the ability to evaluate a situation.
+- Gun availability: Weapons can prime aggressive ideas and make violence more deadly.
+? What is the effect of alcohol on aggression due to? = Mainly to reduced higher-level control and judgement.
+@ Bullying
+Bullying is repeated aggression against people who have little power to defend themselves.
+- Why bullies act: To gain power, status or acceptance.
+- Bully-victims: People who are both, and who often have the most problems.
+- Cyberbullying: Harm through electronic means, at any time and often anonymously.
+- Reducing it: Clear rules, training for teachers, and bystanders who act.
+- Workplace aggression: Often hidden; includes abusive supervision and incivility.
+? What two features separate bullying from ordinary conflict? = Repetition and an imbalance of power.
+@ Preventing aggression
+Several methods work if used properly.
+- Punishment: Deters only when it is prompt, certain, strong and seen as deserved.
+- Self-regulation: Restraint depends on cognitive resources.
+- Catharsis: "Letting off steam" does not reduce later aggression and can raise it.
+- Incompatible responses: Humour, empathy or thinking of something else lowers anger.
+- Forgiveness: Gives up the wish for revenge and improves well-being.
+? Does hitting a punching bag remove anger? = Research does not support catharsis; continuing to think about the anger can keep it alive.
+
+# Groups and Individuals: The Consequences of Belonging
+> A group is a set of people who see themselves as belonging together. Groups change how well we perform, decide and cooperate.
+@ Features of groups
+Groups differ in entitativity, the degree to which they seem a coherent whole.
+- Status: Position or rank in the group.
+- Roles: Expected behaviours; we may take them into our self-concept.
+- Norms: Rules, including those about showing emotion.
+- Cohesiveness: The forces that make members want to stay.
+- Ideology: Shared beliefs that hold some groups together.
+? What is entitativity? = The extent to which a group is perceived as a coherent, unified entity.
+@ Joining and leaving
+Belonging has gains and costs.
+- Benefits: Self-knowledge, status, help in reaching goals, and social change.
+- Costs: Loss of freedom, demands on time and money, and policies we do not like.
+- Severe initiation: Can increase liking for the group, as dissonance theory predicts.
+- Schisms: Groups divide when members think the group has changed its basic values.
+? Why do harsh initiations increase commitment? = People justify the suffering by deciding that the group must be worth it.
+@ Effects of others on performance
+The presence of others may help or harm.
+- Social facilitation: Zajonc: arousal strengthens the dominant response, which helps on easy tasks and harms on difficult ones.
+- Evaluation apprehension and distraction-conflict: Alternative reasons for this arousal.
+- Social loafing: Less effort in a group when individual contributions cannot be identified.
+- Deindividuation: In a crowd people lose individual awareness and follow the crowd's norms.
+? How can social loafing be reduced? = Make each output identifiable, raise commitment to the task and show that each contribution matters.
+@ Cooperation and conflict
+Working together brings benefits, but individual and collective interests may clash.
+- Social dilemmas: Each person gains by acting selfishly, but all lose if everyone does; the prisoner's dilemma is an example.
+- Negative interdependence: One can gain only if the other loses; it leads to competition.
+- Sources of conflict: Incompatible interests, faulty attributions and poor communication.
+- Resolution: Bargaining towards integrative agreements, and superordinate goals.
+? What is an integrative agreement? = A solution that gives both sides more than a simple split of differences.
+@ Fairness
+People judge what they receive and how it was decided.
+- Distributive justice: Rewards match contributions, also called equity.
+- Procedural justice: The procedures are fair and consistent.
+- Transactional justice: Reasons are given and people are treated with respect.
+- Reactions: Lowering effort, asking for change, or taking what seems due.
+? A worker accepts low pay but is angry about how it was announced. Which form is involved? = Transactional (interpersonal) justice.
+@ Group decisions and leadership
+Groups are not always wiser than individuals.
+- Group polarisation: Discussion shifts members to a more extreme version of their first position.
+- Groupthink: Strong cohesiveness and pressure for agreement replace critical thinking.
+- Shared information: Groups discuss what everyone knows and fail to share unique facts.
+- Brainstorming: Groups often produce fewer ideas than the same number of people alone.
+- Leadership: Influence over the group; transformational leaders inspire a shared mission, and fit with the group's identity is important.
+? Name one protection against groupthink. = Encourage dissent, for example with a devil's advocate or outside opinions.
+
+# Dealing with Adversity and Achieving a Happy Life
+> Social psychology can be applied to health, law and happiness. Relationships and identity are at the centre of each.
+@ Social ties and health
+Social isolation is linked with worse health, and good relationships protect.
+- Attachment and support: Secure ties reduce stress reactions.
+- Beliefs about change: Seeing the self as changeable helps young people cope with exclusion.
+- Belonging: Feeling that one does not belong harms health and achievement; brief interventions can improve both.
+? How does an incremental view of the self protect adolescents? = It suggests that social problems can change, so that exclusion causes less stress.
+@ Groups as protection against stress
+Joining and identifying with groups gives support and meaning.
+- Social identification: Membership can give a sense of control and shared help.
+- Weight loss and habits: Group programmes provide support for change.
+- Self-acceptance: Self-compassion, treating oneself kindly, lowers anxiety.
+- Trauma: Shared identity and support help reduce posttraumatic stress in veterans.
+? Why does identifying with a group help under stress? = It offers support, a sense of control, and a way to see the problem as shared.
+@ Social influence in the legal system
+Police, lawyers and judges influence what witnesses and juries say.
+- Lineups: Sequential lineups lower mistaken identification compared with simultaneous ones.
+- Instructions: Telling the witness that the suspect may not be present reduces error.
+- Leading questions: Can alter testimony.
+- Interrogation: Sleep loss and pressure can produce false confession.
+? Why is a sequential lineup preferred? = Witnesses compare each face with memory rather than picking the person who looks most similar among those shown.
+@ Prejudice in the courtroom
+Characteristics of defendants and jurors affect decisions.
+- Race: Black defendants may receive harsher outcomes in some cases.
+- Attractiveness: Attractive defendants are treated more leniently for many crimes.
+- Gender: The effect depends on the crime and on the jurors.
+- Diverse juries: Discuss more facts and make fewer errors.
+? How does jury diversity help? = It brings wider discussion of evidence and more awareness of bias.
+@ What makes people happy
+Most people report being fairly happy. Subjective well-being includes overall life satisfaction, satisfaction with areas of life, and more positive than negative feelings.
+- Sources: Good relationships, health, meaningful goals, and enough resources for basic needs.
+- Money: Raises happiness up to a point and less beyond that.
+- Set point: Happiness is fairly stable and partly genetic, but can change.
+- Happy people: Are more confident, sociable, and notice good things.
+? Why does extra wealth add little for people who already have enough? = We adapt, compare with those who have more, and may lose the ability to enjoy small pleasures.
+@ Raising happiness
+Happiness brings better health and work, and can be increased by effort.
+- Benefits: More success, stronger immunity and longer life.
+- Too happy?: Excessive optimism can lead to risks or neglect of facts.
+- Steps: Start an upward spiral, build close relationships, use personal strengths, help others and avoid harmful emotions.
+- Entrepreneurship: For some people, independence and creative work are a route to happiness.
+? Name two evidence-based ways to increase happiness. = Building close relationships and acting for other people's benefit.

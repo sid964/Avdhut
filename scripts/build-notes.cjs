@@ -1,0 +1,106 @@
+/* Builds the notes for books kept as plain text in study-notes/source.
+   Reads:  study-notes/books.json, study-notes/pages.json, study-notes/source/<id>.txt
+   Writes: study-notes/<id>.json, study-notes/shell.html, <id>.html
+   The reader itself is the Counseling and Psychotherapy page, with its own text taken out.
+   Run `node scripts/build-notes.cjs`, or with --check to see whether anything is out of date. */
+const fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
+const V={open:'1',data:'1',shell:'1'};
+
+function parse(text,name){
+ const chapters=[];let topic=null;
+ text.split(/\r?\n/).forEach((line,i)=>{
+  if(!line.trim())return;
+  const fail=why=>{throw Error(name+':'+(i+1)+' '+why);},rest=line.slice(2).trim(),chapter=chapters.at(-1);
+  if(line.startsWith('# ')){chapters.push({title:rest,intro:'',topics:[]});topic=null;}
+  else if(line.startsWith('> '))chapter.intro=rest;
+  else if(line.startsWith('@ ')){topic={title:rest,text:'',points:[],ask:''};chapter.topics.push(topic);}
+  else if(line.startsWith('- ')){const cut=rest.indexOf(': ');if(cut<1)fail('point without a label');topic.points.push([rest.slice(0,cut),rest.slice(cut+2)]);}
+  else if(line.startsWith('? ')){const cut=rest.indexOf(' = ');if(cut<1)fail('question without an answer');topic.ask=[rest.slice(0,cut),rest.slice(cut+3)];}
+  else if(topic&&!topic.text)topic.text=line.trim();
+  else fail('line belongs to nothing');
+ });
+ for(const c of chapters){if(!c.intro||!c.topics.length)throw Error(name+': '+c.title+' is empty');for(const t of c.topics)if(!t.text||t.points.length<2||!t.ask)throw Error(name+': '+t.title+' is incomplete');}
+ return chapters;
+}
+
+function shell(){
+ let html=read('counseling-psychotherapy-corey-9e.html');
+ const mark='const psychdeskBookData = ',from=html.indexOf(mark)+mark.length,to=html.indexOf(';\nconst COVER_ART=',from);
+ html=html.slice(0,from)+'/*BOOK*/'+html.slice(to);
+ const swap=(was,now)=>{const parts=html.split(was);if(parts.length<2)throw Error('The Corey page no longer has: '+(was.source||was).slice(0,90));html=parts.join(now);};
+ const between=(start,end,now)=>{const a=html.indexOf(start),b=html.indexOf(end,a+start.length);if(a<0||b<0)throw Error('The Corey page no longer has: '+start.slice(0,90));html=html.slice(0,a)+now+html.slice(b);};
+ between('<meta name="description"','<style>','<title>{{short}} · PsychDesk</title>\n');
+ between("const COVER_ART=","\nconst BOOK=","const BOOKS_PAGE='./textbooks.html#{{id}}/p';");
+ swap("document.title='Counseling and Psychotherapy · Bookshelf | PsychDesk'","document.title='{{short}} · Bookshelf | PsychDesk'");
+ between('<div class="book-cover"','<div class="feature-copy">','<div class="book-cover" style="background-image:url(./book-covers/{{id}}.webp)!important" role="img" aria-label="{{title}}, {{authors}}"></div>');
+ swap('Featured textbook · personal edition','Study notes');
+ swap('<p class="author">Gerald Corey</p>','<p class="author">{{authors}}</p>');
+ between('<p class="description">Notes on','<div class="chips">','<p class="description">{{about}} Your bookmarks, highlights and notes stay in this browser.</p>');
+ swap('<span class="chip">9th edition · 2013</span>','<span class="chip">{{edition}}</span>');
+ swap('<span class="chip">${BOOK.coverage.indexedChapterHeadings} indexed headings</span>','<span class="chip">${BOOK.coverage.indexedTopicHeadings} topics</span>');
+ swap('>Choose textbook PDF<','>Read the book itself<');
+ swap("$('#chooseBookPdf').onclick=choosePdf","$('#chooseBookPdf').onclick=()=>pdfJump(CHAPTERS[0].pdfStart)");
+ swap('<span>topics listed</span>','<span>topics with notes</span>');
+ swap('<span>All 16 chapters</span>','<span>All ${CHAPTERS.length} chapters</span>');
+ swap('<span class="classroom-card-chip">PARTIAL CLASSROOM NOTES</span>','<span class="classroom-card-chip">${c.modules[0].headings.length} TOPICS</span>');
+ between('<div class="section-heading"><h2>Appendices & references</h2>','</div>`;updateBar()','<p class="library-footnote">These notes are written in our own words from the book. {{caution}} Page numbers were matched to the book by computer and can be a page or two out.</p>');
+ between('<div class="note-group"><h3>Appendices & back matter</h3>','`}\n','');
+ swap("part.title+' · Counseling and Psychotherapy Notes | PsychDesk'","part.title+' · {{short}} | PsychDesk'");
+ between('<div class="reading-context"><p>Based on Corey',' · ${isread?','<div class="reading-context"><p>Based on {{authors}}, <em>{{title}}</em>{{editionTail}}, in our own words. {{caution}} Page numbers were matched by computer and can be a page or two out.</p><button type="button" class="secondary tiny" data-pdf="${part.pdfStart}">Read this chapter in the book</button></div>\n  <div class="reader-outro"><p>Study achievement');
+ swap(' · PDF viewer ${part.pdfStart}–${part.pdfEnd}</p>','</p>');
+ swap('aria-label="Open textbook page ${t.printedPage} for ${escapeHTML(t.title)}">Check textbook · p. ${t.printedPage}<','aria-label="Read about ${escapeHTML(t.title)} in the book, page ${t.printedPage}">Read in the book · p. ${t.printedPage}<');
+ between('function pdfJump(p){','\nfunction navbar','function pdfJump(p){const to=BOOKS_PAGE+(Number(p)||1);let desk=null;try{desk=parent!==window&&parent.PsychDeskCompanion&&parent;}catch(_e){}if(desk)desk.location.hash=\'#companion/textbooks/\'+encodeURIComponent(to.split(\'#\')[1]);else location.href=to}');
+ between('function renderPdf(n){','\nfunction renderRoute','');
+ swap('else if(pdf){renderPdf(Number(pdf[1]))}else','else');
+ swap("const pdf=h.match(/^pdf=(\\d+)$/);",'');
+ swap('aria-label="Open local textbook PDF" title="Textbook PDF"','aria-label="Read the book itself" title="Read the book itself"');
+ swap(' To open the book at a page, choose your own PDF first.','');
+ swap('Search all original explanations and detailed textbook-derived facts, as well as exact topic titles.','Search every topic, explanation and key point in these notes.');
+ swap('Try: transference, empathy, REBT…','{{example}}');
+ swap('Search ${BOOK.coverage.indexedTopicHeadings} indexed headings and ${BOOK.coverage.detailedFactPoints} detailed source points.','Search ${BOOK.coverage.indexedTopicHeadings} topics and ${BOOK.coverage.detailedFactPoints} key points.');
+ swap('<strong>Counseling and Psychotherapy</strong><span>Gerald Corey · 9th edition</span>','<strong>{{short}}</strong><span>{{by}}{{editionDot}}</span>');
+ swap("'Corey, Counseling and Psychotherapy, 9th ed. · Printed page '","'{{short}} · Printed page '");
+ swap('<strong>${overall} / ${PARTS.length}</strong><span>Modules marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
+ swap('study modules marked studied','chapters marked studied');
+ swap(' · Module ${escapeHTML(part.moduleNumber)}</span>','</span>');
+ swap('id="pdfBtn"','id="pdfBtn" data-says="Book"');
+ html=html.replace(/Counseling and Psychotherapy/g,'{{short}}');
+ return html;
+}
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function page(b,about){
+ const label=b.short||b.title;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Study notes for ${esc(b.title)}: ${esc(about)}">
+<link rel="canonical" href="https://sid964.github.io/psychdesk/${b.id}.html">
+<title>${esc(label)} · PsychDesk</title></head><body style="margin:0;background:#faf8f3;color:#2c2924;font:16px system-ui,sans-serif"><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
+`;
+}
+
+function build(){
+ const books=JSON.parse(read('study-notes/books.json')),pages=JSON.parse(read('study-notes/pages.json')),out={},totals=[];
+ for(const b of books){
+  const chapters=parse(read('study-notes/source',b.id+'.txt'),b.id),p=pages[b.file];
+  if(p.chapters.length!==chapters.length)throw Error(b.id+': pages do not match its chapters');
+  let topics=0,points=0;
+  chapters.forEach((c,i)=>{c.pages=p.chapters[i];if(p.topics[i].length!==c.topics.length)throw Error(b.id+': pages do not match the topics of '+c.title);c.topics.forEach((t,j)=>{t.page=p.topics[i][j];topics++;points+=t.points.length;});});
+  const unit=b.unit||'chapter',about=topics+' topics in '+chapters.length+' '+unit+'s, '+b.lead+'.';
+  const {file,lead,...meta}=b;
+  out['study-notes/'+b.id+'.json']=JSON.stringify({...meta,about,pdfOffset:p.pdfOffset||0,topics,points,chapters})+'\n';
+  out[b.id+'.html']=page(b,about);
+  totals.push({id:b.id,chapters:chapters.length,topics,points,about});
+ }
+ out['study-notes/shell.html']=shell();
+ return {out,totals};
+}
+module.exports={parse,build,shell};
+if(require.main===module){
+ const {out,totals}=build(),check=process.argv.includes('--check');let stale=0;
+ for(const [name,text] of Object.entries(out)){
+  if(fs.existsSync(at(name))&&read(name)===text)continue;
+  stale++;if(check)console.error('Out of date: '+name);else fs.writeFileSync(at(name),text);
+ }
+ console.table(totals);
+ if(check&&stale)process.exit(1);
+}
