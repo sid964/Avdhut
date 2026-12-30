@@ -20,8 +20,9 @@ function environment(hash='',previous=false){
  vm.runInNewContext(fs.readFileSync('world/world-bridge.js','utf8'),context);
  return {window,location,history,entries,document,get active(){return active},get closed(){return closed},get tab(){return currentTab},get backCalls(){return backCalls},forward:()=>go(1),anchor(hash){history.pushState(null,'',hash);const event=new Event('popstate');event.state=null;events.dispatchEvent(event)},visit(tab,override={}){const event=new Event('message');Object.assign(event,{origin:location.origin,source:active?.querySelector('iframe').contentWindow,data:{type:'psychworld:visit',tab}},override);events.dispatchEvent(event)}};
 }
-for(const destination of ['notes','materials','recall','dictionary','focus','garden'])test('World → '+destination+' → Back → Forward preserves route order',()=>{
- const env=environment('',true);env.window.PsychDeskWorldNavigation.openWorld();env.visit(destination);
+// Notes live in Library and recall is practised in Concept Lab, so those doors open there.
+for(const [door,destination] of [['notes','files'],['materials','materials'],['recall','concepts'],['dictionary','dictionary'],['focus','focus'],['garden','garden']])test('World → '+door+' → Back → Forward preserves route order',()=>{
+ const env=environment('',true);env.window.PsychDeskWorldNavigation.openWorld();env.visit(door);
  assert.equal(env.location.hash,'#pd-'+destination);assert.equal(env.active,null);
  env.history.back();assert.equal(env.location.hash,'#pd-world');assert.ok(env.active);assert.ok(env.closed);
  env.forward();assert.equal(env.location.hash,'#pd-'+destination);assert.equal(env.active,null);
@@ -35,9 +36,9 @@ test('closing a direct World deep link stays within PsychDesk',()=>{
  assert.equal(env.entries.length,2,'no extra history entry traps the user');
 });
 test('closing an ordinarily opened World goes Back and Forward reopens it',()=>{
- const env=environment();env.window.PsychDeskCore.setTab('notes');env.window.PsychDeskWorldNavigation.openWorld();
- env.window.PsychDeskWorldNavigation.closeWorld();assert.equal(env.location.hash,'#pd-notes');assert.equal(env.active,null);
- env.forward();assert.ok(env.active);assert.equal(env.tab,'notes');
+ const env=environment();env.window.PsychDeskCore.setTab('files');env.window.PsychDeskWorldNavigation.openWorld();
+ env.window.PsychDeskWorldNavigation.closeWorld();assert.equal(env.location.hash,'#pd-files');assert.equal(env.active,null);
+ env.forward();assert.ok(env.active);assert.equal(env.tab,'files');
 });
 test('untrusted frame messages cannot navigate the parent',()=>{
  const env=environment();env.window.PsychDeskWorldNavigation.openWorld();
@@ -55,6 +56,9 @@ test('World hides covered controls from keyboard focus and restores previous ine
 for(const hash of ['#main','#studio-tool-group-3'])test('native anchor '+hash+' preserves its study view through Back/Forward',()=>{
  const env=environment();env.window.PsychDeskCore.setTab('tools');env.anchor(hash);
  assert.equal(env.tab,'tools');assert.equal(env.location.hash,hash);assert.equal(env.history.state[KEY].tab,'tools');
- env.window.PsychDeskCore.setTab('notes');env.history.back();assert.equal(env.tab,'tools');assert.equal(env.location.hash,hash);
- env.forward();assert.equal(env.tab,'notes');assert.equal(env.location.hash,'#pd-notes');
+ env.window.PsychDeskCore.setTab('files');env.history.back();assert.equal(env.tab,'tools');assert.equal(env.location.hash,hash);
+ env.forward();assert.equal(env.tab,'files');assert.equal(env.location.hash,'#pd-files');
+});
+test('old addresses for moved pages still open the right page',()=>{
+ for(const [old,now] of [['notes','files'],['recall','concepts']])assert.equal(environment('#pd-'+old).tab,now);
 });

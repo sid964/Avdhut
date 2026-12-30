@@ -12,19 +12,9 @@ test('initial home waits for studio and keeps fallback for failed load',()=>{
  assert.match(studio,/core\.render\(\);\s*recoverJobs/);
  assert.ok(html.indexOf('src="app.js?')<html.indexOf('src="autopilot/studio.js?'));
 });
-test('homepage uses natural copy and retains the interactive garden',()=>{
- const home=read('autopilot/studio.js');
- for(const phrase of ['Your reading','YOUR DESK','YOUR LAST NOTE','Your last workspace'])assert.ok(!home.includes(phrase),phrase);
- assert.match(home,/Continue <em>studying\.<\/em>/);
- assert.match(home,/RECENTLY ON THE DESK/);
- assert.match(home,/LATEST NOTE/);
- assert.match(home,/Open library/);
- assert.match(home,/window\.PsychDeskGarden\?\.scene/);
- assert.match(read('study-session.js'),/materials:'Library'/);
-});
 test('navigation checks the network, with fallback restricted to new cache',()=>{
  const sw=read('sw.js');
- assert.match(sw,/psychdesk-library-reference-v102/);
+ assert.match(sw,/const CACHE='psychdesk-academic-workspace-v\d+'/);
  assert.match(sw,/request\.mode==='navigate'/);
  assert.match(sw,/fetch\(request,\{cache:'no-store'\}\)/);
  assert.match(sw,/new Request\(path,\{cache:'reload'\}\)/);

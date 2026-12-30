@@ -4,7 +4,7 @@
  --interaction-time:150ms;
  --motion-press:0ms; --motion-feedback:var(--interaction-time); --motion-hover:var(--interaction-time);
  --press-scale:.97; --arrow-shift:2px;
- --ring:2px solid #212224; --ring-outer:0 0 0 5px #fbfaf7;
+ --ring:2px solid #222; --ring-outer:0 0 0 5px #fffcf6;
  --motion-navigation:365ms;--motion-dialog:340ms;--motion-exit:185ms;--motion-reveal:310ms;
 }
 html{scroll-behavior:auto;overflow-x:clip}
@@ -113,7 +113,7 @@ html body button[data-feedback=loading] { cursor:progress }
 html body button[data-feedback]::after {
  content:"✓"; position:absolute; inset:0; border-radius:inherit;
  background:var(--paper); color:var(--ink); border:1px solid currentColor;
- display:grid; place-items:center; font:700 18px/1 system-ui; z-index:2;
+ display:grid; place-items:center; font:700 18px/1 var(--font-ui); z-index:2;
 }
 html body button[data-feedback=error]::after { content:"!" }
 html body button[data-feedback=loading]::after { content:"…" }

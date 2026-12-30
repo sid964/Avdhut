@@ -20,10 +20,10 @@ test('Drive status reflects live connection, not only Firebase sign-in',()=>{
  assert.equal(h.node.dataset.state,'signed-out');
  h.setSigned(true);h.window.PsychDeskDriveIndicator.update();
  assert.equal(h.node.dataset.state,'reconnect');
- assert.match(h.node.innerHTML,/Drive ↻/);
+ assert.match(h.node.innerHTML,/Not connected/);
  h.setConnected(true);h.events['psychdesk:drive-connected']();
  assert.equal(h.node.dataset.state,'ready');
- assert.match(h.node.innerHTML,/Drive ✓/);
+ assert.match(h.node.innerHTML,/Connected/);
  h.setConnected(false);h.window.PsychDeskDriveIndicator.update();
  assert.equal(h.node.dataset.state,'reconnect');
 });

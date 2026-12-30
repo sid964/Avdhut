@@ -137,8 +137,8 @@
     groups.get(item.chapter).add(item.module);
    }
    if(!groups.size)return '';
-   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><div class="desk-explore-backdrop" aria-hidden="true"><div class="desk-explore-light"></div></div><div class="desk-explore-intro"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse topics indexed from Biological Psychology, 14th edition.</p></div><div class="desk-explore-grid">'+
-    Array.from(groups,([chapter,modules])=>'<button type="button" class="desk-explore-entry" data-explore-chapter="'+esc(chapter)+'"><strong>'+esc(chapter)+'</strong><small>'+modules.size+' indexed '+(modules.size===1?'module':'modules')+'</small><span>Explore topics <span class="action-arrow" aria-hidden="true">→</span></span></button>').join('')+'</div></section>';
+   return '<section class="desk-explore" aria-labelledby="deskExploreTitle"><div class="desk-explore-backdrop" aria-hidden="true"><div class="desk-explore-light"></div></div><div class="desk-explore-intro"><h2 id="deskExploreTitle">Explore psychology</h2><p>Browse the topics in Biological Psychology, chapter by chapter.</p></div><div class="desk-explore-grid">'+
+    Array.from(groups,([chapter,modules])=>'<button type="button" class="desk-explore-entry" data-explore-chapter="'+esc(chapter)+'"><strong>'+esc(chapter)+'</strong><small>'+modules.size+' '+(modules.size===1?'module':'modules')+'</small><span>Explore topics <span class="action-arrow" aria-hidden="true">→</span></span></button>').join('')+'</div></section>';
  }
  // A bound book: boards, spine and page block around the existing cover art.
  // Only the link's own label is exposed; the extra faces are presentational.
@@ -147,38 +147,31 @@
    '<span class="book3d-head"></span><span class="book3d-tail"></span><span class="book3d-pages"></span><span class="book3d-paper"></span>'+
    '<span class="book3d-front"><span class="book3d-endpaper"></span><span class="book3d-art">'+art+'<span class="book3d-sheen"></span></span></span></span>';
  }
+ const SHELF=[
+  {id:'biological-psychology-14e',title:'Biological Psychology',spine:'Biological Psychology',by:'James W. Kalat · 14th edition',board:'#1d2766',about:'448 topics in 14 chapters, from the neuron to memory, sleep and emotion.'},
+  {id:'psychopathology-9e',title:'Psychopathology',spine:'Psychopathology',by:'Barlow, Durand & Hofmann · 9th edition',board:'#12586b',about:'588 topics in 16 chapters, with original diagrams.',checking:true},
+  {id:'singh-research-methods',title:'Tests, Measurements and Research Methods in Behavioural Sciences',spine:'Research Methods',by:'A. K. Singh',board:'#24444f',about:'222 topics in 24 chapters, with worked examples.',checking:true},
+  {id:'dsm5-2013',title:'DSM-5',spine:'DSM-5',by:'American Psychiatric Association · 2013',board:'#ece6d8',ink:'#26282a',about:'428 topics from the 2013 manual. For study, not diagnosis.',checking:true},
+  {id:'counseling-psychotherapy-corey-9e',title:'Theory and Practice of Counseling and Psychotherapy',spine:'Counseling and Psychotherapy',by:'Gerald Corey · 9th edition',board:'#2f5446',about:'236 topics in 16 chapters, from psychoanalysis to family therapy.',checking:true}
+ ];
+ // Where this browser last had a book open. Written by companion-workspace.js.
+ function lastRead(){
+  try{const v=JSON.parse(localStorage.getItem('psychdesk-last-read')||'null'),book=v&&SHELF.find(b=>b.id===v.id);
+   return book&&typeof v.anchor==='string'&&/^read=[\w%.-]+$/.test(v.anchor)&&typeof v.title==='string'?{book,anchor:v.anchor,title:v.title.slice(0,140)}:null;}catch{return null;}
+ }
  function renderHome(){
-  const cover='./book-covers/biological-psychology-14e.webp';
-  return '<section class="desktop-bookshelf" aria-label="Psychology reference bookshelf">'+
-   '<header class="desk-bookshelf-header"><div><p class="desk-kicker">PSYCHOLOGY WORKSPACE · REFERENCE LIBRARY</p><h1>Bookshelf</h1><p>Psychology reference books.</p></div>'+
-   '<button type="button" class="desk-add-book" data-book-suggest="open">Suggest a book</button></header>'+
-   '<section class="desk-bookshelf-section" aria-label="Reference collection"><h2>Reference collection</h2>'+
-   '<div class="desk-books-grid"><article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" style="--board:#1b2468" href="./biological-psychology-14e.html" aria-label="Open Biological Psychology complete study notes">'+hardcover('Biological Psychology','<span class="desk-cover-fallback" aria-hidden="true"><small>14th edition</small><strong>Biological Psychology</strong><small>James W. Kalat</small></span>'+
-   '<img src="'+esc(cover)+'" alt="Original cover: Biological Psychology, 14th edition, James W. Kalat" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
-   '<h3>Biological Psychology</h3><span>James W. Kalat · 14th edition</span>'+
-   '<a class="desk-book-read" href="./biological-psychology-14e.html">Open study notes</a></div></article>'+
-   '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" style="--board:#0f6fa6" href="./psychopathology-9e.html" aria-label="Open Psychopathology ninth-edition study notes">'+hardcover('Psychopathology','<span class="desk-cover-fallback" aria-hidden="true"><small>9th edition</small><strong>Psychopathology</strong><small>Barlow · Durand · Hofmann</small></span><img src="./book-covers/psychopathology-9e.webp" alt="Original cover: Psychopathology, ninth edition, Barlow, Durand and Hofmann" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
-   '<h3>Psychopathology</h3><span>Barlow, Durand &amp; Hofmann · 9th edition</span>'+
-   '<a class="desk-book-read" href="./psychopathology-9e.html">Open study notes · 16 chapters</a>'+
-   '<span>Academic verification in progress</span></div></article>'+ 
-   '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-file-cover" href="./singh-research-methods.html" aria-label="Open A. K. Singh research methods study notes">'+hardcover('Research Methods','<small>Research methods</small><strong>Tests, Measurements and Research Methods in Behavioural Sciences</strong><small>A. K. Singh</small>')+'</a><div class="desk-book-copy">'+
-   '<h3>Tests, Measurements and Research Methods in Behavioural Sciences</h3><span>A. K. Singh · Edition unverified</span>'+
-   '<a class="desk-book-read" href="./singh-research-methods.html">Open study notes · 24 chapters</a>'+
-   '<span>Academic verification in progress</span></div></article>'+
-   '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-original-cover" style="--board:#c9c7c0;--board-ink:#222" href="./dsm5-2013.html" aria-label="Open DSM-5 study companion">'+hardcover('DSM-5','<span class="desk-cover-fallback" aria-hidden="true"><small>5th edition · 2013</small><strong>DSM-5</strong><small>American Psychiatric Association</small></span><img src="./book-covers/dsm5-2013.webp" alt="Original title page: Diagnostic and Statistical Manual of Mental Disorders, fifth edition" loading="eager" decoding="async">')+'</a><div class="desk-book-copy">'+
-   '<h3>DSM-5</h3><span>American Psychiatric Association · 2013</span>'+
-   '<a class="desk-book-read" href="./dsm5-2013.html">Open study notes</a>'+
-   '<span>Academic verification in progress</span></div></article>'+
-   '<article class="desk-book-item desk-featured-book">'+
-   '<a class="desk-book-cover desk-file-cover" href="./counseling-psychotherapy-corey-9e.html" aria-label="Open Gerald Corey counseling and psychotherapy study companion">'+hardcover('Counseling and Psychotherapy','<small>9th edition · 2013</small><strong>Theory and Practice of Counseling and Psychotherapy</strong><small>Gerald Corey</small>')+'</a><div class="desk-book-copy">'+
-   '<h3>Theory and Practice of Counseling and Psychotherapy</h3><span>Gerald Corey · 9th edition</span>'+
-   '<a class="desk-book-read" href="./counseling-psychotherapy-corey-9e.html">Open study notes · 16 chapters</a>'+
-   '<span>236 teaching topics · Academic verification in progress</span></div></article></div>'+
-   '</section>'+renderExplore()+'</section>';
+  const last=lastRead(),solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
+  return '<section class="desktop-bookshelf'+(solid?' has-shelf3d is-arriving':'')+'" aria-label="Bookshelf">'+
+   '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Five psychology textbooks, rewritten as study notes you can read, search and test yourself on.</p></header>'+
+   // The stage keeps its size and its words from the first paint; the books arrive in it.
+   (solid?'<div class="shelf3d shelf3d-wait"><div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / 05</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
+   (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
+   '<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">All five books</h2>'+
+   '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
+    '<a class="desk-book-cover desk-original-cover" style="--board:'+b.board+(b.ink?';--board-ink:'+b.ink:'')+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(solid?'lazy':'eager')+'" decoding="async" width="506" height="648">')+'</a>'+
+    '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html">Open study notes</a></div></article>').join('')+'</div></section>'+
+   renderExplore()+
+   '<p class="desk-suggest">Is there a book you need? <button type="button" class="link-btn" data-book-suggest="open">Suggest a book</button></p></section>';
  }
  function shelf(){return renderHome();}
 function renderBlock(block, highlights) {
@@ -467,7 +460,7 @@ function renderBlock(block, highlights) {
  window.addEventListener('pagehide',flushPosition);
  window.addEventListener('hashchange', () => {
   flushPosition();
-  if (!readRoute() && document.querySelector('.bk-reader,.bk-shelf')) { current = {}; core.setTab('materials'); }
+  if (!readRoute() && document.querySelector('.bk-reader,.bk-shelf')) { current = {}; core.setTab('today'); }
  });
  window.addEventListener('psychdesk:tab-changed', event => {
   passage = null;

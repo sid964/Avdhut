@@ -314,10 +314,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;
- if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();core.setTab('search');$('#studySearchInput')?.focus();}
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();core.setTab('dictionary');$('#psyDictionaryQuery')?.focus();}
  if((e.ctrlKey||e.metaKey)&&e.altKey&&e.key.toLowerCase()==='n'){e.preventDefault();window.PsychDeskCloud?.noteEditor?.();}
- if(!typing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-8]$/.test(e.key)){
-  const tabs=['today','planner','notes','stickies','recall','materials','research','search'];e.preventDefault();core.setTab(tabs[Number(e.key)-1]);
+ if(!typing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-9]$/.test(e.key)){
+  const tabs=['today','concepts','dictionary','timeline','files','reader-fast','research','stickies','focus'];e.preventDefault();core.setTab(tabs[Number(e.key)-1]);
  }
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab]')){if(ambient)stopAmbient();if(voiceMode==='listening')stopVoice();}});

@@ -43,9 +43,9 @@ test('first visit remains optional, world-safe and does not reappear after dismi
 
 test('onboarding assets and controls ship with release and support reduced motion',()=>{
  const html=src('index.html'),sw=src('sw.js'),css=src('tour.css');
- assert.match(html,/tour\.js\?v=desktop-intro-20261122/);
- assert.match(html,/tour\.css\?v=desktop-intro-20261122/);
- assert.ok(sw.includes("'./tour.js'")&&sw.includes("'./tour.css'"));
+ assert.match(html,/tour\.js\?v=/);
+ assert.ok(JSON.parse(src('styles.order.json')).includes('tour.css'));
+ assert.ok(sw.includes("'./tour.js'")&&sw.includes("'./app.css'"));
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/tour-panel-welcome/);
  assert.match(css,/tour-panel-guided/);

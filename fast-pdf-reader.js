@@ -56,15 +56,15 @@ async function open(id){
 }
 function sourceList(){
  const files=materials().filter(x=>x.kind==='pdf'&&x.driveId);
- return '<section class="fast-pdf-library"><h2>Choose a Drive PDF</h2>'+
-  (files.length?'<div class="fast-pdf-files">'+files.map(f=>'<button type="button" data-fast-pdf="open" data-id="'+h(f.id)+'">'+h(f.title||f.fileName||'Untitled PDF')+'</button>').join('')+'</div>':'<p>Upload a PDF through Drive files, or open a document stored on this computer.</p>')+'</section>';
+ return '<section class="fast-pdf-library"><h2>From your Library</h2>'+
+  (files.length?'<div class="fast-pdf-files">'+files.map(f=>'<button type="button" data-fast-pdf="open" data-id="'+h(f.id)+'">'+h(f.title||f.fileName||'Untitled PDF')+'</button>').join('')+'</div>':'<p>No PDFs saved yet. Add one in your Library, or open one from this computer.</p>')+'</section>';
 }
 function render(){
  const available=Boolean(objectUrl);
  const src=available?objectUrl+'#page='+page+'&view=FitH':'';
- return '<section class="fast-pdf-workspace"><header class="fast-pdf-header">'+
-  '<div><p class="desk-kicker">DESKTOP READING</p><h1>PDF reader</h1><p>Read your PDF documents with smooth scrolling, zoom and search.</p></div>'+
-  '<label class="desk-add-book">Open PDF from computer<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" class="file-action"></label></header>'+
+ return '<section class="fast-pdf-workspace"><header class="fast-pdf-header page-head">'+
+  '<div><h1>PDF reader</h1><p>Open a PDF from this computer, or one saved in your Library.</p></div>'+
+  '<label class="primary pdf-open">Open a PDF<input id="fastPdfFileInput" type="file" accept=".pdf,application/pdf" class="file-action"></label></header>'+
   (busy?'<p class="fast-pdf-status" role="status">Loading '+h(title)+' from Google Drive…</p>':'')+
   (error?'<p class="fast-pdf-error" role="alert">'+h(error)+'</p>':'')+
   (available?'<div class="fast-pdf-toolbar"><strong>'+h(title)+'</strong>'+

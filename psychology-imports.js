@@ -254,7 +254,7 @@ function selectedDetails(entry){
  (entry.source.startsWith('https://en.wikipedia.org/wiki/')?'<p class="psy-pack-hint">Text: Wikipedia contributors, <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>':'')+
  '<p class="psy-pack-hint">Imported wording is not independently verified by PsychDesk. Confirm important facts against your textbook or original source.</p>'+
  '<div class="psy-detail-actions">'+action('bookmark',marked?'✦ Bookmarked':'☆ Bookmark')+
- action('note','Save to notebook')+action('flash','Make flashcard')+action('copy','Copy definition')+'</div></article>';
+ action('note','Save to Library')+action('flash','Make flashcard')+action('copy','Copy definition')+'</div></article>';
 }
 function actionOnSelected(action){
  const e=selectedImport;if(!e)return;

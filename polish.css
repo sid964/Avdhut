@@ -1,0 +1,356 @@
+/* PsychDesk's final word on look and layout. Loaded last.
+   Everything sits in one cascade layer, where `!important` outranks the older
+   stylesheets. New design decisions belong here, not in another file. */
+@layer polish {
+/* 1. Tokens --------------------------------------------------------------- */
+html,html[data-theme=light] {
+ --bg:#f7f4ec!important;--paper:#fffdf8!important;--nav:#f0ebe0!important;--ink:#24211c!important;--muted:#625b50!important;--line:#e2dbcd!important;
+ --green:#8f2438!important;--greenlight:#f3e6e2!important;--accent:#a3213a!important;--accent-soft:#f7e7e4!important;--hover:#ece6d9!important;--raise:0 1px 2px #3a2c1a0d,0 10px 30px #3a2c1a12;
+ --rail:248px;
+}
+html[data-theme=dark] {
+ --bg:#000!important;--paper:#121211!important;--nav:#090909!important;--ink:#f3efe6!important;--muted:#b0aa9f!important;--line:#2b2a27!important;
+ --green:#ff9a9f!important;--greenlight:#2a1a1c!important;--accent:#ff8e95!important;--accent-soft:#2a1719!important;--hover:#1e1d1b!important;--raise:none;
+}
+html {background:var(--bg)!important}
+body {background:var(--bg)!important;color:var(--ink)!important;font-family:var(--font-ui)!important;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.app-shell {background:var(--bg)!important}
+::selection {background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.pd-sprite {position:absolute!important}
+.pd-icon {width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.3em}
+html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:none!important}
+
+/* 2. Type ------------------------------------------------------------------ */
+#main h1:focus {outline:none!important}
+#main :is(h1,.page-head h1,.shelf3d-title,.desk-bookshelf-header h1) {font-variation-settings:'opsz' 144}
+#main :is(h1,.page-head h1) {font-family:var(--font-display)!important;font-weight:300!important;letter-spacing:-.035em!important}
+#main :is(.hero,.page-head,.desktop-tool-heading) h1 {font-size:clamp(40px,4.4vw,72px)!important;line-height:1!important;color:var(--ink)!important;margin:0!important;max-width:none!important}
+#main h2 {letter-spacing:-.02em!important;color:var(--ink)}
+#main :is(.eyebrow,.desk-kicker,.focus-room-overline,.bk-ref-overline) {text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
+#main :is(.psy-input-label>span,.psy-detail-overline,.psy-detail h3,.ref-citation>span,.sticky-live-head strong,.focus-room-field-label,.focus-room-panel-top>span,.tool-group>h2) {text-transform:none!important;letter-spacing:0!important}
+
+/* 3. Controls -------------------------------------------------------------- */
+:is(#main,#modalRoot) :is(.primary,.pdf-open) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 20px!important;border:1px solid var(--ink)!important;border-radius:10px!important;background:var(--ink)!important;color:var(--bg)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none;cursor:pointer}
+:is(#main,#modalRoot) .secondary {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 16px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--paper)!important;color:var(--ink)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none}
+:is(#main,#modalRoot) .link-btn {color:var(--accent)!important;font-weight:600!important;font-size:14px!important;min-height:32px;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px!important}
+:is(#main,#modalRoot) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-family:var(--font-ui)!important;box-shadow:none!important}
+:is(#main,#modalRoot) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select) {min-height:44px!important;font-size:15px!important}
+:is(#main,#modalRoot) :is(input,select,textarea) {font-weight:400!important}
+:is(#main,#modalRoot) ::placeholder {font-weight:400!important;color:var(--muted)!important;opacity:1}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--accent)!important;outline-offset:3px!important}
+
+/* 4. The frame ------------------------------------------------------------- */
+.rail-link .rail-symbol,.nav-ico {display:grid!important;place-items:center;font-size:0!important;line-height:0!important}
+@media (min-width:900px) {
+ .app-shell {display:grid!important;grid-template:minmax(100dvh,auto)/var(--rail) minmax(0,1fr)!important;gap:0!important;width:100%!important;max-width:none!important;min-height:100dvh!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+ .app-shell.academic-rail-collapsed {--rail:76px}
+ .app-shell.companion-focused {--rail:0px}
+ .app-shell.companion-open {height:100dvh!important;overflow:hidden!important}
+ .app-shell .desktop-rail {grid-area:1/1!important;z-index:11!important;position:sticky!important;top:0!important;display:flex!important;flex-direction:column!important;width:var(--rail)!important;height:100dvh!important;margin:0!important;padding:20px 14px 88px!important;overflow:hidden auto!important;background:var(--nav)!important;border:0!important;border-right:1px solid var(--line)!important;scrollbar-width:none}
+ .app-shell .rail-brand {background:none!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:10px!important;min-height:44px;margin:0 0 24px!important;padding:0 0 0 6px!important}
+ .app-shell .rail-brand strong {flex:1;font:600 18px/1 var(--font-ui)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
+ .app-shell .rail-brand .brand-mark {display:grid!important;place-items:center;width:32px!important;height:32px!important;border-radius:9px!important;background:var(--ink)!important;color:var(--bg)!important;font:400 20px/1 var(--font-display)!important;box-shadow:none!important}
+ .app-shell .academic-rail-toggle {display:grid!important;place-items:center;position:static!important;width:36px!important;height:36px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important}
+ .app-shell .rail-nav {display:grid!important;gap:20px!important;align-content:start}
+ .rail-group {display:grid;gap:2px}
+ .rail-group-label {padding:0 10px 6px;font:600 12px/1.3 var(--font-ui);color:var(--muted)}
+ .app-shell .desktop-rail .rail-link {display:flex!important;align-items:center!important;gap:12px!important;width:100%;min-height:42px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:10px!important;background:none!important;color:var(--muted)!important;font:500 14px/1.2 var(--font-ui)!important;text-align:left;box-shadow:none!important;transform:none!important}
+ .app-shell .desktop-rail .rail-link.active {background:var(--paper)!important;color:var(--ink)!important;font-weight:650!important;box-shadow:var(--raise)!important}
+ .app-shell .desktop-rail .rail-link.active .pd-icon {color:var(--accent)}
+ .academic-rail-collapsed :is(.rail-brand strong,.academic-rail-label,.rail-group-label) {display:none!important}
+ .academic-rail-collapsed .rail-brand {flex-direction:column;padding:0!important}
+ .app-shell.academic-rail-collapsed .desktop-rail .rail-link {justify-content:center;padding:0!important}
+ .academic-rail-collapsed .rail-group+.rail-group {border-top:1px solid var(--line);padding-top:18px}
+ /* Account, Drive, theme and settings live at the foot of the sidebar. */
+ .app-shell .topbar {grid-area:auto!important;position:fixed!important;z-index:13!important;left:0!important;bottom:0!important;top:auto!important;display:flex!important;align-items:center!important;gap:4px!important;width:calc(var(--rail) - 1px)!important;height:auto!important;margin:0!important;padding:12px 14px!important;background:var(--nav)!important;border:0!important;border-top:1px solid var(--line)!important}
+ .app-shell .topbar :is(.brand,.desktop-crumb) {display:none!important}
+ .app-shell .topbar :is(.icon-btn,.account-chip,.drive-status-chip) {display:grid!important;place-items:center;flex:none;width:40px!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:10px!important;background:none!important;color:var(--muted)!important;box-shadow:none!important;font:600 13px/1.2 var(--font-ui)!important}
+ .app-shell .topbar .account-chip {flex:1 1 0!important;order:-1;width:auto!important;padding:0 10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+ .app-shell .topbar .drive-status-chip {position:relative!important}
+ .app-shell .topbar .drive-chip-label {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+ .app-shell .topbar .drive-status-dot {position:absolute!important;right:7px!important;bottom:8px!important;width:8px!important;height:8px!important;margin:0!important;border:2px solid var(--nav)}
+ .academic-rail-collapsed .desktop-rail {padding-bottom:210px!important}
+ .app-shell.academic-rail-collapsed .topbar {flex-direction:column!important;padding:12px 8px!important}
+ .app-shell.academic-rail-collapsed .topbar .account-chip {flex:none!important;width:58px!important;height:40px!important;padding:0 4px!important;font-size:12px!important}
+ .app-shell.companion-focused :is(.desktop-rail,.topbar) {display:none!important}
+ .app-shell #main {grid-area:1/2!important;display:grid!important;grid-template-columns:repeat(var(--columns),minmax(0,1fr))!important;column-gap:var(--gutter)!important;align-content:start!important;width:100%!important;max-width:1480px!important;margin:0 auto!important;padding:56px var(--edge) 96px!important}
+ .app-shell #main[hidden] {display:none!important}
+ .app-shell #companionWorkspace {grid-area:1/2!important;height:100dvh!important}
+ .bottom-nav {display:none!important}
+ .clab-pin {height:max(620px,100svh)!important}
+ .shelf3d {left:calc(-1 * var(--edge))!important}
+ .shelf3d .shelf3d-info {left:var(--edge)!important}
+}
+@media (min-width:900px) and (max-width:1199px) {:root{--edge:40px!important}}
+@media (hover:hover) {
+ .app-shell .desktop-rail .rail-link:not(.active):hover,.app-shell .topbar :is(.icon-btn,.drive-status-chip):hover,.app-shell .academic-rail-toggle:hover {background:var(--hover)!important;color:var(--ink)!important;opacity:1!important}
+ :is(#main,#modalRoot) .secondary:hover {border-color:var(--ink)!important;opacity:1!important}
+}
+
+/* 5. Page heading: one title, one line, actions on the right ---------------- */
+#main .page-head {grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:0 24px!important;margin:0 0 32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;text-align:left!important}
+#main .page-head::before,#main .page-head::after {display:none!important}
+#main .page-head>* {grid-column:1}
+#main .page-head>div {display:grid;gap:0}
+#main .page-head p {margin:14px 0 0!important;max-width:62ch!important;font-size:16px!important;line-height:1.5!important;color:var(--muted)!important}
+#main .page-head>:is(button,label) {grid-column:2!important;grid-row:1/span 2!important;align-self:end!important;margin:0!important}
+#main .studio-spark {grid-column:1/-1;margin:48px 0 0!important;padding:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#main .studio-spark>summary {min-height:56px;display:flex!important;align-items:center;gap:8px;padding:0!important;font:600 14px/1.3 var(--font-ui)!important;color:var(--ink)!important;cursor:pointer;list-style:none}
+#main .studio-spark>summary::before {content:"+";width:16px;font-weight:400;font-size:20px;color:var(--accent)}
+#main .studio-spark[open]>summary::before {content:"–"}
+#main .studio-spark-body {padding:0 0 24px 24px!important;max-width:62ch}
+#main .studio-spark-body h2 {font:500 20px/1.35 var(--font-ui)!important;margin:0 0 8px!important}
+
+/* 6. Dictionary and Timeline: search first ---------------------------------- */
+#main .psy-top-tools {grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:12px!important;margin:0 0 16px!important}
+#main .psy-input-label {display:grid!important;gap:8px!important;margin:0!important}
+#main .psy-input-label>span {font:600 13px/1.3 var(--font-ui)!important;color:var(--muted)!important}
+#main .psy-top-tools input[type=search] {width:100%!important;min-height:56px!important;padding:0 18px!important;font-size:18px!important;border-radius:14px!important}
+#main .psy-top-tools .primary {min-height:56px!important;border-radius:14px!important}
+#main .psy-tabs {grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:8px!important;margin:0 0 24px!important;padding:0!important;overflow:visible!important}
+#main .psy-tabs button {min-height:36px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:99px!important;background:none!important;color:var(--ink)!important;font:500 13px/1 var(--font-ui)!important}
+#main .psy-tabs button.active {background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+#main .psy-list-heading {display:flex!important;align-items:center;justify-content:space-between;margin:0 0 8px!important;font:500 13px/1.3 var(--font-ui)!important;color:var(--muted)!important}
+#main .psy-list-heading button {display:inline-flex!important;align-items:center;gap:6px;min-height:36px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--muted)!important;font:600 13px/1 var(--font-ui)!important}
+#main .psy-list-heading button.selected {background:var(--accent-soft)!important;color:var(--accent)!important}
+#main .psy-list-heading .pd-icon {width:16px;height:16px}
+#main :is(.psy-entry,.psy-timeline-card) {border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;margin:0!important;contain-intrinsic-size:auto 58px;content-visibility:auto}
+#main .psy-entry {display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:58px!important;padding:8px 12px!important;text-align:left}
+#main :is(.psy-entry,.psy-timeline-card) strong {display:block;font:600 15px/1.35 var(--font-ui)!important;color:var(--ink)!important}
+#main :is(.psy-entry,.psy-timeline-card) small {display:block;margin-top:2px;font:400 13px/1.35 var(--font-ui)!important;color:var(--muted)!important;letter-spacing:0!important;text-transform:none!important}
+#main :is(.psy-entry,.psy-timeline-card).active {background:var(--accent-soft)!important}
+#main :is(.psy-entry,.psy-timeline-card).active .pd-icon {color:var(--accent)}
+#main :is(.psy-entry,.psy-timeline-card) .pd-icon {width:18px;height:18px;color:var(--muted)}
+#main .psy-chevron {font-size:0!important}
+@media (hover:hover) {#main :is(.psy-entry,.psy-timeline-card):not(.active):hover {background:var(--hover)!important;opacity:1!important}}
+@media (min-width:900px) {
+ #main :is(.psy-layout,.psy-timeline-layout) {grid-column:1/-1;display:grid!important;grid-template-columns:minmax(300px,5fr) minmax(0,7fr)!important;gap:32px!important;align-items:start!important;margin:0!important}
+ #main :is(.psy-entry-list,.psy-timeline-events) {max-height:max(420px,calc(100dvh - 190px))!important;overflow:auto!important;padding:0 8px 0 0!important;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+ #main :is(.psy-layout,.psy-timeline-layout)>* {grid-column:auto!important;min-width:0}
+ #main .psy-detail-slot {position:sticky!important;top:32px!important}
+}
+#main .psy-timeline-events {border:0!important}
+#main .psy-timeline-events::before {display:none!important}
+#main .psy-decade-label {margin:0!important;padding:20px 12px 6px!important;font:300 24px/1 var(--font-display)!important;color:var(--muted)!important;background:none!important}
+#main .psy-decade-label::before,#main .psy-timeline-card::before,#main .psy-timeline-card::after {display:none!important}
+#main .psy-timeline-card {display:grid!important;grid-template-columns:52px minmax(0,1fr) 20px!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:58px!important;padding:10px 12px!important;text-align:left}
+#main .psy-date {font:600 15px/1.3 var(--font-ui)!important;font-variant-numeric:tabular-nums lining-nums!important;color:var(--accent)!important;padding:0!important;background:none!important}
+#main .psy-detail {padding:36px!important;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--paper)!important;box-shadow:var(--raise)!important}
+#main .psy-detail-overline {font:600 13px/1.4 var(--font-ui)!important;color:var(--accent)!important;margin:0 0 10px!important}
+#main .psy-detail h2 {font:300 clamp(32px,3.2vw,48px)/1.05 var(--font-display)!important;letter-spacing:-.03em!important;margin:0 0 24px!important}
+#main .psy-detail h3 {font:600 13px/1.4 var(--font-ui)!important;color:var(--muted)!important;margin:24px 0 6px!important}
+#main .psy-detail p {font:400 17px/1.65 var(--font-read)!important;color:var(--ink)!important;max-width:62ch!important;margin:0!important}
+#main .psy-detail .psy-definition {font-size:20px!important;line-height:1.55!important}
+#main :is(.psy-related button,.psy-detail-actions button) {min-height:38px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:99px!important;background:none!important;color:var(--ink)!important;font:500 13px/1 var(--font-ui)!important}
+#main .psy-detail-actions {margin-top:28px!important;padding-top:20px!important;border-top:1px solid var(--line)!important;display:flex!important;flex-wrap:wrap;gap:8px!important}
+#main .psy-source {color:var(--accent)!important;font:600 14px/1.4 var(--font-ui)!important}
+#main .psy-disclaimer {grid-column:1/-1;max-width:72ch!important;margin:32px 0 0!important;font-size:13px!important;line-height:1.55!important;color:var(--muted)!important}
+
+/* 7. Sticky notes, tools and references on the page's own paper -------------- */
+#main :is(.sticky-compose,.sticky-live,.ref-quick-add,.ref-advanced,.ref-item,.material-card,.note-card,.focus-room-panel,.focus-room-summary,.fast-pdf-library,.focus-room-topic) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:none!important}
+#main :is(.sticky-compose,.sticky-live) {padding:28px!important}
+#main .sticky-live {background:color-mix(in srgb,var(--nav) 70%,var(--bg))!important}
+#main .sticky-workspace {grid-column:1/-1;margin:0!important;gap:24px!important}
+#main :is(.sticky-compose,.sticky-live,.sticky-gallery) :is(h2,label,span,small,strong,p,summary) {color:inherit}
+#main :is(.sticky-compose-head h2,.sticky-gallery-head h2,.focus-room-summary h2,.ref-quick-add h2,.fast-pdf-library h2,.focus-room-topic h2) {font:600 20px/1.3 var(--font-ui)!important;margin:0!important;color:var(--ink)!important}
+#main .sticky-compose>label {font:600 13px/1.3 var(--font-ui)!important;color:var(--ink)!important}
+#main :is(.sticky-input-meta,.sticky-fineprint,.sticky-live-head span,.sticky-palette small) {color:var(--muted)!important;font-size:13px!important}
+#main .sticky-palette>span {color:var(--ink)!important;font:600 13px/1.3 var(--font-ui)!important;opacity:1!important}
+#main .sticky-live-head strong {font:600 14px/1.3 var(--font-ui)!important;color:var(--ink)!important}
+#main .sticky-gallery {grid-column:1/-1;margin-top:48px!important}
+#main .sticky-preview-grid>.sticky-empty,#main .sticky-preview-empty {color:var(--muted)!important;border-color:var(--line)!important}
+#main .studio-disclosure {background:none!important;border-color:var(--line)!important;color:var(--ink)!important;border-radius:12px!important}
+#main .desktop-tool-home {grid-column:1/-1;display:block!important}
+#main .tool-group {display:block!important;margin:0 0 40px!important}
+#main .tool-group>h2 {font:600 14px/1.3 var(--font-ui)!important;color:var(--muted)!important;margin:0 0 12px!important}
+#main .study-tools-grid {display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:12px!important}
+#main .study-tool-launcher {grid-column:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;min-height:88px!important;padding:16px 20px!important;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:16px!important;text-align:left}
+#main .study-tool-launcher .pd-icon {width:24px;height:24px;color:var(--accent)}
+#main .study-tool-launcher>span {font-size:inherit!important;color:inherit!important}
+#main .study-tool-launcher strong {display:block;font:600 16px/1.3 var(--font-ui)!important}
+#main .study-tool-launcher small {display:block;margin-top:3px;font:400 13px/1.45 var(--font-ui)!important;color:var(--muted)!important}
+#main .ref-quick-add {grid-column:1/-1;padding:28px!important;margin:0 0 24px!important}
+#main .ref-quick-add p {margin:6px 0 0!important;font-size:14px!important;color:var(--muted)!important}
+#main .ref-metrics {grid-column:1/-1;display:flex!important;gap:28px!important;margin:0 0 24px!important;padding:0!important;border:0!important;background:none!important}
+#main .ref-metrics>div {display:flex!important;align-items:baseline;gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important}
+#main .ref-metrics strong {font:300 28px/1 var(--font-display)!important}
+#main .ref-metrics span {font:500 13px/1.3 var(--font-ui)!important;color:var(--muted)!important;letter-spacing:0!important;text-transform:none!important}
+#main .psy-empty,#main .empty {padding:40px 24px!important;border:1px dashed var(--line)!important;border-radius:16px!important;background:none!important;color:var(--muted)!important;font:400 15px/1.6 var(--font-ui)!important;text-align:center}
+
+/* 8. Focus ------------------------------------------------------------------- */
+#main .focus-room-panel {padding:32px!important}
+#main .focus-clock {font:300 72px/1 var(--font-display)!important;font-variant-numeric:tabular-nums lining-nums!important;letter-spacing:-.04em!important;color:var(--ink)!important}
+#main .timer-ring span {font:500 13px/1.3 var(--font-ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+#main .focus-room :is(.select-strip button) {min-height:44px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:none!important;color:var(--ink)!important;font:600 14px/1 var(--font-ui)!important}
+#main .focus-room .select-strip button[aria-pressed=true] {background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+#main .focus-room .focus-room-field-label {font:600 13px/1.3 var(--font-ui)!important;color:var(--muted)!important}
+#main .focus-room .focus-room-status {font:600 13px/1.3 var(--font-ui)!important}
+
+/* 9. Bookshelf ----------------------------------------------------------------- */
+#main .desk-bookshelf-header p {font:400 17px/1.5 var(--font-ui)!important;color:var(--muted)!important}
+#main .desk-bookshelf-section h2,#main .desk-explore h2 {font:300 clamp(32px,3vw,48px)/1.05 var(--font-display)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
+#main .desktop-bookshelf.has-shelf3d {--stage:clamp(620px,calc(100svh - 48px),980px);display:block!important;padding-top:var(--stage)!important}
+#main .has-shelf3d .desk-bookshelf-section {margin:0 0 72px!important;padding:0!important}
+#main .has-shelf3d .desk-bookshelf-header {display:flex!important;flex-direction:column-reverse!important;align-items:center!important;gap:10px!important}
+#main .has-shelf3d .desk-bookshelf-header p {margin:0!important}
+#main .desk-continue {grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;width:min(100%,560px);margin:0 0 48px;padding:14px 22px 14px 14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);text-decoration:none}
+#main .desk-continue img {width:58px;height:74px;border-radius:4px;display:block;box-shadow:0 3px 10px #0003}
+#main .desk-continue :is(small,em) {display:block;font:500 13px/1.4 var(--font-ui)!important;color:var(--muted)}
+#main .desk-continue strong {display:block;font:600 17px/1.35 var(--font-ui)}
+#main .desk-continue .pd-icon {color:var(--accent)}
+#main .desk-book-copy h3 {font:600 16px/1.35 var(--font-ui)!important;margin:0!important}
+#main .desk-book-copy>span {font:500 13px/1.4 var(--font-ui)!important;color:var(--muted)!important}
+#main .desk-book-copy p {margin:4px 0 0!important;font:400 14px/1.5 var(--font-ui)!important;color:var(--muted)!important}
+#main .desk-book-read {margin-top:4px;color:var(--accent)!important;font:600 14px/1.4 var(--font-ui)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#main .pdf-open {position:relative;overflow:hidden}
+#main .pdf-open input {position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0;opacity:0;cursor:pointer}
+#main .desk-suggest {grid-column:1/-1;margin:48px 0 0;font:400 15px/1.5 var(--font-ui);color:var(--muted)}
+#main .has-shelf3d .desk-book-item {display:grid!important;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto;gap:18px!important;align-items:start}
+#main .has-shelf3d .desk-books-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:36px 28px!important}
+#main .has-shelf3d .desk-book-cover {display:block!important;width:72px!important;aspect-ratio:760/973!important;margin:0!important;perspective:none!important;border-radius:4px!important;overflow:hidden!important;box-shadow:0 2px 8px #0003!important}
+#main .has-shelf3d .desk-book-cover .book3d,#main .has-shelf3d .desk-book-cover .book3d-front {transform:none!important}
+#main .has-shelf3d .desk-book-cover :is(.book3d-back,.book3d-spine,.book3d-head,.book3d-tail,.book3d-pages,.book3d-paper,.book3d-endpaper) {display:none!important}
+.shelf3d .shelf3d-info {pointer-events:none}
+#main .shelf3d-title {font:300 clamp(40px,4vw,72px)/.98 var(--font-display)!important;letter-spacing:-.04em!important;text-wrap:balance}
+#main .shelf3d-title.is-long {font-size:clamp(30px,3vw,46px)!important;line-height:1.04!important}
+#main .shelf3d-meta {font:500 13px/1.4 var(--font-ui)!important}
+#main .shelf3d .shelf3d-about {display:block!important;position:static!important;width:auto!important;max-width:44ch!important;margin:12px 0 0!important;font:400 15px/1.5 var(--font-ui)!important;color:var(--muted)!important}
+.shelf3d-go {display:flex;gap:8px;margin-top:18px;pointer-events:auto}
+#main .shelf3d-go button {min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:600 14px/1 var(--font-ui)}
+.desktop-bookshelf .shelf3d canvas {transition:opacity .5s ease}
+.desktop-bookshelf.is-arriving .shelf3d canvas {opacity:0}
+
+/* 10. Phones and tablets: the same system, one column -------------------------- */
+@media (max-width:899px) {
+ .app-shell .topbar .desktop-crumb {display:none!important}
+ .app-shell .topbar .brand strong {display:block!important}
+ .bottom-nav {background:var(--nav)!important;border-top:1px solid var(--line)!important}
+ .bottom-nav .nav-item {font:600 12px/1.2 var(--font-ui)!important;color:var(--muted)!important}
+ .bottom-nav .nav-item.active {color:var(--accent)!important}
+ .bottom-nav .nav-item .nav-ico {width:44px!important;height:28px!important;border-radius:99px;background:none!important;color:inherit!important}
+ .bottom-nav .nav-item.active .nav-ico {background:var(--accent-soft)!important}
+ .app-shell .topbar .drive-chip-label {display:none!important}
+ .app-shell .topbar #driveStatusChip::before {content:none!important}
+ .companion-open :is(.topbar,.bottom-nav) {display:none!important}
+ #main .page-head {grid-template-columns:minmax(0,1fr)!important;margin-bottom:24px!important}
+ #main .page-head>:is(button,label) {grid-column:1!important;grid-row:auto!important;justify-self:start;margin-top:16px!important}
+ #main .psy-top-tools {grid-template-columns:minmax(0,1fr)!important}
+ #main .psy-detail {padding:24px!important}
+ #main .shelf3d .shelf3d-about,.shelf3d-go {display:none!important}
+ #main :is(.sticky-compose,.sticky-live,.focus-room-panel,.ref-quick-add) {padding:20px!important}
+}
+}
+@layer polish {
+/* 11. References and Library details */
+#main .library-title {font:300 clamp(28px,2.6vw,40px)/1.1 var(--font-display)!important;letter-spacing:-.03em!important;margin:0 0 12px!important}
+#main .library-summary {margin:0 0 32px!important;display:flex;gap:8px;flex-wrap:wrap}
+#main .library-summary span {background:none!important;border:0!important;padding:0 14px 0 0!important;color:var(--muted)!important;font:500 14px/1.4 var(--font-ui)!important}
+#main .section-row {margin:40px 0 12px!important}
+#main .section-row h2 {font:600 20px/1.3 var(--font-ui)!important;margin:0!important}
+#main .note {font-size:14px!important;line-height:1.55!important;color:var(--muted)!important}
+#main .ref-controls {grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:32px 0 16px!important;align-items:end}
+#main .ref-controls label {display:grid!important;gap:8px!important;font:600 13px/1.3 var(--font-ui)!important;color:var(--muted)!important;margin:0!important}
+#main :is(.ref-library,.ref-advanced) {grid-column:1/-1}
+#main .ref-advanced>summary {min-height:52px;display:flex!important;align-items:center;font:600 14px/1.3 var(--font-ui)!important;color:var(--ink)!important}
+#main .ref-item {padding:24px!important}
+#main .ref-item h3 {font:600 17px/1.4 var(--font-ui)!important}
+#main .focus-room-panel-top>span:first-child {font:600 20px/1.3 var(--font-ui)!important;color:var(--ink)!important}
+@media (max-width:899px) {#main .ref-controls {grid-template-columns:minmax(0,1fr)!important}}
+}
+@layer polish {
+/* 12. Reading. The toolbar here is only a stand-in until the book draws its own. */
+#companionWorkspace {position:relative;background:var(--paper)!important}
+#companionWorkspace .companion-toolbar {min-height:60px!important;padding:0 20px!important;background:var(--paper)!important;border-bottom:1px solid var(--line)!important}
+#companionWorkspace .companion-toolbar h1 {font:600 15px/1.3 var(--font-ui)!important;text-align:center}
+#companionWorkspace.has-reader-bar .companion-toolbar {position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;border:0!important}
+#companionWorkspace .companion-tools {background:var(--nav)!important}
+#companionWorkspace .companion-tool-content {padding:24px 20px!important;font:400 14px/1.55 var(--font-ui)!important}
+#companionWorkspace .companion-tool-content h2 {font:600 16px/1.3 var(--font-ui)!important}
+#companionWorkspace .companion-tool-content :is(input,textarea,button) {border-radius:10px!important;min-height:44px}
+}
+@layer polish {
+html[data-theme=dark] .app-shell .desktop-rail .rail-link.active {background:#1d1b18!important}
+#main .library-toolbar {display:block!important;margin:0 0 32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#main .library-toolbar .field {width:min(100%,420px)!important;max-width:none!important;margin:0!important}
+#main .library-toolbar label {display:block;margin:0 0 8px!important;font:600 13px/1.3 var(--font-ui)!important;color:var(--muted)!important}
+#main .library-toolbar select {width:100%!important}
+}
+@layer polish {
+/* 13. Explore: a plain index of chapters */
+#main .desk-explore {display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--ink)!important}
+#main .desk-explore :is(.desk-explore-backdrop,.desk-explore-light) {display:none!important}
+#main .desk-explore::before,#main .desk-explore::after {display:none!important}
+#main .desk-explore-intro {display:block!important;position:static!important;translate:none!important;transform:none!important;opacity:1!important;margin:0 0 24px!important;padding:24px 0 0!important;border-top:1px solid var(--line)}
+#main .desk-explore-intro :is(h2,p) {color:var(--ink)!important;opacity:1!important}
+#main .desk-explore-intro p {margin:10px 0 0!important;font:400 16px/1.5 var(--font-ui)!important;color:var(--muted)!important}
+#main .desk-explore-grid {display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:0 28px!important;margin:0!important}
+#main .desk-explore-entry {display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;grid-column:auto!important;min-height:76px!important;margin:0!important;padding:14px 0!important;border:0!important;border-top:1px solid var(--line)!important;background:none!important;color:var(--ink)!important;translate:none!important}
+#main .desk-explore-entry strong {font:600 15px/1.35 var(--font-ui)!important;color:var(--ink)!important}
+#main .desk-explore-entry small {grid-row:2;margin:0!important;font:400 13px/1.4 var(--font-ui)!important;color:var(--muted)!important}
+#main .desk-explore-entry>span {grid-column:2;grid-row:1/3;font-size:0!important;color:var(--accent)}
+#main .desk-explore-entry .action-arrow {font-size:18px!important}
+#main .focus-room-tally span {letter-spacing:0!important;font:500 13px/1.3 var(--font-ui)!important;color:var(--muted)!important}
+#main .focus-room-tally strong {font:300 32px/1 var(--font-display)!important}
+#main>.link-btn {justify-self:start!important;margin:20px 0 0!important}
+#main>* {grid-column:1/-1}
+/* 14. Dialogs */
+#modalRoot .modal {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 30px 90px #0005!important}
+#modalRoot .modal h2 {font:300 32px/1.1 var(--font-display)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
+#modalRoot .modal h3 {font:600 16px/1.4 var(--font-ui)!important;color:var(--ink)!important}
+#modalRoot .modal :is(p,li,label) {font-family:var(--font-ui)!important}
+#modalRoot .modal .close {display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:12px!important;background:var(--hover)!important;color:var(--ink)!important}
+#modalRoot .modal-overlay {background:#14110cb3!important;backdrop-filter:none!important}
+}
+@layer polish {
+.shelf3d .shelf3d-info {display:flex!important;flex-direction:column}
+#main .shelf3d .shelf3d-meta {order:2;margin:14px 0 0!important}
+#main .shelf3d .shelf3d-about {order:3;margin:6px 0 0!important}
+.shelf3d-go {order:4}
+#psychdeskTour .tour-progress-head,#psychdeskTour .tour-welcome-meta {letter-spacing:0!important;font-weight:600!important}
+/* The welcome card sits in the empty part of the sidebar, so it covers nothing */
+@media (min-width:900px) and (min-height:760px) {
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:84px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:14px!important;box-shadow:0 8px 24px #0002!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-symbol {display:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;width:100%;min-height:40px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:8px;right:8px;width:32px;height:32px}
+}
+}
+@layer polish {
+#psychdeskTour #tourStepLabel {letter-spacing:0!important}
+html:not([data-theme=dark]) .tour-scroll .tour-sky {background:#e4dccb!important}
+html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#24211c!important}
+#psychdeskTour .tour-scroll .tour-welcome-symbol {align-self:start!important;margin-top:8px!important}
+/* On short screens the book's summary (repeated in the list below) makes room for the books */
+@media (min-width:900px) and (max-height:820px) {#main .shelf3d .shelf3d-about {display:none!important} #main .shelf3d-title {font-size:clamp(36px,3.9vw,56px)!important}}
+}
+@layer polish {
+#psychdeskTour h2 {font-family:var(--font-display)!important;font-weight:300!important;letter-spacing:-.035em!important}
+@media (min-width:900px) and (min-height:680px) and (max-height:759px) {
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:76px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span) {display:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;min-height:34px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:4px;right:6px;width:28px;height:28px}
+}
+}
+@layer polish {
+/* 15. Sidebar: full, icons only or hidden */
+.rail-controls {display:flex;gap:2px;margin-left:auto}
+.app-shell .rail-controls button {display:grid!important;place-items:center;position:static!important;width:32px!important;height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important}
+.academic-rail-collapsed .rail-controls {flex-direction:column;margin:0}
+.rail-show {display:none}
+.rail-choice {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:12px}
+#modalRoot .rail-choice button {min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important;font:600 14px/1 var(--font-ui)!important}
+#modalRoot .rail-choice button[aria-pressed=true] {background:var(--ink)!important;color:var(--bg)!important}
+@media (hover:hover) {.app-shell .rail-controls button:hover,.rail-show:hover {background:var(--hover)!important;color:var(--ink)!important}}
+@media (max-width:899px) {.settings-rail {display:none!important}}
+@media (min-width:900px) {
+ .app-shell.rail-hidden {--rail:0px}
+ .app-shell.rail-hidden :is(.desktop-rail,.topbar) {display:none!important}
+ .app-shell.rail-hidden:not(.companion-open) .rail-show {display:grid!important;place-items:center;position:fixed;z-index:12;left:10px;top:12px;width:40px;height:40px;margin:0;padding:0;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--paper)!important;color:var(--ink)!important;cursor:pointer}
+ .app-shell.rail-hidden :is(.clab-back,.clab-mark) {margin-left:64px!important}
+}
+@media (min-width:900px) and (max-width:1199px) {.app-shell.rail-hidden {--edge:60px!important}}
+}
+@layer polish {#main #stickyCharCount {color:var(--muted)!important;opacity:1!important}}

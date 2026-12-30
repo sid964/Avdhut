@@ -21,7 +21,7 @@
       "purpose": "any maskable"
     }
   ],
-  "description": "Psychology study workspace with notes, textbooks, highlights, sticky notes, boards, mind maps, flashcards and Google account sync.",
+  "description": "Five psychology textbooks rewritten as study notes, with a psychology dictionary, a history timeline, interactive concepts, a PDF reader and a focus timer.",
   "share_target": {
     "action": "./index.html",
     "method": "GET",

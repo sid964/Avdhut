@@ -40,6 +40,6 @@ test('Corey inline scripts parse and shelf remains linked',()=>{
   if(match[1].trim())new vm.Script(match[1]);
  }
  const shelf=fs.readFileSync('book-reader.js','utf8');
- assert.ok(shelf.includes('./counseling-psychotherapy-corey-9e.html'));
- assert.ok(shelf.includes(book.coverage.explainedDraftTopics+' teaching topics'));
+ assert.ok(shelf.includes("id:'counseling-psychotherapy-corey-9e'"));
+ assert.ok(shelf.includes(book.coverage.explainedDraftTopics+' topics in 16 chapters'));
 });

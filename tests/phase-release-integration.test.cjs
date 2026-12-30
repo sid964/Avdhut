@@ -58,8 +58,7 @@ test('Phase 1 reader, Phase 2 preparation, accounts and Settings icon survive re
   'phase3-knowledge.js','phase4-garden.js','phase5-chapters.js','phase6-next-step.js',
   'phase7-weak-concepts.js','phase8-reflection.js'])assert.ok(html.includes('src="'+script+'?'),script);
  assert.match(html,/id="settingsBtn"/);
- assert.match(html,/data-tab="connections"/);
- assert.match(html,/phase-release\.css\?v=release-1/);
+ assert.ok(JSON.parse(file('styles.order.json')).includes('phase-release.css'));
  assert.match(js,/validateSnapshot/);assert.match(js,/openStudyTopic/);
- assert.match(sw,/const CACHE='psychdesk-[a-z0-9-]+-v\d+'/);assert.match(sw,/\.\/phase-release\.css/);
+ assert.match(sw,/const CACHE='psychdesk-[a-z0-9-]+-v\d+'/);assert.match(sw,/'\.\/app\.css'/);
 });

@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Psychopathology · PsychDesk</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Study notes for Psychopathology, 9th edition: 588 topics in 16 chapters, with diagrams. Still being checked against the book.">
+<link rel="canonical" href="https://sid964.github.io/psychdesk/psychopathology-9e.html">
+<title>Psychopathology · PsychDesk</title></head>
 <body style="margin:0;background:#f7f5ef;color:#2b302e;font:16px/1.6 system-ui,sans-serif">
-<main id="loadStatus" style="max-width:38rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 34px Georgia,serif">Psychopathology</h1><p>Opening the PsychDesk study companion…</p><p style="font-size:13px;color:#65665f">Ninth edition · 16 chapters · Original notes and diagrams. Comprehensive academic review ongoing.</p></main>
+<main id="loadStatus" style="max-width:38rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 34px Georgia,serif">Psychopathology</h1><p>Opening your study notes…</p></main>
 <script>
 (async()=>{
  try{
@@ -19,7 +21,7 @@
   // Keep the approved reader intact; augment only book content before it initializes.
   const enhanced=html.replace(marker,diagrams+'\n'+marker);
   // Presentation only: the study text above is written unchanged.
-  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><script src="./silk-reader.js?v=silk-1"><\/script>'+enhanced.slice(at);
+  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./fonts.css?v=1"><link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><link rel="stylesheet" href="./reader-theme.css?v=3"><script src="./reader-frame.js?v=2"><\/script><script src="./silk-reader.js?v=silk-1"><\/script>'+enhanced.slice(at);
   document.open();document.write(page);document.close();
  }catch(error){
   const main=document.querySelector('#loadStatus');

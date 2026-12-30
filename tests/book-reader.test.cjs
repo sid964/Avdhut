@@ -85,12 +85,13 @@ test('the Bookshelf links the approved companions without reviving the old summa
  assert.match(html,/Biological Psychology/);
  assert.match(html,/Psychopathology/);
  assert.match(html,/\.\/psychopathology-9e\.html/);
- assert.match(html,/Academic verification in progress/);
+ assert.match(html,/Still being checked against the book/);
  const shell=load('index.html'),worker=load('sw.js');
- for(const name of ['book-catalog.js','book-reader.js','book-reader.css']){
+ for(const name of ['book-catalog.js','book-reader.js']){
   assert.ok(shell.includes(name));
   assert.ok(worker.includes("'./"+name+"'"));
  }
+ assert.ok(JSON.parse(load('styles.order.json')).includes('book-reader.css'));assert.ok(worker.includes("'./app.css'"));
  assert.ok(worker.includes("'./psychopathology-9e.html'"));
  assert.ok(worker.includes("'./psychopathology-assets/extra-diagrams.js'"));
 });

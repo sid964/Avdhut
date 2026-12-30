@@ -35,10 +35,11 @@ test('import module can initialize without changing account data',()=>{
 });
 test('HTML load order and service-worker cache include the new modules',()=>{
  const html=read('index.html'),sw=read('sw.js');
- for(const name of ['psychology-expanded-data.js','psychology-imports.js','psychology-imports.css']){
+ for(const name of ['psychology-expanded-data.js','psychology-imports.js','app.css']){
   assert.ok(html.includes(name),'Not linked: '+name);
   assert.ok(sw.includes(name),'Not precached: '+name);
  }
+ assert.ok(JSON.parse(read('styles.order.json')).includes('psychology-imports.css'));
  assert.ok(html.indexOf('psychology-data.js')<html.indexOf('psychology-expanded-data.js'));
  assert.ok(html.indexOf('psychology-expanded-data.js')<html.indexOf('psychology-knowledge.js'));
  assert.ok(html.indexOf('psychology-knowledge.js')<html.indexOf('psychology-imports.js'));

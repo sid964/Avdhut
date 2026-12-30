@@ -16,8 +16,13 @@ function installGrid() {
     const layer = document.createElement('div');
     layer.id = 'dev-grid';
     layer.setAttribute('aria-hidden', 'true');
-    layer.style.cssText = 'position:fixed;inset:0 var(--edge);display:grid;grid-template-columns:var(--tracks);gap:var(--gutter);pointer-events:none;z-index:2147483647';
+    layer.style.cssText = 'position:fixed;inset:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:var(--gutter);pointer-events:none;z-index:2147483647';
     const resize = () => {
+      // The page area has its own columns, beside the sidebar.
+      const main = document.getElementById('main'), box = main.getBoundingClientRect(), pad = getComputedStyle(main);
+      layer.style.left = box.left + parseFloat(pad.paddingLeft) + 'px';
+      layer.style.right = 'auto';
+      layer.style.width = box.width - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) + 'px';
       const count = Number(getComputedStyle(layer).getPropertyValue('--columns'));
       if (layer.childElementCount === count) return;
       layer.replaceChildren(...Array.from({length: count}, () => {
@@ -29,7 +34,7 @@ function installGrid() {
     document.body.append(layer);
     resize();
     const observer = new ResizeObserver(() => layer.isConnected ? resize() : observer.disconnect());
-    observer.observe(layer);
+    observer.observe(layer); observer.observe(document.getElementById('main'));
   });
 }
 
@@ -42,22 +47,30 @@ async function check(page) {
     await page.waitForFunction(n => document.querySelectorAll('#dev-grid i').length === n, count);
     const exceptions = await page.evaluate(() => {
       const rects = Array.from(document.querySelectorAll('#dev-grid i'), e => e.getBoundingClientRect());
-      const elements = document.querySelectorAll('.rail-brand,.topbar,#main,.desk-bookshelf-header,.desk-explore,.desk-explore-entry');
+      const elements = document.querySelectorAll('.desk-books-section,.desk-explore,.desk-suggest');
       return Array.from(elements).filter(el => {
         if (!el.offsetWidth) return false;
         const box = el.getBoundingClientRect();
-        return !rects.some(r => Math.abs(r.left-box.left)<1) ||
-          (!el.matches('.rail-brand') && !rects.some(r => Math.abs(r.right-box.right)<1));
+        return !rects.some(r => Math.abs(r.left-box.left)<1) || !rects.some(r => Math.abs(r.right-box.right)<1);
       }).map(e => e.className);
     });
     assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
     assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
     if (width >= 900) {
-      const toggle = page.locator('.academic-rail-toggle');
-      await toggle.click();
-      const columns = await page.locator('.app-shell').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      assert.equal(columns, count, 'Collapsed rail should preserve tracks at '+width);
-      await toggle.click();
+      // Every page starts at the same edge, with the sidebar full, slim or hidden.
+      for (const state of ['open','closed','hidden']) {
+        await page.evaluate(state => { const s = document.querySelector('.app-shell').classList; s.toggle('academic-rail-collapsed',state==='closed'); s.toggle('rail-hidden',state==='hidden'); }, state);
+        const edges = [];
+        for (const name of ['files','dictionary','timeline','research','stickies','focus','reader-fast']) {
+          await page.evaluate(name => PsychDeskCore.setTab(name), name);
+          await page.waitForTimeout(700);
+          edges.push(Math.round(await page.locator('#main h1').first().evaluate(el => el.getBoundingClientRect().left)));
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, name+' overflows at '+width);
+        }
+        assert.equal(new Set(edges).size, 1, 'Page edges differ at '+width+' '+state+': '+edges);
+      }
+      await page.evaluate(() => { document.querySelector('.app-shell').classList.remove('rail-hidden','academic-rail-collapsed'); PsychDeskCore.setTab('today'); });
+      await page.waitForTimeout(700);
     }
     if ([1440,390].includes(width) && process.env.GRID_SHOTS) {
       await page.screenshot({path:process.env.GRID_SHOTS+'/grid-'+width+'.png'});

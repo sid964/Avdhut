@@ -167,7 +167,7 @@ function saveNote(row){
  };
  d.notes.unshift(created);
  if(core.save()===false){d.notes=d.notes.filter(n=>n!==created);core.toast('Could not save the note. Try again after freeing storage.');return;}
- core.toast('Saved to your notebook.');
+ core.toast('Saved to your Library, under Notes without a subject.');
 }
 function saveFlashcard(row){
  const d=core.getData(),question='Define '+row.term+'.';

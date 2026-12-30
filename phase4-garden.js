@@ -18,10 +18,10 @@ function render(){
  const milestones=p.week.map((day,i)=>'<button type="button" class="p4-day'+(p.mins[i]>0?' has-session':'')+'" data-p4="day" data-day="'+day+'" aria-label="'+h(day)+': '+Math.round(p.mins[i])+' minutes logged"><span aria-hidden="true">'+(p.mins[i]>0?'✿':'·')+'</span><small>'+h(new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'}))+'</small></button>').join('');
  return '<details class="p4-garden" '+(show?'open':'')+'><summary><span><strong>Quiet garden</strong><small>A calm view of your recorded study sessions</small></span><span aria-hidden="true">⌄</span></summary>'+
  '<div class="p4-garden-content"><div class="p4-scene" aria-label="Decorative living garden with gentle motion">'+scene+'</div>'+
- '<div class="p4-garden-info"><span class="focus-room-overline">THIS WEEK</span><h2>'+p.active+' of 7 days</h2><p>'+p.total+' minutes logged. The garden is a reflection of your study history, not a score or obligation.</p>'+
+ '<div class="p4-garden-info"><span class="focus-room-overline">This week</span><h2>'+p.active+' of 7 days</h2><p>'+p.total+' minutes logged. The garden is a reflection of your study history, not a score or obligation.</p>'+
  '<div class="p4-days" aria-label="Study activity over the last seven days">'+milestones+'</div>'+
  '<p class="p4-quiet">'+(growth?'Every completed session counts. Missed days never undo progress.':'Your garden is here whenever you want to begin.')+'</p>'+
- '<div class="p4-links"><button type="button" data-tab="recall">Review flashcards</button><button type="button" data-tab="connections">Connect ideas</button></div></div></div></details>';
+ '<div class="p4-links"><button type="button" data-tab="stickies">Open sticky notes</button><button type="button" data-tab="concepts">Open Concept Lab</button></div></div></div></details>';
 }
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-p4="day"]');if(!btn)return;

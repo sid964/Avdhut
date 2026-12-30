@@ -70,7 +70,7 @@ test('remote provider errors are reported, never mistaken for definitions',async
 test('online code is delivered after existing curated and imported vocabulary',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  const worker=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
- for(const name of ['psychology-online.js','psychology-online.css']){
+ for(const name of ['psychology-online.js','app.css']){
   assert.ok(html.includes(name));
   assert.ok(worker.includes(name));
  }

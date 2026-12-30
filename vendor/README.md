@@ -1,4 +1,4 @@
-# Vendored animation libraries
+# Vendored libraries and fonts
 
 Served from this site so the app works offline and sends no request to a CDN.
 
@@ -9,7 +9,11 @@ Served from this site so the app works offline and sends no request to a CDN.
 | gsap/Flip.min.js, gsap/CustomEase.min.js | gsap 3.15.1 | same | book-motion.js |
 | motion/spring.min.js | motion 15.0.3 | MIT | book-motion.js |
 | three/three.subset.min.js | three 0.160.0, named exports only | MIT | shelf-3d.js, concept-scene.js |
-| fonts/psychdesk-display.woff2 | Fraunces, optical size 144, weight 300, basic Latin | SIL OFL 1.1 | Bookshelf title |
+| fonts/display-*.woff2 | Fraunces, weights 300 to 500 with optical size | SIL OFL 1.1 | Headings (`--font-display`) |
+| fonts/read-*.woff2 | Literata | SIL OFL 1.1 | Book notes (`--font-read`) |
+| fonts/ui-*.woff2 | Manrope | SIL OFL 1.1 | Interface text (`--font-ui`) |
+| fonts/hand-latin.woff2 | Caveat | SIL OFL 1.1 | Handwritten notes (`--font-hand`) |
+| icon sprite in `index.html` | Lucide | ISC | Navigation and tools |
 
 The GSAP files are the published `dist` builds without their source-map comments. To rebuild the Motion subset:
 

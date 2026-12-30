@@ -42,12 +42,11 @@ function findTerms(q=dictQuery,category=dictCategory,bookmarked=dictSavedOnly){
 function renderDictionary(){
  const entries=findTerms();
  if(!entries.some(x=>x.id===dictSelected))dictSelected=entries[0]?.id||'';
- return '<section class="hero psy-hero"><div class="eyebrow">THE LANGUAGE OF PSYCHOLOGY</div><h1>Psychology Dictionary.</h1><p>Clear, searchable concepts. Link definitions to your own learning.</p></section>'+
- '<div class="psy-info-strip"><span>'+corpus.definitions.length+' curated entries</span><span>+ '+list('dictionaryEntries').length+' personal</span><span>Evidence-informed summaries</span></div>'+
- '<div class="psy-top-tools"><label class="psy-input-label"><span>SEARCH CONCEPTS</span><input type="search" id="psyDictionaryQuery" aria-label="Search psychology dictionary" value="'+h(dictQuery)+'" placeholder="Try: negative reinforcement, validity, memory…"></label>'+
- '<button type="button" data-psy="addTerm" class="primary">+ Add my own term</button></div>'+
+ return '<section class="hero psy-hero page-head"><h1>Dictionary</h1><p>'+(corpus.definitions.length+list('dictionaryEntries').length)+' psychology terms in plain language.</p></section>'+
+ '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the dictionary</span><input type="search" id="psyDictionaryQuery" aria-label="Search psychology dictionary" value="'+h(dictQuery)+'" placeholder="Try: negative reinforcement, validity, memory…"></label>'+
+ '<button type="button" data-psy="addTerm" class="primary">Add a term</button></div>'+
  '<div class="psy-tabs" aria-label="Filter dictionary by topic">'+categories.map(cat=>'<button data-psy="category" data-value="'+h(cat)+'" class="'+(cat===dictCategory?'active':'')+'">'+h(cat)+'</button>').join('')+'</div>'+
- '<div class="psy-layout"><div><div class="psy-list-heading"><span id="psyDictionaryCount">'+entries.length+' definitions</span><button type="button" data-psy="toggleSaved" class="'+(dictSavedOnly?'selected':'')+'">✦ '+(dictSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
+ '<div class="psy-layout"><div><div class="psy-list-heading"><span id="psyDictionaryCount">'+entries.length+' definitions</span><button type="button" data-psy="toggleSaved" class="'+(dictSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(dictSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-entry-list" id="psyDictionaryResults">'+dictionaryResults(entries)+'</div></div>'+
  '<div class="psy-detail-slot" id="psyDefinitionDetail">'+dictionaryDetail(termById(dictSelected))+textbookResults()+'</div></div>'+
  '<p class="psy-disclaimer">This is a concise study glossary, not a diagnostic resource. Definitions may simplify complex research; check original textbooks and primary sources for academic work.</p>';
@@ -55,18 +54,18 @@ function renderDictionary(){
 function dictionaryResults(entries=findTerms()){
  if(!entries.length)return '<div class="psy-empty">No matching terms. Try another topic or add your own definition.</div>';
  return entries.map(entry=>'<button type="button" class="psy-entry'+(dictSelected===entry.id?' active':'')+'" data-psy="selectTerm" data-id="'+h(entry.id)+'">'+
- '<span><strong>'+h(entry.term)+'</strong><small>'+h(entry.category)+(entry.personal?' · My entry':'')+'</small></span><span class="psy-chevron">'+(isMarked('dictionaryBookmarks',entry.id)?'✦':'›')+'</span></button>').join('');
+ '<span><strong>'+h(entry.term)+'</strong><small>'+h(entry.category)+(entry.personal?' · My entry':'')+'</small></span><span class="psy-chevron">'+'<svg class="pd-icon" aria-hidden="true"><use href="#i-'+(isMarked('dictionaryBookmarks',entry.id)?'bookmark':'next')+'"/></svg>'+'</span></button>').join('');
 }
 function dictionaryDetail(entry){
  if(!entry)return '<div class="psy-empty">Choose a concept to explore its definition and related ideas.</div>';
  const related=(entry.related||[]).map(id=>termById(id)).filter(Boolean);
- return '<article class="psy-detail"><div class="psy-detail-overline">'+h(entry.category)+' / '+(entry.personal?'PERSONAL ENTRY':'STUDY REFERENCE')+'</div>'+
+ return '<article class="psy-detail"><div class="psy-detail-overline">'+h(entry.category)+' / '+(entry.personal?'Your entry':'Study reference')+'</div>'+
  '<h2>'+h(entry.term)+'</h2><h3>What it means</h3><p class="psy-definition">'+h(entry.definition)+'</p>'+
  (entry.example?'<h3>Example in practice</h3><p>'+h(entry.example)+'</p>':'')+
  (related.length?'<h3>Related concepts</h3><div class="psy-related">'+related.map(r=>'<button data-psy="related" data-id="'+h(r.id)+'">'+h(r.term)+'</button>').join('')+'</div>':'')+
  (validUrl(entry.source)?'<a class="psy-source" href="'+h(validUrl(entry.source))+'" target="_blank" rel="noopener noreferrer">Open reading source ↗</a>':'')+
- '<div class="psy-detail-actions"><button type="button" data-psy="bookmark" data-id="'+h(entry.id)+'">'+(isMarked('dictionaryBookmarks',entry.id)?'✦ Bookmarked':'☆ Bookmark')+'</button>'+
- '<button type="button" data-psy="noteTerm" data-id="'+h(entry.id)+'">Save to notebook</button>'+
+ '<div class="psy-detail-actions"><button type="button" data-psy="bookmark" data-id="'+h(entry.id)+'">'+(isMarked('dictionaryBookmarks',entry.id)?'Bookmarked':'Bookmark')+'</button>'+
+ '<button type="button" data-psy="noteTerm" data-id="'+h(entry.id)+'">Save to Library</button>'+
  '<button type="button" data-psy="stickyTerm" data-id="'+h(entry.id)+'">Make sticky</button>'+
 
  (entry.personal?'<button type="button" data-psy="editTerm" data-id="'+h(entry.id)+'">Edit</button><button type="button" data-psy="deleteTerm" data-id="'+h(entry.id)+'">Delete</button>':'')+
@@ -84,7 +83,7 @@ function addNotebook(title,body,tag){
  d.notes=Array.isArray(d.notes)?d.notes:[];
  const before=d.notes.slice(),stamp=new Date().toISOString();
  d.notes.unshift({id:core.id(),title:title.slice(0,140),body:body.slice(0,10000),tags:tag,subjectId:'',createdAt:stamp,updatedAt:stamp});
- if(core.save()===false){d.notes=before;return;}core.toast('Saved to your notebook.');
+ if(core.save()===false){d.notes=before;return;}core.toast('Saved to your Library, under Notes without a subject.');
 }
 function addSticky(title,body){
  const d=data();if(!Array.isArray(d.stickies))d.stickies=[];
@@ -129,12 +128,11 @@ function renderTimeline(){
  const events=timelineEntries();
  if(!events.some(x=>x.id===timelineSelected))timelineSelected=events[0]?.id||'';
  const first=history()[0]?.year||1859,last=history().slice(-1)[0]?.year||1988;
- return '<section class="hero psy-hero"><div class="eyebrow">HOW PSYCHOLOGY DEVELOPED</div><h1>Psychology Timeline.</h1><p>Explore key milestones, movements, researchers, and historical context.</p></section>'+
- '<div class="psy-info-strip"><span>'+corpus.timeline.length+' sourced milestones</span><span>'+list('timelineEvents').length+' personal events</span><span>'+first+' — '+last+'</span></div>'+
- '<div class="psy-top-tools"><label class="psy-input-label"><span>EXPLORE HISTORY</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
- '<button type="button" data-psy="addEvent" class="primary">+ Add milestone</button></div>'+
+ return '<section class="hero psy-hero page-head"><h1>Timeline</h1><p>'+(corpus.timeline.length+list('timelineEvents').length)+' milestones in psychology, '+first+' to '+last+'.</p></section>'+
+ '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the timeline</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
+ '<button type="button" data-psy="addEvent" class="primary">Add a milestone</button></div>'+
  '<div class="psy-tabs">'+eras.map(([id,label])=>'<button data-psy="era" data-value="'+id+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
- '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+' events</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'">✦ '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
+ '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+' events</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-timeline-layout"><div id="psyTimelineEvents" class="psy-timeline-events">'+timelineCards(events)+'</div><div class="psy-detail-slot" id="psyEventDetail">'+eventDetail(eventById(timelineSelected))+'</div></div>'+
  '<p class="psy-disclaimer">This is a selected timeline, not an exhaustive account of global psychology. Movements do not have single start dates, and historical interpretations can vary. Follow the linked source for context.</p>';
 }
@@ -144,7 +142,7 @@ function timelineCards(events=timelineEntries()){
  return events.map(event=>{
   const decade=Math.floor(event.year/10)*10;const head=decade!==previous?'<div class="psy-decade-label">'+decade+'s</div>':'';
   previous=decade;
-  return head+'<button type="button" data-psy="selectEvent" data-id="'+h(event.id)+'" class="psy-timeline-card'+(timelineSelected===event.id?' active':'')+'"><span class="psy-date">'+h(event.year)+'</span><div><strong>'+h(event.title)+'</strong><small>'+h(eras.find(x=>x[0]===event.era)?.[1]||'Milestone')+(event.personal?' · My event':'')+'</small></div><span>'+(isMarked('timelineBookmarks',event.id)?'✦':'›')+'</span></button>';
+  return head+'<button type="button" data-psy="selectEvent" data-id="'+h(event.id)+'" class="psy-timeline-card'+(timelineSelected===event.id?' active':'')+'"><span class="psy-date">'+h(event.year)+'</span><div><strong>'+h(event.title)+'</strong><small>'+h(eras.find(x=>x[0]===event.era)?.[1]||'Milestone')+(event.personal?' · My event':'')+'</small></div><span>'+'<svg class="pd-icon" aria-hidden="true"><use href="#i-'+(isMarked('timelineBookmarks',event.id)?'bookmark':'next')+'"/></svg>'+'</span></button>';
  }).join('');
 }
 function eventDetail(event){
@@ -156,8 +154,8 @@ function eventDetail(event){
  (validUrl(event.source)?'<a class="psy-source" href="'+h(validUrl(event.source))+'" target="_blank" rel="noopener noreferrer">Read historical source ↗</a>':'')+
  '<h3>My notes on this milestone</h3><textarea class="psy-event-notes" id="psyTimelineNotes" maxlength="1700" rows="4" placeholder="Why is this milestone important for your course?">'+h(annotation?.text||'')+'</textarea>'+
  '<div class="psy-detail-actions"><button type="button" data-psy="saveEventNote" data-id="'+h(event.id)+'">Save reflection</button>'+
- '<button type="button" data-psy="bookmarkEvent" data-id="'+h(event.id)+'">'+(isMarked('timelineBookmarks',event.id)?'✦ Bookmarked':'☆ Bookmark')+'</button>'+
- '<button type="button" data-psy="noteEvent" data-id="'+h(event.id)+'">Send to notebook</button>'+
+ '<button type="button" data-psy="bookmarkEvent" data-id="'+h(event.id)+'">'+(isMarked('timelineBookmarks',event.id)?'Bookmarked':'Bookmark')+'</button>'+
+ '<button type="button" data-psy="noteEvent" data-id="'+h(event.id)+'">Save to Library</button>'+
 
  (event.personal?'<button type="button" data-psy="editEvent" data-id="'+h(event.id)+'">Edit</button><button type="button" data-psy="deleteEvent" data-id="'+h(event.id)+'">Delete</button>':'')+'</div></article>';
 }

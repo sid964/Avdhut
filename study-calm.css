@@ -12,18 +12,18 @@
  min-height:295px;border-radius:18px;box-shadow:none;
 }
 .garden-home .garden-seed .studio-feature-body{padding:22px 0}
-.garden-home .garden-seed h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+.garden-home .garden-seed h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2}
 .garden-home .garden-seed .studio-feature-definition{font-size:13px;line-height:1.7}
 .garden-notebook-copy p{line-height:1.7}
 .garden-bloom-line{padding:23px 4px 24px}
 .garden-bloom-line h3{margin-top:6px}
-.garden-home>.studio-home-signoff{font-size:11px;opacity:.7}
+.garden-home>.studio-home-signoff{font-size:12px;opacity:.7}
 html[data-theme="dark"] .garden-landing{
- background:radial-gradient(ellipse 45% 70% at 88% 39%,rgba(37,67,47,.28),transparent 75%),linear-gradient(125deg,#070b08,#101711);
- border-color:#29372c;
+ background:radial-gradient(ellipse 45% 70% at 88% 39%,rgba(37,67,47,.28),transparent 75%),linear-gradient(125deg,#111,#101911);
+ border-color:#23372b;
 }
 html[data-theme="dark"] .garden-home .garden-notebook,
-html[data-theme="dark"] .garden-home .garden-seed{background:#090d0a!important;border-color:#273229!important}
+html[data-theme="dark"] .garden-home .garden-seed{background:#111!important;border-color:#29362d!important}
 /* Decorative ambient motion is never required for completing work. */
 html.psychdesk-ambient-off .garden-home .garden-art *,
 html.psychdesk-ambient-off .garden-home .garden-art,
@@ -46,14 +46,14 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 @media(min-width:1200px){
  .garden-landing{min-height:480px}
  .garden-heading{padding:59px 0 62px clamp(28px,4vw,52px);width:54%}
- .garden-heading h1{font-size:clamp(44px,4.2vw,59px);margin:16px 0}
+ .garden-heading h1{font-size:clamp(48px,4.2vw,56px);margin:16px 0}
  .garden-art-wrap{width:60%;right:-5%;bottom:11px}
  .garden-scene-footer{left:clamp(28px,4vw,52px);right:30px}
 }
 @media(min-width:900px) and (max-width:1199px){
  .garden-landing{min-height:575px}
  .garden-heading{width:96%;padding:35px 32px 0;max-width:none}
- .garden-heading h1{font-size:clamp(38px,4.6vw,51px);margin:12px 0;max-width:17ch}
+ .garden-heading h1{font-size:clamp(40px,4.6vw,48px);margin:12px 0;max-width:17ch}
  .garden-heading p{max-width:47ch}
  .garden-entry{flex-direction:row}
  .garden-art-wrap{width:min(70%,540px);right:-2%;bottom:3px}
@@ -62,7 +62,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 @media(min-width:571px) and (max-width:899px){
  .garden-landing{min-height:645px}
  .garden-heading{padding:32px 30px 0;width:100%}
- .garden-heading h1{font-size:clamp(43px,6vw,57px);margin:13px 0;max-width:17ch}
+ .garden-heading h1{font-size:clamp(40px,6vw,56px);margin:13px 0;max-width:17ch}
  .garden-entry{flex-direction:row}
  .garden-art-wrap{width:min(77%,530px);right:-2%;bottom:12px}
  .garden-stories{grid-template-columns:1fr}
@@ -71,24 +71,24 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
  .garden-home{padding-bottom:15px}
  .garden-landing{min-height:550px;border-radius:18px}
  .garden-heading{width:100%;padding:26px 21px 0}
- .garden-heading .studio-kicker{font-size:9px}
+ .garden-heading .studio-kicker{font-size:12px}
  .garden-heading h1{
-  font-size:clamp(35px,8.7vw,44px);
+  font-size:clamp(32px,8.7vw,48px);
   letter-spacing:-1.25px;line-height:1.11;max-width:17ch;margin:12px 0;
  }
  .garden-heading p{font-size:12px;line-height:1.6;max-width:32ch}
  .garden-entry{margin-top:14px;gap:8px;flex-direction:row}
  .garden-entry button{min-height:44px;font-size:12px;padding:10px 13px;white-space:normal}
  .garden-art-wrap{width:94%;right:-8%;bottom:27px}
- .garden-scene-footer{left:18px;right:18px;bottom:10px;font-size:8px}
- .garden-scene-footer span:last-child{font-size:8px}
+ .garden-scene-footer{left:18px;right:18px;bottom:10px;font-size:12px}
+ .garden-scene-footer span:last-child{font-size:12px}
  .garden-path-marker{margin:22px 0 15px}
  .garden-stories{grid-template-columns:1fr;gap:12px}
  .garden-home .garden-notebook{min-height:226px;padding:23px 21px}
  .garden-home .garden-seed{min-height:268px;padding:22px 21px}
  .garden-home .garden-seed .studio-feature-body{padding:17px 0}
- .garden-home .garden-seed h2{font-size:clamp(26px,7vw,34px)}
- .garden-notebook h3{font-size:clamp(26px,7.2vw,33px)}
+ .garden-home .garden-seed h2{font-size:clamp(28px,7vw,32px)}
+ .garden-notebook h3{font-size:clamp(28px,7.2vw,32px)}
  .garden-bloom-line{gap:10px;flex-wrap:wrap}
  .garden-bloom-line button{min-height:43px}
 }
@@ -130,7 +130,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
   padding:0;
  }
  .garden-home .garden-heading h1{
-  font-size:clamp(36px,4vw,54px);
+  font-size:clamp(40px,4vw,56px);
   line-height:1.16;
   letter-spacing:-1.2px;
   max-width:none;

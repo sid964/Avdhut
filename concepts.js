@@ -181,8 +181,8 @@
  }
  // The lab runs from the navigation rail to the window's edge, whatever the shell's padding is.
  function bleed(root){
-  const fit=()=>{let left=0;for(let el=main;el;el=el.offsetParent)left+=el.offsetLeft;const rail=document.querySelector('.desktop-rail'),edge=rail?.offsetWidth?rail.offsetLeft+rail.offsetWidth:0;
-   root.style.setProperty('--bleed-l',Math.max(0,left-edge)+'px');root.style.setProperty('--bleed-r',Math.max(0,document.documentElement.clientWidth-left-main.offsetWidth)+'px');root.style.setProperty('--bleed-t',getComputedStyle(main).paddingTop);};
+  const fit=()=>{const pad=getComputedStyle(main);let left=parseFloat(pad.paddingLeft);for(let el=main;el;el=el.offsetParent)left+=el.offsetLeft;const rail=document.querySelector('.desktop-rail'),edge=rail?.offsetWidth?rail.offsetLeft+rail.offsetWidth:0;
+   root.style.setProperty('--bleed-l',Math.max(0,left-edge)+'px');root.style.setProperty('--bleed-r',Math.max(0,document.documentElement.clientWidth-left-(main.offsetWidth-parseFloat(pad.paddingLeft)-parseFloat(pad.paddingRight)))+'px');root.style.setProperty('--bleed-t',pad.paddingTop);};
   const ro=new ResizeObserver(fit);ro.observe(main);ro.observe(document.documentElement);fit();return ()=>ro.disconnect();
  }
  function mount(){
