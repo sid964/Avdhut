@@ -48,8 +48,8 @@ Personal Therapy for the Counselor | flow | Therapy for the therapist | Be a cli
 The Counselor's Values and the Therapeutic Process | decide | When values clash | Is the client's goal harmful or illegal? => Consult, act on ethics ; Is it only against my values? => Reflect, seek supervision, stay with the client ; => Work towards the client's goal
 The Role of Values in Counseling | compare | Imposing or exploring | Imposing = pushes my values, open or hidden ; Exploring = asks if life fits the client's own values
 The Role of Values in Developing Therapeutic Goals | flow | Whose goals are they? | Client says what they expect > Therapist says what is possible > They agree on goals > They review them
-The Counselor: Person and Professional / Becoming an Effective Multicultural Counselor #1 | flow | Difference is not a defect | Client says little > "Resistant"? = a hasty label > Ask about culture and context > Another meaning appears
-The Counselor: Person and Professional / Becoming an Effective Multicultural Counselor #2 | tree | Three parts of competence | Multicultural competence :: Beliefs = know my own assumptions ; Knowledge = oppression, context ; Skills = adapt methods
+Culture and the Helping Relationship | flow | Difference is not a defect | Client says little > "Resistant"? = a hasty label > Ask about culture and context > Another meaning appears
+Becoming an Effective Multicultural Counselor | tree | Three parts of competence | Multicultural competence :: Beliefs = know my own assumptions ; Knowledge = oppression, context ; Skills = adapt methods
 Acquiring Competencies in Multicultural Counseling | cycle | Competence keeps growing | Awareness > Knowledge > Skills > Feedback from clients
 beliefs and attitudes | flow | Look at yourself first | Name my assumption > Where did it come from? > Does the client share it? > Respect the difference
 knowledge | venn | Two kinds of knowing | The group's history and context ; This one person ; A hypothesis to check, not a label
@@ -82,26 +82,26 @@ Focusing on Both Individual and Environmental Factors | venn | Where is the prob
 The Role of Assessment and Diagnosis in Counseling | compare | Assessment and diagnosis | Assessment = history, observation, going on all the time ; Diagnosis = a name for a pattern, organises information
 considering ethnic and cultural factors in assessment and diagnosis | flow | Diagnosis across cultures | Behaviour looks unusual > Ask what it means to the client > Compare with cultural norms > Tentative conclusion
 assessment and diagnosis from various theoretical perspectives | compare | What each theory asks | Psychoanalytic = what lies in the past? ; Behavioural = what keeps it going? ; Person-centred = how does the client see it? ; Feminist = what does society add?
-Ethical Issues in Counseling Practice / Ethical Aspects of Evidence-Based Practice #1 | venn | Three legs of evidence-based practice | Research evidence ; Clinical expertise ; Client's preferences count as well
+Using Evidence-Based Practice Ethically | venn | Three legs of evidence-based practice | Research evidence ; Clinical expertise ; Client's preferences count as well
 a commentary on assessment and diagnosis | tree | Two sides of a label | Diagnosis :: Helps = screens serious risk, plans treatment ; Harms = hides the person, chosen only for payment
-Ethical Issues in Counseling Practice / Ethical Aspects of Evidence-Based Practice #2 | scale | For and against | Support = accountable, uses research ; Middle = evidence, with judgement ; Concern = manuals may miss the relationship
-Ethical Issues in Counseling Practice / Managing Multiple Relationships in Counseling Practice #1 | flow | A second role with a client | Power difference? > Possible harm? > Consult > Decide, write it down
-Ethical Issues in Counseling Practice / Managing Multiple Relationships in Counseling Practice #2 | decide | Is this second role allowed? | Sexual, with a current client? => Always unethical ; Could it exploit or harm? => Avoid it ; Clear benefit to the client? => Possible, with care ; => Consult first
+Evidence-Based Practice: Support and Concerns | scale | For and against | Support = accountable, uses research ; Middle = evidence, with judgement ; Concern = manuals may miss the relationship
+Weighing the Risk of Multiple Relationships | flow | A second role with a client | Power difference? > Possible harm? > Consult > Decide, write it down
+When Multiple Relationships Are Unethical | decide | Is this second role allowed? | Sexual, with a current client? => Always unethical ; Could it exploit or harm? => Avoid it ; Clear benefit to the client? => Possible, with care ; => Consult first
 Perspectives on Multiple Relationships | scale | How much power does each hold? | Client = depends on help ; Consent does not remove the difference ; Therapist = holds more power
 ways of minimizing risk | flow | Making it safer | Set boundaries early > Informed consent > Supervision > Ask whose need it serves > Document
 establishing personal and professional boundaries | compare | Crossing or violation? | Crossing = a departure that may help ; Violation = a departure that harms or exploits
 Becoming an Ethical Counselor | cycle | Ethics is never finished | Practise > Question yourself > Consult and learn > Practise better
-Psychoanalytic Therapy / View of Human Nature | scale | Two drives in Freud's theory | Life instincts = survival, growth, pleasure ; Death instincts = aggression
+View of Human Nature in Psychoanalytic Therapy | scale | Two drives in Freud's theory | Life instincts = survival, growth, pleasure ; Death instincts = aggression
 Structure of Personality | tree | Three parts, one personality | Personality :: Id = I want it now ; Ego = let us find a way ; Superego = you ought to
 the id | flow | The pleasure principle | Need > Tension > Discharge at once > Relief
 the ego | flow | The reality principle | Id wants it now > Ego looks at reality > Waits or plans > A safe way to satisfy it
 the superego | scale | How the superego rules | Punishment = guilt, inferiority ; Reward = pride, self-love
 Development of Personality | timeline | Freud's stages | Oral = first year > Anal = 1 to 3 > Phallic = 3 to 6 > Latency = 6 to 12 > Genital = after 12
 counseling implications | flow | Using the stages with a client | Which task belongs to this age? > Was it solved? > How does it show today? > Add social forces of the present
-Psychoanalytic Therapy / Therapeutic Goals | flow | From hidden to conscious | Unconscious conflict > It becomes conscious > Worked through again and again > Ego is stronger
-Psychoanalytic Therapy / Therapist’s Function and Role | tree | What the analyst does | The analyst :: Stays in the background = the blank screen ; Listens = gaps, dreams, resistance ; Explains = interpretation
-Psychoanalytic Therapy / Client’s Experience in Therapy | flow | The client's road | Commit to therapy > Free association > Face what was hidden > Work through > End when conflicts are resolved
-Psychoanalytic Therapy / Relationship Between Therapist and Client | compare | Feelings in both directions | Transference = client's old feelings, placed on the therapist ; Countertransference = therapist's reactions, need watching
+Therapeutic Goals in Psychoanalytic Therapy | flow | From hidden to conscious | Unconscious conflict > It becomes conscious > Worked through again and again > Ego is stronger
+Therapist’s Function and Role in Psychoanalytic Therapy | tree | What the analyst does | The analyst :: Stays in the background = the blank screen ; Listens = gaps, dreams, resistance ; Explains = interpretation
+Client’s Experience in Psychoanalytic Therapy | flow | The client's road | Commit to therapy > Free association > Face what was hidden > Work through > End when conflicts are resolved
+Relationship Between Therapist and Client in Psychoanalytic Therapy | compare | Feelings in both directions | Transference = client's old feelings, placed on the therapist ; Countertransference = therapist's reactions, need watching
 Maintaining the Analytic Framework | tree | What keeps the frame steady | Analytic frame :: Time = regular hours ; Role = therapist stays consistent ; Setting = same place, clear fees
 Free Association | flow | Say whatever comes | A thought comes > Say it without censoring > Another thought > A block appears = a sign of something hidden
 Interpretation | scale | When to interpret | Too early = client is not ready ; Just before insight = client can use it ; Too deep = client defends
@@ -111,15 +111,15 @@ Jung's Perspective on the Development of Personality | pyramid | Jung's layers o
 Contemporary Trends: Object-Relations Theory, Self Psychology, and Relational Psychoanalysis | tree | Three newer directions | After Freud :: Object relations = early caregivers live on inside us ; Self psychology = need for empathy ; Relational = both people shape the work
 Contemporary Trends: Object-Relations Theory | timeline | Mahler: becoming a separate person | Normal autism = first weeks > Symbiosis = one with the mother > Separation-individuation = moving apart > Constancy = self and other, both whole
 the trend toward brief, time-limited psychodynamic therapy | compare | Classical and brief | Classical analysis = years, several times a week, broad change ; Brief dynamic = one focus, time limit, active therapist
-Adlerian Therapy / View of Human Nature | flow | What moves us | Feeling inferior = normal in a child > Striving > A goal is chosen > Style of life
+View of Human Nature in Adlerian Therapy | flow | What moves us | Feeling inferior = normal in a child > Striving > A goal is chosen > Style of life
 Subjective Perception of Reality | flow | One event, seen in our own way | What happened > How I see it > What I believe about myself > How I act
 Unity and Patterns of Human Personality | flow | Behaviour points to a goal | All parts of the person > Act as one > Towards a life goal
 behavior as purposeful and goal oriented | compare | Two questions about behaviour | Why? = looks for past causes ; What for? = looks for the purpose
 lifestyle | flow | How a lifestyle forms | Early experiences > Conclusions about self and world = private logic > Goal > Pattern of living
 Social Interest and Community Feeling | tree | Three tasks of life | Social interest :: Work = contribute ; Friendship = belong ; Love = share a life
-Adlerian Therapy / Therapeutic Goals | flow | From discouraged to connected | Discouraged > Encouraged > New view of self > Social interest grows
-Adlerian Therapy / Therapist’s Function and Role | tree | How the therapist finds the pattern | Lifestyle assessment :: Family = constellation ; Early memories = recollections ; Mistakes = in basic beliefs
-Adlerian Therapy / Relationship Between Therapist and Client | compare | Partners in therapy | Therapist = respects, encourages, explains ; Client = active, shares goals, tries new ways
+Therapeutic Goals in Adlerian Therapy | flow | From discouraged to connected | Discouraged > Encouraged > New view of self > Social interest grows
+Therapist’s Function and Role in Adlerian Therapy | tree | How the therapist finds the pattern | Lifestyle assessment :: Family = constellation ; Early memories = recollections ; Mistakes = in basic beliefs
+Relationship Between Therapist and Client in Adlerian Therapy | compare | Partners in therapy | Therapist = respects, encourages, explains ; Client = active, shares goals, tries new ways
 Phase 1: Establish the Relationship | timeline | The four phases | 1 = relationship > 2 = explore > 3 = insight > 4 = reorientation
 Phase 2: Explore the Individual’s Psychological Dynamics | compare | Two interviews | Subjective = client's own story ; Objective = structured questions on family, memories, history
 the family constellation | tree | What to ask about the family | Family constellation :: Siblings = who was most like you? ; Parents = relationship, values ; Position = how you saw your place
@@ -132,7 +132,7 @@ viktor frankl (1905–1997) | flow | Frankl: the space to choose | Something hap
 rollo may (1909–1994) | scale | May: the struggle to be | Safety = stay dependent ; Courage = move in spite of anxiety ; Growth = freedom and its pain
 irvin yalom (1931- ) | tree | Yalom: four ultimate concerns | Ultimate concerns :: Death = life ends ; Freedom = we must choose ; Isolation = alone in the end ; Meaninglessness = no ready meaning
 james bugental (1915–2008) | flow | Bugental: here in the room | Client tells about life > Therapist notices the present moment > "What happens in you now?" > Deeper presence
-Existential Therapy / View of Human Nature | tree | Six propositions about being human | To be human :: Aware = self-awareness, death ; Free = freedom, identity ; Searching = meaning, anxiety
+View of Human Nature in Existential Therapy | tree | Six propositions about being human | To be human :: Aware = self-awareness, death ; Free = freedom, identity ; Searching = meaning, anxiety
 Proposition 1: The Capacity for Self-Awareness | flow | More awareness, more freedom | More awareness > More choices are seen > More responsibility > A fuller life
 Proposition 3: Striving for Identity and Relationship to Others | scale | Alone and together | Alone = being myself ; Balance = courage to be ; Together = relating to others
 the experience of aloneness | flow | Why aloneness helps closeness | I can stand alone > I do not need to cling > I can meet you truly
@@ -140,18 +140,18 @@ struggling with our identity | compare | Doing and being | Doing = always busy, 
 Proposition 4: The Search for Meaning | flow | When old meaning falls away | Old values no longer hold > Emptiness > Search > Meaning is made
 creating new meaning | tree | Frankl's roads to meaning | Meaning :: Work = something we create ; Love = someone we meet ; Suffering = the stand we take
 Proposition 6: Awareness of Death and Nonbeing | flow | What death teaches life | Life has an end > Time is precious > Live now
-Existential Therapy / Therapeutic Goals | compare | What the therapy hopes for | Not = remove every symptom ; But = more present, sees choices, takes responsibility
-Existential Therapy / Therapist’s Function and Role | flow | Restricted existence opens | Client feels trapped > Therapist understands the client's world > Points to choices avoided > Client takes responsibility
-Existential Therapy / Relationship Between Therapist and Client | compare | Buber: two ways to meet | I and Thou = person to person, present ; I and It = person to object, distant
+Therapeutic Goals in Existential Therapy | compare | What the therapy hopes for | Not = remove every symptom ; But = more present, sees choices, takes responsibility
+Therapist’s Function and Role in Existential Therapy | flow | Restricted existence opens | Client feels trapped > Therapist understands the client's world > Points to choices avoided > Client takes responsibility
+Relationship Between Therapist and Client in Existential Therapy | compare | Buber: two ways to meet | I and Thou = person to person, present ; I and It = person to object, distant
 Phases of Existential Counseling | timeline | Three phases | Beginning = clarify assumptions about the world > Middle = where do my values come from? > End = put insight into action
 Clients Appropriate for Existential Counseling | decide | Is this approach a good fit? | In crisis, needs direction now? => Another approach first ; At a crossroad, asking what matters? => Good fit ; => Adapt it
 Four Periods of Development of the Approach | timeline | Rogers' work over the years | 1940s = nondirective > 1950s = client-centred > 1960s = becoming a person > 1980s on = person-centred, wider fields
 Existentialism and Humanism | compare | Close relatives, one difference | Existentialists = we must choose who we are, anxiety ; Humanists = potential unfolds in good conditions
-Person-Centered Therapy / View of Human Nature | flow | How we lose touch with ourselves | Born to grow = actualising tendency > Love comes with conditions > I hide part of me > Incongruence
-Person-Centered Therapy / Therapeutic Goals | flow | Towards the real self | Mask > Acceptance > Mask is not needed > Trust in own judgement
-Person-Centered Therapy / Therapist’s Function and Role | compare | A way of being, not doing | Not = direct, diagnose, solve ; But = be present, real, accepting
-Person-Centered Therapy / Client’s Experience in Therapy | flow | How the client changes | Guarded > Feels safe > Feels more, hides less > Accepts mixed feelings > More open to life
-Person-Centered Therapy / Relationship Between Therapist and Client | tree | Rogers' core conditions | Climate for growth :: Congruence = real ; Positive regard = accepts the person ; Empathy = understands from inside
+View of Human Nature in Person-Centered Therapy | flow | How we lose touch with ourselves | Born to grow = actualising tendency > Love comes with conditions > I hide part of me > Incongruence
+Therapeutic Goals in Person-Centered Therapy | flow | Towards the real self | Mask > Acceptance > Mask is not needed > Trust in own judgement
+Therapist’s Function and Role in Person-Centered Therapy | compare | A way of being, not doing | Not = direct, diagnose, solve ; But = be present, real, accepting
+Client’s Experience in Person-Centered Therapy | flow | How the client changes | Guarded > Feels safe > Feels more, hides less > Accepts mixed feelings > More open to life
+Relationship Between Therapist and Client in Person-Centered Therapy | tree | Rogers' core conditions | Climate for growth :: Congruence = real ; Positive regard = accepts the person ; Empathy = understands from inside
 unconditional positive regard and acceptance | compare | Acceptance is not agreement | The person = accepted always ; The act = may be disagreed with
 accurate empathic understanding | flow | Empathy step by step | Hear the words > Sense the feeling > Say it back > "Yes, that is it" > Client goes deeper
 Early Emphasis on Reflection of Feelings | compare | Feeling with, feeling for | Empathy = I understand how it is for you ; Sympathy = I feel sorry for you
@@ -162,22 +162,22 @@ The MI Spirit | tree | The spirit of motivational interviewing | MI spirit :: Pa
 The Basic Principles of Motivational Interviewing | flow | How change talk grows | Express empathy > Show the gap = goals and behaviour > Do not argue > Support belief in self > Client argues for change
 emphasis on research | compare | Two research questions | Outcome = did the client improve? ; Process = what happened in the session?
 emotion-focused therapy | flow | Changing an emotion with an emotion | Notice the feeling > Name it > Let it be felt > A new feeling arises > Meaning changes
-Gestalt Therapy / View of Human Nature | compare | The paradox of change | Try to be what I am not = stuck ; Become aware of what I am = change comes
+View of Human Nature in Gestalt Therapy | compare | The paradox of change | Try to be what I am not = stuck ; Become aware of what I am = change comes
 Some Principles of Gestalt Therapy Theory | tree | Four principles | Gestalt theory :: Holism = the whole person ; Field = person in a situation ; Figure = what stands out ; Self-regulation = balance returns
 holism | tree | All parts count | The whole person :: Thoughts ; Feelings ; Body ; Dreams
 field theory | venn | Where life happens | Person ; Environment ; The contact boundary
 organismic self-regulation | cycle | How balance returns | Need appears > It becomes the figure > I act > Need is met > It fades
 The Now | flow | Bringing the past into the present | "I was hurt then" > "Be there now" > It is felt again > It can be finished
 Energy and Blocks to Energy | flow | Following blocked energy | Tight jaw, held breath > "What do you notice?" > Exaggerate it a little > Feeling comes free
-Gestalt Therapy / Therapist’s Function and Role | flow | The therapist's attention | Watch posture, voice, words > Say what is seen > Client becomes aware > Design an experiment together
-Gestalt Therapy / Relationship Between Therapist and Client | scale | Support and challenge | Only support = nothing new ; Both, in dialogue ; Only challenge = client closes
+Therapist’s Function and Role in Gestalt Therapy | flow | The therapist's attention | Watch posture, voice, words > Say what is seen > Client becomes aware > Design an experiment together
+Relationship Between Therapist and Client in Gestalt Therapy | scale | Support and challenge | Only support = nothing new ; Both, in dialogue ; Only challenge = client closes
 The Experiment in Gestalt Therapy | flow | Setting up an experiment | A theme appears > Explain and ask consent > Try it now > Talk about what happened
 The Role of Confrontation | compare | Old and new confrontation | Early style = harsh, therapist as expert ; Today = respectful invitation to see a contradiction
 Gestalt Therapy Interventions | compare | Exercise and experiment | Exercise = planned before, for a set purpose ; Experiment = grows from this moment
-Behavior Therapy / View of Human Nature | compare | How the view of people changed | Early behaviourism = the environment shapes us ; Today = we also shape the environment, more skills, more choice
+View of Human Nature in Behavior Therapy | compare | How the view of people changed | Early behaviourism = the environment shapes us ; Today = we also shape the environment, more skills, more choice
 Basic Characteristics and Assumptions | tree | Marks of behaviour therapy | Behaviour therapy :: Scientific = tested, measured ; Present = what keeps it going now ; Active = client practises ; Individual = fitted to the person
-Behavior Therapy / Therapeutic Goals | flow | From a wish to a goal | "I want to feel better" > What would you do then? > "Go out with friends twice a week" > Count it
-Behavior Therapy / Therapist’s Function and Role | flow | The ABC of functional assessment | Antecedent = what came before > Behaviour = what was done > Consequence = what followed, and keeps it going
+Therapeutic Goals in Behavior Therapy | flow | From a wish to a goal | "I want to feel better" > What would you do then? > "Go out with friends twice a week" > Count it
+Therapist’s Function and Role in Behavior Therapy | flow | The ABC of functional assessment | Antecedent = what came before > Behaviour = what was done > Consequence = what followed, and keeps it going
 Progressive Muscle Relaxation | cycle | Tense, then let go | Tense one muscle group > Notice it > Let go > Feel the difference > Next group
 In Vivo Exposure and Flooding | scale | Gradual or all at once | Gradual exposure = small steps, client leads ; Flooding = strongest fear, long time
 in vivo exposure | flow | Climbing the fear ladder | See a photo of a lift > Stand near a lift > Go one floor > Go to the top
@@ -191,10 +191,10 @@ Mindfulness and Acceptance-Based Cognitive Behavior Therapy | tree | The third w
 mindfulness-based stress reduction (mbsr) | cycle | Returning to the present | Attend to the breath > Mind wanders > Notice it, no blame > Come back
 mindfulness-based cognitive therapy (mbct) | flow | Stepping back from a thought | "I am a failure" > "I am having the thought that I am a failure" > A thought is not a fact > It passes
 acceptance and commitment therapy (act) | compare | Two roads from a painful feeling | Fight it = it grows, life shrinks ; Make room for it = act on my values
-Cognitive Behavior Therapy / View of Human Nature | scale | Two tendencies in all of us | Irrational = self-blame, demands ; Rational = growth, happiness, thinking straight
+View of Human Nature in Cognitive Behavior Therapy | scale | Two tendencies in all of us | Irrational = self-blame, demands ; Rational = growth, happiness, thinking straight
 View of Emotional Disturbance | flow | How a wish becomes a disturbance | "I would like to succeed" > "I must succeed" > I fail > "I am worthless" > Depression
-Cognitive Behavior Therapy / Therapeutic Goals | compare | Healthy and unhealthy feelings | Unhealthy = depression, anxiety, rage ; Healthy = sadness, concern, annoyance
-Cognitive Behavior Therapy / Relationship Between Therapist and Client | compare | Two styles | REBT = accepts fully, teaches, confronts beliefs ; Beck = works as a team, asks questions
+Therapeutic Goals in Cognitive Behavior Therapy | compare | Healthy and unhealthy feelings | Unhealthy = depression, anxiety, rage ; Healthy = sadness, concern, annoyance
+Relationship Between Therapist and Client in Cognitive Behavior Therapy | compare | Two styles | REBT = accepts fully, teaches, confronts beliefs ; Beck = works as a team, asks questions
 The Practice of Rational Emotive Behavior Therapy | tree | Methods of three kinds | REBT :: Cognitive = dispute, homework ; Emotive = imagery, role play, humour ; Behavioural = act against the belief
 cognitive methods | flow | Disputing a belief | "I must be liked by all" > Where is the proof? > Does it help me? > "I would like it, but I can live without it"
 emotive techniques | flow | Rational emotive imagery | Imagine the worst > Feel the upset > Change it to a healthy feeling > Practise daily
@@ -203,7 +203,7 @@ some differences between ct and rebt | compare | Two cousins side by side | REBT
 The Client–Therapist Relationship | flow | Collaborative empiricism | A thought is a hypothesis > Look for evidence, together > For and against > A more balanced thought
 How Behavior Changes | flow | Meichenbaum: three phases of change | Self-observation > A new inner dialogue > New skills > New behaviour, new talk with oneself
 Stress Inoculation Training | flow | A vaccine against stress | Small stress > Practise coping > Larger stress > Coping holds
-Reality Therapy / View of Human Nature | tree | Five needs | Basic needs :: Survival ; Love and belonging ; Power = achievement ; Freedom ; Fun
+View of Human Nature in Reality Therapy | tree | Five needs | Basic needs :: Survival ; Love and belonging ; Power = achievement ; Freedom ; Fun
 Characteristics of Reality Therapy | compare | What it looks at, what it leaves out | Looks at = present, choices, relationships ; Leaves out = the past, blame, symptoms
 emphasize choice and responsibility | flow | From "it happened to me" to "I choose" | "I am depressed" > "I am depressing" = an act > I can choose something else
 keep the therapy in the present | timeline | Where the talk is held | Past = may explain > Present = here we work > Future = plan
@@ -214,10 +214,10 @@ wants (exploring wants, needs, and perceptions) | flow | From a vague want to a 
 direction and doing | tree | Total behaviour is a car | Total behaviour :: Front wheels = acting, thinking, we steer these ; Back wheels = feeling, body, these follow
 self-evaluation | decide | The central question | Is what I do getting me what I want? => Keep doing it ; => Make a plan
 planning and action | tree | A good plan | Plan :: Simple = small, clear ; Attainable = I can do it ; Measurable = and soon ; Controlled = by me, not others
-Feminist Therapy / View of Human Nature | compare | Old theories and a feminist view | Criticised = male as the norm, fixed gender traits ; Preferred = gender-fair, flexible, life-long
+View of Human Nature in Feminist Therapy | compare | Old theories and a feminist view | Criticised = male as the norm, fixed gender traits ; Preferred = gender-fair, flexible, life-long
 Feminist Perspective on Personality Development | flow | How gender roles are learned | Family, school, media > "Girls are..., boys are..." > Child takes it in > It limits choices
-Feminist Therapy / Therapeutic Goals | tree | Two levels of change | Change :: Inside = question the messages learned ; Outside = change unfair conditions
-Feminist Therapy / Relationship Between Therapist and Client | scale | Making power more equal | Expert above the client ; Explain, share decisions ; Partners = client is expert on own life
+Therapeutic Goals in Feminist Therapy | tree | Two levels of change | Change :: Inside = question the messages learned ; Outside = change unfair conditions
+Relationship Between Therapist and Client in Feminist Therapy | scale | Making power more equal | Expert above the client ; Explain, share decisions ; Partners = client is expert on own life
 The Role of Assessment and Diagnosis | compare | Two questions about distress | "What is wrong with you?" = a label ; "What happened to you?" = context, power, coping
 Techniques and Strategies | tree | Tools of the approach | Techniques :: Look at society = gender roles, power ; Build strength = assertiveness, reframing ; Reach out = bibliotherapy, social action
 empowerment | flow | Growing in power | Therapy is explained > Client shares decisions > Sees own strengths > Acts on own behalf
@@ -267,10 +267,10 @@ Integration of Multicultural Issues in Counseling | flow | Fitting theory to the
 Integration of Spirituality and Religion in Counseling | decide | Does religion belong in this session? | Does the client want to speak of it? => Explore it with respect ; => Do not push it
 your role as a counselor | decide | Can I work with this belief? | Do I judge it? => Supervision first ; Is it outside my knowledge? => Consult or refer ; => Explore its meaning
 The Challenge of Developing an Integrative Perspective | compare | A mixture or a plan | Random mixing = any technique, no reason ; Integration = one base theory, fits together
-An Integrative Perspective / Therapeutic Goals | tree | Goals on many levels | Goals :: Feelings = known, expressed ; Thinking = more flexible ; Behaviour = new actions ; Relationships = closer
-An Integrative Perspective / Therapist’s Function and Role | flow | The role changes with the need | What does the client need now? > Support, teaching or challenge > Is the alliance good? > Adjust
-An Integrative Perspective / Client’s Experience in Therapy | flow | Stages of the client's work | Hopeful or unsure > Accepted > Explores > Tries new ways > Goes on alone
-An Integrative Perspective / Relationship Between Therapist and Client | scale | How central is the relationship? | Existential, person-centred, Gestalt = the heart of therapy ; Cognitive, behavioural, reality = a good working partnership
+Therapeutic Goals in An Integrative Perspective | tree | Goals on many levels | Goals :: Feelings = known, expressed ; Thinking = more flexible ; Behaviour = new actions ; Relationships = closer
+Therapist’s Function and Role in An Integrative Perspective | flow | The role changes with the need | What does the client need now? > Support, teaching or challenge > Is the alliance good? > Adjust
+Client’s Experience in An Integrative Perspective | flow | Stages of the client's work | Hopeful or unsure > Accepted > Explores > Tries new ways > Goes on alone
+Relationship Between Therapist and Client in An Integrative Perspective | scale | How central is the relationship? | Existential, person-centred, Gestalt = the heart of therapy ; Cognitive, behavioural, reality = a good working partnership
 Evaluating the Effectiveness of Counseling and Therapy | cycle | Is it working? | Set a goal > Treat > Measure progress > Keep or change the plan
 Counseling Stan: Integration of Therapies | tree | One client, many lenses | Stan :: Feel = Gestalt, person-centred ; Think = cognitive ; Act = behaviour, reality ; Past, family = psychodynamic, systems
 Clarifying the Therapeutic Relationship | flow | Starting with Stan | Explain how therapy works > Ask what he expects > Agree on rights and duties > Trust grows

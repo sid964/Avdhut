@@ -1,6 +1,6 @@
 # Introduction to Cognitive Psychology
 > Cognitive psychology studies how people perceive, learn, remember and think about information. Its history shows ideas developing through thesis, antithesis and synthesis.
-@ Definition and philosophical roots
+@ What cognitive psychology is and its philosophical roots
 Many debates in the field go back to two ways of seeking knowledge.
 - Rationalism: Knowledge comes through thinking and logical analysis; linked with Plato and Descartes.
 - Empiricism: Knowledge comes through experience and evidence; linked with Aristotle and Locke.

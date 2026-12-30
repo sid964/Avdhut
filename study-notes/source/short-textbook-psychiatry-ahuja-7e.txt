@@ -41,7 +41,7 @@ The aim is to gather information and also to form a relationship.
 - Open-ended questions: Let the patient speak first, then ask specific questions.
 - Informants: Their relation to the patient, intimacy, reliability and time of contact should be noted.
 ? Why is an informant often necessary? = The patient may lack insight or be unable to give a full account.
-@ History
+@ Taking the psychiatric history
 The record follows a standard order.
 - Identification and chief complaints: In the patient's and informant's own words, with duration.
 - History of present illness: Onset, course, precipitating factors, and changes in biological functions.
@@ -65,7 +65,7 @@ Higher mental functions are tested in order.
 - Abstract thinking and judgement: Proverbs, similarities and test situations.
 - Insight: Six grades, from complete denial to true emotional insight.
 ? What is the highest grade of insight? = True emotional insight, where understanding leads to change in behaviour.
-@ Investigations
+@ Investigations in psychiatry
 Tests are used to exclude organic disease and support diagnosis.
 - Laboratory tests: Blood count, blood sugar, thyroid function, drug levels and others.
 - EEG and brain imaging: For seizures and structural disease.
@@ -110,7 +110,7 @@ Memory or other functions may be affected without global impairment.
 
 # Psychoactive Substance Use Disorders
 > Disorders due to substances range from acute intoxication to dependence and psychosis.
-@ Basic terms
+@ Basic terms for substance use
 ICD-10 describes the pattern of use.
 - Acute intoxication: Transient disturbance after taking the substance.
 - Harmful use: Damage to physical or mental health.
@@ -145,7 +145,7 @@ Heroin and similar drugs cause strong dependence.
 - Overdose: Treated with naloxone.
 - Treatment: Methadone or buprenorphine, clonidine for withdrawal, and naltrexone to block effects.
 ? Which sign is typical of opioid overdose? = Pinpoint pupils together with depressed breathing.
-@ Other drugs
+@ Other drugs of misuse
 Each class has a typical picture.
 - Cannabis: Red eyes, raised pulse, increased appetite; psychological dependence, with little or no physical withdrawal.
 - Cocaine and amphetamines: Euphoria and overactivity; psychosis resembling paranoid schizophrenia.
@@ -169,7 +169,7 @@ Their presence without organic disease suggests schizophrenia.
 - Passivity: "Made" feelings, impulses and acts; somatic passivity.
 - Delusional perception: A normal perception is given a private meaning.
 ? Are first rank symptoms found only in schizophrenia? = No. They also occur in mood disorders and organic states.
-@ Clinical features and types
+@ Clinical features and types of schizophrenia
 Thought, perception, affect and movement are disturbed.
 - Thought disorder: Loosening of associations, blocking, neologisms and delusions.
 - Negative symptoms: Flat affect, avolition, poverty of speech and social withdrawal.
@@ -182,14 +182,14 @@ Point prevalence is about 0.5-1%, with onset later in women.
 - Poor prognosis: Insidious onset, early onset, long course, negative symptoms and family history.
 - Outcome: Follow-up studies show better course in developing countries.
 ? Name three signs of a good outlook. = Acute onset, a clear precipitating stressor and prominent mood symptoms.
-@ Causes
+@ Causes of schizophrenia
 No single cause is known.
 - Genetics: Concordance is far higher in monozygotic than dizygotic twins; risk with two affected parents is about 40%.
 - Biochemistry: The dopamine hypothesis, along with serotonin, GABA and glutamate.
 - Brain: Enlarged ventricles and changes in the frontal and temporal lobes.
 - Psychosocial: Stress and expressed emotion influence relapse.
 ? What does high expressed emotion include? = Critical comments, hostility and overinvolvement by family members.
-@ Management
+@ Management of schizophrenia
 Antipsychotics are the basis, with psychosocial care.
 - First episode: Medication for months to years after recovery; longer after repeated episodes.
 - Clozapine: For resistant illness, with blood monitoring.
@@ -213,21 +213,21 @@ A lifetime risk of about 8% in men and higher in women; duration at least two we
 - Somatic syndrome: Early waking, morning worsening, weight and appetite loss, and slowing.
 - Psychotic features: In about 15-20% of patients.
 ? Which sleep change is typical of melancholic depression? = Early morning awakening, at least two hours before the usual time.
-@ Course and other mood disorders
+@ Course of mood disorders and other types
 Pattern of episodes decides the diagnosis.
 - Bipolar disorder: Mania with or without depression; earlier onset.
 - Recurrent depression: Two or more depressive episodes without mania.
 - Dysthymia and cyclothymia: Persistent, milder disorders of long duration.
 - Rapid cyclers: Four or more episodes in a year; most are women.
 ? What is double depression? = A major depressive episode in someone who already has dysthymia.
-@ Causes
+@ Causes of mood disorders
 Biological and psychosocial factors interact.
 - Genetics: Strong in bipolar disorder.
 - Monoamine hypothesis: Lower noradrenaline and serotonin in depression.
 - Neuroendocrine: Hypothalamic-pituitary-adrenal axis overactivity.
 - Psychosocial: Loss, life stress, learned helplessness and negative cognition.
 ? How does psychodynamic theory explain mania? = As a reaction formation against underlying depression.
-@ Management
+@ Management of mood disorders
 Treatment covers the acute episode and prevention.
 - Antidepressants: Continue for several months after recovery; an adequate trial takes weeks at full dose.
 - ECT: For severe depression with suicidal risk, stupor or psychosis.
@@ -313,20 +313,20 @@ Personality disorders start in late childhood or adolescence and continue into a
 - Clusters: A odd, B dramatic and C anxious.
 - Other diagnoses: They can occur with other mental disorders and make treatment more difficult.
 ? Why do people with personality disorder rarely ask for help? = Their traits feel natural to them.
-@ Cluster A
+@ Cluster A personality disorders
 Odd and withdrawn patterns are described.
 - Paranoid: Suspicious, sensitive to setbacks and jealous.
 - Schizoid: Emotionally cold and prefers to be alone.
 - Schizotypal: Eccentric thinking; ICD-10 places it with schizophrenia.
 ? Where does ICD-10 list schizotypal disorder? = With schizophrenia, in F2.
-@ Cluster B
+@ Cluster B personality disorders
 Emotion and impulse dominate.
 - Dissocial (antisocial): Lack of concern for others, failure to learn from punishment, blames others.
 - Histrionic: Dramatic, attention seeking and suggestible.
 - Narcissistic: Inflated sense of importance and lack of empathy.
 - Emotionally unstable: Impulsive and borderline types, with self-harm and unstable relations.
 ? Which two types belong to emotionally unstable personality in ICD-10? = Impulsive and borderline.
-@ Cluster C
+@ Cluster C personality disorders
 Anxiety is prominent.
 - Anxious (avoidant): Tense, fears criticism and avoids social contact.
 - Dependent: Lets others take major decisions and fears abandonment.
@@ -438,14 +438,14 @@ Knowledge of milestones helps to spot delay.
 - Piaget's stages: Sensorimotor (birth to 2 years), preoperational, concrete operational and formal operational.
 - Milestones: Social smile, sitting, walking, words and sentences appear in a usual order.
 ? Which stage lasts from birth to 2 years? = The sensorimotor stage.
-@ Definition and grades
+@ Definition and grades of intellectual disability
 IQ is only one part of diagnosis; adaptive behaviour must be impaired too.
 - Mild: IQ 50-70; most common; educable up to about primary level.
 - Moderate: IQ 35-50; can be trained in simple skills.
 - Severe: IQ 20-35; needs close supervision.
 - Profound: IQ below 20; needs nursing care.
 ? Which grade makes up most cases? = Mild, about 85-90 percent.
-@ Causes
+@ Causes of intellectual disability
 Causes may act before, during or after birth.
 - Genetic: Down's syndrome (trisomy 21), fragile X, phenylketonuria and tuberous sclerosis.
 - Perinatal: Infection, birth injury, lack of oxygen and prematurity.
@@ -453,7 +453,7 @@ Causes may act before, during or after birth.
 - Cretinism: Lack of thyroid hormone; treatable when found early.
 - Sociocultural: Severe deprivation of stimulation.
 ? Which two causes can be treated if detected early? = Phenylketonuria, by diet, and hypothyroidism, by thyroxine.
-@ Prevention and care
+@ Prevention and care of intellectual disability
 Care is best planned at three levels.
 - Primary: Good antenatal care, immunisation, genetic counselling.
 - Secondary: Early detection and treatment.
@@ -544,7 +544,7 @@ Benzodiazepines act on the GABA-benzodiazepine receptor complex.
 
 # Electroconvulsive Therapy and Other Biological Treatments
 > ECT is an effective treatment in which a controlled seizure is induced under anaesthesia. Psychosurgery is rarely used.
-@ History and technique
+@ History and technique of ECT
 Chemical convulsions came before electrical ones.
 - Von Meduna: Used camphor in 1934 to produce seizures.
 - Cerletti and Bini: First used electricity in 1938.
@@ -552,7 +552,7 @@ Chemical convulsions came before electrical ones.
 - Electrode placement: Bilateral, or unilateral on the nondominant side with less memory disturbance.
 - Number: Usually 6-10 treatments, not more than 3 a week.
 ? Why is succinylcholine given? = To relax the muscles and prevent fractures.
-@ Indications
+@ When ECT is used
 ECT is chosen when a rapid or strong effect is needed.
 - Severe depression: With suicidal risk, stupor, or psychosis.
 - Catatonia: In schizophrenia or mood disorder.
@@ -599,7 +599,7 @@ Each stage has a zone of satisfaction; fixation may shape later personality.
 - Phallic: 3 to 5 years; Oedipus complex and castration anxiety.
 - Latency and genital: Quiet period, then adult sexuality.
 ? Obsessive-compulsive traits are linked with fixation at which stage? = The anal stage.
-@ Dreams
+@ Dreams in psychoanalysis
 Freud called dreams the royal road to the unconscious.
 - Manifest and latent content: What is remembered, and its hidden meaning.
 - Dream work: Condensation, displacement and symbolism change latent to manifest content.
@@ -646,7 +646,7 @@ Treatment also aims at return to a useful life.
 
 # Emergency Psychiatry
 > A psychiatric emergency is a sudden disturbance of thought, mood or behaviour that threatens the person or others.
-@ Approach
+@ First steps in an emergency
 Safety comes first, then a quick and complete assessment.
 - First steps: Safety of patient and staff, vital signs, brief history and mental status.
 - Exclude: Organic causes such as intoxication, withdrawal, low sugar and head injury.
@@ -701,7 +701,7 @@ The Narcotic Drugs and Psychotropic Substances Act, 1985 controls drugs.
 - Replaced: Older opium laws and the Dangerous Drugs Act of 1930.
 - Purpose: Severe penalties for trafficking, with room for treatment of dependent users.
 ? What does the NDPS Act distinguish? = Trafficking, with heavy punishment, from consumption, where treatment may be possible.
-@ Ethics
+@ Ethics in psychiatry
 Psychiatrists have special duties because patients may be vulnerable.
 - Principles: Autonomy, beneficence, nonmaleficence and justice.
 - Confidentiality: Kept unless there is danger to others or the law requires otherwise.
@@ -711,7 +711,7 @@ Psychiatrists have special duties because patients may be vulnerable.
 
 # Community Psychiatry
 > Community psychiatry brings care near to people's homes and shares it with general health services.
-@ Development
+@ How community psychiatry developed
 Large hospitals lost their central place in the second half of the twentieth century.
 - Deinstitutionalisation: Moving patients from hospital to community.
 - Indian projects: The Raipur Rani project near Chandigarh, and Sakalwara of NIMHANS, Bangalore.
@@ -723,7 +723,7 @@ India began the programme in 1982.
 - Methods: Training doctors and health workers, and support from district teams.
 - District Mental Health Programme: Began in Bellary, in Karnataka.
 ? Why were general doctors and health workers trained? = Specialists are too few to reach the whole population.
-@ Prevention
+@ Prevention in community psychiatry
 Three levels are described.
 - Primary: Reduce new cases, for example antenatal care and education.
 - Secondary: Early diagnosis and treatment.

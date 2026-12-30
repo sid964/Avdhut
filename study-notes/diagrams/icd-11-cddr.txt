@@ -8,13 +8,13 @@ Motor and tic disorders | decide | Which tic disorder? | Both motor and phonic t
 Schizophrenia | flow | Requirement for schizophrenia | At least two symptoms > At least one is a core symptom = delusions, hallucinations, disorganised thinking, or experiences of influence or control > Most of the time, for 1 month or more > Not due to another condition, substance or medicine
 Schizoaffective disorder | venn | Both at the same time | Schizophrenia = psychotic symptoms ; Mood episode = depressive, manic or mixed ; Both = for at least 1 month
 Acute and transient psychotic disorder | compare | How it differs from schizophrenia | Acute and transient = starts suddenly, changes from day to day, no negative symptoms, up to 3 months ; Schizophrenia = often slower start, symptoms persist, negative symptoms possible, at least 1 month
-Symptom and course specifiers | tree | Six symptom domains | Rate each domain :: Positive = delusions, hallucinations ; Negative = little expression or drive ; Depressive = low mood ; Manic = raised mood ; Psychomotor = slowed or restless ; Cognitive = attention, memory
-Features | tree | Three groups of catatonic signs | Catatonia :: Decreased activity = staring, mutism, negativism ; Increased activity = agitation without purpose, impulsive acts ; Abnormal activity = posturing, grimacing, echoing others
+Symptom and course specifiers for psychosis | tree | Six symptom domains | Rate each domain :: Positive = delusions, hallucinations ; Negative = little expression or drive ; Depressive = low mood ; Manic = raised mood ; Psychomotor = slowed or restless ; Cognitive = attention, memory
+Features of catatonia | tree | Three groups of catatonic signs | Catatonia :: Decreased activity = staring, mutism, negativism ; Increased activity = agitation without purpose, impulsive acts ; Abnormal activity = posturing, grimacing, echoing others
 Depressive episode | tree | Three clusters of symptoms | Depressive episode :: Affective = depressed mood, loss of interest ; Cognitive-behavioural = poor concentration, guilt, hopelessness, thoughts of death ; Neurovegetative = sleep, appetite, energy, movement
 Manic, hypomanic and mixed episodes | compare | Manic or hypomanic? | Manic = at least 1 week, marked impairment, may be psychotic ; Hypomanic = at least several days, clear change, no marked impairment, no psychosis
 Bipolar and cyclothymic disorders | art | Patterns of mood over time | mood
 Bipolar and cyclothymic disorders | decide | Which mood disorder? | Ever a manic or mixed episode? => Bipolar type I ; Hypomanic and depressive episodes? => Bipolar type II ; Many mild highs and lows for 2 years? => Cyclothymic disorder ; Only depression? => Depressive disorder
-Specifiers | scale | Severity of a depressive episode | Mild ; Moderate ; Severe
+Specifiers for mood episodes | scale | Severity of a depressive episode | Mild ; Moderate ; Severe
 Panic disorder | cycle | From one attack to a disorder | Unexpected panic attack > Worry about the next one > Watch the body, avoid places > A small sensation = brings fear again
 Agoraphobia, specific phobia and social anxiety | decide | What is feared? | Places where escape or help is hard? => Agoraphobia ; One object or situation? => Specific phobia ; Being judged by others? => Social anxiety disorder ; Being away from a loved one? => Separation anxiety disorder ; Many everyday things? => Generalized anxiety disorder
 Obsessive-compulsive disorder | cycle | Obsessions and compulsions | Obsession = an intrusive thought, image or urge > Distress > Compulsion = a ritual to feel safe > Short relief = the ritual returns
@@ -27,13 +27,13 @@ Childhood attachment disorders and acute stress | compare | Two results of sever
 Identity and depersonalisation | scale | Degrees of dissociation | Depersonalization = feels unreal, knows it ; Partial identity disorder = other states intrude ; Dissociative identity disorder = other states take control
 Bulimia nervosa and binge-eating disorder | decide | Which eating disorder? | Very low body weight? => Anorexia nervosa ; Binges, then vomiting or fasting? => Bulimia nervosa ; Binges only? => Binge-eating disorder ; Eats little, but not for fear of weight? => Avoidant-restrictive disorder ; Eats non-food items? => Pica
 Enuresis | compare | Two elimination disorders | Enuresis = urine, from about 5 years ; Encopresis = faeces, from about 4 years
-Harmful use | scale | Levels of substance problems | Hazardous use = raises the risk ; Harmful use = has damaged health ; Dependence = control is lost
+Harmful use of substances | scale | Levels of substance problems | Hazardous use = raises the risk ; Harmful use = has damaged health ; Dependence = control is lost
 Substance dependence | tree | Three signs of dependence | Two or more :: Impaired control = when, how much, how long ; Priority = use comes before health and duties ; Body = tolerance, withdrawal
 Gambling and gaming disorders | cycle | The gaming disorder pattern | Control weakens > Gaming comes first = before sleep, study, friends > Harm appears > Gaming continues or grows
 Pyromania and kleptomania | cycle | Impulse control | Tension rises > Urge > Act = steal or set a fire > Relief or pleasure
 Conduct-dissocial disorder | tree | Four kinds of behaviour | Repeated pattern :: Aggression = to people or animals ; Destruction = of property ; Deceit or theft = lying, stealing ; Rule breaking = running away, truancy
 General requirements | compare | Problems in two areas | Self = identity, self-worth, direction ; Interpersonal = closeness, understanding others, handling conflict
-Severity | scale | Personality disorder severity | Difficulty = below the threshold ; Mild = some areas ; Moderate = several areas ; Severe = nearly all areas
+Severity of personality disorder | scale | Personality disorder severity | Difficulty = below the threshold ; Mild = some areas ; Moderate = several areas ; Severe = nearly all areas
 Trait domains | tree | Five trait domains | Describe the person by :: Negative affectivity = strong negative emotions ; Detachment = keeps distance ; Dissociality = disregard for others ; Disinhibition = acts on impulse ; Anankastia = perfection and control
 Imposed on self | decide | Why are symptoms invented? | On purpose, for money or to avoid duty? => Malingering ; On purpose, mainly for other reasons? => Factitious disorder ; Not on purpose? => Consider dissociative or bodily distress disorder
 Dementia | compare | Mild disorder or dementia? | Mild neurocognitive disorder = some decline, still independent ; Dementia = decline in two or more domains, daily life needs help
@@ -42,8 +42,8 @@ Changes from ICD-10 | compare | What is new in ICD-11? | New = complex PTSD, pro
 What the CDDR is | flow | How a CDDR diagnosis is made | Essential features = what must be there > Clinical judgement = "several", "typically" > Boundaries = with other disorders and normality > Diagnosis
 Lifespan and culture | tree | One disorder, many appearances | The same disorder :: Age = child, adult, older person ; Culture = norms, ways to show distress ; Dimension = how severe
 Schizotypal and delusional disorder | compare | Two disorders without full schizophrenia | Schizotypal = eccentric, odd beliefs, at least 2 years ; Delusional = one or more delusions, typically 3 months or more
-Catatonia / Forms | tree | Three forms of catatonia | Catatonia :: With a mental disorder = mood, schizophrenia, autism ; Induced = substances, antipsychotics ; Secondary = a medical condition
-Risks | flow | Why catatonia is an emergency | No movement, no food or drink > Dehydration and poor nutrition > Thrombosis, infection > Unstable temperature, pulse = great danger
+Forms of catatonia | tree | Three forms of catatonia | Catatonia :: With a mental disorder = mood, schizophrenia, autism ; Induced = substances, antipsychotics ; Secondary = a medical condition
+Risks of catatonia | flow | Why catatonia is an emergency | No movement, no food or drink > Dehydration and poor nutrition > Thrombosis, infection > Unstable temperature, pulse = great danger
 Depressive disorders | decide | Which depressive disorder? | Depressed for 2 years, milder? => Dysthymic disorder ; Two episodes, months apart? => Recurrent depressive disorder ; One episode only? => Single episode
 Generalized anxiety disorder | tree | Worry in mind and body | Generalized anxiety :: Body = muscle tension, autonomic overactivity ; Mind = poor concentration, irritability ; Sleep = disturbed ; Duration = several months
 Separation anxiety and selective mutism | compare | Two fears that often begin early | Separation anxiety = away from an attachment figure, adults too ; Selective mutism = speaks in some places, silent in others, at least 1 month

@@ -1,4 +1,4 @@
-Early history | timeline | How psychology began | Wundt = first laboratory, Leipzig, 1879 > Titchener = structuralism in America > James = functionalism: how the mind helps us adapt > Wertheimer = Gestalt: whole patterns > Freud = the unconscious mind > Watson = behaviourism: study what can be seen
+Early history of psychology | timeline | How psychology began | Wundt = first laboratory, Leipzig, 1879 > Titchener = structuralism in America > James = functionalism: how the mind helps us adapt > Wertheimer = Gestalt: whole patterns > Freud = the unconscious mind > Watson = behaviourism: study what can be seen
 Modern perspectives | tree | One behaviour, several views | Why is this student anxious? :: Psychodynamic = hidden early conflict ; Behavioural = learned from bad experiences ; Humanistic = growth is blocked ; Cognitive = expects to fail ; Sociocultural = family and social pressure ; Biopsychological = brain, hormones and genes
 The scientific approach | cycle | The scientific method | Ask a question > Form a hypothesis > Test it > Draw conclusions > Report and repeat
 Descriptive methods and correlation | scale | What a correlation tells you | −1.00 = one goes up, the other goes down ; 0 = no relation ; +1.00 = both go up together
@@ -34,7 +34,7 @@ Operant conditioning | stairs | Shaping | Dog looks at the hoop > Walks to the h
 Schedules and punishment | art | Four schedules of reinforcement | schedules
 Applications and biological limits | flow | A token economy | Wanted behaviour > Token = a star or point > Save tokens > Exchange for a reward
 Cognitive and observational learning | flow | Bandura's four elements | Attention = notice the model > Memory = remember what was done > Imitation = be able to do it > Desire = want to do it
-Processes and models | flow | The information-processing model | Sensory memory = everything, for an instant > Attention selects > Short-term memory = few items, under 30 seconds > Elaborative rehearsal > Long-term memory = almost no limit
+Memory processes and models | flow | The information-processing model | Sensory memory = everything, for an instant > Attention selects > Short-term memory = few items, under 30 seconds > Elaborative rehearsal > Long-term memory = almost no limit
 Sensory and short-term memory | compare | Two sensory memories | Iconic (sight) = large capacity, fades in under a second ; Echoic (sound) = small capacity, lasts 2 to 4 seconds
 Long-term memory | tree | Types of long-term memory | Long-term memory :: Declarative = semantic: facts, episodic: my own events ; Nondeclarative = skills, habits, conditioned responses
 Retrieval | art | Serial position effect | serial
@@ -53,7 +53,7 @@ Attachment and early personality | tree | The Strange Situation | When mother le
 Adolescence | stairs | Kohlberg's levels | Preconventional = Will I be punished or rewarded? > Conventional = What do the rules and other people say? > Postconventional = What do my own principles say?
 Adulthood, ageing and death | stairs | Erikson's adult stages | Intimacy or isolation = young adults > Generativity or stagnation = middle age > Ego integrity or despair = later life
 Adulthood, ageing and death | matrix | Parenting styles | Warm, Less warm ; Sets clear rules, Sets few rules ; Authoritative ; Authoritarian ; Permissive, indulgent ; Permissive, neglectful
-Early approaches | cycle | Drive reduction | Need = the body lacks water > Drive = thirst > Behaviour = drink > Balance = homeostasis returns
+Early approaches to motivation | cycle | Drive reduction | Need = the body lacks water > Drive = thirst > Behaviour = drink > Balance = homeostasis returns
 Needs, arousal and incentive | art | Yerkes-Dodson law | arousal
 Humanistic and self-determination theories | pyramid | Maslow's hierarchy | Self-actualisation ; Esteem ; Love and belonging ; Safety ; Physiological needs = food, water, rest
 Hunger | compare | Signals for hunger | Eat = ghrelin, insulin lowers blood sugar, lateral hypothalamus ; Stop = leptin, ventromedial hypothalamus
@@ -71,10 +71,10 @@ Attitudes | flow | Festinger and Carlsmith | A boring task > Asked to say that i
 Impressions and attribution | compare | Why was he late? | Situational cause = heavy traffic, outside the person ; Dispositional cause = he is careless, inside the person, we overuse this for others
 Attraction, aggression and helping | art | Sternberg's triangle of love | love
 Attraction, aggression and helping | stairs | Five steps to helping | Notice it > See it as an emergency > Take responsibility > Plan what to do > Act
-Freud | tree | Three parts of personality | Personality :: Id = pleasure principle, "I want it now" ; Ego = reality principle, "Let us find a way" ; Superego = conscience, "That is wrong"
+Freud's theory of personality | tree | Three parts of personality | Personality :: Id = pleasure principle, "I want it now" ; Ego = reality principle, "Let us find a way" ; Superego = conscience, "That is wrong"
 Behavioural and social cognitive views | cycle | Bandura's reciprocal determinism | Environment = people and rewards > Personal factors = beliefs, expectations > Behaviour = what you do
 Humanistic view | compare | Real and ideal self | Congruence = real self and ideal self are close, satisfied ; Incongruence = the two are far apart, anxious
-Traits | tree | The Big Five | OCEAN :: Openness = curious or conventional ; Conscientiousness = organised or careless ; Extraversion = outgoing or reserved ; Agreeableness = trusting or critical ; Neuroticism = worried or calm
+Trait theories | tree | The Big Five | OCEAN :: Openness = curious or conventional ; Conscientiousness = organised or careless ; Extraversion = outgoing or reserved ; Agreeableness = trusting or critical ; Neuroticism = worried or calm
 Anxiety, trauma and OCD | cycle | How OCD keeps going | Obsession = "My hands are dirty" > Anxiety rises > Compulsion = wash again > Relief for a while = the habit is reinforced
 Mood disorders | art | Patterns of mood | mood
 Schizophrenia | compare | Two groups of symptoms | Positive (something added) = delusions, hallucinations, disorganised speech ; Negative (something lost) = flat affect, little speech, social withdrawal
@@ -86,12 +86,12 @@ Differences and heredity | scale | The two ends of the IQ curve | Below about 70
 Physical sides of sex | compare | Primary and secondary characteristics | Primary = organs of reproduction, present at birth ; Secondary = breasts, body hair, voice change
 Gender development | compare | How gender is learned | Social learning = imitation, reinforcement ; Gender schema theory = child forms a schema, sorts information by it
 Gender differences | venn | How big are the differences? | Women ; Men ; Mostly overlap: average differences are small
-Orientation | tree | What has been studied | Orientation :: Hormones = before birth ; Genes = family and twins ; Birth order = older brothers
+Sexual orientation | tree | What has been studied | Orientation :: Hormones = before birth ; Genes = family and twins ; Birth order = older brothers
 Sexual problems and infections | compare | Bacterial or viral? | Bacterial = chlamydia, syphilis, gonorrhoea ; Viral = genital herpes, HPV, HIV
 Stress and stressors | scale | Not all stress is bad | Too little = no challenge ; Eustress = the level that helps growth ; Distress = harmful
 Prejudice | cycle | A prophecy that fulfils itself | Expectation about a group > They are treated that way > They respond to it > Expectation seems confirmed
 Neo-Freudians and evaluation | tree | Four who left Freud's path | Neo-Freudians :: Jung = collective unconscious, archetypes ; Adler = striving for superiority, birth order ; Horney = basic anxiety ; Erikson = psychosocial stages
-Assessment | compare | Four ways to assess personality | Interview = natural, halo effect ; Projective test = Rorschach, TAT, weak reliability ; Behavioural = observation, rating, counts ; Inventory = standard questions, such as the NEO-PI
+Assessing personality | compare | Four ways to assess personality | Interview = natural, halo effect ; Projective test = Rorschach, TAT, weak reliability ; Behavioural = observation, rating, counts ; Inventory = standard questions, such as the NEO-PI
 Defining and explaining abnormality | tree | Four signs, no one is enough | Abnormal? :: Statistics = rare ; Society = breaks norms ; Discomfort = the person suffers ; Maladaptive = daily life fails
 Eating, dissociative and sexual problems | compare | Two eating disorders | Anorexia nervosa = low weight, restriction ; Bulimia nervosa = bingeing, then compensation
 Personality disorders | compare | Two personality disorders | Antisocial = little or no conscience, uses others ; Borderline = unstable moods, relationships, self-image

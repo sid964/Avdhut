@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const V={open:'3',data:'3',shell:'4'};
+const V={open:'3',data:'4',shell:'4'};
 
 function parse(text,name){
  const chapters=[];let topic=null;

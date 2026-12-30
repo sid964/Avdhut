@@ -21,7 +21,7 @@ const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
    (matches.length?matches.map(item=>'<a href="./biological-psychology-14e.html" class="desk-index-match" title="Open Biological Psychology study companion"><strong>'+h(item.term)+'</strong><span>'+h(item.chapter)+' · '+h(item.module)+(item.page?' · p. '+h(item.page):'')+'</span>'+(item.summary?'<p>'+h(item.summary)+'</p>':'')+'</a>').join(''):'<p class="note">No indexed book headings matched this search.</p>')+'</section>';
  }
 const history=()=>[...corpus.timeline,...list('timelineEvents')].sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
-const categories=['All','Learning','Cognition','Biological','Development','Social','Research','Clinical'];
+const categories=['All','Learning','Cognition','Biological','Emotion and motivation','Personality','Development','Social','Work','Research','Clinical'];
 const eras=[['all','All eras'],['foundations','Foundations'],['learning','Learning'],['cognition','Cognition'],['social','Social'],['clinical','Clinical'],['research','Research'],['development','Development']];
 let dictQuery='',dictCategory='All',dictSavedOnly=false,dictSelected='',timelineQuery='',timelineEra='all',timelineSelected='',timelineSavedOnly=false;
 function isMarked(key,id){return list(key).includes(id);}
