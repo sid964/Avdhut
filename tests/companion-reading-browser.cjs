@@ -76,6 +76,10 @@ async function read(browser, id) {
     await book.locator('.study-topic[aria-current]').click(); await gone();
   }
 
+  // A topic's diagram stands beside its key points, whole and inside the window.
+  const beside = await frame().evaluate(async () => { const out = []; for (const g of document.querySelectorAll('.topic-study-grid.has-figure')) { for (const i of g.querySelectorAll('img')) { i.loading = 'eager'; await i.decode(); } const a = g.querySelector('.topic-study-points').getBoundingClientRect(), b = g.querySelector('.topic-study-figures').getBoundingClientRect(); out.push(b.left > a.right && b.top < a.bottom && b.width > 480 && b.right < innerWidth && [...g.querySelectorAll('img')].every(i => i.offsetHeight > 0 && i.offsetHeight <= innerHeight - 250)); } return out; });
+  assert.ok((dsm || beside.length) && beside.every(Boolean), 'diagrams beside the key points: ' + beside);
+
   // What the reader does is still saved by the book itself.
   await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = document.querySelector('.classroom-topic-body p[data-para],article p[data-para]'), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });
   await book.locator(dsm ? '#highlightBtn' : '#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();

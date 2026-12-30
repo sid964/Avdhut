@@ -91,8 +91,14 @@
  .pd-reading .classroom-bullets li::before {display:none!important}
  .pd-reading body .topic-study-points strong {display:block;margin:0 0 10px;color:var(--ink)}
  .pd-reading body #viewport :is(.classroom-bullets li p,.topic-study-points>.classroom-followup,.point p) {max-width:none!important;max-inline-size:none!important;margin:0!important;font:400 calc(var(--size)*1.02)/1.5 var(--body-font)!important;letter-spacing:-.012em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important}
- .pd-reading body .topic-study-points>.classroom-followup {max-width:640px!important;margin:56px 0 0!important}
+ .pd-reading body #viewport .topic-study-points>.classroom-followup {max-width:640px!important;margin:56px 0 0!important}
  .pd-reading body[data-screen=reader] .topic-study-figures:not(:empty) {margin:11vh 0 0}
+ /* A diagram stands beside the key points it explains, and stays in view while they are read.
+    It may use the empty margin to its right, so that the words inside it remain readable. */
+ .pd-reading:not([data-pd-mode=revise]) body[data-screen=reader] .topic-study-grid.has-figure {--bleed:clamp(0px,calc((100vw - var(--column))/2 - 2*var(--edge)),170px);display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;gap:clamp(32px,4.5vw,72px)!important;align-items:start;margin-right:calc(-1*var(--bleed))!important}
+ .pd-reading:not([data-pd-mode=revise]) body[data-screen=reader] .has-figure .classroom-bullets {grid-template-columns:minmax(0,1fr);gap:36px!important}
+ .pd-reading:not([data-pd-mode=revise]) body[data-screen=reader] .has-figure>.topic-study-figures:not(:empty) {position:sticky;top:88px;margin:42px 0 0}
+ .pd-reading body[data-screen=reader] .has-figure .book-figure img {max-height:max(320px,calc(100dvh - 260px))!important;object-fit:contain;object-position:0 0}
  .pd-reading .book-figure,.pd-reading .figure {margin:0 0 32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
  .pd-reading :is(.book-figure,.figure) button:has(img) {display:block;width:100%;padding:0!important;border:0;background:none}
  .pd-reading :is(.book-figure,.figure) img {display:block;width:100%;height:auto;max-height:none!important;border-radius:7px;transition:filter .3s ease}
