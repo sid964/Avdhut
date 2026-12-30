@@ -19,7 +19,7 @@ html[data-theme=dark] .clab {--coral:#ff7d85}
 .clab-scene,.clab-model {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .clab-scene {cursor:grab}
 .clab-scene:active {cursor:grabbing}
-.no-scene .clab-scene {background:radial-gradient(circle at 60% 45%,#d4263f 0 9%,#8f1a30 13%,transparent 13.5%)}
+.no-scene .clab-scene {background:url(concepts/network-still.webp) center/cover no-repeat;cursor:default}
 .clab-rulers {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .clab-rulers path {stroke:#ffffff8c;stroke-width:1}
 .clab-rulers .is-dash {stroke-dasharray:3 5}

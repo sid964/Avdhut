@@ -182,11 +182,13 @@
   const way=first?1:direction(from,route);
   if(snapshot&&!snapshot.old.isConnected){
    const {ghost,old,place}=snapshot,length=token('silk-chapter-duration'),shift=token('silk-chapter-shift');snapshot=null;
+   for(const el of old.querySelectorAll('#coreyModes,#learningModes,.modebar'))el.remove();
    for(const el of [old,...old.querySelectorAll('[id],[name]')]){el.removeAttribute('id');el.removeAttribute('name');}
    Object.assign(old.style,place);ghost.append(old);document.body.append(ghost);
-   gsap.to(ghost.firstElementChild,{x:-way*shift,duration:length,ease:'power2.out'});
-   gsap.to(ghost,{opacity:0,duration:length,ease:'power1.inOut',onComplete:()=>ghost.remove()});
-   gsap.fromTo(page,{x:way*shift},{x:0,duration:length*1.4,ease,clearProps:'transform'});
+   // One page at a time: the old one is gone before the new one shows, so two texts never cross.
+   const out=length*.36;
+   gsap.to(old,{x:-way*shift*.6,opacity:0,duration:out,ease:'power1.in',onComplete:()=>ghost.remove()});
+   gsap.fromTo(page,{x:way*shift,opacity:0},{x:0,opacity:1,duration:length*1.2,delay:out,ease,clearProps:'transform,opacity'});
   }
   // The reader restores a saved position on the next frame; judge the view after that.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(page.isConnected)enter(page);}));

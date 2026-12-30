@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const V={open:'2',data:'2',shell:'2'};
+const V={open:'3',data:'3',shell:'3'};
 
 function parse(text,name){
  const chapters=[];let topic=null;
@@ -26,13 +26,15 @@ function parse(text,name){
 }
 
 // Each line of study-notes/diagrams/<id>.txt is: topic | kind | title | what it shows.
-// Where two chapters share a topic title, the line starts with "chapter / topic".
+// Where two chapters share a topic title, the line starts with "chapter / topic"; a title that
+// comes twice in one chapter ends in "#1" or "#2".
 function diagrams(id,find){
  return read('study-notes/diagrams',id+'.txt').split(/\r?\n/).flatMap((line,i)=>{
   if(!line.trim())return [];
   const [topic,kind,title,...rest]=line.split(' | '),body=rest.join(' | ');
   try{
-   const at=topic.indexOf(' / '),found=find(at<0?topic:topic.slice(at+3),at<0?null:topic.slice(0,at));
+   const [,name,nth]=topic.match(/^(.*?)(?: #(\d))?$/),at=name.indexOf(' / ');let found=find(at<0?name:name.slice(at+3),at<0?null:name.slice(0,at));
+   if(nth)found=found.slice(nth-1,nth);
    if(found.length!==1)throw Error(found.length+' topics are called '+topic);
    if(!body)throw Error('nothing to draw');
    return [{topic:found[0],title,says:words(kind,body)||title,...draw(kind,body,title,art)}];

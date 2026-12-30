@@ -236,7 +236,7 @@ html[data-theme=dark] #main.scroll-scene .desk-explore {--night:var(--bg)}
 .reveal-letter {display:inline-block}
 
 #main :is(.hero,.desk-explore,.desktop-tool-heading,.fast-pdf-header,.psy-definition,.psy-detail,.focus-room-intro) p,
-#main :is(.psy-disclaimer,.fast-pdf-help,.desk-index-match p), #modalRoot .modal p { max-inline-size:65ch; overflow-wrap:anywhere }
+#main :is(.psy-disclaimer,.fast-pdf-help,.desk-index-match p), :is(#modalRoot,.modal-exit) .modal p { max-inline-size:65ch; overflow-wrap:anywhere }
 #main :is(.desk-book-item,.fast-pdf-header,.fast-pdf-toolbar,.fast-pdf-files,.study-tool-launcher) { min-width:0; overflow-wrap:anywhere }
 #main .fast-pdf-files { grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) }
 @media (min-width:900px) {

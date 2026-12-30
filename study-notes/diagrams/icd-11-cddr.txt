@@ -39,3 +39,37 @@ Imposed on self | decide | Why are symptoms invented? | On purpose, for money or
 Dementia | compare | Mild disorder or dementia? | Mild neurocognitive disorder = some decline, still independent ; Dementia = decline in two or more domains, daily life needs help
 Types of dementia | tree | Clues to the type | Dementia :: Alzheimer = gradual, memory first ; Cerebrovascular = in steps, after strokes ; Lewy body = visual hallucinations, stiff movements ; Frontotemporal = behaviour or language changes first
 Changes from ICD-10 | compare | What is new in ICD-11? | New = complex PTSD, prolonged grief, gaming disorder, binge-eating disorder ; Changed = personality disorder: severity and traits ; Moved out = sleep-wake disorders, gender incongruence
+What the CDDR is | flow | How a CDDR diagnosis is made | Essential features = what must be there > Clinical judgement = "several", "typically" > Boundaries = with other disorders and normality > Diagnosis
+Lifespan and culture | tree | One disorder, many appearances | The same disorder :: Age = child, adult, older person ; Culture = norms, ways to show distress ; Dimension = how severe
+Schizotypal and delusional disorder | compare | Two disorders without full schizophrenia | Schizotypal = eccentric, odd beliefs, at least 2 years ; Delusional = one or more delusions, typically 3 months or more
+Catatonia / Forms | tree | Three forms of catatonia | Catatonia :: With a mental disorder = mood, schizophrenia, autism ; Induced = substances, antipsychotics ; Secondary = a medical condition
+Risks | flow | Why catatonia is an emergency | No movement, no food or drink > Dehydration and poor nutrition > Thrombosis, infection > Unstable temperature, pulse = great danger
+Depressive disorders | decide | Which depressive disorder? | Depressed for 2 years, milder? => Dysthymic disorder ; Two episodes, months apart? => Recurrent depressive disorder ; One episode only? => Single episode
+Generalized anxiety disorder | tree | Worry in mind and body | Generalized anxiety :: Body = muscle tension, autonomic overactivity ; Mind = poor concentration, irritability ; Sleep = disturbed ; Duration = several months
+Separation anxiety and selective mutism | compare | Two fears that often begin early | Separation anxiety = away from an attachment figure, adults too ; Selective mutism = speaks in some places, silent in others, at least 1 month
+Hoarding disorder | cycle | How things pile up | Urge to acquire > More possessions > A need to keep them > Distress at discarding > Nothing leaves
+Prolonged grief disorder | decide | Grief or prolonged grief disorder? | Less than 6 months? => Normal grief ; Within the norms of the culture? => Normal grief ; Life is significantly impaired? => Prolonged grief disorder ; => Normal grief
+Dissociative neurological symptom disorder | tree | The body speaks without disease | Symptom :: Movement = paralysis, gait disturbance ; Senses = loss of vision, loss of speech ; Attacks = non-epileptic seizures
+Dissociative amnesia | decide | What explains the lost memory? | Substance, brain disease or head injury? => Another diagnosis ; Lost identity and sudden travel? => Dissociative amnesia with fugue ; => Dissociative amnesia
+Trance and possession trance | compare | Whose identity is present? | Trance = own identity, narrowed awareness, limited movement ; Possession trance = identity of a spirit, power or deity
+Anorexia nervosa | flow | What the diagnosis needs | Low weight = BMI below 18.5 in adults > Kept low by behaviour > Weight or shape is overvalued > Anorexia nervosa
+Avoidant-restrictive food intake disorder | tree | Why is the food avoided? | Avoids food :: No interest = little appetite ; Senses = taste, smell, texture ; Fear = choking, vomiting ; Not weight = differs from anorexia
+Pica and rumination | compare | Two unusual eating patterns | Pica = eats clay, paper and other non-foods, from about 2 years ; Rumination = brings food back up, on purpose, repeatedly
+Encopresis | compare | Two forms of encopresis | With constipation = overflow incontinence ; Without constipation = no overflow
+Bodily distress disorder | cycle | How the distress keeps going | Bodily symptom > Excessive attention > More checking and visits > More distress
+Body integrity dysphoria | flow | From longing to danger | Wish to have a disability > Preoccupation > Pretending > Attempts to become disabled = danger to health
+Intoxication, withdrawal and induced disorders | timeline | Before, during and after the substance | Intoxication = temporary, depends on the dose > Stopping or cutting down = the trigger > Withdrawal = differs by substance, sometimes seizures
+Compulsive sexual behaviour disorder | decide | Is it the disorder? | Only moral disapproval? => Not the disorder ; Tried to stop, failed, and harm follows? => Compulsive sexual behaviour disorder ; => Not the disorder
+Intermittent explosive disorder | flow | An outburst without a plan | Small provocation > Impulse is not held back > Explosive outburst = nothing to gain
+Oppositional defiant disorder | tree | One disorder, two specifiers | Oppositional defiant :: With irritability = angry mood most of the time ; Without irritability = defiant, not constantly angry
+Limited prosocial emotions | tree | What is limited? | Limited feelings :: Empathy = for others ; Remorse = after harm ; Concern = about performance ; Expression = shallow feeling
+Borderline pattern | tree | The borderline pattern | Borderline :: Relationships = unstable, fear of abandonment ; Self = unstable identity, emptiness ; Feelings = mood swings, anger ; Actions = impulsivity, self-harm
+Disorders involving non-consenting people | decide | Why consent decides | Is there no consent, or harm to others? => May be a paraphilic disorder ; => See solitary or consenting behaviour
+Solitary or consenting behaviour | decide | Interest or disorder? | Marked distress, not just rejection? => Disorder ; Real risk of injury or death? => Disorder ; => Not a disorder = an atypical interest
+Imposed on another | flow | Who gets the diagnosis? | A carer feigns or causes illness > The victim is examined > Deception is found > Victim is made safe first > The carer is diagnosed
+Delirium | tree | What brings delirium on | Delirium :: Illness = infection and others ; Substances = use or withdrawal ; Medication = side effects ; Risk = older age, dementia
+Mild neurocognitive disorder and amnestic disorder | compare | Two disorders of thinking | Mild neurocognitive disorder = one or more domains decline, daily living kept ; Amnestic disorder = memory far worse than the rest
+Pregnancy, childbirth and the puerperium | decide | Low mood after a birth | Mild and passing? => Baby blues, no diagnosis ; Psychotic symptoms too? => With psychotic symptoms ; => Without psychotic symptoms
+Psychological factors affecting other conditions | cycle | When fear feeds the illness | Asthma attack > Anxiety > Faster breathing > Worse asthma
+Secondary syndromes | flow | Is the illness the cause? | Mental symptoms appear > History, examination and tests > Timing fits the medical condition? > Secondary syndrome
+Symptoms and signs, relationships and risk | tree | Codes beyond the disorders | Extra codes :: Symptoms = single signs, MB codes ; Relationships = partner, caregiver and child ; Health factors = influences on health

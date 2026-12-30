@@ -81,3 +81,20 @@ Schizophrenia | compare | Two groups of symptoms | Positive (something added) = 
 Behaviour therapies | stairs | Systematic desensitisation | Learn to relax > List fears from small to large > Relax and face the smallest > Move up one step at a time
 Cognitive therapies | flow | Ellis's ABC | Activating event = I fail a test > Belief = "I must always succeed" > Consequence = I feel worthless > Dispute = "Failing once is unpleasant, not terrible"
 Biomedical treatment | tree | Which drug group for what? | Medicines :: Antipsychotics = schizophrenia ; Antianxiety drugs = anxiety, short use ; Mood stabilisers = bipolar disorder ; Antidepressants = depression, also anxiety
+Ethics and critical thinking | flow | Ethics through one experiment | Informed consent > Right to withdraw = at any time > Deception only if justified > Debriefing > Confidentiality
+Differences and heredity | scale | The two ends of the IQ curve | Below about 70 = intellectual disability, if adaptive behaviour is low ; 100 = average ; Gifted = generally well adjusted
+Physical sides of sex | compare | Primary and secondary characteristics | Primary = organs of reproduction, present at birth ; Secondary = breasts, body hair, voice change
+Gender development | compare | How gender is learned | Social learning = imitation, reinforcement ; Gender schema theory = child forms a schema, sorts information by it
+Gender differences | venn | How big are the differences? | Women ; Men ; Mostly overlap: average differences are small
+Orientation | tree | What has been studied | Orientation :: Hormones = before birth ; Genes = family and twins ; Birth order = older brothers
+Sexual problems and infections | compare | Bacterial or viral? | Bacterial = chlamydia, syphilis, gonorrhoea ; Viral = genital herpes, HPV, HIV
+Stress and stressors | scale | Not all stress is bad | Too little = no challenge ; Eustress = the level that helps growth ; Distress = harmful
+Prejudice | cycle | A prophecy that fulfils itself | Expectation about a group > They are treated that way > They respond to it > Expectation seems confirmed
+Neo-Freudians and evaluation | tree | Four who left Freud's path | Neo-Freudians :: Jung = collective unconscious, archetypes ; Adler = striving for superiority, birth order ; Horney = basic anxiety ; Erikson = psychosocial stages
+Assessment | compare | Four ways to assess personality | Interview = natural, halo effect ; Projective test = Rorschach, TAT, weak reliability ; Behavioural = observation, rating, counts ; Inventory = standard questions, such as the NEO-PI
+Defining and explaining abnormality | tree | Four signs, no one is enough | Abnormal? :: Statistics = rare ; Society = breaks norms ; Discomfort = the person suffers ; Maladaptive = daily life fails
+Eating, dissociative and sexual problems | compare | Two eating disorders | Anorexia nervosa = low weight, restriction ; Bulimia nervosa = bingeing, then compensation
+Personality disorders | compare | Two personality disorders | Antisocial = little or no conscience, uses others ; Borderline = unstable moods, relationships, self-image
+History and types of therapy | tree | The family of therapies | Therapy :: Insight = understanding, psychotherapy ; Action = behaviour, psychotherapy ; Biomedical = drugs, surgery
+Psychodynamic and humanistic therapies | compare | Two rooms, two styles | Psychoanalysis = dreams, free association, resistance, transference ; Person-centred = reflection, unconditional positive regard, empathy
+Group therapies and success | scale | Is a group worth it? | For = lower cost, support from others ; Against = less attention, less privacy

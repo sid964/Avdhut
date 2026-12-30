@@ -51,22 +51,22 @@
  .pd-reading .progress-track span {display:block;height:100%;background:var(--ink)!important}
 
  /* The opening: labels, one title, and a small note to the right. */
- .pd-reading body #viewport {display:block;width:100%!important;margin:0!important;padding:0!important;background:none!important}
+ .pd-reading body :is(#viewport,.silk-ghost) {display:block;width:100%!important;margin:0!important;padding:0!important;background:none!important}
  .pd-reading body .workspace {display:block}
- .pd-reading body #viewport :is(.reader-shell,.reader) {width:var(--column);max-width:none!important;margin:0 auto!important;padding:clamp(120px,19vh,220px) 0 0!important}
+ .pd-reading body :is(#viewport,.silk-ghost) :is(.reader-shell,.reader) {width:var(--column);max-width:none!important;margin:0 auto!important;padding:clamp(120px,19vh,220px) 0 0!important}
  .pd-reading :is(.reader-meta-row,.reader>.meta).pd-dressed {display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:12px!important;margin:0 0 28px!important;padding:0!important;border:0!important}
  .pd-reading .pd-dressed :is(span,button) {display:inline-flex!important;align-items:center;width:auto!important;min-width:0!important;height:24px!important;min-height:0!important;margin:0!important;padding:0 6px!important;border:1px solid color-mix(in srgb,var(--ink) 34%,var(--canvas))!important;border-radius:3px!important;background:none!important;color:var(--quiet)!important}
  .pd-reading .reader>.meta.pd-dressed .pill:not(:only-child) {display:none!important}
  .pd-reading body :is(.reader-title,.reader>h1) {max-width:14ch!important;margin:0 0 0 -.04em!important;font:400 clamp(56px,7.4vw,112px)/.98 var(--type)!important;font-variation-settings:normal;letter-spacing:-.05em!important;color:var(--ink);text-wrap:balance}
  .pd-reading :is(.pd-note,.reader-subtitle),.pd-reading:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]) .reader-opening {display:block;width:300px;max-width:none!important;margin:16vh 0 0 auto!important;padding:0!important;border:0!important;background:none!important;color:var(--quiet)!important}
  .pd-reading .reader-subtitle[hidden] {display:none!important}
- .pd-reading:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods])  #viewport .reader-opening>p[data-size] {margin:0!important;font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;color:inherit!important}
+ .pd-reading:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods])  :is(#viewport,.silk-ghost) .reader-opening>p[data-size] {margin:0!important;font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;color:inherit!important}
  .pd-reading .reader-copy {font-family:var(--type)!important}
 
  /* A large thought. Longer passages step down, so that a screen still holds one. */
- .pd-reading body #viewport :is(.classroom-topic-body>p,.reader-opening>p,.reader article>p:not(.subtle),.takeaway p) {max-width:none!important;max-inline-size:none!important;margin:0 0 .7em!important;font:400 calc(var(--large)*var(--step,1))/var(--lead,1.2) var(--body-font)!important;letter-spacing:var(--track,-.03em);color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important;text-wrap:pretty}
- .pd-reading body #viewport p[data-size=m] {--step:.8;--lead:1.26;--track:-.024em}
- .pd-reading body #viewport p[data-size='s'] {--step:.66;--lead:1.34;--track:-.016em}
+ .pd-reading body :is(#viewport,.silk-ghost) :is(.classroom-topic-body>p,.reader-opening>p,.reader article>p:not(.subtle),.takeaway p) {max-width:none!important;max-inline-size:none!important;margin:0 0 .7em!important;font:400 calc(var(--large)*var(--step,1))/var(--lead,1.2) var(--body-font)!important;letter-spacing:var(--track,-.03em);color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important;text-wrap:pretty}
+ .pd-reading body :is(#viewport,.silk-ghost) p[data-size=m] {--step:.8;--lead:1.26;--track:-.024em}
+ .pd-reading body :is(#viewport,.silk-ghost) p[data-size='s'] {--step:.66;--lead:1.34;--track:-.016em}
  .pd-reading:not([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]) .reader-opening {margin:20vh 0 0!important;padding:0!important;border:0!important;background:none!important}
 
  /* Topics: a number in the middle of the page, the heading and its text as one block. */
@@ -87,11 +87,11 @@
  .pd-reading body[data-screen=reader] .topic-study-grid {display:block!important;margin:11vh 0 0!important}
  .pd-reading body .classroom-label {margin:0 0 24px!important;color:var(--quiet)!important}
  .pd-reading body[data-screen=reader] .classroom-bullets {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,88px)!important;margin:0!important;padding:0!important;list-style:none}
- .pd-reading body #viewport .classroom-bullets li {max-inline-size:none!important;margin:0;padding:0!important}
+ .pd-reading body :is(#viewport,.silk-ghost) .classroom-bullets li {max-inline-size:none!important;margin:0;padding:0!important}
  .pd-reading .classroom-bullets li::before {display:none!important}
  .pd-reading body .topic-study-points strong {display:block;margin:0 0 10px;color:var(--ink)}
- .pd-reading body #viewport :is(.classroom-bullets li p,.topic-study-points>.classroom-followup,.point p) {max-width:none!important;max-inline-size:none!important;margin:0!important;font:400 calc(var(--size)*1.02)/1.5 var(--body-font)!important;letter-spacing:-.012em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important}
- .pd-reading body #viewport .topic-study-points>.classroom-followup {max-width:640px!important;margin:56px 0 0!important}
+ .pd-reading body :is(#viewport,.silk-ghost) :is(.classroom-bullets li p,.topic-study-points>.classroom-followup,.point p) {max-width:none!important;max-inline-size:none!important;margin:0!important;font:400 calc(var(--size)*1.02)/1.5 var(--body-font)!important;letter-spacing:-.012em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important}
+ .pd-reading body :is(#viewport,.silk-ghost) .topic-study-points>.classroom-followup {max-width:640px!important;margin:56px 0 0!important}
  .pd-reading body[data-screen=reader] .topic-study-figures:not(:empty) {margin:11vh 0 0}
  /* A diagram stands beside the key points it explains, and stays in view while they are read.
     It may use the empty margin to its right, so that the words inside it remain readable. */
@@ -112,14 +112,14 @@
  /* DSM-5 has one topic to a page, so its sections take the numbers. */
  .pd-reading .reader article {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,88px);counter-reset:part;font-family:var(--type)!important}
  .pd-reading .reader article>:not(.point) {grid-column:1/-1}
- .pd-reading .workspace #viewport .reader article>h2 {counter-increment:part;margin:12vh 0 -38px!important;font:600 var(--large)/1.16 var(--type)!important;letter-spacing:-.03em;color:var(--ink)}
+ .pd-reading .workspace :is(#viewport,.silk-ghost) .reader article>h2 {counter-increment:part;margin:12vh 0 -38px!important;font:600 var(--large)/1.16 var(--type)!important;letter-spacing:-.03em;color:var(--ink)}
  .pd-reading .reader article>h2::before {content:counter(part,decimal-leading-zero);display:block;margin-bottom:9vh;color:var(--quiet);font:400 12px/1.5 var(--mono);letter-spacing:0;text-align:center}
  .pd-reading .reader .point {margin:0!important;padding:0!important;border:0!important}
- .pd-reading .workspace #viewport .reader article>h2:has(+.point) {margin-bottom:0!important}
- .pd-reading .workspace #viewport .reader :is(.point,.takeaway) h3 {font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;margin:0 0 10px!important;color:var(--ink)}
+ .pd-reading .workspace :is(#viewport,.silk-ghost) .reader article>h2:has(+.point) {margin-bottom:0!important}
+ .pd-reading .workspace :is(#viewport,.silk-ghost) .reader :is(.point,.takeaway) h3 {font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;margin:0 0 10px!important;color:var(--ink)}
  .pd-reading .reader .takeaway {margin:12vh 0 0!important;padding:0!important;border:0!important}
  .pd-reading .reader .takeaway h3 {margin-bottom:24px!important;color:var(--quiet)!important}
- .pd-reading:not(.pd-learn) .workspace #viewport .reader article>h2 {display:none}
+ .pd-reading:not(.pd-learn) .workspace :is(#viewport,.silk-ghost) .reader article>h2 {display:none}
  .pd-reading:not(.pd-learn) .reader article {margin-top:12vh}
  .pd-reading:not(.pd-learn) .reader article>p.subtle {width:300px;margin:0 0 0 auto!important;color:var(--quiet)}
  .pd-reading .modebar {display:contents!important}

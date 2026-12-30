@@ -58,3 +58,19 @@ Heuristics and biases | tree | Short cuts that can mislead | Judging quickly :: 
 Group and naturalistic decisions | flow | How groupthink grows | A close, isolated group under stress > Doubts are kept quiet > Everyone seems to agree > Alternatives are not examined > A poor decision
 Deductive reasoning | matrix | Rule: if p, then q | Valid, Not valid ; Affirming, Denying ; Modus ponens = p is true, so q is true ; Affirming the consequent = q is true; p is still uncertain ; Modus tollens = q is false, so p is false ; Denying the antecedent = p is false; q is still uncertain
 Inductive reasoning | compare | Two ways to reason | Deductive = from general rule to case, conclusion must follow ; Inductive = from cases to a rule, conclusion is only likely
+The cognitive revolution | tree | Who opened the mind again? | Cognitive revolution :: Lashley = the brain organises behaviour ; Chomsky = children make new sentences ; Turing = can a machine think?
+Fundamental ideas | cycle | Data and theory need each other | Theory > Prediction > Data = from different methods > Better theory
+Brain disorders and intelligence | tree | What can go wrong in the brain | Brain disorder :: Stroke = ischaemic, a blocked vessel ; Stroke, other kind = haemorrhagic, a burst vessel ; Tumour = primary, secondary ; Head injury = closed-head, open-head
+Divided attention and resources | compare | One pool or several? | One pool = every task draws on it, two tasks compete ; Several pools = seeing and hearing have their own, less competition
+When attention fails | compare | Two ways to miss the obvious | Change blindness = a change in the scene is not seen ; Inattentional blindness = a thing in plain view is not seen, the gorilla study
+Exceptional and impaired memory | scale | From no new memories to very many | H.M. = no new declarative memories ; Trained expert = chunks from what is known ; Patient S. = imagery and synaesthesia
+Retrieval from long-term memory | tree | Bower's hierarchy: order helps recall | Minerals :: Metals = platinum, copper, bronze ; Stones = diamond, limestone
+Words, pictures and mental imagery | compare | Two ways to stand for a cat | Picture = looks like the thing, concrete, all at once ; Word = an arbitrary sign, best for abstract ideas
+Propositional theory | flow | Behind the word and the picture | See or hear it > Proposition = a relation among concepts, no words > Word, or image = made again when needed
+Bringing the views together | tree | Johnson-Laird: three codes | Knowledge :: Propositions = abstract meaning ; Images = a view of the thing ; Mental models = a structure to reason with
+Properties of language | pyramid | Language is built in levels | Discourse ; Sentences ; Words ; Meaning units ; Sounds
+Understanding texts | flow | From words to the main idea | Known word = meaning from memory > Unknown word = guessed from context > Propositions > Macropropositions = the main theme
+Slips and metaphors | compare | Four slips of the tongue | Anticipation = a later sound comes too early ; Perseveration = an earlier sound stays ; Substitution = one word for another ; Reversal = two sounds change places
+Do animals have language? | compare | Four famous animals | Washoe = chimpanzee, many signs ; Nim Chimpsky = chimpanzee, mostly repetition ; Kanzi = bonobo, symbols, simple syntax ; Alex = parrot, naming objects
+Expertise | compare | How novices and experts solve | Novice = small schemas, surface features, works backward ; Expert = large schemas, deep principles, works forward
+Fallacies and practical decisions | venn | The Linda problem | Bank teller ; Feminist ; Both: never more likely than one alone

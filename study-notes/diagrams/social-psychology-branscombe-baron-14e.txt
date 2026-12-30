@@ -53,3 +53,27 @@ Social ties and health | flow | How support protects health | A stressful event 
 Social influence in the legal system | compare | Two police lineups | Simultaneous = all faces at once, witness picks the closest match, more mistakes ; Sequential = one face at a time, each compared with memory, fewer mistakes
 What makes people happy | art | Money and happiness | moneyHappy
 Raising happiness | cycle | An upward spiral | Do something good = help, thank, meet friends > Feel better > More energy and openness > Better relationships
+What social psychology is | tree | Four values of the science | Science :: Accuracy = careful measures ; Objectivity = free of bias ; Scepticism = show me the evidence ; Open-mindedness = ready to change
+New directions in the field | tree | Where the field is growing | Social psychology :: Emotion = moods shape judgement ; Relationships = health, well-being ; Social neuroscience = brain and social thought
+Research ethics | flow | An ethical experiment | Informed consent = as much as possible > Deception only if needed, small risk > Study > Debriefing = full explanation
+Recognising deception | tree | Clues to a lie | Possible lie :: Face = microexpressions, tenths of a second ; Channels = words and body do not match ; Eyes = more blinking, looking away or staring
+Self-presentation | compare | Three ways to show oneself | Self-promotion = my best side ; Self-verification = see me as I see myself ; Self-deprecating = I am less able, to win favour
+Self-knowledge | compare | Looking in, looking from outside | Introspection = real reasons often hidden ; Observer's view = more explanations by character
+When attitudes predict behaviour | decide | Will the attitude show in behaviour? | Do norms forbid it? => Attitude stays hidden ; Is it strong, certain and important? => Behaviour follows ; => Weak prediction
+How groups see inequality | scale | A loss weighs more than a gain | Possible loss = felt strongly, change is resisted ; Equal gain = felt less
+Discrimination | compare | Open and hidden prejudice | Old-fashioned racism = said openly ; Modern racism = "discrimination is over" ; Implicit association = automatic, may act without awareness
+The need for affiliation and the role of mood | compare | Two ways mood makes us like someone | Direct effect = they make me feel good ; Associated effect = they are near when I feel good
+What we want in a partner | flow | The social role view | Women gain economic independence > Resources of a partner matter less > Differences between men and women shrink
+What affects conformity | tree | What makes us conform more | More conformity :: Cohesiveness = we like the group ; Size = more people, up to a point ; Norms = what is done, what is approved
+The danger of conformity | compare | Two prison studies | Zimbardo = guards cruel, prisoners submissive ; Reicher and Haslam = different results, roles not simply accepted
+Unintentional influence | tree | Influence nobody planned | Unintended :: Contagion = feelings spread by imitation ; Symbolic = the thought of others ; Modelling = learning by watching
+What raises or lowers helping | tree | Who gets help, who gives it | More helping :: Similarity = like us, our group ; Models = seeing others help ; Gratitude = feeling thanked
+Mood, gender and receiving help | flow | Kindness spreads | Watch an act of kindness > Elevation = a warm feeling > Positive mood > Help someone else
+Helping and aggression | venn | Two acts, shared motives | Helping ; Aggression ; Status, serving the group
+Culture, personality and gender | flow | The hostile attribution bias | Someone bumps me > Was it on purpose? = unclear > "They meant it" > Aggression
+Bullying | venn | Bullies, victims and both | Bullies ; Victims ; Bully-victims: often the most problems
+Preventing aggression | flow | When punishment deters | Prompt > Certain > Strong > Seen as deserved > Aggression goes down
+Features of groups | tree | Four parts of any group | Group :: Status = rank ; Roles = expected behaviour ; Norms = rules ; Cohesiveness = what keeps members
+Joining and leaving | scale | Weighing a group | Benefits = self-knowledge, status, reaching goals ; Costs = less freedom, time, money
+Groups as protection against stress | flow | How belonging protects | Identify with a group > Shared help > Sense of control > Less stress
+Prejudice in the courtroom | tree | What should not matter, but can | Verdict :: Race = harsher outcomes in some cases ; Looks = attractive, treated more leniently ; Gender = depends on the crime

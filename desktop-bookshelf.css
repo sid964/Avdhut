@@ -108,4 +108,4 @@ html[data-theme="dark"] .desktop-bookshelf,html[data-theme="dark"] .desktop-tool
 .desk-bookshelf-header .desk-add-book{flex-shrink:0}
 
 /* Preserve the full source cover, including title and edition, without cropping. */
-.desk-original-cover img{object-fit:contain;background:#eee}
+.desk-original-cover img{object-fit:contain;background:none}

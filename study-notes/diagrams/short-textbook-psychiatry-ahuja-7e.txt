@@ -63,3 +63,43 @@ Criminal responsibility | decide | McNaughton's rule | Did disease of the mind s
 Ethics | tree | Four principles | Medical ethics :: Autonomy = respect the patient's choice ; Beneficence = do good ; Nonmaleficence = do no harm ; Justice = treat people fairly
 Prevention | pyramid | Three levels of prevention | Tertiary = reduce disability: rehabilitation ; Secondary = find and treat early ; Primary = reduce new cases
 Development | flow | From asylum to community | Large mental hospitals > Medicines and new ideas > Deinstitutionalisation > Care in the community > Mental health within primary care
+What a psychiatric disorder is | tree | Four ways to say what is normal | Normality :: Medical = no illness ; Statistical = near the average ; Utopian = ideal functioning ; Social = fits the norms
+The interview | flow | How the interview goes | Private, safe, enough time > Open-ended questions = let the patient speak > Specific questions > Ask informants
+Investigations | tree | Tests and what they show | Investigations :: Blood = count, sugar, thyroid, drug levels ; EEG = seizures ; Brain imaging = structural disease
+When to suspect an organic cause | decide | Could the cause be organic? | Confusion or visual hallucinations? => Suspect an organic cause ; First episode, sudden, older age? => Suspect an organic cause ; Physical illness or neurological signs? => Suspect an organic cause ; => Less likely
+Other drugs | compare | Two groups of drugs | Cannabis = red eyes, raised pulse, appetite, little physical withdrawal ; Cocaine and amphetamines = euphoria, overactivity, paranoid psychosis
+Schizophrenia / Management | flow | Treating schizophrenia step by step | Antipsychotic > Recovery > Continue for months to years = longer after repeated episodes > Resistant illness? = clozapine, with blood monitoring
+Mood Disorders / Causes | tree | What leads to mood disorder | Mood disorder :: Genes = strong in bipolar disorder ; Monoamines = low noradrenaline, low serotonin ; Hormones = overactive HPA axis ; Life = loss, stress
+Acute and transient psychoses | timeline | How long decides the name | Sudden onset = changing delusions, hallucinations, emotions > Within a month = acute psychosis, good outlook > More than a month = diagnosis changes to schizophrenia
+Schizoaffective and shared psychosis | flow | How a delusion is shared | Dominant person has a delusion > A close person lives with them > The delusion is taken over = folie à deux > Separate them = it often fades
+Capgras' and similar syndromes | flow | Capgras' syndrome | A familiar face is seen > It is recognised > But it feels strange > "This is a double"
+Somatoform disorders | compare | Symptom or disease? | Somatisation = many symptoms, at least 2 years ; Hypochondriacal = one feared serious disease
+Cluster A | compare | Cluster A side by side | Paranoid = suspicious, sensitive, jealous ; Schizoid = cold, prefers to be alone ; Schizotypal = eccentric, with schizophrenia in ICD-10
+Cluster B | compare | Three of cluster B | Dissocial = no concern for others, does not learn from punishment ; Histrionic = dramatic, seeks attention ; Narcissistic = inflated importance
+Cluster C | compare | Cluster C side by side | Anxious = fears criticism, avoids contact ; Dependent = others decide, fears abandonment ; Anankastic = rigid, perfectionist
+Gender identity disorders | compare | Two patterns in ICD-10 | Transsexualism = persistent wish to live as the other sex ; Dual-role transvestism = clothes of the other sex for a time, no sexual excitement
+Sexual orientation | flow | What is treated? | Orientation is not a disorder > Distress may be present > Support for the distress = not change of orientation
+Paraphilias | tree | Treatment of severe paraphilias | Treatment :: Behaviour therapy = change the arousal ; Psychotherapy = understand it ; Antiandrogens = severe cases
+Sexual dysfunctions | tree | Where the difficulty lies | Sexual dysfunction :: Men = erectile dysfunction, premature ejaculation ; Women = lack of desire, anorgasmia, vaginismus, dyspareunia ; Culture = Dhat syndrome
+Psychosomatic disorders | cycle | Mind and body feed each other | Stress > Body reaction > Illness = asthma, ulcer, hypertension > Worry about the illness
+Psychiatry in medicine | tree | Illness in hospital, mind under strain | Medical ward :: Settings = intensive care, dialysis, cancer, burns ; Problems = delirium, depression, anxiety
+Mental Retardation / Causes | timeline | Causes by time | Before birth = Down's syndrome, fragile X, phenylketonuria > Around birth = injury, lack of oxygen, prematurity > After birth = encephalitis, head injury, lead
+Specific developmental disorders | tree | One skill is behind | Specific delay :: Reading = dyslexia ; Arithmetic = calculation ; Speech, language = articulation, expressive, receptive ; Motor = clumsy child
+Pervasive developmental disorders | tree | Three areas are affected | Autism :: Social interaction = little sharing ; Communication = delayed or odd ; Behaviour = repetitive
+Conduct and tic disorders | compare | Two disorders of childhood | Conduct disorder = lying, stealing, running away, cruelty ; Tourette's = many motor tics, vocal tics, coprolalia in some
+Enuresis and other problems | flow | How the bell and pad works | Child sleeps on the pad > First drops of urine > Bell rings > Child wakes and goes > Later wakes before the bell
+Other mood stabilisers | compare | Three drugs and what to watch | Valproate = liver, weight, platelets, avoid in pregnancy ; Carbamazepine = rash, low sodium, blood disorders ; Lamotrigine = bipolar depression, rash
+Indications | tree | When ECT is used | ECT :: Severe depression = suicidal risk, stupor, psychosis ; Catatonia = schizophrenia or mood disorder ; Psychosis or mania = when drugs fail
+Contraindications and side effects | decide | Is ECT safe for this person? | Raised intracranial pressure? => Do not give = absolute ; Recent heart attack or stroke? => Weigh the risk = relative ; => Go ahead = headache, brief confusion, memory loss
+Psychosurgery and newer methods | flow | The last step, not the first | Drugs and therapy fail > ECT fails > Severe and chronic illness, with consent > Stereotactic surgery
+Psychoanalytic therapies | flow | What happens in psychoanalysis | Free association > Resistance = something is avoided > Transference = old feelings, new person > Interpretation > Insight
+Supportive, family and group therapy | compare | Three kinds of support | Supportive = guidance, reassurance, for crisis or long illness ; Family = communication, roles ; Group = many helped at once, others share the problem
+Hypnosis, abreaction and relaxation | scale | Three altered states | Relaxation = muscles let go ; Hypnosis = narrow attention, suggestible ; Abreaction = buried feeling comes out
+Rehabilitation and the Indian setting | flow | Back to daily life | What can the person still do? > Social and vocational training > Family is involved > Work and home again
+Stupor | flow | What to do in stupor | Airway, fluids, nutrition > Look for an organic cause > Treat the cause > Catatonia = lorazepam or ECT
+Other emergencies | tree | Emergencies by cause | Emergency :: Drugs = dystonia, neuroleptic malignant syndrome, lithium toxicity ; Substances = delirium tremens, overdose ; Others = panic attack, hysterical fits, grief
+Civil responsibility | flow | Can this person make a will? | Understands the act > Knows their property > Knows the natural heirs > Testamentary capacity
+Mental health laws | timeline | Mental health law in India | 1912 = Indian Lunacy Act, custody > 1987 = Mental Health Act, licensing, admission, protection
+Narcotics law | compare | One law, two responses | Trafficker = severe penalties ; Dependent user = room for treatment
+National Mental Health Programme | tree | How care reaches the village | National programme :: District team = support, training ; Doctors and health workers = basic care ; Community = takes part
+World Health Report 2001 | scale | Many people, little money | Need = mental disorders affect many ; Budget = most countries spend less than 1% of health budgets
