@@ -1,6 +1,8 @@
 /* PsychDesk's final word on look and layout. Loaded last.
    Everything sits in one cascade layer, where `!important` outranks the older
    stylesheets. New design decisions belong here, not in another file. */
+/* One theme at a time: nothing lags behind in the old colours. The earliest layer has the last word on `!important`. */
+@layer hush {html[data-switching] :is(*,*::before,*::after) {transition:none!important}}
 @layer polish {
 /* 1. Tokens --------------------------------------------------------------- */
 html,html[data-theme=light] {
@@ -30,13 +32,13 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main :is(.psy-input-label>span,.psy-detail-overline,.psy-detail h3,.ref-citation>span,.sticky-live-head strong,.focus-room-field-label,.focus-room-panel-top>span,.tool-group>h2) {text-transform:none!important;letter-spacing:0!important}
 
 /* 3. Controls -------------------------------------------------------------- */
-:is(#main,#modalRoot) :is(.primary,.pdf-open) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 20px!important;border:1px solid var(--ink)!important;border-radius:10px!important;background:var(--ink)!important;color:var(--bg)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none;cursor:pointer}
-:is(#main,#modalRoot) .secondary {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 16px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--paper)!important;color:var(--ink)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none}
-:is(#main,#modalRoot) .link-btn {color:var(--accent)!important;font-weight:600!important;font-size:14px!important;min-height:32px;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px!important}
-:is(#main,#modalRoot) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-family:var(--font-ui)!important;box-shadow:none!important}
-:is(#main,#modalRoot) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select) {min-height:44px!important;font-size:15px!important}
-:is(#main,#modalRoot) :is(input,select,textarea) {font-weight:400!important}
-:is(#main,#modalRoot) ::placeholder {font-weight:400!important;color:var(--muted)!important;opacity:1}
+:is(#main,#modalRoot,.modal-exit) :is(.primary,.pdf-open) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 20px!important;border:1px solid var(--ink)!important;border-radius:10px!important;background:var(--ink)!important;color:var(--bg)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none;cursor:pointer}
+:is(#main,#modalRoot,.modal-exit) .secondary {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 16px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--paper)!important;color:var(--ink)!important;font:600 14px/1.2 var(--font-ui)!important;box-shadow:none!important;text-decoration:none}
+:is(#main,#modalRoot,.modal-exit) .link-btn {color:var(--accent)!important;font-weight:600!important;font-size:14px!important;min-height:32px;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px!important}
+:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea) {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-family:var(--font-ui)!important;box-shadow:none!important}
+:is(#main,#modalRoot,.modal-exit) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select) {min-height:44px!important;font-size:15px!important}
+:is(#main,#modalRoot,.modal-exit) :is(input,select,textarea) {font-weight:400!important}
+:is(#main,#modalRoot,.modal-exit) ::placeholder {font-weight:400!important;color:var(--muted)!important;opacity:1}
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {outline:2px solid var(--accent)!important;outline-offset:3px!important}
 
 /* 4. The frame ------------------------------------------------------------- */
@@ -84,7 +86,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 @media (min-width:900px) and (max-width:1199px) {:root{--edge:40px!important}}
 @media (hover:hover) {
  .app-shell .desktop-rail .rail-link:not(.active):hover,.app-shell .topbar :is(.icon-btn,.drive-status-chip):hover,.app-shell .academic-rail-toggle:hover {background:var(--hover)!important;color:var(--ink)!important;opacity:1!important}
- :is(#main,#modalRoot) .secondary:hover {border-color:var(--ink)!important;opacity:1!important}
+ :is(#main,#modalRoot,.modal-exit) .secondary:hover {border-color:var(--ink)!important;opacity:1!important}
 }
 
 /* 5. Page heading: one title, one line, actions on the right ---------------- */
@@ -296,12 +298,12 @@ html[data-theme=dark] .app-shell .desktop-rail .rail-link.active {background:#1d
 #main>.link-btn {justify-self:start!important;margin:20px 0 0!important}
 #main>* {grid-column:1/-1}
 /* 14. Dialogs */
-#modalRoot .modal {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 30px 90px #0005!important}
-#modalRoot .modal h2 {font:300 32px/1.1 var(--font-display)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
-#modalRoot .modal h3 {font:600 16px/1.4 var(--font-ui)!important;color:var(--ink)!important}
-#modalRoot .modal :is(p,li,label) {font-family:var(--font-ui)!important}
-#modalRoot .modal .close {display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:12px!important;background:var(--hover)!important;color:var(--ink)!important}
-#modalRoot .modal-overlay {background:#14110cb3!important;backdrop-filter:none!important}
+:is(#modalRoot,.modal-exit) .modal {background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 30px 90px #0005!important}
+:is(#modalRoot,.modal-exit) .modal h2 {font:300 32px/1.1 var(--font-display)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
+:is(#modalRoot,.modal-exit) .modal h3 {font:600 16px/1.4 var(--font-ui)!important;color:var(--ink)!important}
+:is(#modalRoot,.modal-exit) .modal :is(p,li,label) {font-family:var(--font-ui)!important}
+:is(#modalRoot,.modal-exit) .modal .close {display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:12px!important;background:var(--hover)!important;color:var(--ink)!important}
+:is(#modalRoot,.modal-exit) .modal-overlay {background:#14110cb3!important;backdrop-filter:none!important}
 }
 @layer polish {
 .shelf3d .shelf3d-info {display:flex!important;flex-direction:column}
@@ -343,8 +345,8 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
 .academic-rail-collapsed .rail-controls {flex-direction:column;margin:0}
 .rail-show {display:none}
 .rail-choice {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:12px}
-#modalRoot .rail-choice button {min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important;font:600 14px/1 var(--font-ui)!important}
-#modalRoot .rail-choice button[aria-pressed=true] {background:var(--ink)!important;color:var(--bg)!important}
+:is(#modalRoot,.modal-exit) .rail-choice button {min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important;font:600 14px/1 var(--font-ui)!important}
+:is(#modalRoot,.modal-exit) .rail-choice button[aria-pressed=true] {background:var(--ink)!important;color:var(--bg)!important}
 @media (hover:hover) {.app-shell .rail-controls button:hover,.rail-show:hover {background:var(--hover)!important;color:var(--ink)!important}}
 @media (max-width:899px) {.settings-rail {display:none!important}}
 @media (min-width:900px) {
@@ -381,4 +383,43 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
  .shelf3d.is-line .shelf3d-info {right:var(--edge)!important;width:auto!important}
  #main .shelf3d.is-line .shelf3d-about {position:absolute;right:0;bottom:62px;width:min(34%,400px);margin:0}
  #main .shelf3d.is-line .shelf3d-title {max-width:64%}
+}
+
+@layer polish {
+/* The shelf without 3D (no graphics card, or motion turned off): upright covers in plain rows. */
+#main .desktop-bookshelf:not(.has-shelf3d) :is(.desk-bookshelf-section,.desk-bookshelf-header) {margin:0 0 56px!important;padding:0!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-bookshelf-section h2 {position:static!important;margin:0 0 12px!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-section-lead {margin:0 0 24px!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-books-grid {display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(42%,180px),1fr))!important;grid-template-rows:none!important;gap:40px 28px!important;justify-content:stretch!important;overflow:visible!important;padding:0!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-book-item {display:flex!important;flex-direction:column;grid-column:auto!important;grid-row:auto!important;gap:14px!important;z-index:auto}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-book-cover {display:block!important;width:min(100%,210px)!important;aspect-ratio:760/973!important;margin:0!important;perspective:none!important;border-radius:4px!important;overflow:hidden!important;box-shadow:0 2px 10px #0004!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-book-cover :is(.book3d,.book3d-front) {transform:none!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-book-cover :is(.book3d-back,.book3d-spine,.book3d-head,.book3d-tail,.book3d-pages,.book3d-paper,.book3d-endpaper) {display:none!important}
+#main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy {padding:0!important}
+
+/* The label waits until the books have left the shelf. */
+@media (prefers-reduced-motion:no-preference) {#main .shelf3d-tag {animation:shelf-tag .3s .55s ease-out backwards!important}}
+@keyframes shelf-tag {from {opacity:0}}
+/* On a short window the title gives way to the books. */
+@media (min-width:900px) {#main .desk-bookshelf-header h1 {font-size:clamp(72px,min(14.5vw,18.5svh),210px)!important}}
+@media (min-width:900px) and (max-height:860px) {
+ #main .has-shelf3d .desk-bookshelf-header p {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+ #main .has-shelf3d .desk-bookshelf-header h1 {font-size:clamp(64px,min(12vw,13svh),110px)!important}
+}
+
+/* A label is not a box: only the field below it is. */
+#main .library-toolbar .field {background:none!important;border:0!important;box-shadow:none!important}
+/* The Lab fills the window, so its scrollbar gutter wears the Lab's colour. */
+html:has(#main .clab) {background-color:var(--bg)}
+#main .studio-disclosure label small {font-size:12px!important}
+@media (max-width:899px) {.app-shell .topbar :is(.icon-btn,.account-chip,.quick-note-launch,.drive-status-chip) {align-self:center!important;margin:0!important}}
+
+/* Phones: the shelf's headings and notes follow one another on the page's own margin. */
+@media (max-width:899px) {
+ #main .desk-bookshelf-section :is(h2,.desk-section-lead) {position:static!important;margin:0 0 12px!important}
+ #main .psy-timeline-events {padding-left:0!important;margin-left:0!important}
+ .app-shell .topbar .account-chip::before {position:absolute;inset:0;margin:auto}
+}
+#main .focus-room-timer-help {max-inline-size:none!important;border-top:0!important;padding-top:0!important}
+#main .studio-disclosure>summary {padding-inline:0!important}
 }

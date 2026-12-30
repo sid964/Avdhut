@@ -1,4 +1,4 @@
-/* Concept Lab: every concept in the five study books, taught with something to look at
+/* Concept Lab: every concept in the five of the study books, taught with something to look at
    and something to do. All teaching text is the notes' own (concepts/*.json). */
 (()=>{
  'use strict';
@@ -28,7 +28,7 @@
    '<svg class="clab-rulers" aria-hidden="true"></svg><div class="clab-hero"><p class="clab-mark">'+icon('M12 12C12 6 8 3 4 3c0 5 3 9 8 9Zm0 0c6 0 9-4 9-8-5 0-9 3-9 8Zm0 0c0 6 4 9 8 9 0-5-3-9-8-9Zm0 0c-6 0-9 4-9 8 5 0 9-3 9-8Z')+'<span>Concept Lab</span></p>'+
    '<div class="clab-intro"><nav class="clab-pills" aria-label="Concept Lab sections"><button type="button" data-jump="about" class="is-on">Start</button><button type="button" data-jump="labs">Experiments</button><button type="button" data-jump="catalogue">All concepts</button><button type="button" data-jump="check">Test yourself</button></nav>'+
    '<h1>See how the mind works, one concept at a time.</h1></div>'+
-   '<aside class="clab-glass" aria-label="What is in the lab"><h2>From your bookshelf.<br>Every concept your notes explain.</h2><dl><div><dt>Concepts</dt><dd>'+(total?total.toLocaleString():'—')+'</dd></div><div><dt>Books</dt><dd>5</dd></div><div><dt>Chapters</dt><dd>'+(chapters||'—')+'</dd></div><div><dt>Experiments</dt><dd>'+lab.list.length+'</dd></div></dl>'+spectrum+'<p class="clab-caption">Concepts in each chapter</p></aside>'+
+   '<aside class="clab-glass" aria-label="What is in the lab"><h2>From your bookshelf.<br>Every concept in five of your books.</h2><dl><div><dt>Concepts</dt><dd>'+(total?total.toLocaleString():'—')+'</dd></div><div><dt>Books</dt><dd>5</dd></div><div><dt>Chapters</dt><dd>'+(chapters||'—')+'</dd></div><div><dt>Experiments</dt><dd>'+lab.list.length+'</dd></div></dl>'+spectrum+'<p class="clab-caption">Concepts in each chapter</p></aside>'+
    '<div class="clab-notes"><p>Drag the network to turn it. Tap a cell and follow its signal along the axon.</p><p>Each lesson opens with a picture you can work, then the explanation.</p><p>Every lesson links to its page in the notes, so you can read further.</p></div></div></div></div></section>'+
    '<section class="clab-about" data-part="about"><p class="clab-kicker">How it works</p><h2 class="clab-lines"><span>Look at the idea first, change something,</span> <span>watch what happens, then read</span> <span>why it does.</span></h2>'+
    '<ul class="clab-three"><li><h3><b>'+lab.list.length+'</b> hands-on experiments</h3><p>Fire a neuron, raise the stress, bend a normal curve, dispute a belief.</p></li><li><h3><b>5</b> study books</h3><p>'+BOOKS.map(b=>esc(b.name)).join(', ')+'.</p></li><li><h3><b>'+(total?total.toLocaleString():'—')+'</b> concepts</h3><p>Each has a visual map of its key points, with the notes’ own diagrams where they exist.</p></li></ul></section>'+

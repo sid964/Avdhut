@@ -59,3 +59,35 @@ Evaluating treatments | flow | A randomised controlled trial | People with the d
 Psychological approaches | tree | What each therapy works on | Psychotherapy :: Behaviour = learned habits ; Cognitive = unhelpful beliefs ; Humanistic = growth and choice ; Psychodynamic = hidden conflicts ; Couple and family = the relationship
 Prevention | pyramid | Who is prevention for? | Indicated = people with early signs ; Selective = groups at higher risk ; Universal = everyone
 Duty to protect | flow | The Tarasoff duty | Client makes a serious threat > Against someone who can be identified > Therapist must act = warn the person, tell the police, or arrange hospital care
+The DSM-5 idea of mental disorder | decide | Is it a mental disorder? | An expected response to a loss? => Not a disorder ; Only a conflict with society? => Not a disorder ; A syndrome with distress or disability? => Mental disorder ; => Not a disorder
+Sources of information in research | compare | Three sources, three weak spots | Case study = rich detail, good for ideas, one observer's bias ; Self-report = quick, answers may mislead ; Observation = behaviour seen directly
+The Middle Ages and early asylums | timeline | From mass madness to asylums | Avicenna = hysteria, epilepsy, mania, melancholia > Middle Ages = dancing manias > Early asylums = confinement more than care
+The rise of psychological views | timeline | How psychological views began | Mesmer = first cures > Nancy School = suggestion explains hysteria > Charcot = hysteria as brain disease > Freud and Breuer = hypnosis and catharsis
+Interview and observation | scale | How fixed should an interview be? | Unstructured = follows the client, open to bias ; Mental status = appearance and behaviour watched ; Structured = more reliable, less flexible
+Stress and the heart | tree | Feelings that strain the heart | Heart disease risk :: Type A = hostility above all ; Type D = negative emotion, social inhibition ; Depression = raises the risk
+Depersonalisation and dissociative amnesia | compare | Two kinds of cut-off | Depersonalisation = detached from oneself or the world, reality testing intact ; Dissociative amnesia = personal memories lost, usually of a stressful period
+Eating Disorders and Obesity / Treatment | tree | What helps in eating disorders | Treatment :: Anorexia, adolescents = family therapy, the Maudsley model ; Bulimia = CBT, better than medication alone
+Obesity | tree | Why people become obese | Obesity :: Hormones = leptin lowers eating, ghrelin raises it ; Environment = large portions, cheap food, inactivity ; Learning = eating relieves bad feelings
+Cluster A | compare | The odd and eccentric cluster | Paranoid = suspicion, blames others ; Schizoid = little interest in people, restricted emotion ; Schizotypal = odd beliefs, odd speech, social deficits
+Cluster B | compare | Three of the dramatic cluster | Histrionic = seeks attention, very emotional ; Narcissistic = grandiosity, needs admiration, little empathy ; Antisocial = disregards others' rights, conduct disorder before
+Opiates and sedatives | cycle | The heroin cycle | Dose > Euphoria = endorphin receptors > It wears off = about 8 hours > Withdrawal, like flu > Craving
+Stimulants, hallucinogens and cannabis | flow | How cocaine gives its high | Dopamine is released > Cocaine blocks reuptake > Dopamine stays in the gap > Brief euphoria
+Cultural influence on sexual standards | timeline | The view of homosexuality changed | Before 1973 = listed as a disorder > 1973 = removed from the DSM > Today = a normal variation
+Paraphilic disorders | flow | How arousal may be learned | A neutral object or act > Paired with arousal > Repeated many times > The object alone arouses
+Gender dysphoria | flow | Gender dysphoria through life | Childhood = strong statements of being the other gender > Adolescence = only some continue > Adulthood = hormonal and surgical treatment help many
+Childhood sexual abuse and paedophilia | compare | Can a child's testimony be trusted? | Open questions = reports can be accurate ; Repeated leading questions = errors grow
+Rape | tree | Aftermath for the victim | After the assault :: Feelings = fear, self-blame ; Symptoms = posttraumatic stress ; Relationships = problems with closeness
+Onset and epidemiology | tree | What raises the risk of schizophrenia | Raised risk :: Family = a parent with the disorder ; Father's age = older fathers ; Migration = in childhood
+Brain and neurotransmitters | flow | The dopamine hypothesis today | Too much dopamine activity = D2 receptors > Small events feel important = salience > Delusions and hallucinations > Antipsychotics block D2
+Major and mild neurocognitive disorder | decide | Major or mild? | Is thinking as good as before? => No disorder ; Does the decline take away independence? => Major neurocognitive disorder ; => Mild neurocognitive disorder = extra effort needed
+Amnesia and head injury | timeline | Two amnesias round one injury | Before = retrograde amnesia, old memories lost > Injury = the blow > After = anterograde amnesia, new memories not stored
+Attention-deficit/hyperactivity disorder | tree | Signs of ADHD | ADHD :: Attention = poor, easily lost ; Activity = excessive movement ; Impulse = acts without waiting
+Anxiety and depression in children | compare | Three problems in childhood | Separation anxiety = fear of being apart from parents ; Selective mutism = able to speak, silent in some places ; Depression = irritable rather than sad
+Tics, learning disorders and intellectual disability | compare | Three different difficulties | Tourette's disorder = multiple motor tics, one or more vocal tics ; Learning disorder = one school skill, such as dyslexia ; Intellectual disability = thinking and daily living
+Who seeks therapy and what helps | tree | What makes therapy work | Good outcome :: Alliance = agreed goals, emotional bond ; Client = motivation, active part
+Therapy / Drug treatments | compare | Four families of drugs | Antipsychotics = block dopamine receptors ; Antidepressants = SSRIs, SNRIs, MAOIs, tricyclics ; Anxiolytics = fast, risk of dependence ; Lithium = mania, prevents recurrence
+Nondrug biological treatments | scale | From magnets to a seizure | TMS = magnetic pulses, awake ; ECT = brief seizure, under anaesthesia
+Culture and therapy | flow | Culture inside the therapy room | Respect the client's values > Trust grows = matching can help > Good alliance > Better outcome
+Inpatient care and deinstitutionalisation | flow | Out of hospital, but where to? | Large hospitals > Drugs and new laws > Patients discharged > Too few community services > Some homeless or in prison
+Civil commitment and dangerousness | flow | Why violence is hard to predict | Violence is rare > It depends on the situation > Many false positives > Past violence = the best predictor
+The insanity defence and competence | timeline | The insanity rules, step by step | M'Naghten = did not know the act was wrong > Irresistible impulse = could not control it > Durham = product of mental disease

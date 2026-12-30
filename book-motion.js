@@ -24,7 +24,7 @@
   if(shelf){shelf.attach();return;}
   if(trying)return;trying=true;
   try{
-   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=5');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
+   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=6');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
   }catch(error){engine.no3D();console.warn('3D shelf unavailable; using the standard shelf.',error);}
   if(!shelf){const room=main.querySelector('.desktop-bookshelf.has-shelf3d');room?.classList.remove('has-shelf3d','is-arriving');room?.querySelector('.shelf3d-wait')?.remove();}
   trying=false;
@@ -121,6 +121,7 @@
   Object.assign(book.style,{left:at.left+'px',top:at.top+'px',width:at.width+'px',height:at.height+'px'});
   book.style.cssText+=source.link.getAttribute('style')?.match(/--[^;]+/g)?.join(';')||'';
   const model=source.link.querySelector('.book3d').cloneNode(true);model.removeAttribute('style');
+  for(const img of model.querySelectorAll('img')){img.loading='eager';img.decoding='sync';} // Never a blank cover in the air.
   book.append(model);layer.append(book);document.body.append(layer);
   return {layer,book,model,front:model.querySelector('.book3d-front')};
  }

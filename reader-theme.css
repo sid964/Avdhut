@@ -81,7 +81,7 @@ body[data-screen=reader] .classroom-topic>summary .classroom-page {padding-right
  .is-embedded body>header,.is-embedded #topbar {flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
  .is-embedded body>header :is(.top-start,.top-end),.is-embedded #topbar :is(.top-start,.top-end) {flex-wrap:nowrap!important;flex:none}
 }
-@media (max-width:649px) {.is-embedded[data-book=dsm5-2013] body>header>div {display:flex!important;flex-wrap:nowrap!important;flex:none} .is-embedded[data-book=dsm5-2013] body>header button {padding:0 6px!important;min-width:32px!important}}
+@media (max-width:649px) {.is-embedded[data-book=dsm5-2013] body>header>div:not(.pd-modes) {display:flex!important;flex-wrap:nowrap!important;flex:none} .is-embedded[data-book=dsm5-2013] body>header button {padding:0 6px!important;min-width:32px!important}}
 
 /* ---- A book's own pages inside PsychDesk, on a computer --------------------------------
    One header for all five. The page of notes has a design of its own: reader-page.css. */
@@ -99,15 +99,19 @@ body[data-screen=reader] .classroom-topic>summary .classroom-page {padding-right
 
 
  /* DSM-5 names its buttons in words; here they carry the same signs as the other books. */
+}
+@media (max-width:649px),(min-width:900px) {
  [data-book=dsm5-2013].is-embedded:not(.pd-reading) body>header :is(#toggleContents,#bookmarkBtn,#notesBtn,#settingsBtn,#pdfBtn) {font-size:0!important;gap:0!important}
  [data-book=dsm5-2013].is-embedded:not(.pd-reading) body>header :is(#toggleContents,#bookmarkBtn,#notesBtn,#settingsBtn,#pdfBtn)::before {content:'';width:20px;height:20px;background:currentColor;-webkit-mask:var(--sign) center/20px no-repeat;mask:var(--sign) center/20px no-repeat}
  [data-book=dsm5-2013] #toggleContents {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E")}
  [data-book=dsm5-2013] #bookmarkBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='m12 2 3 6.4 7 .9-5.1 5 .9 7.1-5.8-3.4-5.8 3.4.9-7.1-5.1-5 7-.9z'/%3E%3C/svg%3E")}
- .is-embedded:not(.pd-reading) body>header #bookmarkBtn[aria-pressed=true] {color:var(--warm)!important}
- .is-embedded:not(.pd-reading) body>header #bookmarkBtn:disabled {display:none!important}
  [data-book=dsm5-2013] #notesBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E")}
  [data-book=dsm5-2013] #settingsBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 17h16M9 4v6M15 14v6'/%3E%3C/svg%3E")}
  [data-book=dsm5-2013] #pdfBtn {--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h9l5 5v15H6zM15 2v5h5M9 15h8'/%3E%3C/svg%3E")}
+}
+@media (min-width:900px) {
+ .is-embedded:not(.pd-reading) body>header #bookmarkBtn[aria-pressed=true] {color:var(--warm)!important}
+ .is-embedded:not(.pd-reading) body>header #bookmarkBtn:disabled {display:none!important}
 
  /* Contents: a single list in the same place and size everywhere. */
  .is-embedded:not(.pd-reading) .workspace {grid-template-columns:var(--study-side-width) minmax(0,1fr);min-height:calc(100dvh - 60px)}

@@ -65,6 +65,7 @@ const KINDS={
   return [`<g transform="translate(0 ${(6-high).toFixed(1)})">${out}</g>`,low-high+12];
  },
  timeline(body){
+  if(/ ; /.test(body))throw Error('a timeline goes from step to step with " > "');
   const nodes=split(body,' > ').map(part),first=Math.min(150,Math.max(...nodes.map(n=>measure(n[0],17,true)))+8);let y=8,out='';const line=first+22;
   nodes.forEach(([when,what],i)=>{
    const l=wrap(what,W-line-34,16.5),w=wrap(when,first,17,true),h=Math.max(38,l.length*21+14,w.length*22+14);

@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
   assert.match(await page.locator('.desktop-bookshelf').innerText(),/Biological Psychology/);
   assert.match(await page.locator('.desktop-bookshelf').innerText(),/Bookshelf/);
   assert.match(await page.locator('.desktop-bookshelf').innerText(),/Twelve psychology textbooks/);
-  assert.match(await page.locator('.desktop-bookshelf').innerText(),/Books[\s\S]*229 chapters[\s\S]*Notes/);
+  assert.match(await page.locator('.desktop-bookshelf').innerText(),/Notes[\s\S]*Books[\s\S]*229 chapters/,'Without 3D the covers come first, then the books by chapter');
   assert.equal(await page.locator('.desktop-bookshelf').locator('text=My Drive books').count(),0);
   assert.equal(await page.locator('button[data-tab="files"].desk-add-book').count(),0);
   await page.locator('[data-book-suggest="open"]').click();

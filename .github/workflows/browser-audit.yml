@@ -8,6 +8,7 @@ on:
       - 'book-reader.css'
       - 'book-reference.css'
       - 'tests/desktop-bookshelf-browser.cjs'
+      - 'tests/transitions-browser.cjs'
       - 'tests/textbooks-browser.cjs'
       - 'tests/first-visit-intro-browser.cjs'
       - 'tour.js'
@@ -89,6 +90,8 @@ jobs:
           done
       - name: Desktop bookshelf, dictionary, Focus and native PDF smoke
         run: node tests/desktop-bookshelf-browser.cjs
+      - name: Transitions, closing dialogs and the shelf without 3D
+        run: node tests/transitions-browser.cjs
       - name: Books by chapter, from the reader's own files
         run: node tests/textbooks-browser.cjs
       - name: First-visit intro and replay walkthrough

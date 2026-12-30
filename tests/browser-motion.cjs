@@ -15,8 +15,9 @@ module.exports=async(page,record,dest)=>{
  });
  assert.equal(initial.installed,true);assert.deepEqual(initial.targets,['main'],'Navigation moves one surface, without individual entrances');
  assert.equal(initial.black,'rgb(0, 0, 0)');
- assert.match(initial.frames[0].transform,/translateX\((44|60)px\)/,'Forward navigation enters from the right');
- assert.equal(initial.frames.some(frame=>'opacity' in frame),false,'Navigation never fades the content out');
+ assert.match(initial.frames[0].transform,/translateX\((16|24)px\)/,'Forward navigation enters from the right');
+ const seen=initial.frames.map(frame=>+frame.opacity);
+ assert.ok(seen[0]===0&&seen.at(-1)===1&&seen.every((v,i)=>!i||v>=seen[i-1]),'The new page fades in once and never dims again: '+seen);
  await page.waitForTimeout(100);
  await page.screenshot({path:path.join(dest,'motion-arriving-'+record.viewport+'.png')});
  await page.waitForTimeout(500);
@@ -31,10 +32,10 @@ module.exports=async(page,record,dest)=>{
  assert.equal(timings.dialog,'340ms','Dialog duration has one CSS source');
  await page.evaluate(()=>window.PsychDeskCore.setTab('university'));await page.waitForTimeout(420);
  const prepForward=await page.evaluate(()=>{window.PsychDeskCore.setTab('psychology');return document.querySelector('#main').getAnimations()[0]?.effect.getKeyframes()[0].transform});
- assert.match(prepForward,/translateX\((44|60)px\)/,'Preparation navigation moves forward in sidebar order');
+ assert.match(prepForward,/translateX\((16|24)px\)/,'Preparation navigation moves forward in sidebar order');
  await page.waitForTimeout(420);
  const prepBackward=await page.evaluate(()=>{window.PsychDeskCore.setTab('university');return document.querySelector('#main').getAnimations()[0]?.effect.getKeyframes()[0].transform});
- assert.match(prepBackward,/translateX\(-(44|60)px\)/,'Preparation navigation reverses correctly');
+ assert.match(prepBackward,/translateX\(-(16|24)px\)/,'Preparation navigation reverses correctly');
  await page.waitForTimeout(420);
  await page.evaluate(()=>window.PsychDeskCore.setTab('planner'));await page.waitForTimeout(420);
  await page.evaluate(()=>window.scrollTo({top:600,behavior:'instant'}));await page.waitForTimeout(420);
@@ -45,7 +46,7 @@ module.exports=async(page,record,dest)=>{
  // Rapid reversal resumes the current offset; a settled backward transition starts at the left.
  await page.waitForTimeout(600);
  const direction=await page.evaluate(()=>{window.PsychDeskCore.setTab('today');return document.querySelector('#main').getAnimations()[0].effect.getKeyframes()[0].transform});
- assert.match(direction,/translateX\(-(44|60)px\)/,'Backward navigation enters from the left');
+ assert.match(direction,/translateX\(-(16|24)px\)/,'Backward navigation enters from the left');
  assert.ok(backward);
  await page.waitForTimeout(450);
  await page.screenshot({path:path.join(dest,'motion-scroll-'+record.viewport+'.png')});

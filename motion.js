@@ -26,6 +26,13 @@
   const a=play(el,spring.map(({offset,progress})=>({offset,transform:`translate${axis}(${start*(1-progress)}px)`})),ms);
   if(a)try{a.effect?.updateTiming({easing:'linear'});}catch{}return a;
  }
+ // A page enters from the side it lives on, but arrives already fading in: no bare gap
+ // beside it and nothing sliding out from under the sidebar.
+ function enter(el,axis,start,ms){
+  const full=el.querySelector('.clab');
+  const a=play(el,spring.map(({offset,progress})=>({offset,opacity:Math.min(1,offset*2.2),transform:full?'none':`translate${axis}(${start*(1-progress)}px)`})),ms);
+  if(a)try{a.effect?.updateTiming({easing:'linear'});}catch{}return a;
+ }
  function offset(el,axis){try{return new DOMMatrixReadOnly(getComputedStyle(el).transform)[axis==='X'?'m41':'m42'];}catch{return 0;}}
  function disconnect(){observer?.disconnect();observer=null;}
  function beforeRender(root){releaseScene?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
@@ -244,10 +251,10 @@
   const initial=lastTab===null;
   const changed=lastTab!==tab;
   if(changed){
-   const start=active.has(root)?offset(root,'X'):(pending?.direction||1)*(innerWidth<650?44:60);
+   const start=active.has(root)?offset(root,'X'):(pending?.direction||1)*(innerWidth<650?16:24);
    stop(root);
    // Drawing and canvas workspaces are immediately stable on entry.
-   if(!introduce(root,tab)&&!['ink','board','mindmap','reader'].includes(tab))settle(root,initial?'Y':'X',initial?24:start,duration('navigation'));
+   if(!introduce(root,tab)&&!['ink','board','mindmap','reader'].includes(tab))enter(root,initial?'Y':'X',initial?24:start,duration('navigation'));
   }else introduce(root,tab);
   root.dataset.motionDirection=pending?.direction===-1?'backward':'forward';pending=null;
   const homeNow=tab==='today'&&Boolean(root.querySelector('.garden-home'));
@@ -285,8 +292,10 @@
   // It is inert, has no IDs, and cannot trap focus or intercept input during its short exit.
   overlay.classList.add('motion-dismiss-layer');overlay.setAttribute('inert','');overlay.setAttribute('aria-hidden','true');
   overlay.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-  document.body.append(overlay);exits.add(overlay);
-  const remove=()=>{cancel(overlay);overlay.remove();exits.delete(overlay);};
+  // The wrapper stands in for #modalRoot, so the dialog keeps its styling to the last frame.
+  const shell=document.createElement('div');shell.className='modal-exit';shell.append(overlay);
+  document.body.append(shell);exits.add(shell);
+  const remove=()=>{cancel(shell);shell.remove();exits.delete(shell);};
   const slide=play(surface,[{transform:'translateY('+y+'px)'},{transform:'translateY('+(y+24)+'px)'}],duration('exit'));
   play(overlay,[{opacity:1},{opacity:0}],duration('exit'));
   if(slide){slide.addEventListener('finish',remove,{once:true});slide.addEventListener('cancel',remove,{once:true});}else remove();
