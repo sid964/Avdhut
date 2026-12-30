@@ -1,0 +1,60 @@
+Definition and philosophical roots | cycle | How ideas move forward: the dialectic | Thesis = a view is proposed > Antithesis = an opposite view > Synthesis = the best of both, and a new thesis
+From structuralism to behaviourism | timeline | Schools of thought | Structuralism = What are the parts of the mind? > Functionalism = How and why does the mind work? > Associationism = How do ideas and events become linked? > Behaviourism = Only observable behaviour counts > Gestalt = The whole is more than the sum of its parts > Cognitive = How do people think, learn and remember?
+Intelligence and cognition | pyramid | Carroll's three strata | General intelligence ; Broad abilities = such as fluid and crystallised intelligence ; Narrow, specific abilities = such as spelling or speed of reasoning
+Intelligence and cognition | tree | Sternberg's triarchic theory | Intelligence :: Analytical = compare, judge ; Creative = invent, imagine ; Practical = use, apply
+Research methods | flow | Donders's subtraction method | Time a simple reaction = press when the light comes on > Time a reaction with a choice = press left or right > Subtract the first from the second > Time needed for the choice
+Gross anatomy | art | Inside the brain | inside
+Hemispheres and lobes | art | The four lobes | lobes
+Neurons and transmitters | art | Parts of a neuron | neuron
+Methods for viewing the brain | compare | What each method shows best | When = EEG, event-related potentials, MEG ; Where = fMRI, PET, TMS: is this area needed? ; Structure = CT, MRI, angiogram: blood vessels
+Basic concepts | flow | From object to percept | Distal object = a tree in the world > Light carries the information > Proximal stimulus = the pattern on the retina > Percept = you see a tree
+How vision works | art | The eye | eye
+How vision works | art | What and where pathways | twoStreams
+Bottom-up theories | tree | How might we recognise the letter A? | Bottom-up theories :: Direct perception = the scene itself has all we need ; Template = match it with a stored copy ; Feature = match its lines and angles ; Components = build it from simple 3-D shapes (geons) ; Prototype = match it with an average best example
+Top-down theories | compare | Two directions of perception | Bottom-up = starts with the stimulus, builds from the parts ; Top-down = starts with knowledge, context and expectation fill in
+Perceiving forms and faces | art | Gestalt laws | gestalt
+Constancy, depth and deficits | compare | Cues to depth | One eye is enough = texture gradient, relative size, one thing covers another, lines that meet, motion parallax ; Both eyes needed = disparity: two slightly different views, convergence: eyes turn inwards
+Functions of attention | tree | Four jobs of attention | Attention :: Signal detection = notice when something appears ; Search = look for something ; Selective = choose one, ignore the rest ; Divided = do two things at once
+Signal detection and vigilance | matrix | Four outcomes | Signal present, No signal ; You say yes, You say no ; Hit ; False alarm ; Miss ; Correct rejection
+Visual search | art | Two kinds of search | search
+Selective attention | compare | Where is the filter? | Broadbent = early filter, only one message gets through, blocked before meaning ; Treisman = weakens the rest, important words still get in ; Deutsch and Deutsch = late filter, meaning first, then selection
+Selective attention | art | The Stroop effect | stroop
+Automatic and controlled processes | scale | Practice makes it automatic | Controlled = effort, one step at a time ; Practice = steps join together ; Automatic = fast, little effort, little awareness
+Memory tasks | tree | Testing memory | Memory tasks :: Explicit = recall: produce it, recognition: pick it out ; Implicit = finish a word, perform a skill, no need to remember learning it
+The three-store model | flow | Atkinson and Shiffrin's model | Sensory store = holds a great deal, very briefly > Attention > Short-term store = about seven items, for seconds > Rehearsal > Long-term store = very large, perhaps permanent
+Levels of processing | stairs | Deeper is better remembered | Physical = Is it in capital letters? > Phonological = Does it rhyme with "cat"? > Semantic = Does it fit this sentence? > Self-reference = Does it describe me?
+Working memory | tree | Baddeley's working memory | Central executive :: Phonological loop = sounds and words, rehearsal ; Episodic buffer = joins the parts, links to long-term memory ; Visuospatial sketchpad = images, positions
+Multiple systems and connectionism | tree | Squire's taxonomy | Long-term memory :: Declarative = semantic: facts, episodic: events ; Nondeclarative = skills, priming, conditioning, habituation
+Forms of encoding | compare | How memories are coded | Short-term = mostly by sound, similar-sounding letters are confused ; Long-term = mostly by meaning, related words are recalled together
+From short-term to long-term | compare | Two ways to rehearse | Maintenance = repeat it, holds it for now ; Elaborative = link it to what you know, helps long-term memory
+Retrieval from short-term memory | tree | How do we search short-term memory? | Is this item on the list? :: Parallel = all items at once ; Serial, exhaustive = one by one, always to the end ; Serial, self-terminating = one by one, stops when found
+Forgetting | art | Serial position curve | serial
+Forgetting | compare | Two directions of interference | Proactive = old learning disturbs new, last year's password comes to mind ; Retroactive = new learning disturbs old, you forget the earlier one
+Constructive memory and distortion | flow | How a question can change a memory | See an event > Hear a misleading question = "How fast when they smashed?" > The new detail joins the memory > Recall something that did not happen
+Dual-code theory | venn | Two codes for knowledge | Images = keep the look of the thing ; Words = symbols in order ; Both = easier to recall
+Mental rotation, scaling and scanning | art | Mental rotation | rotation
+Cognitive maps | stairs | Three kinds of map knowledge | Landmark = I know that tower > Route-road = turn left at the tower > Survey = I could draw the whole area
+Concepts and categories | compare | What puts something in a category? | Defining features = a strict list, all are needed, a bachelor is unmarried and male ; Prototype = typical features, some fit better than others, a robin is a very "birdy" bird ; Exemplars = real examples you know, compared with each one
+Levels and semantic networks | art | A hierarchical network | network
+Schemas and scripts | flow | The restaurant script | Enter = find a table > Order = read the menu, ask the waiter > Eat > Leave = pay the bill, go
+Procedural knowledge | decide | A production system for crossing a road | Is the light red? => Stop ; Is the light green? => Look, then cross ; => Wait
+Integrative models | stairs | How knowledge becomes skill | Cognitive stage = think about each rule > Associative stage = practise; errors drop > Autonomous stage = fast and automatic
+Components of words and sentences | pyramid | Levels of language | Phonemes = sounds: /k/ /a/ /t/ ; Morphemes = units of meaning: cat + s ; Syntax = order of words ; Discourse = paragraphs, stories, talk
+Speech perception | flow | The McGurk effect | Ears hear "ba" > Eyes see lips say "ga" > The brain joins them > You hear "da"
+Syntax and meaning | compare | Surface and deep structure | Same idea, different form = The dog chased the cat, The cat was chased by the dog ; Same form, two ideas = Visiting relatives can be dull, who is visiting?
+Reading | tree | The interactive-activation model | Reading a word :: Word level = whole words send help back down ; Letter level = letters are recognised ; Feature level = lines and curves are picked up first
+Linguistic relativity | scale | Does language shape thought? | Strong view = language determines thought ; Milder view = language influences thought ; Universals = thought and words share common limits
+Bilingualism | compare | Adding or replacing? | Additive = second language is added, first stays strong, thinking may gain ; Subtractive = second language replaces the first, first is not yet secure, thinking may suffer
+Language in social use | tree | Grice's four maxims | Cooperate in talk :: Quantity = say enough, not too much ; Quality = say what is true ; Relation = stay on the point ; Manner = be clear
+Neuropsychology of language | art | Language areas | languageLoop
+Neuropsychology of language | matrix | Telling aphasias apart | Speech fluent, Speech not fluent ; Understands, Does not ; Anomic = names are missing ; Broca's = slow, few grammar words ; Wernicke's = flows without sense ; Global = both badly affected
+The problem-solving cycle | cycle | The problem-solving cycle | Identify it > Define it > Form a strategy > Organise information > Allocate resources > Monitor and evaluate
+Well-structured problems | tree | Ways through a problem | Problem space :: Means-ends analysis = shorten the distance to the goal ; Working forward = from the start ; Working backward = from the goal ; Generate and test = try, check, try again
+Ill-structured problems and insight | flow | Insight by three processes | Selective encoding = see what matters > Selective combination = put the parts together > Selective comparison = link with something known > Aha!
+Obstacles and aids | compare | What helps, what blocks | Blocks = mental set: old method, wrong problem, functional fixedness, negative transfer ; Helps = positive transfer, a good analogy, a break (incubation)
+Creativity | tree | What creative work needs | Creativity :: Thinking = many varied ideas ; Personality = flexible, open, takes risks ; Motivation = done for its own sake ; Environment = gives room for new ideas
+Classical decision theory | flow | Elimination by aspects | All the flats on offer > Drop those that cost too much > Drop those too far away > Drop those without light > Choose from what is left
+Heuristics and biases | tree | Short cuts that can mislead | Judging quickly :: Representativeness = it looks typical, so it must be ; Availability = it comes to mind easily, so it must be common ; Anchoring = the first number pulls my guess ; Framing = "90% live" feels better than "10% die"
+Group and naturalistic decisions | flow | How groupthink grows | A close, isolated group under stress > Doubts are kept quiet > Everyone seems to agree > Alternatives are not examined > A poor decision
+Deductive reasoning | matrix | Rule: if p, then q | Valid, Not valid ; Affirming, Denying ; Modus ponens = p is true, so q is true ; Affirming the consequent = q is true; p is still uncertain ; Modus tollens = q is false, so p is false ; Denying the antecedent = p is false; q is still uncertain
+Inductive reasoning | compare | Two ways to reason | Deductive = from general rule to case, conclusion must follow ; Inductive = from cases to a rule, conclusion is only likely

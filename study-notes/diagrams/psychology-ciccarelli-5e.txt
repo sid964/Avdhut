@@ -1,0 +1,83 @@
+Early history | timeline | How psychology began | Wundt = first laboratory, Leipzig, 1879 > Titchener = structuralism in America > James = functionalism: how the mind helps us adapt > Wertheimer = Gestalt: whole patterns > Freud = the unconscious mind > Watson = behaviourism: study what can be seen
+Modern perspectives | tree | One behaviour, several views | Why is this student anxious? :: Psychodynamic = hidden early conflict ; Behavioural = learned from bad experiences ; Humanistic = growth is blocked ; Cognitive = expects to fail ; Sociocultural = family and social pressure ; Biopsychological = brain, hormones and genes
+The scientific approach | cycle | The scientific method | Ask a question > Form a hypothesis > Test it > Draw conclusions > Report and repeat
+Descriptive methods and correlation | scale | What a correlation tells you | −1.00 = one goes up, the other goes down ; 0 = no relation ; +1.00 = both go up together
+The experiment | flow | Parts of an experiment | Volunteers > Random assignment = every person has an equal chance > Experimental group and control group = only one gets the independent variable > Measure the dependent variable in both > Compare the groups
+The neuron and its impulse | art | Parts of a neuron | neuron
+The neuron and its impulse | art | The action potential | impulse
+Neurotransmission | art | Across the synapse | synapse
+Nervous system and glands | tree | The nervous system | Nervous system :: Central = brain, spinal cord ; Somatic = senses, voluntary muscles ; Autonomic = sympathetic: fight or flight, parasympathetic: rest and digest
+Nervous system and glands | art | The reflex arc | reflex
+Studying the brain | compare | Structure or function? | Structure = CT: X-rays, MRI: finer detail ; Function = EEG: electrical activity, PET: radioactive sugar, fMRI: oxygen in blood
+Brain structures | art | Lobes of the cortex | lobes
+Brain structures | art | Deep structures | inside
+Hemispheres and plasticity | art | The split brain | splitBrain
+Basics of sensation | matrix | Signal detection | Signal is there, Not there ; "I noticed it", "I noticed nothing" ; Hit ; False alarm ; Miss ; Correct rejection
+Vision | art | The eye | eye
+Vision | art | Theories of colour vision | cones
+Hearing | art | The ear | ear
+Taste, smell and body senses | flow | Gate-control theory of pain | Injury sends pain signals > Spinal gate = open or partly closed > Rubbing, distraction or calm help to close it > Brain feels less pain
+Organising perception | art | Gestalt principles | gestalt
+Organising perception | compare | Seeing depth | Monocular (one eye) = linear perspective, relative size, overlap, texture gradient, motion parallax ; Binocular (two eyes) = convergence: eyes turn in, disparity: two different views
+Illusions and influences | art | Two illusions | illusion
+Levels and rhythms | cycle | The sleep-wake cycle | Light fades > Pineal gland = releases melatonin > Sleep = temperature falls > Morning light = suprachiasmatic nucleus stops melatonin
+Why and how we sleep | art | A night of sleep | night
+Sleep disorders | compare | When do they happen? | In deep N3 sleep = sleepwalking, night terrors, usually not remembered ; In REM sleep = nightmares, REM behaviour disorder, dream is remembered
+Dreams | compare | Why do we dream? | Freud = hidden wishes, manifest content is the story, latent content is the meaning ; Activation-synthesis = random signals from the brainstem, cortex builds a story from them
+Hypnosis | compare | Two explanations | Hilgard: dissociation = awareness splits, a "hidden observer" still knows ; Social-cognitive = people play a role they expect
+Psychoactive drugs | compare | Effect on the nervous system | Depressants slow it down = alcohol, benzodiazepines, opiates ; Stimulants speed it up = caffeine, nicotine, cocaine ; Hallucinogens change perception = LSD, PCP, marijuana
+Classical conditioning | art | Pavlov's experiment | conditioning
+Classical conditioning | flow | What happens to a learned response | Acquisition = bell and food together > Extinction = bell alone, again and again > Rest > Spontaneous recovery = a weaker response returns
+Classical conditioning in people | flow | Little Albert | White rat = no fear at first > Rat with a loud noise = fear > Rat alone = fear > Other furry things = fear has spread
+Operant conditioning | matrix | Four consequences | Something is added, Something is taken away ; Behaviour increases, Behaviour decreases ; Positive reinforcement = praise for good work ; Negative reinforcement = pain stops after a tablet ; Punishment by application = a scolding ; Punishment by removal = phone taken away
+Operant conditioning | stairs | Shaping | Dog looks at the hoop > Walks to the hoop > Puts its head through > Jumps through it
+Schedules and punishment | art | Four schedules of reinforcement | schedules
+Applications and biological limits | flow | A token economy | Wanted behaviour > Token = a star or point > Save tokens > Exchange for a reward
+Cognitive and observational learning | flow | Bandura's four elements | Attention = notice the model > Memory = remember what was done > Imitation = be able to do it > Desire = want to do it
+Processes and models | flow | The information-processing model | Sensory memory = everything, for an instant > Attention selects > Short-term memory = few items, under 30 seconds > Elaborative rehearsal > Long-term memory = almost no limit
+Sensory and short-term memory | compare | Two sensory memories | Iconic (sight) = large capacity, fades in under a second ; Echoic (sound) = small capacity, lasts 2 to 4 seconds
+Long-term memory | tree | Types of long-term memory | Long-term memory :: Declarative = semantic: facts, episodic: my own events ; Nondeclarative = skills, habits, conditioned responses
+Retrieval | art | Serial position effect | serial
+Reconstruction and forgetting | art | Ebbinghaus's curve of forgetting | forgetting
+Memory and the brain | compare | Two directions of amnesia | Retrograde = memories from before the injury, old memories lost ; Anterograde = events after the injury, new memories are not formed
+Images and concepts | pyramid | Levels of a concept | Superordinate: fruit ; Basic level: apple ; Subordinate: Granny Smith
+Solving problems and deciding | compare | Thinking in two directions | Convergent = many facts lead to one answer ; Divergent = one start leads to many answers
+Solving problems and deciding | tree | Barriers to solving a problem | Obstacles :: Functional fixedness = seeing only the usual use ; Mental set = using the method that worked before ; Confirmation bias = looking only for support
+Theories of intelligence | tree | How many intelligences? | Intelligence :: Spearman = one g factor, plus specific s factors ; Gardner = several separate kinds ; Sternberg = analytical, creative, practical ; Cattell-Horn-Carroll = fluid, crystallised and other abilities
+Measuring intelligence | art | How IQ scores are spread | normal
+Language | stairs | How children learn to talk | Cooing = vowel sounds > Babbling = "ba-ba-ba" > One word = "milk" means "I want milk" > Two words = "more milk" > Whole sentences
+Studying development | compare | Three designs | Longitudinal = one group, seen again and again, slow and costly ; Cross-sectional = several ages, seen once, ages may differ for other reasons ; Cross-sequential = several ages, seen again and again
+Prenatal development | flow | Three periods before birth | Germinal = first 2 weeks: the zygote divides and attaches > Embryonic = weeks 2 to 8: organs form; greatest risk > Fetal = week 8 to birth: growth
+Infancy and cognitive development | stairs | Piaget's stages | Sensorimotor = birth to 2: senses and movement > Preoperational = 2 to 7: words and pretend play > Concrete operations = 7 to 12: logic, conservation > Formal operations = 12 and up: abstract ideas
+Attachment and early personality | tree | The Strange Situation | When mother leaves and returns :: Secure = upset, then easily calmed ; Avoidant = shows little response ; Ambivalent = upset, wants her and pushes her away ; Disorganised = confused, may look afraid
+Adolescence | stairs | Kohlberg's levels | Preconventional = Will I be punished or rewarded? > Conventional = What do the rules and other people say? > Postconventional = What do my own principles say?
+Adulthood, ageing and death | stairs | Erikson's adult stages | Intimacy or isolation = young adults > Generativity or stagnation = middle age > Ego integrity or despair = later life
+Adulthood, ageing and death | matrix | Parenting styles | Warm, Less warm ; Sets clear rules, Sets few rules ; Authoritative ; Authoritarian ; Permissive, indulgent ; Permissive, neglectful
+Early approaches | cycle | Drive reduction | Need = the body lacks water > Drive = thirst > Behaviour = drink > Balance = homeostasis returns
+Needs, arousal and incentive | art | Yerkes-Dodson law | arousal
+Humanistic and self-determination theories | pyramid | Maslow's hierarchy | Self-actualisation ; Esteem ; Love and belonging ; Safety ; Physiological needs = food, water, rest
+Hunger | compare | Signals for hunger | Eat = ghrelin, insulin lowers blood sugar, lateral hypothalamus ; Stop = leptin, ventromedial hypothalamus
+Emotion | flow | Two roads to the amygdala | Something frightening is seen > Low road = straight to the amygdala: fast and rough > High road = by way of the cortex: slower and exact > The first reaction is kept or cancelled
+Theories of emotion | tree | You meet a barking dog | Dog barks :: Common sense = I am afraid, so I tremble ; James-Lange = I tremble, so I am afraid ; Cannon-Bard = I tremble and feel afraid at once ; Schachter-Singer = I tremble, I name the cause, I feel afraid ; Lazarus = I judge the danger, then tremble and feel afraid
+Sexual response and research | flow | Four phases | Excitement > Plateau > Orgasm > Resolution
+Psychological causes | tree | Kinds of conflict | Conflict :: Approach-approach = two good choices ; Avoidance-avoidance = two bad choices ; Approach-avoidance = one choice, both good and bad ; Double approach-avoidance = two choices, each good and bad
+The body under stress | stairs | General adaptation syndrome | Alarm = sympathetic system reacts > Resistance = body keeps coping > Exhaustion = resources run out; illness may follow
+Thinking and personality | flow | Lazarus: two appraisals | An event > Primary appraisal = Is it a threat, a harm or a challenge? > Secondary appraisal = What can I do about it? > Stress is high or low
+Social factors and coping | compare | Two ways to cope | Problem-focused = change the situation, make a plan, ask for help ; Emotion-focused = change how you feel, relax, see it differently
+Conformity and groups | art | Asch's test | asch
+Compliance and obedience | tree | Three ways to get a yes | Techniques :: Foot-in-the-door = small request first, then the bigger one ; Door-in-the-face = very big request first, then the real one ; Lowball = agree to a deal, then the cost goes up
+Attitudes | tree | The ABC of an attitude | Attitude :: Affective = what I feel ; Behavioural = what I do ; Cognitive = what I think
+Attitudes | flow | Festinger and Carlsmith | A boring task > Asked to say that it was fun > Paid only 1 dollar = "Why did I say it?" dissonance > "Perhaps I did enjoy it" = the attitude changes
+Impressions and attribution | compare | Why was he late? | Situational cause = heavy traffic, outside the person ; Dispositional cause = he is careless, inside the person, we overuse this for others
+Attraction, aggression and helping | art | Sternberg's triangle of love | love
+Attraction, aggression and helping | stairs | Five steps to helping | Notice it > See it as an emergency > Take responsibility > Plan what to do > Act
+Freud | tree | Three parts of personality | Personality :: Id = pleasure principle, "I want it now" ; Ego = reality principle, "Let us find a way" ; Superego = conscience, "That is wrong"
+Behavioural and social cognitive views | cycle | Bandura's reciprocal determinism | Environment = people and rewards > Personal factors = beliefs, expectations > Behaviour = what you do
+Humanistic view | compare | Real and ideal self | Congruence = real self and ideal self are close, satisfied ; Incongruence = the two are far apart, anxious
+Traits | tree | The Big Five | OCEAN :: Openness = curious or conventional ; Conscientiousness = organised or careless ; Extraversion = outgoing or reserved ; Agreeableness = trusting or critical ; Neuroticism = worried or calm
+Anxiety, trauma and OCD | cycle | How OCD keeps going | Obsession = "My hands are dirty" > Anxiety rises > Compulsion = wash again > Relief for a while = the habit is reinforced
+Mood disorders | art | Patterns of mood | mood
+Schizophrenia | compare | Two groups of symptoms | Positive (something added) = delusions, hallucinations, disorganised speech ; Negative (something lost) = flat affect, little speech, social withdrawal
+Behaviour therapies | stairs | Systematic desensitisation | Learn to relax > List fears from small to large > Relax and face the smallest > Move up one step at a time
+Cognitive therapies | flow | Ellis's ABC | Activating event = I fail a test > Belief = "I must always succeed" > Consequence = I feel worthless > Dispute = "Failing once is unpleasant, not terrible"
+Biomedical treatment | tree | Which drug group for what? | Medicines :: Antipsychotics = schizophrenia ; Antianxiety drugs = anxiety, short use ; Mood stabilisers = bipolar disorder ; Antidepressants = depression, also anxiety

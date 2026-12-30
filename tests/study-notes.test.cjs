@@ -34,6 +34,22 @@ test('each book of notes joins the shared reader and keeps unique topics, pages 
   for(const file of [id+'.html','study-notes/'+id+'.json','book-covers/'+id+'.webp']){assert.ok(fs.existsSync(path.join(root,file)));assert.ok(src('sw.js').includes("'./"+file+"'"),file);}
  }
 });
+test('every line of the diagram files is drawn beside its topic and stays on its page',()=>{
+ const corey='counseling-psychotherapy-corey-9e',html=src(corey+'.html'),start=html.indexOf('const psychdeskBookData = ')+26;
+ const own=JSON.parse(html.slice(start,html.indexOf(';\nconst COVER_ART=',start)));
+ for(const id of [...books.map(b=>b.id),corey]){
+  const lines=src('study-notes/diagrams/'+id+'.txt').split('\n').filter(l=>l.trim()),parts=id===corey?own.studyParts:expand(JSON.parse(src('study-notes/'+id+'.json'))).studyParts;
+  const drawn=parts.flatMap(p=>(p.classroomFigures||[]).filter(f=>id!==corey||f.id.startsWith('drawn-')).map(f=>({...f,topic:p.classroomNotes.find(n=>n.headingId===f.headingId)})));
+  assert.equal(drawn.length,lines.length,id);assert.ok(drawn.length>=35,id);assert.equal(new Set(drawn.map(f=>f.id)).size,drawn.length);
+  for(const f of drawn){
+   assert.ok(f.topic&&f.title&&f.alt.length>=f.title.length,id+' '+f.title);assert.equal(f.printedPage,f.topic.printedPage);
+   const svg=f.image.includes(';base64,')?Buffer.from(f.image.split(',')[1],'base64').toString():decodeURIComponent(f.image.slice(f.image.indexOf(',')+1));
+   assert.match(svg,/^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[\s\S]*<\/svg>$/);assert.doesNotMatch(svg,/NaN|undefined|<script|href=/);
+   for(const m of svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)"/g))assert.ok(+m[1]>=0&&+m[1]<=f.width&&+m[2]<=f.height+80,id+' '+f.title);
+   assert.ok(f.height>=90&&f.height<=700,f.title+' '+f.height);
+  }
+ }
+});
 test('the chapter list covers all twelve books and links to notes that exist',()=>{
  assert.equal(shelf.length,12);
  const html={'counseling-psychotherapy-corey-9e':1,'singh-research-methods':1,'dsm5-2013':0};

@@ -1,11 +1,12 @@
 /* Builds the notes for books kept as plain text in study-notes/source.
-   Reads:  study-notes/books.json, study-notes/pages.json, study-notes/source/<id>.txt
-   Writes: study-notes/<id>.json, study-notes/shell.html, <id>.html
+   Reads:  study-notes/books.json, study-notes/pages.json, study-notes/source/<id>.txt, study-notes/diagrams/<id>.txt
+   Writes: study-notes/<id>.json, study-notes/shell.html, <id>.html, and the drawn diagrams in the Corey page
    The reader itself is the Counseling and Psychotherapy page, with its own text taken out.
    Run `node scripts/build-notes.cjs`, or with --check to see whether anything is out of date. */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
-const V={open:'1',data:'1',shell:'1'};
+const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
+const V={open:'2',data:'2',shell:'2'};
 
 function parse(text,name){
  const chapters=[];let topic=null;
@@ -24,9 +25,36 @@ function parse(text,name){
  return chapters;
 }
 
+// Each line of study-notes/diagrams/<id>.txt is: topic | kind | title | what it shows.
+// Where two chapters share a topic title, the line starts with "chapter / topic".
+function diagrams(id,find){
+ return read('study-notes/diagrams',id+'.txt').split(/\r?\n/).flatMap((line,i)=>{
+  if(!line.trim())return [];
+  const [topic,kind,title,...rest]=line.split(' | '),body=rest.join(' | ');
+  try{
+   const at=topic.indexOf(' / '),found=find(at<0?topic:topic.slice(at+3),at<0?null:topic.slice(0,at));
+   if(found.length!==1)throw Error(found.length+' topics are called '+topic);
+   if(!body)throw Error('nothing to draw');
+   return [{topic:found[0],title,says:words(kind,body)||title,...draw(kind,body,title,art)}];
+  }catch(e){throw Error('study-notes/diagrams/'+id+'.txt:'+(i+1)+' '+e.message);}
+ });
+}
+// The Corey page carries its own notes; its drawn diagrams are put in beside the older ones.
+const COREY='counseling-psychotherapy-corey-9e',OPENS='const psychdeskBookData = ',CLOSES=';\nconst COVER_ART=';
+function corey(){
+ const html=read(COREY+'.html'),from=html.indexOf(OPENS)+OPENS.length,to=html.indexOf(CLOSES,from),book=JSON.parse(html.slice(from,to));
+ for(const p of book.studyParts)if(p.classroomFigures)p.classroomFigures=p.classroomFigures.filter(f=>!f.id.startsWith('drawn-'));
+ const all=book.studyParts.flatMap(p=>(p.classroomNotes||[]).map(t=>({part:p,note:t})));
+ diagrams(COREY,(title,chapter)=>all.filter(x=>x.note.title===title&&(!chapter||x.part.title===chapter))).forEach(({topic:{part,note},title,says,svg,width,height},i)=>{
+  (part.classroomFigures??=[]).push({id:'drawn-'+(i+1),headingId:note.headingId,number:part.moduleNumber+'-'+(part.classroomFigures.length+1),title,caption:'',alt:title+'. '+says,printedPage:note.printedPage,pdfPage:note.pdfPage,
+   image:'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64'),width,height,provenance:'companion_created'});
+ });
+ return html.slice(0,from)+JSON.stringify(book).replace(/</g,'\\u003c')+html.slice(to);
+}
+
 function shell(){
- let html=read('counseling-psychotherapy-corey-9e.html');
- const mark='const psychdeskBookData = ',from=html.indexOf(mark)+mark.length,to=html.indexOf(';\nconst COVER_ART=',from);
+ let html=read(COREY+'.html');
+ const from=html.indexOf(OPENS)+OPENS.length,to=html.indexOf(CLOSES,from);
  html=html.slice(0,from)+'/*BOOK*/'+html.slice(to);
  const swap=(was,now)=>{const parts=html.split(was);if(parts.length<2)throw Error('The Corey page no longer has: '+(was.source||was).slice(0,90));html=parts.join(now);};
  const between=(start,end,now)=>{const a=html.indexOf(start),b=html.indexOf(end,a+start.length);if(a<0||b<0)throw Error('The Corey page no longer has: '+start.slice(0,90));html=html.slice(0,a)+now+html.slice(b);};
@@ -65,6 +93,9 @@ function shell(){
  swap('study modules marked studied','chapters marked studied');
  swap(' · Module ${escapeHTML(part.moduleNumber)}</span>','</span>');
  swap('id="pdfBtn"','id="pdfBtn" data-says="Book"');
+ swap('<b>Figure ${escapeHTML(f.number)}</b>','<b>Diagram ${escapeHTML(f.number)}</b>');
+ swap("'Figure '+figure.number","'Diagram '+figure.number");
+ swap('>Source p. ${f.printedPage}<','>Book p. ${f.printedPage}<');
  html=html.replace(/Counseling and Psychotherapy/g,'{{short}}');
  return html;
 }
@@ -85,16 +116,19 @@ function build(){
   if(p.chapters.length!==chapters.length)throw Error(b.id+': pages do not match its chapters');
   let topics=0,points=0;
   chapters.forEach((c,i)=>{c.pages=p.chapters[i];if(p.topics[i].length!==c.topics.length)throw Error(b.id+': pages do not match the topics of '+c.title);c.topics.forEach((t,j)=>{t.page=p.topics[i][j];topics++;points+=t.points.length;});});
+  const drawn=diagrams(b.id,(title,chapter)=>chapters.flatMap(c=>chapter&&c.title!==chapter?[]:c.topics.filter(t=>t.title===title)));
+  for(const {topic,title,says,svg,width,height} of drawn)(topic.pictures??=[]).push({title,says,svg,width,height});
   const unit=b.unit||'chapter',about=topics+' topics in '+chapters.length+' '+unit+'s, '+b.lead+'.';
   const {file,lead,...meta}=b;
-  out['study-notes/'+b.id+'.json']=JSON.stringify({...meta,about,pdfOffset:p.pdfOffset||0,topics,points,chapters})+'\n';
+  out['study-notes/'+b.id+'.json']=JSON.stringify({...meta,about,pdfOffset:p.pdfOffset||0,topics,points,pictures:drawn.length,chapters})+'\n';
   out[b.id+'.html']=page(b,about);
-  totals.push({id:b.id,chapters:chapters.length,topics,points,about});
+  totals.push({id:b.id,chapters:chapters.length,topics,points,pictures:drawn.length,about});
  }
+ out[COREY+'.html']=corey();
  out['study-notes/shell.html']=shell();
  return {out,totals};
 }
-module.exports={parse,build,shell};
+module.exports={parse,build,shell,diagrams};
 if(require.main===module){
  const {out,totals}=build(),check=process.argv.includes('--check');let stale=0;
  for(const [name,text] of Object.entries(out)){

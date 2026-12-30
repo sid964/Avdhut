@@ -37,6 +37,8 @@ The book package ships as part of the existing static site. When publishing a ca
 
 Seven of the twelve books are written in `study-notes/source/<book>.txt`: `#` chapter, `>` introduction, `@` topic, one line of explanation, `- Label: point`, and `? question = answer`. Titles and authors are in `study-notes/books.json`, page numbers in `study-notes/pages.json`. After an edit run `node scripts/build-notes.cjs`; it also takes the reader itself from the Counseling and Psychotherapy page, so run it when that page changes.
 
+Their diagrams are in `study-notes/diagrams/<book>.txt`, one per line: `topic | kind | title | what it shows`. The kinds (flow, cycle, tree, compare and others) and how to write each are at the top of `scripts/draw-diagram.cjs`; the pictures of the brain, eye, neuron and so on are in `scripts/diagram-art.cjs`. The same command draws them beside their topics, and also those of the Counseling and Psychotherapy page. All are original drawings. Never copy a publisher's figure into this public site.
+
 ## The books themselves
 
 `textbooks.html` lists every chapter of the twelve books. The repository holds only titles, page numbers and where each chapter begins in the reader's own file (`textbooks-data.js`). Readers add their Markdown or PDF files in the browser, where they stay in IndexedDB. Never commit a book file or its text: the site is public and the books are under copyright.

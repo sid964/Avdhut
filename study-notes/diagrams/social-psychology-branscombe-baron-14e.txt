@@ -1,0 +1,55 @@
+Causes of social behaviour | tree | What shapes social behaviour? | Social behaviour :: Other people = their words, looks and acts ; Thinking = memories, beliefs, inferences ; Environment = heat, crowding, smells ; Biology = inherited tendencies
+Observation and correlation | scale | Reading a correlation | −1.00 = one rises, the other falls ; 0 = no relation ; +1.00 = both rise together
+Experiments and theory | flow | A mediating variable | Independent variable = a pleasant smell > Mediating variable = better mood > Dependent variable = more helping
+Experiments and theory | cycle | Theory and research | Theory > Prediction > Study > Results = support, change or reject the theory
+Heuristics | tree | Four mental short cuts | Heuristics :: Representativeness = how typical is it? ; Availability = how easily does it come to mind? ; Anchoring = start from a number and adjust too little ; Status quo = what exists must be good
+Schemas | cycle | A self-fulfilling prophecy | Expectation = "This student is gifted" > Behaviour = teacher gives more help > Response = student does better > "I was right"
+Automatic and controlled thought | compare | Two ways of thinking | Automatic = fast, little effort, often outside awareness ; Controlled = slow, effort, careful and logical
+Errors in social thought | flow | The planning fallacy | Plan a project > Think only of the future = past delays are forgotten > Expect to finish early > Finish late
+Affect and cognition | flow | Two-factor theory | Bodily arousal = heart beats fast > Look for a reason in the situation > Label it > Emotion = fear, anger or love
+Channels of nonverbal communication | tree | Channels without words | Nonverbal signals :: Face = basic emotions ; Eyes = liking, or a hostile stare ; Body = posture and gestures ; Touch = depends on who and how ; Scent = subtle cues
+Facial feedback and paralanguage | cycle | Facial feedback | Emotion > Facial expression = a smile > Signals back to the brain > Emotion grows
+Theories of attribution | compare | Kelley: why does Sam laugh at the comedian? | Because of Sam (internal) = nobody else laughs, he always laughs at this comedian, he laughs at all comedians ; Because of the comedian (external) = everyone laughs, he always laughs at this comedian, he does not laugh at others
+Errors in attribution | compare | Explaining a failed exam | My exam = "The questions were unfair", situation ; Someone else's exam = "He is lazy", character
+Errors in attribution | compare | Self-serving bias | Success = because of me, ability, effort ; Failure = because of the situation, bad luck, a hard test
+Forming and managing impressions | compare | Two ways to make a good impression | Self-enhancement = dress well, show your strengths ; Other-enhancement = praise, agree, show interest
+Personal and social identity | scale | Which self is active? | Personal identity = "I am different from others" ; Social identity = "I am one of us"
+Possible selves and self-control | flow | Ego-depletion | First task needs self-control > Strength runs low > Second task = control is weaker > Rest restores it
+Social comparison | tree | Comparing with others | Comparison :: Downward = someone worse off, often feels better ; Upward = someone better off, may hurt or may inspire
+Self-esteem and being a target of prejudice | flow | Stereotype threat | A negative stereotype comes to mind > "I might confirm it" > Anxiety uses up attention > Performance falls
+How attitudes form | tree | Where attitudes come from | Attitude formation :: Classical conditioning = paired with something good or bad ; Instrumental conditioning = rewarded views last ; Observational learning = taken over from others ; Social comparison = matching people we like
+How attitudes guide behaviour | flow | Theory of planned behaviour | Attitude = "Exercise is good" > Subjective norm = "My friends expect it" > Perceived control = "I can do it" > Intention > Behaviour
+Persuasion | decide | Two routes to persuasion | Is the person motivated and able to think? => Central route = strong arguments; lasting change ; => Peripheral route = simple cues such as an attractive speaker; change fades
+Resisting persuasion | tree | How we resist | Resistance :: Reactance = "Do not tell me what to do" ; Forewarning = time to prepare ; Selective avoidance = turn away ; Inoculation = practise against weak arguments first
+Cognitive dissonance | flow | Cognitive dissonance | "Smoking harms health" and "I smoke" > Uncomfortable tension > Reduce it = change behaviour, change attitude, add reasons, or play it down
+Stereotypes | compare | Ambivalent views of women | Seen as warm = liked, but not thought able to lead ; Seen as competent = respected, but judged cold
+Why stereotypes are formed | flow | Why stereotypes survive | Someone does not fit the stereotype > "She is an exception" = placed in a subtype > The stereotype stays the same
+Prejudice and its origins | flow | Realistic conflict: Robbers Cave | Two groups of boys form > They compete for prizes > Hostility grows > Contact alone does not help > Shared goals = they must work together > Hostility falls
+Prejudice and its origins | flow | Social identity theory | Divide people into "us" and "them" > Identify with "us" > Compare: "we are better" > Self-esteem rises, prejudice too
+Reducing prejudice | flow | When contact works | Contact between the groups > Equal status, shared goals, support from authority > Less anxiety, more empathy > Less prejudice
+Reducing prejudice | flow | A common in-group identity | "Us" and "them" > A larger group that includes both > "We" = former outsiders are treated better
+Proximity and beauty | flow | Why neighbours become friends | Living or sitting close > Meeting again and again > Familiar = mere exposure effect > Liking
+Similarity, reciprocity and skill | compare | Balance theory | Balanced = we like each other, we agree, feels right ; Unbalanced = we like each other, we disagree, one of these must change
+Love | art | Sternberg's triangular model | love
+Family and friends | matrix | Four attachment styles | High self-esteem, Low self-esteem ; Trusts others, Does not trust others ; Secure ; Preoccupied ; Dismissing ; Fearful-avoidant
+Conformity | art | Asch's line test | asch
+Conformity | compare | Why do we conform? | Normative influence = to be liked, agree outside only ; Informational influence = to be right, may really change our view
+Compliance | tree | Techniques for a yes | Compliance :: Foot-in-the-door = small request, then large ; Door-in-the-face = huge request, then smaller ; Lowball = good deal, then made worse ; That's-not-all = an extra gift before you decide ; Deadline = "Only today"
+Obedience | bars | Milgram: how many obeyed to the end? | Obeyed fully 65 % ; Stopped earlier 35 %
+Obedience | flow | Why ordinary people obeyed | Authority takes responsibility > Clear signs of authority = coat, title > Orders grow step by step > Little time to think
+Motives for helping | tree | Why do people help? | Motives :: Empathy-altruism = I feel for the person ; Negative-state relief = I feel better myself ; Empathic joy = I enjoy the good result ; Competitive altruism = I gain respect ; Kin selection = I help relatives ; Defensive helping = I keep our group ahead
+Bystanders in emergencies | flow | The bystander effect | More people are watching > Each feels less responsible > Each looks at the others, who seem calm > Nobody helps
+Five steps to helping | stairs | Five steps to helping | Notice something is happening > See it as an emergency > Feel responsible > Know what to do > Decide to help
+Theories of aggression | flow | General aggression model | Input = the situation and the person > Inner state = arousal, feelings, hostile thoughts > Appraisal = quick, or thoughtful > Action = impulsive, or controlled
+Frustration, provocation and media | flow | Excitation transfer | Something arouses you = near miss in traffic > Some arousal remains > A small insult soon after > Anger is stronger than expected
+Situational causes | flow | How alcohol adds to aggression | Alcohol > Less careful thought > Only the most obvious cues are noticed > A threat is seen, its costs are not > Aggression
+Effects of others on performance | flow | Zajonc's drive theory | Others are present > Arousal rises > The most practised response comes out > Easy task: better. New task: worse
+Effects of others on performance | compare | Facilitation or loafing? | Social facilitation = others watch, my effort can be seen, arousal rises ; Social loafing = we work together, my effort cannot be seen, effort falls
+Cooperation and conflict | matrix | A social dilemma | Other cooperates, Other competes ; You cooperate, You compete ; Both do well ; You lose most ; You gain most ; Both do badly
+Fairness | tree | Three kinds of fairness | Justice :: Distributive = Did I get my share? ; Procedural = Were the rules fair? ; Transactional = Was I told why, and with respect?
+Group decisions and leadership | flow | Group polarisation | Members lean one way > They discuss and hear more arguments for it > They want to fit in, or do more > The group ends more extreme
+Group decisions and leadership | tree | How groupthink happens | Groupthink :: Causes = very close group, strong leader, isolated ; Signs = "We cannot be wrong", doubters are silenced ; Protection = invite criticism, ask outsiders
+Social ties and health | flow | How support protects health | A stressful event > Support from others > It seems less threatening > Weaker stress reaction > Better health
+Social influence in the legal system | compare | Two police lineups | Simultaneous = all faces at once, witness picks the closest match, more mistakes ; Sequential = one face at a time, each compared with memory, fewer mistakes
+What makes people happy | art | Money and happiness | moneyHappy
+Raising happiness | cycle | An upward spiral | Do something good = help, thank, meet friends > Feel better > More energy and openness > Better relationships

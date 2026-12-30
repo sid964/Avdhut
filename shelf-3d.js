@@ -285,7 +285,7 @@ export async function mountShelf({main,engine,onReady}) {
   if(!box.width||!box.height)return;
   width=box.width;height=box.height;if(!full)stageH=height;small=width<760||width<=height;
   renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));renderer.setSize(width,height,false);
-  camera.aspect=width/height;camera.updateProjectionMatrix();unit=20*Math.tan(camera.fov*Math.PI/360)/height;wake();
+  camera.aspect=width/height;camera.updateProjectionMatrix();unit=20*Math.tan(camera.fov*Math.PI/360)/height;if(!full)measure();wake();
  }
 
  // --- Drawn surfaces ---------------------------------------------------------
@@ -345,14 +345,31 @@ export async function mountShelf({main,engine,onReady}) {
  const e=new Euler(),q=new Quaternion(),tq=new Quaternion(),tp=new Vector3(),ts=new Vector3(),v=new Vector3(),wp=new Vector3(),wq=new Quaternion(),sp=new Vector3(),sq=new Quaternion();
  const offset=copy=>{let o=copy-at;o=((o+COPIES/2)%COPIES+COPIES)%COPIES-COPIES/2;return o;}; // an endless row
  function wave(o,P,Q){const k=small?.52:1,a=clamp(1-Math.abs(o)),room=o<0?-.5*clamp(-o):.1*clamp(o);P.set((o*1.16+.24+room)*k,(-o*.4+.16*a)*k+(small?.05:-.3),-o*1.4+.8*a);e.set(-.2+.06*a,-.72+.2*a,-.34+.1*a,'YXZ');Q.setFromEuler(e);}
- function line(o,P,Q){const k=small?1.05:1.4,a=clamp(1-Math.abs(o)),gap=Math.sign(o)*clamp(Math.abs(o))*(small?.24:.42);P.set((o*(small?.2:.31)+gap)*k,small?-.05:-.3,.9*a*k-1+(small?-1.6:0));e.set(0,Math.PI/2,0);Q.setFromEuler(e);return k;}
+ // The shelf: each book stands once, spine to spine, in the space between the page title and the words below.
+ // Books touch, because through a gap the edge of the next cover shows as a coloured sliver.
+ const near=copy=>{const o=offset(copy);return o>-N/2&&o<=N/2;},PULL=.09,starts=[],total=BOOKS.reduce((x,b)=>{starts.push(x+b.depth/2);return x+b.depth+.004;},0);
+ let fit={k:1,y:0};
+ function measure(){
+  const info=$('.shelf3d-info'),heading=$('.shelf3d-title'),about=$('.shelf3d-about'),was=[heading.textContent,about.textContent,heading.classList.contains('is-long')],longest=key=>BOOKS.reduce((x,b)=>b[key].length>x.length?b[key]:x,'');
+  heading.textContent=longest('title');about.textContent=longest('about');heading.classList.add('is-long');
+  const wave=!stage.classList.contains('is-line');stage.classList.add('is-line');const top=stage.getBoundingClientRect().top,header=stage.parentElement?.querySelector('.desk-bookshelf-header')?.getBoundingClientRect(),floor=info.getBoundingClientRect().top-top-22;
+  [heading.textContent,about.textContent]=was;heading.classList.toggle('is-long',was[2]);if(wave)stage.classList.remove('is-line');
+  const ceiling=(header?header.bottom-top:0)+26,room=Math.max(120,floor-ceiling);
+  const k=Math.min((width-(small?28:88))*unit/(total+PULL*2),room*unit/BOOK_H);
+  fit={k,y:(height/2-floor)*unit+BOOK_H*k/2,step:total*k/N/unit};
+ }
+ function line(o,P,Q,book){
+  const k=fit.k,out=i=>{let far=Math.abs(i-turn(at));far=Math.min(far,N-far);return clamp(1-far);},a=out(book);let push=0;
+  for(let i=0;i<N;i++)push+=i<book?out(i):i>book?-out(i):0;
+  P.set((starts[book]-total/2+push*PULL)*k,fit.y+.05*a*k,(.12*a-kits[book].w/2)*k);e.set(0,Math.PI/2,0);Q.setFromEuler(e);return k;
+ }
  const spot=n=>{const r=d('[data-spot="'+n+'"]').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,h:r.height};};
  function place(dt){
   const ease=1-Math.exp(-dt*7.5),scrolled=scroller.scrollTop,map=full?origin.h/height:1;
   const R1=depth>0?spot(1):null,R2=depth>0?spot(2):null;let moving=false;
   for(const g of groups){
-   const u=g.userData,o=offset(u.copy);wave(o,wp,wq);const sk=line(o,sp,sq);
-   tp.lerpVectors(wp,sp,layout);tq.slerpQuaternions(wq,sq,layout);let s=mix(small?1.12:1.26,sk,layout)*(1+u.hover*.04);tp.y+=u.hover*.07;
+   const u=g.userData,o=offset(u.copy);wave(o,wp,wq);const sk=line(o,sp,sq,u.book);g.visible=near(u.copy)||layout<.15||u.copy===chosen;
+   tp.lerpVectors(wp,sp,layout);tq.slerpQuaternions(wq,sq,layout);let s=mix(small?1.12:1.26,sk,layout)*(1+u.hover*.04);tp.y+=u.hover*mix(.07,.03,layout);
    if(full){tp.multiplyScalar(map);tp.x+=(origin.x-width/2)*unit;tp.y-=(origin.y-height/2)*unit;s*=map;}
    ts.setScalar(s);
    if(depth>0&&u.copy===chosen){
@@ -388,7 +405,7 @@ export async function mountShelf({main,engine,onReady}) {
  }
  function go(target){to=target;wake();}
  function goBook(i){const from=Math.round(to);let move=i-turn(from);if(move>N/2)move-=N;if(move<-N/2)move+=N;go(from+move);}
- function arrange(value){layoutTo=value;stage.classList.toggle('is-line',!!value);$('[data-shelf=wave]').setAttribute('aria-pressed',String(!value));$('[data-shelf=line]').setAttribute('aria-pressed',String(!!value));wake();}
+ function arrange(value){layoutTo=value;stage.classList.toggle('is-line',!!value);measure();$('[data-shelf=wave]').setAttribute('aria-pressed',String(!value));$('[data-shelf=line]').setAttribute('aria-pressed',String(!!value));wake();}
  function toggleIndex(on=index.hidden){index.hidden=!on;if(on)index.querySelector('button').focus();else $('[data-shelf=index]').focus({preventScroll:true});}
 
  // --- Take a book out ----------------------------------------------------------
@@ -447,7 +464,7 @@ export async function mountShelf({main,engine,onReady}) {
   g.position.set(0,0,2);g.quaternion.setFromEuler(new Euler(.05,.35,0));u.open=1;u.openTo=0;wake();return true;
  }
  function rect(id){
-  const i=mode==='detail'?chosen:groups.findIndex(g=>g.userData.book===BOOKS.findIndex(b=>b.id===id)&&Math.abs(offset(g.userData.copy))<=N/2);
+  const i=mode==='detail'?chosen:groups.findIndex(g=>g.userData.book===BOOKS.findIndex(b=>b.id===id)&&near(g.userData.copy));
   if(!stage.isConnected||i<0||i===null)return null;
   const g=groups[i],home=canvas.getBoundingClientRect(),u=g.userData;g.updateMatrixWorld();let l=1e9,t=1e9,r=-1e9,b=-1e9;
   for(const x of[-1,1])for(const y of[-1,1]){v.set(x*u.w/2,y*BOOK_H/2,0).applyMatrix4(g.matrixWorld).project(camera);const X=home.left+(v.x+1)/2*home.width,Y=home.top+(1-v.y)/2*home.height;l=Math.min(l,X);r=Math.max(r,X);t=Math.min(t,Y);b=Math.max(b,Y);}
@@ -457,10 +474,10 @@ export async function mountShelf({main,engine,onReady}) {
 
  // --- Hands -------------------------------------------------------------------
  const ray=new Raycaster(),point=new Vector2();
- function pick(ev){const r=canvas.getBoundingClientRect();point.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(point,camera);const hit=ray.intersectObjects(groups,true)[0];return hit?hit.object.userData.copy:-1;}
+ function pick(ev){const r=canvas.getBoundingClientRect();point.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(point,camera);const hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0];return hit?hit.object.userData.copy:-1;}
  canvas.addEventListener('pointermove',ev=>{
   if(mode!=='browse'||full)return;
-  if(drag){const dx=ev.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));to=drag.to-dx/(width*(layoutTo?.14:small?.34:.2));wake();return;}
+  if(drag){const dx=ev.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));to=layoutTo?drag.to+dx/fit.step:drag.to-dx/(width*(small?.34:.2));wake();return;}
   if(ev.pointerType==='touch')return;
   const next=pick(ev);if(next!==hover){hover=next;canvas.style.cursor=next>=0?'pointer':'grab';wake();}
  });
@@ -542,7 +559,7 @@ export async function mountShelf({main,engine,onReady}) {
    main.querySelector('.desktop-bookshelf')?.classList.remove('has-shelf3d');stage.remove();detail.remove();renderer.dispose();
   },
   // For tests.
-  state:()=>({active,mode,full,moving:!!frame,layout:layoutTo,open:chosen===null?0:groups[chosen].userData.open,x:groups.map(g=>g.position.x)})};
+  state:()=>({active,mode,full,moving:!!frame,layout:layoutTo,open:chosen===null?0:groups[chosen].userData.open,x:groups.map(g=>g.position.x),shown:groups.filter(g=>g.visible).map(g=>({book:BOOKS[g.userData.book].id,x:g.position.x,half:BOOKS[g.userData.book].depth/2*g.scale.x})).sort((a,b)=>a.x-b.x)})};
  for(const g of groups){wave(offset(g.userData.copy),g.position,g.quaternion);g.position.y-=5;}
  show(0,true);attach();onReady?.();
  return api;

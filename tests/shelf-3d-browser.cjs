@@ -16,7 +16,12 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   // An ordinary wheel over the books scrolls the page.
   const box=await canvas.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,300);await page.waitForTimeout(300);
   assert.ok(await page.evaluate(()=>scrollY)>100);await page.evaluate(()=>scrollTo(0,0));
-  await page.locator('[data-shelf=line]').click();await still();assert.equal((await state()).layout,1);await page.locator('[data-shelf=wave]').click();
+  await page.locator('[data-shelf=line]').click();await still();assert.equal((await state()).layout,1);
+  // On the shelf each book stands once, spine beside spine, and nothing leans into its neighbour.
+  const {shown}=await state();assert.equal(shown.length,12);assert.equal(new Set(shown.map(b=>b.book)).size,12);
+  shown.slice(1).forEach((b,i)=>assert.ok(b.x-b.half>=shown[i].x+shown[i].half-.001,shown[i].book+' and '+b.book+' overlap'));
+  assert.equal(await page.locator('.shelf3d-tag').isVisible(),false,'no name printed over the spines');
+  await page.locator('[data-shelf=wave]').click();
   await page.locator('.shelf3d-tools [data-shelf=index]').click();await page.locator('[data-go="1"]').click();await still();assert.equal((await state()).active,1);
   await canvas.press('Enter');await still();assert.equal((await state()).mode,'detail');
   await page.locator('[data-shelf=open]').click();await still();assert.ok((await state()).open>.98);
