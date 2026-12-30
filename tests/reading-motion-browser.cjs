@@ -69,7 +69,7 @@ async function books(browser, width) {
   assert.equal(await cover.evaluate(el => getComputedStyle(el).visibility), 'visible');
   await page.goForward(); await page.locator('#companionWorkspace').waitFor({state:'visible'});
   await page.waitForTimeout(1200); assert.equal(await page.locator('.book-flight').count(), 0);
-  await page.locator('.companion-back').click(); await page.waitForTimeout(1200);
+  await page.frameLocator('#companionFrame').locator('.pd-back').click(); await page.waitForTimeout(1200);
   assert.equal(await page.locator('.book-flight').count(), 0);
   assert.equal(await cover.evaluate(el => getComputedStyle(el).visibility), 'visible');
   // Keyboard opens a book too.

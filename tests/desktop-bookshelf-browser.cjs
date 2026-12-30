@@ -24,6 +24,15 @@ const {chromium}=require('playwright');
   assert.equal(await page.locator('.academic-rail-toggle').getAttribute('aria-expanded'),'false');
   await page.locator('.academic-rail-toggle').click();
   assert.equal(await page.locator('.academic-rail-toggle').getAttribute('aria-expanded'),'true');
+  // The sidebar can be hidden, stays hidden after a reload, and comes back by button or shortcut.
+  await page.locator('.rail-hide').click();
+  assert.equal(await page.locator('.desktop-rail').isVisible(),false);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('.desktop-bookshelf').waitFor();
+  assert.equal(await page.locator('.desktop-rail').isVisible(),false);
+  await page.locator('.rail-show').click();
+  assert.equal(await page.locator('.desktop-rail').isVisible(),true);
+  await page.keyboard.press('Control+\\');assert.equal(await page.locator('.desktop-rail').isVisible(),false);
+  await page.keyboard.press('Control+\\');assert.equal(await page.locator('.desktop-rail').isVisible(),true);
   assert.equal(await page.locator('button[data-tab="psychology"], button[data-tab="notes"]').count(),0);
   assert.equal(await page.locator('#settingsBtn').count(),1);
   assert.equal(await page.locator('#themeToggle').count(),1);

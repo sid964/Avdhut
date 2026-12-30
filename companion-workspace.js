@@ -38,15 +38,39 @@
   const slot = host.querySelector('.companion-frame-slot');
   const status = host.querySelector('.companion-status');
   const shell = main.closest('.app-shell');
+  // The sidebar is full, icons only, or hidden. The choice is remembered on this device.
   const railToggle = document.querySelector('.academic-rail-toggle');
-  railToggle?.addEventListener('click', () => {
-    const collapsed = shell.classList.toggle('academic-rail-collapsed');
-    railToggle.setAttribute('aria-expanded', String(!collapsed));
-    railToggle.setAttribute('aria-label', collapsed ? 'Expand workspace navigation' : 'Collapse workspace navigation');
-    railToggle.title = collapsed ? 'Expand navigation' : 'Collapse navigation';
-    railToggle.innerHTML = '<svg class="pd-icon" aria-hidden="true"><use href="#i-' + (collapsed ? 'expand' : 'collapse') + '"/></svg>';
-    try { localStorage.setItem('psychdesk-rail', collapsed ? 'closed' : 'open'); } catch {}
-  });
+  const railHide = document.querySelector('.rail-hide');
+  const railShow = document.querySelector('.rail-show');
+  const railState = () => shell.classList.contains('rail-hidden') ? 'hidden' : shell.classList.contains('academic-rail-collapsed') ? 'closed' : 'open';
+  let railBefore = railState() === 'closed' ? 'closed' : 'open';
+  function paintRail() {
+    const state = railState(), slim = state === 'closed';
+    if (railToggle) {
+      railToggle.setAttribute('aria-expanded', String(!slim));
+      railToggle.setAttribute('aria-label', slim ? 'Show names in the sidebar' : 'Show icons only');
+      railToggle.title = slim ? 'Show names' : 'Icons only';
+      railToggle.querySelector('use')?.setAttribute('href', slim ? '#i-full' : '#i-slim');
+    }
+    for (const option of document.querySelectorAll('[data-rail]')) option.setAttribute('aria-pressed', String(option.dataset.rail === state));
+  }
+  function setRail(state, move = true) {
+    if (railState() !== 'hidden') railBefore = railState();
+    shell.classList.toggle('academic-rail-collapsed', state === 'closed');
+    shell.classList.toggle('rail-hidden', state === 'hidden');
+    try { localStorage.setItem('psychdesk-rail', state); } catch {}
+    paintRail();
+    syncReader();
+    if (move) (state === 'hidden' ? railShow : railHide)?.focus({ preventScroll: true });
+    if (state === 'hidden') window.PsychDeskCore?.toast?.('Sidebar hidden. Use the button at the top left, or Ctrl+\\, to bring it back.');
+  }
+  const flipRail = () => setRail(railState() === 'hidden' ? railBefore : 'hidden', false);
+  railToggle?.addEventListener('click', () => { setRail(railState() === 'closed' ? 'open' : 'closed', false); });
+  railHide?.addEventListener('click', () => setRail('hidden'));
+  railShow?.addEventListener('click', () => setRail(railBefore));
+  document.addEventListener('click', event => { const option = event.target.closest?.('[data-rail]'); if (option) setRail(option.dataset.rail, false); });
+  document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key === '\\') { event.preventDefault(); flipRail(); } });
+  paintRail();
   const toolsToggle = host.querySelector('.companion-tools-toggle');
   const tools = host.querySelector('#companionTools');
   const lookup = host.querySelector('#companionLookup');
@@ -162,11 +186,11 @@
     try { frame.contentWindow.addEventListener('hashchange', syncFrameRoute); } catch {}
     syncFrameRoute();
   }
-  const syncReader = () => { try { frame?.contentWindow.dispatchEvent(new Event('psychdesk:reader-sync')); } catch {} };
+  function syncReader() { try { frame?.contentWindow.dispatchEvent(new Event('psychdesk:reader-sync')); } catch {} }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({
     exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
-    state: () => ({ tools: toolsOpen, focus: focused }), ready: () => { host.classList.add('has-reader-bar'); status.hidden = true; }
+    rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), ready: () => { host.classList.add('has-reader-bar'); status.hidden = true; }
   });
   function createFrame(target) {
     if (frame) frame.remove();

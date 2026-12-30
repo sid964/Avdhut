@@ -21,7 +21,7 @@
   // Keep the approved reader intact; augment only book content before it initializes.
   const enhanced=html.replace(marker,diagrams+'\n'+marker);
   // Presentation only: the study text above is written unchanged.
-  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./fonts.css?v=1"><link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><link rel="stylesheet" href="./reader-theme.css?v=1"><script src="./reader-frame.js?v=1"><\/script><script src="./silk-reader.js?v=silk-1"><\/script>'+enhanced.slice(at);
+  const at=enhanced.lastIndexOf('</body>');const page=at<0?enhanced:enhanced.slice(0,at)+'<link rel="stylesheet" href="./fonts.css?v=1"><link rel="stylesheet" href="./motion-tokens.css?v=silk-1"><link rel="stylesheet" href="./silk-reader.css?v=silk-1"><link rel="stylesheet" href="./reader-theme.css?v=3"><script src="./reader-frame.js?v=2"><\/script><script src="./silk-reader.js?v=silk-1"><\/script>'+enhanced.slice(at);
   document.open();document.write(page);document.close();
  }catch(error){
   const main=document.querySelector('#loadStatus');

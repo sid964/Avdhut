@@ -189,7 +189,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 /* 9. Bookshelf ----------------------------------------------------------------- */
 #main .desk-bookshelf-header p {font:400 17px/1.5 var(--font-ui)!important;color:var(--muted)!important}
 #main .desk-bookshelf-section h2,#main .desk-explore h2 {font:300 clamp(32px,3vw,48px)/1.05 var(--font-display)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
-#main .desktop-bookshelf.has-shelf3d {--stage:clamp(620px,calc(100svh - 72px),960px);display:block!important;padding-top:var(--stage)!important}
+#main .desktop-bookshelf.has-shelf3d {--stage:clamp(620px,calc(100svh - 48px),980px);display:block!important;padding-top:var(--stage)!important}
 #main .has-shelf3d .desk-bookshelf-section {margin:0 0 72px!important;padding:0!important}
 #main .has-shelf3d .desk-bookshelf-header {display:flex!important;flex-direction:column-reverse!important;align-items:center!important;gap:10px!important}
 #main .has-shelf3d .desk-bookshelf-header p {margin:0!important}
@@ -211,7 +211,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main .has-shelf3d .desk-book-cover .book3d,#main .has-shelf3d .desk-book-cover .book3d-front {transform:none!important}
 #main .has-shelf3d .desk-book-cover :is(.book3d-back,.book3d-spine,.book3d-head,.book3d-tail,.book3d-pages,.book3d-paper,.book3d-endpaper) {display:none!important}
 .shelf3d .shelf3d-info {pointer-events:none}
-#main .shelf3d-title {font:300 clamp(40px,4.7vw,76px)/.98 var(--font-display)!important;letter-spacing:-.04em!important;text-wrap:balance}
+#main .shelf3d-title {font:300 clamp(40px,4vw,72px)/.98 var(--font-display)!important;letter-spacing:-.04em!important;text-wrap:balance}
 #main .shelf3d-title.is-long {font-size:clamp(30px,3vw,46px)!important;line-height:1.04!important}
 #main .shelf3d-meta {font:500 13px/1.4 var(--font-ui)!important}
 #main .shelf3d .shelf3d-about {display:block!important;position:static!important;width:auto!important;max-width:44ch!important;margin:12px 0 0!important;font:400 15px/1.5 var(--font-ui)!important;color:var(--muted)!important}
@@ -309,11 +309,11 @@ html[data-theme=dark] .app-shell .desktop-rail .rail-link.active {background:#1d
 #psychdeskTour .tour-progress-head,#psychdeskTour .tour-welcome-meta {letter-spacing:0!important;font-weight:600!important}
 /* The welcome card sits in the empty part of the sidebar, so it covers nothing */
 @media (min-width:900px) and (min-height:760px) {
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:84px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:14px!important;box-shadow:0 8px 24px #0002!important}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite .tour-invite-symbol {display:none!important}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;width:100%;min-height:40px}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:8px;right:8px;width:32px;height:32px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:84px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:14px!important;box-shadow:0 8px 24px #0002!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-symbol {display:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;width:100%;min-height:40px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:8px;right:8px;width:32px;height:32px}
 }
 }
 @layer polish {
@@ -327,10 +327,30 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
 @layer polish {
 #psychdeskTour h2 {font-family:var(--font-display)!important;font-weight:300!important;letter-spacing:-.035em!important}
 @media (min-width:900px) and (min-height:680px) and (max-height:759px) {
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:76px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span) {display:none!important}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;min-height:34px}
- body:has(.app-shell:not(.academic-rail-collapsed)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:4px;right:6px;width:28px;height:28px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {right:auto!important;left:12px!important;bottom:76px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span) {display:none!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:28px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;min-height:34px}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=dismiss] {position:absolute;top:4px;right:6px;width:28px;height:28px}
 }
 }
+@layer polish {
+/* 15. Sidebar: full, icons only or hidden */
+.rail-controls {display:flex;gap:2px;margin-left:auto}
+.app-shell .rail-controls button {display:grid!important;place-items:center;position:static!important;width:32px!important;height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important}
+.academic-rail-collapsed .rail-controls {flex-direction:column;margin:0}
+.rail-show {display:none}
+.rail-choice {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:12px}
+#modalRoot .rail-choice button {min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--muted)!important;font:600 14px/1 var(--font-ui)!important}
+#modalRoot .rail-choice button[aria-pressed=true] {background:var(--ink)!important;color:var(--bg)!important}
+@media (hover:hover) {.app-shell .rail-controls button:hover,.rail-show:hover {background:var(--hover)!important;color:var(--ink)!important}}
+@media (max-width:899px) {.settings-rail {display:none!important}}
+@media (min-width:900px) {
+ .app-shell.rail-hidden {--rail:0px}
+ .app-shell.rail-hidden :is(.desktop-rail,.topbar) {display:none!important}
+ .app-shell.rail-hidden:not(.companion-open) .rail-show {display:grid!important;place-items:center;position:fixed;z-index:12;left:10px;top:12px;width:40px;height:40px;margin:0;padding:0;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--paper)!important;color:var(--ink)!important;cursor:pointer}
+ .app-shell.rail-hidden :is(.clab-back,.clab-mark) {margin-left:64px!important}
+}
+@media (min-width:900px) and (max-width:1199px) {.app-shell.rail-hidden {--edge:60px!important}}
+}
+@layer polish {#main #stickyCharCount {color:var(--muted)!important;opacity:1!important}}
