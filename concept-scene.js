@@ -40,11 +40,11 @@ function surface(name,shared,{instanced=false}={}){
  const s=SURFACES[name]||SURFACES.bone;
  if(s.clear)return new MeshPhysicalMaterial({color:0,roughness:.03,ior:1.5,clearcoat:1,clearcoatRoughness:.02,transparent:true,blending:AdditiveBlending,depthWrite:false,side:DoubleSide,envMapIntensity:.7});
  if(s.glow){const m=new MeshBasicMaterial({color:new Color(s.glow).multiplyScalar(s.power)});m.userData.base=m.color.clone();return m;}
- const m=new MeshPhysicalMaterial({color:s.color,roughness:s.roughness,metalness:s.metalness||0,clearcoat:s.clearcoat||0,clearcoatRoughness:.22,transparent:!!s.transparent,opacity:s.opacity??1,side:name==='leaf'||name==='paper'?DoubleSide:0}),own={soft:{value:s.soft||0},deep:{value:new Color(s.deep||'#000')},grain:{value:s.grain||[1,0]},wood:{value:s.wood||0},fire:{value:0}};
- m.userData.own=own;m.onBeforeCompile=q=>{Object.assign(q.uniforms,own,shared);
+ const m=new MeshPhysicalMaterial({color:s.color,roughness:s.roughness,metalness:s.metalness||0,clearcoat:s.clearcoat||0,clearcoatRoughness:.22,transparent:!!s.transparent,opacity:s.opacity??1,side:name==='leaf'||name==='paper'?DoubleSide:0}),own={soft:{value:s.soft||0},deep:{value:new Color(s.deep||'#000')},grain:{value:s.grain||[1,0]},wood:{value:s.wood||0},fire:{value:0},zone:{value:0},lit:{value:0}};
+ m.userData.own=own;m.userData.tag=name;m.userData.shared=shared;m.onBeforeCompile=q=>{Object.assign(q.uniforms,own,shared);
   q.vertexShader=(instanced?'varying vec3 vAt;varying float vAo;':'attribute float ao;varying vec3 vAt;varying float vAo;')+'\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vAt=position;vAo='+(instanced?'1.':'ao')+';');
-  q.fragmentShader='uniform mat3 normalMatrix;uniform float soft,wood,lum,fire;uniform vec2 grain;uniform vec3 deep,lamp,lampColor;varying vec3 vAt;varying float vAo;'+NOISE+'\n'+q.fragmentShader
-   .replace('#include <color_fragment>','#include <color_fragment>\n if(wood>.5){float r=grit(vec3(vAt.x*2.,vAt.y*2.,vAt.z*2.)*vec3(1.4,9.,9.)),t=grit(vAt*vec3(5.,60.,60.));diffuseColor.rgb*=.62+.55*r+.2*t;}')
+  q.fragmentShader='uniform mat3 normalMatrix;uniform float soft,wood,lum,fire,zone,lit;uniform vec2 grain;uniform vec3 deep,lamp,lampColor;varying vec3 vAt;varying float vAo;'+NOISE+'\n'+q.fragmentShader
+   .replace('#include <color_fragment>','#include <color_fragment>\n if(zone>.5||abs(lit)>.01){float k=lit>0.?1.:0.;if(zone>.5){vec2 q=vec2(vAt.z,vAt.y);float back=smoothstep(-.02,.02,-.52-.22*q.y-q.x),front=smoothstep(-.02,.02,q.x-(.02-.22*(q.y-.3))),low=smoothstep(-.02,.02,min(.3-.6*q.x,.17+.4*q.x)-q.y)*smoothstep(.02,-.02,q.x-.52);float t=low*(1.-back),o=back,f=front*(1.-low),p=(1.-front)*(1.-back)*(1.-low);k=zone<1.5?f:zone<2.5?p:zone<3.5?t:zone<4.5?o:f*smoothstep(.36,.42,q.x);}if(lit<0.)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(1.05,.98,.9),.72);diffuseColor.rgb=mix(diffuseColor.rgb*.62,vec3(.82,.13,.11),k*.85);}\n if(wood>.5){float r=grit(vec3(vAt.x*2.,vAt.y*2.,vAt.z*2.)*vec3(1.4,9.,9.)),t=grit(vAt*vec3(5.,60.,60.));diffuseColor.rgb*=.62+.55*r+.2*t;}')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(grain.y>.001){vec3 g=vAt*grain.x;float h=rough3(g),e=.12;vec3 d=vec3(rough3(g+vec3(e,0,0))-h,rough3(g+vec3(0,e,0))-h,rough3(g+vec3(0,0,e))-h)/e;normal=normalize(normal-normalMatrix*d*grain.y);}')
    .replace('#include <aomap_fragment>','vec3 fold=mix(deep,vec3(1.),smoothstep(0.,1.,vAo));reflectedLight.indirectDiffuse*=fold*mix(.35,1.,vAo);reflectedLight.directDiffuse*=mix(fold,vec3(1.),.45);reflectedLight.indirectSpecular*=vAo*vAo;reflectedLight.directSpecular*=mix(.25,1.,vAo);\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect*=vAo*vAo;\n#endif\n float wrap=dot(normal,lamp);reflectedLight.directDiffuse+=(max(0.,(wrap+.5)/1.5)-max(0.,wrap))*soft*fold*diffuseColor.rgb*vec3(1.,.5,.36)*lampColor*.3183*vAo;reflectedLight.directDiffuse+=fire*(vec3(1.,.42,.2)*(.35+1.5*pow(1.-abs(dot(normal,normalize(vViewPosition))),1.5))+diffuseColor.rgb*.8);')
    .replace('#include <opaque_fragment>','#include <opaque_fragment>\n gl_FragColor.rgb*=lum;');};
@@ -61,13 +61,13 @@ function begin(canvas,options){const r=new WebGLRenderer({canvas,antialias:true,
 
 /* A model on a canvas.
    shape     name of the first model      lights   how many concepts have a place on the brain
-   books     names of the five models that the brain gives way to
-   frame     function(progress,w,h) giving {x,y,r,turn,book,books} in pixels */
-export function mountModel(canvas,{shape='brain',still=false,lights=0,books=[],frame,onHover,onPick,onFrame,onReady}={}){
+   part      one region of the brain, shown in colour
+   frame     function(w,h) giving {x,y,r} in pixels */
+export function mountModel(canvas,{shape='brain',still=false,lights=0,frame,onHover,onPick,onFrame,onReady,part=''}={}){
  const renderer=begin(canvas,{alpha:false});renderer.setClearColor(0x000000,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;
  const scene=new Scene(),camera=new PerspectiveCamera(24,1,.1,60),room=studio(renderer),brain=lights>0,lamp=new DirectionalLight('#fff2e4',3.1),lampAt=new Vector3(-.62,.62,.52).normalize(),share={lamp:{value:new Vector3()},lampColor:{value:new Color('#fff2e4').multiplyScalar(3.1)}};
  camera.position.z=10;scene.environment=room.texture;lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.radius=5;lamp.shadow.bias=-.0006;lamp.shadow.normalBias=.02;scene.add(lamp,lamp.target);
- let width=1,height=1,raf=0,last=0,time=0,visible=true,dead=false,progress=0,vel=0,pvel=0,drag=null,hover=-1,mask=null,frames=0,slow=0,level=1,held=false,face=null,yaw=0,pitch=0,rest=[0,0],bodies=[],main=null,ready=false,seat=null,wanted=shape;
+ let width=1,height=1,raf=0,last=0,time=0,visible=true,dead=false,vel=0,pvel=0,drag=null,hover=-1,mask=null,frames=0,slow=0,level=1,held=false,face=null,yaw=0,pitch=0,rest=[0,0],bodies=[],main=null,ready=false,seat=null,wanted=shape;
  const v=new Vector3(),eye=new Vector3();
  // Every model is a group of parts that share one brightness, so it can come out of the dark.
  function body(data){
@@ -90,26 +90,29 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,books=[],f
   beads=new Points(g,new ShaderMaterial({transparent:true,depthWrite:false,uniforms:{size:{value:1}},vertexShader:'attribute float level,hue;uniform float size;varying float a,h;void main(){a=level;h=hue;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=size*(.55+.45*level)*(1.+hue*.7);if(level<.01)gl_Position=vec4(2.,2.,2.,1.);}',
    fragmentShader:'varying float a,h;void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q);if(d>1.)discard;float z=sqrt(max(0.,1.-min(1.,d*d*1.25))),s=.5+.55*dot(normalize(vec3(q.x,-q.y,z)),normalize(vec3(-.5,.7,.6)));vec3 c=mix(vec3(1.,.36,.32),vec3(1.,.97,.92),h)*s;gl_FragColor=vec4(mix(vec3(.08,.01,.01),c,smoothstep(1.,.8,d)),a*smoothstep(1.,.86,d));}'}));beads.frustumCulled=false;beads.renderOrder=5;main.group.add(beads);}
 
- let away=null;
+ // One region of the brain in colour. For an inner part, the half in front of it is taken away.
+ const ZONES={frontal:1,parietal:2,temporal:3,occipital:4,prefrontal:5};
+ function single(b){
+  for(const name of Object.keys(b.parts)){const own=name===part||name.startsWith(part+'.')||part==='right'&&name==='cortex.R'||part==='hypothalamus'&&name==='pituitary'||part==='midbrain'&&name==='peduncle';
+   if(ZONES[part]&&name.startsWith('cortex'))paintPart(b,name,ZONES[part],0);else paintPart(b,name,0,own?1:-1);}
+  if(!ZONES[part]&&part!=='right'&&part!=='cerebellum'&&b.parts['cortex.R'])b.parts['cortex.R'].visible=false;
+  if(part==='midbrain'||part==='hypothalamus')for(const n of ['hippocampus.R','amygdala.R'])if(b.parts[n])b.parts[n].visible=false;
+ }
+ function paintPart(b,name,zone,lit){b.parts[name].children.forEach(m=>{const from=m.material,to=surface(from.userData.tag,from.userData.shared);to.userData.own.zone.value=zone;to.userData.own.lit.value=lit;m.material=to;b.made.set(name,to);});}
  const settle=b=>{rest=[b.data.yaw,b.data.pitch];};
  async function start(){
-  const first=await load(shape);if(dead)return;main=body(first);bodies.push(main);settle(main);yaw=rest[0];pitch=rest[1];main.at=still?-9:time;ready=true;
-  if(brain){seat=seats(first,lights);mark();away=await Promise.all(books.map(load)).then(all=>dead?[]:all.map(d=>body(d)));}
+  const first=await load(shape);if(dead)return;main=body(first);bodies.push(main);if(part)single(main);settle(main);yaw=rest[0];pitch=rest[1];main.at=still?-9:time;ready=true;
+  if(brain){seat=seats(first,lights);mark();}
   if(!dead){onReady?.(api);refresh();}
  }
  function size(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;width=r.width;height=r.height;renderer.setPixelRatio(Math.min(devicePixelRatio||1,[1,1,1.5,2][Math.round(level*3)]||1));renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();paint(0);}
  function place(b,x,y,s,ry,rx){b.group.position.set(x,y,0);b.group.scale.setScalar(s);b.group.rotation.set(rx,ry,0);}
  function paint(dt){
   if(!ready){renderer.clear();return;}
-  const view=frame(progress,width,height),px=2*Math.tan(camera.fov*Math.PI/360)*10/height,k=clamp(progress),X=(view.x-width/2)*px,Y=(height/2-view.y)*px,R=view.r*px;let reach=R*1.15,cx=X,cy=Y;
+  const view=frame(width,height),px=2*Math.tan(camera.fov*Math.PI/360)*10/height,X=(view.x-width/2)*px,Y=(height/2-view.y)*px,R=view.r*px;const reach=R*1.15,cx=X,cy=Y;
   if(brain){
-   // The halves part, the inner structures come into view, and the five books take their place.
-   const open=smooth(clamp(k/.5)),gone=smooth(clamp((k-.4)/.2)),near=Math.round(yaw/TAU)*TAU,up=pitch+(.42-pitch)*open;
-   place(main,X,Y+R*.1*open,R*(1-.42*gone)*(1-.12*open),yaw+(near+.32-yaw)*open,up);main.set((1-gone)*ease((time-main.at)/1.6));
-   for(const [n,x,y,z] of [['cortex.R',-.52,.1,0],['cortex.L',.52,.1,0],['cerebellum',0,-.16,-.34]])main.parts[n]?.position.set(x*open,y*open,z*open);main.parts.callosum?.scale.set(1-.72*open,1,1);main.parts['cortex.R']?.rotation.set(0,0,open*.3);main.parts['cortex.L']?.rotation.set(0,0,-open*.3);
-   away?.forEach((b,i)=>{const e=ease((k-.6-i*.03)/.26),c=view.books[i];b.set(e);if(e>0)place(b,X+c[0]*R,Y+c[1]*R-(1-e)*.25*R,view.book*R*(.86+.14*e),b.data.yaw+(still?0:Math.sin(time*.5+i*1.3)*.32)-(1-e)*.7,b.data.pitch);});
-   if(k>.5){reach=Math.max(reach,width*px*.5);cx=0;}
-   beads.visible=k<.02;if(beads.visible){const q=dt?1-Math.exp(-dt*12):1,L=level_.array,H=hue.array;for(let i=0;i<lights;i++){const on=i===hover?1:mask&&mask[i]===1?.9:0;L[i]+=(on-L[i])*q;H[i]+=((i===hover?1:0)-H[i])*q;}level_.needsUpdate=hue.needsUpdate=true;beads.material.uniforms.size.value=(view.dot||8)*renderer.getPixelRatio();}
+   place(main,X,Y,R,yaw,pitch);main.set(ease((time-main.at)/1.6));
+   {const q=dt?1-Math.exp(-dt*12):1,L=level_.array,H=hue.array;for(let i=0;i<lights;i++){const on=i===hover?1:mask&&mask[i]===1?.9:0;L[i]+=(on-L[i])*q;H[i]+=((i===hover?1:0)-H[i])*q;}level_.needsUpdate=hue.needsUpdate=true;beads.material.uniforms.size.value=(view.dot||8)*renderer.getPixelRatio();}
   }else for(const b of [...bodies]){const into=ease((time-b.at)/.9),out=b.leaving?clamp((time-b.leaving)/.35):0,e=into*(1-smooth(out));b.set(e);if(out>=1){b.drop();bodies.splice(bodies.indexOf(b),1);continue;}
     place(b,X,Y,R*(.93+.07*e),(b===main?yaw:b.data.yaw)+(still?0:Math.sin(time*.42)*.42)-(1-into)*.55+out*.4,b===main?pitch:b.data.pitch);}
   // The shadow camera follows the model, so its detail is never wasted on empty space.
@@ -121,11 +124,11 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,books=[],f
  function project(p){if(!main)return {x:0,y:0,z:0};v.set(p[0],p[1],p[2]);main.group.updateMatrixWorld();v.applyMatrix4(main.group.matrixWorld);const z=(v.z-main.group.position.z)/main.group.scale.x;v.project(camera);return {x:(v.x+1)/2*width,y:(1-v.y)/2*height,z};}
  /* For labels round the model: the point of its surface that each direction on the page reaches. */
  function anchors(directions){const P=main.data.position,m=new Matrix4().makeRotationX(main.data.pitch).multiply(new Matrix4().makeRotationY(main.data.yaw)),best=directions.map(()=>[-9,null]),n=P.length/3,step=Math.max(1,n/9000|0);for(let i=0;i<n;i+=step){v.set(P[i*3],P[i*3+1],P[i*3+2]).applyMatrix4(m);directions.forEach(([x,y],k)=>{const along=v.x*x+v.y*y,off=Math.abs(v.x*y-v.y*x),s=Math.min(along,.72)-off*.9+v.z*.3;if(s>best[k][0])best[k]=[s,[P[i*3],P[i*3+1],P[i*3+2]]];});}return best.map(b=>b[1]);}
- function near(x0,y0){let best=-1,d=34*34;if(!seat||progress>.02)return -1;const m=main.group.matrixWorld;for(let i=0;i<lights;i++){const s=seat[i];eye.set(s[3],s[4],s[5]).transformDirection(m);if(eye.z<.12||(mask&&mask[i]!==1))continue;v.set(s[0],s[1],s[2]).applyMatrix4(m);const z=(v.z-main.group.position.z)/main.group.scale.x;v.project(camera);const x=(v.x+1)/2*width-x0,y=(1-v.y)/2*height-y0,q=x*x+y*y-z*180;if(x*x+y*y<34*34&&q<d){d=q;best=i;}}return best;}
+ function near(x0,y0){let best=-1,d=34*34;if(!seat)return -1;const m=main.group.matrixWorld;for(let i=0;i<lights;i++){const s=seat[i];eye.set(s[3],s[4],s[5]).transformDirection(m);if(eye.z<.12||(mask&&mask[i]!==1))continue;v.set(s[0],s[1],s[2]).applyMatrix4(m);const z=(v.z-main.group.position.z)/main.group.scale.x;v.project(camera);const x=(v.x+1)/2*width-x0,y=(1-v.y)/2*height-y0,q=x*x+y*y-z*180;if(x*x+y*y<34*34&&q<d){d=q;best=i;}}return best;}
  function tick(t){raf=0;const gap=(t-last)/1000,dt=clamp(gap,0,.05);last=t;time+=dt;
   if(!drag){yaw+=vel*dt;pitch=clamp(pitch+pvel*dt,-.9,.9);vel*=Math.exp(-dt*2.4);pvel*=Math.exp(-dt*3);const q=1-Math.exp(-dt*4);if(face!=null)yaw+=(face-yaw)*q;else if(brain&&!still&&hover<0&&!held)yaw+=dt*.1;}
   // A slow graphics chip gets a coarser picture rather than fewer frames.
-  if(++frames>12&&level>.4){if(gap>.028)slow++;else if(slow)slow-=.5;if(slow>14){slow=0;level-=1/3;if(level<.5){lamp.shadow.mapSize.set(1024,1024);lamp.shadow.map?.dispose();lamp.shadow.map=null;}size();}}
+  if(++frames>12&&level>.4){if(gap>.023)slow++;else if(slow)slow-=.5;if(slow>14){slow=0;level-=1/3;if(level<.5){lamp.shadow.mapSize.set(1024,1024);lamp.shadow.map?.dispose();lamp.shadow.map=null;}size();}}
   if(held&&!drag)time-=dt;
   paint(dt);if((!still||drag||Math.abs(vel)>.001)&&visible&&!dead&&!document.hidden)raf=requestAnimationFrame(tick);}
  function wake(){if(!raf&&!dead&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick);}}
@@ -138,11 +141,10 @@ export function mountModel(canvas,{shape='brain',still=false,lights=0,books=[],f
  const sight=new IntersectionObserver(([x])=>{visible=x.isIntersecting;wake();}),sized=new ResizeObserver(size),shown=()=>wake();sight.observe(canvas);sized.observe(canvas);document.addEventListener('visibilitychange',shown);
  const api={
   form(name){if(name===wanted)return;wanted=name;load(name).then(d=>{if(dead||wanted!==name)return;if(main)main.leaving=still?-9:time;main=body(d);main.at=still?-9:time+.12;bodies.push(main);settle(main);yaw=rest[0];pitch=rest[1];face=null;vel=0;refresh();}).catch(()=>{});},
-  progress(p){if(p===progress)return;progress=p;if(p>.02)setHover(-1);refresh();},
   mask(m){mask=m;refresh();},hold(on){held=on;if(on)vel=pvel=0;},project,anchors,
   // Turn part of the way towards one side, or back to the front.
   face(a){face=a==null?rest[0]:rest[0]+a;if(still)yaw=face;refresh();},
-  destroy(){dead=true;cancelAnimationFrame(raf);sight.disconnect();sized.disconnect();document.removeEventListener('visibilitychange',shown);for(const b of [...bodies,...(away||[])])b.drop();beads?.geometry.dispose();beads?.material.dispose();room.dispose();lamp.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}};
+  destroy(){dead=true;cancelAnimationFrame(raf);sight.disconnect();sized.disconnect();document.removeEventListener('visibilitychange',shown);for(const b of [...bodies])b.drop();beads?.geometry.dispose();beads?.material.dispose();room.dispose();lamp.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}};
  size();wake();return start().then(()=>api);
 }
 

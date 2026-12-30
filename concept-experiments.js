@@ -37,14 +37,14 @@
   controls:[{id:'push',label:'Strength of the stimulus',min:1,max:30,value:9,unit:' mV'}],actions:[['send','Send the stimulus']],
   start:s=>{s.trace=[];s.age=99;s.spikes=0;s.peak=0;s.last='Waiting';},
   act:(s)=>{if(s.age<.55&&s.spiking){s.last='Too soon: recovering';return;}s.age=0;s.amp=s.push;s.spiking=s.push>=15;if(s.spiking)s.spikes++;s.last=s.spiking?'Full spike':'Fades away';},
-  step:(s,dt)=>{s.age+=dt;const a=s.age;let v=-70;if(a<2){if(s.spiking){v=a<.12?mix(-70,-55,a/.12):a<.22?mix(-55,38,(a-.12)/.1):a<.42?mix(38,-80,(a-.22)/.2):mix(-80,-70,clamp((a-.42)/.6));}else v=-70+(s.amp||0)*Math.exp(-a*4.5)*clamp(a/.06);}s.v=v;s.trace.push(v);if(s.trace.length>420)s.trace.shift();return true;},
-  draw:(x,w,h,s)=>{const Y=v=>h*.82-(v+90)/140*h*.42,ay=h*.24,a0=w*.2,a1=w*.86,R=Math.min(w*.072,h*.125);
+  step:(s,dt)=>{s.age+=dt;const a=s.age;let v=-70;if(a<2){if(s.spiking){v=a<.12?mix(-70,-55,a/.12):a<.22?mix(-55,38,(a-.12)/.1):a<.42?mix(38,-80,(a-.22)/.2):mix(-80,-70,clamp((a-.42)/.6));}else v=-70+(s.amp||0)*Math.exp(-a*4.5)*clamp(a/.06);}s.v=v;s.now=(s.now||0)+dt;s.trace.push([s.now,v]);while(s.trace[0][0]<s.now-6)s.trace.shift();return true;},
+  draw:(x,w,h,s)=>{const Y=v=>h*.82-(v+90)/140*h*.42,ay=h*.27,a0=w*.2,a1=w*.86,R=Math.min(w*.066,h*.108);
    nerve(x,a0,ay,R*.8,{skip:0,arms:9,reach:.75,glow:clamp(1-s.age*2)*(s.spiking?1:(s.amp||0)/40)});
    const path=[];for(let i=0;i<=40;i++)path.push([mix(a0,a1,i/40),ay+Math.sin(i/40*5)*h*.018]);tube(x,path,R*.34);for(const q of [-.5,-.15,.2,.55])tube(x,[path[40],[a1+R*.5,ay+q*R*.7],[a1+R*.95,ay+q*R*1.7]],R*.2,CELL,.35);for(let i=1;i<7;i++){const q=path[Math.round(i*5.7)];x.save();x.translate(...q);x.scale(1.95,1);orb(x,0,0,R*.36,SHEATH);x.restore();}
    const go=s.age/1.15,lit=s.spiking?clamp(1-Math.max(0,go-1)*4):clamp(1-s.age*2.4)*(s.amp||0)/30;
    if(lit>0&&s.age<2){const q=path[Math.round(clamp(s.spiking?go:go*.12)*40)],g=x.createRadialGradient(...q,0,...q,R*1.5);g.addColorStop(0,'#fff');g.addColorStop(.3,'#ff9aa0cc');g.addColorStop(1,'#e0685e00');x.globalAlpha=lit;x.fillStyle=g;x.fillRect(q[0]-R*1.6,q[1]-R*1.6,R*3.2,R*3.2);x.globalAlpha=1;}
-   text(x,'Cell body',a0,ay+R*2.35+14,{align:'center',color:PALE});text(x,'Axon',mix(a0,a1,.5),ay+R*.9+16,{align:'center',color:PALE});text(x,'Next cell →',a1,ay+R*.9+16,{align:'right',color:PALE});for(const [v,l] of [[-55,'Threshold −55 mV'],[-70,'Resting −70 mV']]){line(x,[[0,Y(v)],[w,Y(v)]],v===-55?GOLD:'#ffffff33',1,[5,6]);text(x,l,14,Y(v)-7,{color:v===-55?GOLD:MIST});}
-   const n=s.trace.length;if(n>1){line(x,s.trace.map((v,i)=>[w*.96-(n-1-i)*w*.92/420,Y(v)]),CORAL,3);dot(x,w*.96,Y(s.v),6,PALE);}ruler(x,w*.04,h*.9,w*.6,'Time');},
+   text(x,'Cell body',a0,ay+R*2.35+14,{align:'center',color:PALE});text(x,'Axon',mix(a0,a1,.5),ay+R*.9+16,{align:'center',color:PALE});text(x,'Next cell →',a1,ay+R*.9+16,{align:'right',color:PALE});for(const [v,l] of [[-55,'Threshold −55 mV'],[-70,'Resting −70 mV']]){line(x,[[w*.04,Y(v)],[w*.96,Y(v)]],v===-55?GOLD:'#ffffff33',1,[5,6]);text(x,l,w*.04,Y(v)-7,{color:v===-55?GOLD:MIST});}
+   const n=s.trace.length;if(n>1){line(x,s.trace.map(([q,v])=>[w*.96-(s.now-q)/6*w*.92,Y(v)]),CORAL,3);dot(x,w*.96,Y(s.v),6,PALE);}ruler(x,w*.04,h*.9,w*.6,'Time');},
   read:s=>[['Membrane',Math.round(s.v??-70)+' mV'],['Result',s.last],['Spikes',s.spikes],['Stimulus',s.push+' mV']],
   say:s=>s.last==='Full spike'?'Threshold crossed. The spike is full size, and pushing harder will not make it bigger.':s.last==='Fades away'?'Below threshold, the change fades without a spike. Try a stronger push.':s.last.startsWith('Too')?'Straight after a spike, another is difficult or impossible to start.':'Send a weak stimulus first, then a strong one.'},
 
@@ -59,8 +59,8 @@
    for(let i=0;i<5+s.w*26;i++)orb(x,mix(mix(a,b,.7),b-r*1.02,(i*37%60)/60),y+((i*53%40)-20)/20*r*(.18+s.w*.42),2.5+s.w*2.5,GOLD);
    callout(x,mix(a,b,.68),y+r*.25,mix(a,b,.6),y+r*1.7,'Synapse');
    for(const [X,t,l] of [[a,s.A,'A'],[b,s.B,'B']]){text(x,l,X,y+2,{size:r*.8,serif:true,color:PALE,align:'center',base:'middle'});}
-   if(s.p<.5)dot(x,mix(a+r,b-r,s.p/.5),y,9,PALE);ruler(x,w*.3,h*.82,w*.4,'Connection strength '+pct(s.w));},
-  read:s=>[['Connection',pct(s.w)],['Paired firings',s.pairs],['A alone wakes B',s.w>=.6?'Yes':'Not yet'],['Needed','60%']],
+   if(s.p<.5)dot(x,mix(a+r,b-r,s.p/.5),y,9,PALE);ruler(x,w*.3,h*.82,w*.4,'Connection strength '+Math.floor(s.w*100)+'%');},
+  read:s=>[['Connection',Math.floor(s.w*100)+'%'],['Paired firings',s.pairs],['A alone wakes B',s.w>=.6?'Yes':'Not yet'],['Needed','60%']],
   say:s=>s.alone?'A fired alone and B answered. The connection has been learned.':s.pairs?(s.w>=.6?'Strong enough now. Fire A alone and watch B.':'Each pairing makes the synapse more effective. Keep going.'):'Fire A alone first. Then pair the two cells a few times.'},
 
  {book:B,key:'bp14-m12-1-h07',deep:true,name:'Working Memory',invite:'Hold it, then turn it around',
@@ -75,11 +75,11 @@
    else if(s.phase==='answer'||s.phase==='done'){const n=s.items.length,g=Math.min(96,w*.84/n);for(let i=0;i<n;i++){const X=c+(i-(n-1)/2)*g,f=s.answer[i]!=null,ok=s.phase==='done'&&s.result==='Correct';orb(x,X,y+14,g*(f?.42:.2),ok?TEAL:f?CELL:'#b9b0a2',ok?.25:0,TEAL,f,i);if(f)text(x,String(s.answer[i]),X,y+16,{size:g*.5,serif:true,color:PALE,align:'center',base:'middle'});}text(x,s.mode==='turn'?'Now backwards':'Now in order',c,y-70,{align:'center',size:15});}
    else for(let i=0;i<s.size;i++)orb(x,c+(i-(s.size-1)/2)*Math.min(84,w*.8/s.size),y+h*.18,Math.min(24,w*.3/s.size),CELL,0,GOLD,true,i);if(s.phase==='idle')text(x,'Ready when you are',c,y,{size:Math.min(54,w*.09),serif:true,color:PALE,align:'center',base:'middle'});},
   read:s=>[['Digits',s.size],['Longest correct',s.best||'—'],['Last answer',s.result||'—'],['Task',s.mode==='turn'?'Manipulate':'Hold']],
-  say:s=>({idle:'Watch the digits, keep them through the pause, then enter them.',show:'Watch.',delay:'Nothing is on screen now. Only you are holding them.',answer:s.mode==='turn'?'You are holding and rearranging at once. That is the “working” part.':'Enter them with the keys.',done:s.result==='Correct'?'Correct. Now try the same length backwards and notice the extra effort.':'Attention decides what is kept and updated. Try again or shorten the list.'})[s.phase]},
+  say:s=>({idle:'Watch the digits, keep them through the pause, then enter them.',show:'Watch.',delay:'Nothing is on screen now. Only you are holding them.',answer:s.mode==='turn'?'You are holding and rearranging at once. That is the “working” part.':'Enter them with the buttons, or with the number keys.',done:s.result==='Correct'?'Correct. Now try the same length backwards and notice the extra effort.':'Attention decides what is kept and updated. Try again or shorten the list.'})[s.phase]},
 
  {book:B,key:'bp14-m11-3-h01',name:'Stress and the General Adaptation Syndrome',invite:'Watch the body respond over time',
   about:'The curves show the order and shape of the response, not measured values.',
-  controls:[{id:'time',label:'Time under stress',min:0,max:100,value:8,unit:''}],actions:[['play','Let time pass']],
+  controls:[{id:'time',label:'Time under stress',min:0,max:100,value:8,unit:''}],actions:[['play','Let time pass','Pause']],
   start:s=>{s.run=false;},act:s=>{if(s.time>=100)s.time=0;s.run=!s.run;},
   step:(s,dt)=>{if(s.run){s.time=Math.min(100,s.time+dt*14);if(s.time>=100)s.run=false;return true;}return false;},
   f:{fast:t=>clamp(Math.exp(-Math.pow((t-9)/11,2))+.12*(t>9)),slow:t=>clamp((1-Math.exp(-t/17))*.9*(t>72?1-(t-72)/38:1)),reserve:t=>clamp(1-(t<25?t*.004:.1+Math.pow(Math.max(0,t-25)/75,2.1)*.86))},
@@ -97,7 +97,7 @@
    x.beginPath();x.moveTo(X(0),T);pts.forEach(p=>x.lineTo(...p));x.lineTo(X(100),T);x.closePath();const g=x.createLinearGradient(L,0,L+W,0);g.addColorStop(0,'#e0685e18');g.addColorStop(1,'#e0685e66');x.fillStyle=g;x.fill();line(x,pts,CORAL,3);
    text(x,'Symptoms may emerge',X(97),T+24,{align:'right',color:PALE,size:Math.min(24,w*.035),serif:true});text(x,'Coping holds',X(3),T+H-14,{color:PALE,size:Math.min(24,w*.035),serif:true});
    line(x,[[L,T],[L,T+H],[L+W,T+H]],'#ffffff66',1);text(x,'Vulnerability →',L+W,T+H+22,{align:'right'});x.save();x.translate(L-10,T);x.rotate(-Math.PI/2);text(x,'Stress →',0,0,{align:'right'});x.restore();
-   line(x,[[X(s.v),T+H],[X(s.v),Y(s.st)],[L,Y(s.st)]],'#ffffff55',1,[3,5]);const over=s.st>e.limit(s);nerve(x,X(s.v),Y(s.st),Math.min(26,w*.034),{color:over?CORAL:TEAL,glow:over?.55:.06,arms:7,reach:.7});},
+   line(x,[[X(s.v),T+H],[X(s.v),Y(s.st)],[L,Y(s.st)]],'#ffffff55',1,[3,5]);const over=s.st>e.limit(s);orb(x,X(s.v),Y(s.st),Math.min(15,w*.024),over?CORAL:TEAL,over?.5:.08,over?CORAL:TEAL,true);},
   read:(s,e)=>[['Threshold',Math.min(100,Math.round(e.limit(s)))+(e.limit(s)>100?'+':'')],['Stress now',s.st],['Margin',Math.round(e.limit(s)-s.st)],['State',s.st>e.limit(s)?'Over':'Under']],
   say:(s,e)=>s.st>e.limit(s)?(s.v<25?'Even low vulnerability can be overwhelmed by an unusually intense stressor.':'Stress has crossed this person’s threshold. Try adding support instead of removing vulnerability.'):s.v>65?'High vulnerability, yet no symptoms. Vulnerability is not destiny.':'Neither part alone necessarily produces a disorder. Raise the stress, or lower the support.'},
 
@@ -109,7 +109,7 @@
    const pts=[];for(let z=-3.6;z<=3.6;z+=.05)pts.push([X(z),Y(z)]);line(x,pts,PALE,2.5);line(x,[[X(-3.6),h*.76],[X(3.6),h*.76]],'#ffffff66',1);
    for(let z=-3;z<=3;z++){line(x,[[X(z),h*.76],[X(z),h*.76+7]],'#ffffff88',1);text(x,(z>0?'+':'')+z,X(z),h*.76+24,{align:'center'});if(w>480||z%2===0)text(x,String(Math.round(s.m+z*s.sd)),X(z),h*.76+42,{align:'center',color:GOLD});}
    line(x,[[X(s.z),h*.76],[X(s.z),Y(s.z)-26]],GOLD,2);dot(x,X(s.z),Y(s.z)-26,4,GOLD);text(x,(below(s.z)*100).toFixed(1)+'% below',clamp(X(s.z)+(s.z<0?-14:14),s.z<0?150:0,s.z<0?w:w-150),Y(s.z)-20,{align:s.z<0?'right':'left',color:PALE,size:Math.min(28,w*.045),serif:true});},
-  read:s=>[['Raw score',(s.m+s.z*s.sd).toFixed(1)],['Below',(below(s.z)*100).toFixed(2)+'%'],['Above',(100-below(s.z)*100).toFixed(2)+'%'],['Within ±',((2*below(Math.abs(s.z))-1)*100).toFixed(1)+'%']],
+  read:s=>[['Raw score',(s.m+s.z*s.sd).toFixed(1)],['Below',(below(s.z)*100).toFixed(2)+'%'],['Above',(100-below(s.z)*100).toFixed(2)+'%'],['Within ±'+Math.abs(s.z).toFixed(2)+' SD',((2*below(Math.abs(s.z))-1)*100).toFixed(1)+'%']],
   say:s=>Math.abs(Math.abs(s.z)-1)<.04?'Within ±1 SD lies about 68.26% of an ideal normal distribution.':Math.abs(Math.abs(s.z)-2)<.04?'Within ±2 SD lies about 95.44%.':Math.abs(Math.abs(s.z)-3)<.04?'Within ±3 SD lies about 99.73%. The tails never touch the axis.':Math.abs(s.z)<.04?'At the centre, mean, median and mode coincide.':'Change the mean and SD. The raw score moves, but the proportion for this distance stays the same.'},
 
  {book:S,key:'singh-tmrms-c23-m01-t07',name:'Correlation and Regression',invite:'Shape a cloud of scores',
@@ -128,7 +128,7 @@
   controls:[{id:'rel',label:'Reliability (consistency)',min:0,max:1,step:.01,value:.81,unit:''},{id:'fit',label:'Measures the intended construct',min:0,max:1,step:.01,value:.4,unit:''}],actions:[['again','Test again']],
   start:s=>{s.seed=9;},act:s=>{s.seed=1+Math.random()*1e6|0;},step:()=>false,
   draw:(x,w,h,s)=>{const c=w*.5,y=h*.46,R=Math.min(w,h)*.38;for(let i=4;i>0;i--){x.beginPath();x.arc(c,y,R*i/4,0,7);x.strokeStyle='#ffffff'+(i%2?'55':'2e');x.lineWidth=1;x.stroke();}orb(x,c,y,R*.07,GOLD);text(x,'Intended construct',c,y-R-12,{align:'center',color:GOLD});
-   const off=(1-s.fit)*R*.95,X=c+off*.82,Y=y+off*.57,g=seeded(s.seed);for(let i=0;i<34;i++){const k=(1-s.rel)*R*.62+3;orb(x,X+gauss(g)*k,Y+gauss(g)*k,Math.max(5,R*.045),CORAL);}line(x,[[c,y],[X,Y]],'#ffffff66',1,[3,5]);ruler(x,c-R,h*.92,R*2,'');},
+   const off=(1-s.fit)*R*.95,X=c+off*.82,Y=y+off*.57,g=seeded(s.seed);for(let i=0;i<34;i++){const k=(1-s.rel)*R*.62+3;orb(x,X+gauss(g)*k,Y+gauss(g)*k,Math.max(5,R*.045),CORAL);}line(x,[[c,y],[X,Y]],'#ffffff66',1,[3,5]);},
   read:s=>[['Reliability',s.rel.toFixed(2)],['Validity ceiling',Math.sqrt(s.rel).toFixed(2)],['Validity here',(Math.sqrt(s.rel)*s.fit).toFixed(2)],['Pattern',s.rel>.75?(s.fit>.75?'Both':'Consistent only'):'Scattered']],
   say:s=>s.rel>.75&&s.fit<.5?'Consistent, but about the wrong thing. A reliable measure of an irrelevant trait does not become valid.':s.rel<.5?'A highly unreliable score cannot support precise measurement of a stable construct.':s.fit>.75&&s.rel>.75?'Consistent and on target. Both kinds of evidence support the same interpretation.':'Reliability sets the ceiling. The construct decides how close you come to it.'},
 
@@ -145,11 +145,11 @@
  {book:C,key:'corey9-ch09-m01-h-276-145be0d33',name:'Reinforcement, Extinction and Punishment',invite:'Change what follows a behaviour',
   about:'A simple learning rule draws the line. Real behaviour is more variable and depends on context.',
   controls:[],choices:[['pos','Add something wanted'],['neg','Remove something aversive'],['ext','Stop the reinforcement'],['pun','Add something aversive']],actions:[['trial','The behaviour happens'],['ten','Ten more times']],
-  start:s=>{s.kind='pos';s.rate=.35;s.log=[.35];s.since=0;},
-  act:(s,id)=>{if(['pos','neg','ext','pun'].includes(id)){if(id!==s.kind)s.since=0;s.kind=id;return;}for(let i=0;i<(id==='ten'?10:1);i++){s.since++;if(s.kind==='pos'||s.kind==='neg')s.rate+=(1-s.rate)*.12;else if(s.kind==='pun')s.rate-=s.rate*.14;else s.rate+=s.since<4&&s.rate>.4?.05:-s.rate*.13;s.rate=clamp(s.rate,.03,.98);s.log.push(s.rate);}if(s.log.length>70)s.log=s.log.slice(-70);},step:()=>false,
+  start:s=>{s.kind='pos';s.rate=.35;s.log=[.35];s.since=0;s.n=0;s.burst=false;},
+  act:(s,id)=>{if(['pos','neg','ext','pun'].includes(id)){if(id!==s.kind){s.since=0;s.burst=id==='ext'&&s.rate>.4;}s.kind=id;return;}for(let i=0;i<(id==='ten'?10:1);i++){s.since++;s.n++;if(s.kind==='pos'||s.kind==='neg')s.rate+=(1-s.rate)*.12;else if(s.kind==='pun')s.rate-=s.rate*.14;else s.rate+=s.burst&&s.since<4?.05:-s.rate*.13;s.rate=clamp(s.rate,.03,.98);s.log.push(s.rate);}if(s.log.length>70)s.log=s.log.slice(-70);},step:()=>false,
   draw:(x,w,h,s)=>{const X=i=>w*.07+i/70*w*.88,Y=v=>h*.8-v*h*.62;line(x,[[w*.07,h*.12],[w*.07,h*.8],[w*.95,h*.8]],'#ffffff55',1);text(x,'How often the behaviour occurs',w*.07+10,h*.12);const p=s.log.map((v,i)=>[X(i),Y(v)]);if(p.length>1){x.beginPath();x.moveTo(p[0][0],h*.8);p.forEach(q=>x.lineTo(...q));x.lineTo(p.at(-1)[0],h*.8);x.closePath();const g=x.createLinearGradient(0,h*.2,0,h*.8);g.addColorStop(0,'#e0685e66');g.addColorStop(1,'#e0685e00');x.fillStyle=g;x.fill();line(x,p,'#e0685e88',2);}const up=s.kind==='pos'||s.kind==='neg',R=Math.min(w*.0125,10);p.forEach((q,i)=>i<p.length-1&&orb(x,...q,R*(.55+s.log[i]*.5),CORAL));orb(x,...p.at(-1),R*2.6,up?CORAL:TEAL,.4,up?GOLD:TEAL,true,s.log.length*.3);ruler(x,w*.07,h*.9,w*.5,'Occasions');},
-  read:s=>[['Name',{pos:'Positive reinf.',neg:'Negative reinf.',ext:'Extinction',pun:'Punishment'}[s.kind]],['Behaviour',s.kind==='pos'||s.kind==='neg'?'Increases':'Decreases'],['Rate now',pct(s.rate)],['Occasions',s.log.length-1]],
-  say:s=>({pos:'Positive reinforcement adds a consequence, and the behaviour increases.',neg:'Negative reinforcement removes something aversive. The behaviour still increases, so it is not punishment.',ext:s.since&&s.since<4?'Notice the brief rise. A temporary increase can occur when reinforcement stops.':'With the reinforcement gone, the response may decline.',pun:'Punishment decreases behaviour. Ethical practice prioritises the least restrictive methods.'})[s.kind]}
+  read:s=>[['Name',{pos:'Positive reinf.',neg:'Negative reinf.',ext:'Extinction',pun:'Punishment'}[s.kind]],['Behaviour',s.kind==='pos'||s.kind==='neg'?'Increases':'Decreases'],['Rate now',pct(s.rate)],['Occasions',s.n]],
+  say:s=>({pos:'Positive reinforcement adds a consequence, and the behaviour increases.',neg:'Negative reinforcement removes something aversive. The behaviour still increases, so it is not punishment.',ext:s.burst&&s.since&&s.since<4?'Notice the brief rise. A temporary increase can occur when reinforcement stops.':'With the reinforcement gone, the response may decline.',pun:'Punishment decreases behaviour. Ethical practice prioritises the least restrictive methods.'})[s.kind]}
  ];
  window.PsychDeskExperiments={list,ink:{CORAL,PALE,MIST,GOLD,TEAL},text,line,dot,ruler,orb,tube,nerve,callout};
 })();
