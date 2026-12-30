@@ -201,7 +201,7 @@ function renderPreparation(mode){
 function pdIcon(name){return '<svg class="pd-icon" aria-hidden="true" focusable="false"><use href="#i-'+name+'"/></svg>';}
 function renderTools(){
  const groups=[
-  ['Study',[['today','shelf','Bookshelf','Five textbooks as study notes.'],['concepts','lab','Concept Lab','See and work through every concept.'],['dictionary','dictionary','Dictionary','Look up a term.'],['timeline','timeline','Timeline','How psychology developed.']]],
+  ['Study',[['today','shelf','Bookshelf','Twelve textbooks as study notes, and the books by chapter.'],['concepts','lab','Concept Lab','See and work through every concept.'],['dictionary','dictionary','Dictionary','Look up a term.'],['timeline','timeline','Timeline','How psychology developed.']]],
   ['Your desk',[['files','library','Library','Your own PDFs, documents and links.'],['reader-fast','pdf','PDF reader','Open a PDF from this device or Drive.'],['research','references','References','Save sources and copy citations.'],['stickies','sticky','Sticky notes','Keep short thoughts.'],['focus','focus','Focus','A quiet study timer.']]]
  ];
  return '<section class="desktop-tool-home"><header class="page-head"><h1>All tools</h1><p>Everything in PsychDesk, in one place.</p></header>'+groups.map(([title,tools])=>'<section class="tool-group"><h2>'+title+'</h2><div class="study-tools-grid">'+tools.map(t=>'<button type="button" data-tab="'+t[0]+'" class="study-tool-launcher">'+pdIcon(t[1])+'<span><strong>'+t[2]+'</strong><small>'+t[3]+'</small></span></button>').join('')+'</div></section>').join('')+'</section>';

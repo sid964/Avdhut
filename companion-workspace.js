@@ -7,7 +7,16 @@
     'psychopathology-9e': 'Psychopathology',
     'singh-research-methods': 'Research Methods',
     'dsm5-2013': 'DSM-5',
-    'counseling-psychotherapy-corey-9e': 'Theory and Practice of Counseling and Psychotherapy'
+    'counseling-psychotherapy-corey-9e': 'Theory and Practice of Counseling and Psychotherapy',
+    'abnormal-psychology-butcher': 'Abnormal Psychology',
+    'social-psychology-branscombe-baron-14e': 'Social Psychology',
+    'cognitive-psychology-sternberg-6e': 'Cognitive Psychology',
+    'biopsychology-pinel-11e': 'Biopsychology',
+    'psychology-ciccarelli-5e': 'Psychology',
+    'icd-11-cddr': 'ICD-11 CDDR',
+    'short-textbook-psychiatry-ahuja-7e': 'A Short Textbook of Psychiatry',
+    // The books themselves, read from the reader's own files.
+    'textbooks': 'Books'
   });
   const root = new URL('./', document.baseURI);
   const main = document.getElementById('main');
@@ -220,7 +229,8 @@
   // The closed book waits on the desk until its pages are ready, then opens onto them.
   let opening = null, isLoaded = false, hasBar = false;
   function begin(id, departing) {
-    const art = window.PsychDeskBooks?.cover?.(id), step = opening = { landed: false, unfolding: false };
+    // A chapter of a book opens from the same cover as its notes.
+    const art = window.PsychDeskBooks?.cover?.(id === 'textbooks' ? active.anchor.split('/')[0] : id), step = opening = { landed: false, unfolding: false };
     for (const book of host.querySelectorAll('.companion-desk-book')) {
       book.style.cssText = art?.style || '';
       book.innerHTML = art?.html || '';
@@ -285,7 +295,7 @@
     const src = bookURL(target.id, target.anchor);
     frame = document.createElement('iframe');
     frame.id = 'companionFrame';
-    frame.title = books[target.id] + ' study companion';
+    frame.title = books[target.id] + (target.id === 'textbooks' ? '' : ' study companion');
     frame.src = src.href;
     frame.addEventListener('load', watchFrame);
     status.textContent = 'Opening ' + books[target.id] + '…';

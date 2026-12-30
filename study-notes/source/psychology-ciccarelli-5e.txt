@@ -1,0 +1,692 @@
+# The Science of Psychology
+> Psychology is the scientific study of behaviour and mental processes. Its goals are to describe, explain, predict and control.
+@ Early history
+Psychology became a science in the laboratory and soon developed rival schools.
+- Wundt: Founded the first laboratory in Leipzig, Germany, in 1879 and used objective introspection.
+- Titchener: Brought structuralism to America.
+- James: Functionalism: how the mind helps us adapt.
+- Gestalt: Wertheimer: perception of whole patterns.
+- Freud and Watson: Psychoanalysis and the unconscious; behaviourism and observable behaviour.
+? What did functionalism ask that structuralism did not? = What mental processes are for, not only what they are made of.
+@ Modern perspectives
+Psychologists today often use several perspectives together.
+- Psychodynamic: Unconscious mind and early experience.
+- Behavioural: Conditioning and learning; Skinner.
+- Humanistic: Free will and self-actualisation; Maslow and Rogers.
+- Cognitive: Memory, thinking and problem solving.
+- Sociocultural, biopsychological and evolutionary: Social setting, body and brain, and adaptation.
+- Professionals: A psychologist has a doctorate and does not usually prescribe; a psychiatrist is a medical doctor.
+? How do a psychologist and a psychiatrist differ? = The psychiatrist is a physician who can prescribe medicine; the psychologist is trained in psychology, research and therapy.
+@ The scientific approach
+The scientific method lowers bias in finding out what is true.
+- Steps: Perceive the question, form a hypothesis, test it, draw conclusions, and report results.
+- Hypothesis: A tentative explanation that can be tested and could be shown to be wrong.
+- Replication: Repeating a study to see whether the result holds.
+? Why is replication needed? = One result can come from chance or error; repeated findings are more trustworthy.
+@ Descriptive methods and correlation
+Several methods describe behaviour without changing it.
+- Naturalistic observation: Realistic, but watch for the observer effect and observer bias.
+- Laboratory observation: More control in an artificial setting.
+- Case study: One individual in detail, such as Phineas Gage.
+- Survey: Many people; needs a representative sample, and people may give courteous answers.
+- Correlation: Direction and strength from -1.00 to +1.00; never proof of cause.
+? What does a coefficient of -.80 mean? = A strong negative relation: as one variable rises, the other falls.
+@ The experiment
+Only an experiment can show cause and effect.
+- Variables: The independent is manipulated, the dependent is measured; both need operational definitions.
+- Groups: Experimental and control groups with random assignment.
+- Placebo and experimenter effects: Controlled by single-blind and double-blind studies.
+- Quasi-experiment: Without random assignment, for example comparing ages.
+? What do double-blind studies prevent? = Expectations of either participants or experimenters from influencing the results.
+@ Ethics and critical thinking
+Participants' rights come before the value of the study.
+- Guidelines: Informed consent, right to withdraw, justified deception, debriefing and confidentiality.
+- Animals: Used when questions cannot be studied in people; avoidable pain is not allowed.
+- Critical thinking: Few truths need no testing; evidence varies in quality; authority does not make something true; keep an open mind.
+? What is the first test for a claim made by an expert? = Whether good evidence supports it, not the person's position.
+
+# The Biological Perspective
+> Everything we do depends on the nervous system and hormones. This chapter moves from the single neuron to the whole brain.
+@ The neuron and its impulse
+Neurons carry messages; glial cells support them and make myelin.
+- Parts: Dendrites receive, the soma keeps the cell alive, and the axon carries the message.
+- Resting potential: The cell is negatively charged inside.
+- Action potential: Sodium enters and the charge reverses; it is all or none.
+- Strength of a stimulus: Shown by how often and how many neurons fire.
+? What does all-or-none mean? = A neuron fires fully or does not fire at all.
+@ Neurotransmission
+Chemicals carry messages across the synapse.
+- Synaptic vesicles: Release neurotransmitters, which fit receptor sites.
+- Acetylcholine: Muscles and memory; blocked by curare.
+- GABA and glutamate: Main inhibitory and main excitatory transmitters.
+- Serotonin and dopamine: Mood and sleep; movement and pleasure.
+- Endorphins: Pain control.
+- Agonists and antagonists: Increase or block the effect; reuptake and enzymes end the action.
+? How do SSRIs work? = They block reuptake of serotonin, which leaves more of it in the synapse.
+@ Nervous system and glands
+The central system is the brain and spinal cord; the peripheral connects them with the body.
+- Reflex arc: Sensory neuron, interneuron and motor neuron.
+- Somatic and autonomic: Voluntary muscles, and organs and glands.
+- Sympathetic and parasympathetic: Fight-or-flight, and rest and digest.
+- Pituitary: The master gland; controls growth and other glands.
+- Other glands: Pineal, thyroid, pancreas, gonads and adrenals.
+? Which division slows the heart after danger? = The parasympathetic division.
+@ Studying the brain
+Researchers use lesions, stimulation and imaging.
+- Lesioning and stimulation: Show what an area does.
+- Structure: CT and MRI.
+- Function: EEG for electrical activity, PET for glucose use, and fMRI for oxygen in the blood.
+? Which would you use to see a change in activity while someone reads? = fMRI, or PET.
+@ Brain structures
+Lower structures keep us alive, higher ones allow thought.
+- Hindbrain: Medulla, pons, reticular formation and cerebellum.
+- Limbic system: Thalamus, hypothalamus, hippocampus, amygdala and cingulate cortex.
+- Lobes: Occipital for vision, parietal for touch, temporal for hearing, frontal for planning and movement.
+- Association areas: Broca's for speech production and Wernicke's for comprehension.
+- Spatial neglect: Damage to the right hemisphere leads to ignoring the left side.
+? Which area is damaged if speech is broken but understanding is good? = Broca's area.
+@ Hemispheres and plasticity
+Split-brain research showed specialised hemispheres that normally cooperate.
+- Left: Language, sequence and analysis in most people.
+- Right: Global processing, faces, spatial and emotional information.
+- Neuroplasticity: The brain can change structure and function after experience or injury.
+- ADHD: Research points to several brain networks concerned with attention and control.
+? Is one hemisphere used at a time? = No. Both work together, joined by the corpus callosum.
+
+# Sensation and Perception
+> Sensation brings information in; perception gives it meaning.
+@ Basics of sensation
+Receptors convert outside energy into neural signals, which is called transduction.
+- Absolute threshold: The smallest energy detected half of the time.
+- Difference threshold: The just noticeable difference; by Weber's law it is a constant proportion.
+- Signal detection theory: Detection also depends on expectation and motivation.
+- Habituation and adaptation: The brain stops attending, or receptors respond less.
+? A smell disappears after a few minutes. Which process is this? = Sensory adaptation.
+@ Vision
+Light is described by brightness, colour and saturation.
+- Path: Cornea, pupil, lens and retina.
+- Rods and cones: Dim light and movement; colour and detail.
+- Trichromatic theory: Three kinds of cones.
+- Opponent-process theory: Explains afterimages by opposing pairs.
+- Colour blindness: Usually sex-linked, more common in men.
+? Which theory explains a green afterimage from a red picture? = Opponent-process theory.
+@ Hearing
+Sound waves vary in amplitude, frequency and purity.
+- Ear: Eardrum, hammer, anvil and stirrup, then the cochlea with hair cells.
+- Pitch: Place theory for high, frequency theory for low, and volley theory for middle frequencies.
+- Impairment: Conduction loss is mechanical; nerve loss affects inner ear or pathways, and cochlear implants may help.
+? What kind of loss may a hearing aid relieve most simply? = Conduction hearing impairment.
+@ Taste, smell and body senses
+Other senses inform us of chemicals and our own bodies.
+- Taste: Sweet, sour, salty, bitter and umami.
+- Smell: Olfactory bulbs; signals do not first go through the thalamus.
+- Skin senses: Touch, temperature and pain.
+- Gate-control theory: The spinal cord can block or let through pain signals.
+- Kinaesthetic, proprioceptive and vestibular senses: Movement, position and balance.
+? What may cause motion sickness? = A conflict between information from the eyes and from the vestibular organs.
+@ Organising perception
+The mind follows rules in giving meaning.
+- Constancies: Size, shape and brightness.
+- Gestalt principles: Figure-ground, proximity, similarity, closure, continuity, contiguity and common region.
+- Monocular cues: Linear perspective, relative size, overlap, aerial perspective, texture gradient and motion parallax.
+- Binocular cues: Convergence and disparity.
+- Visual cliff: Gibson and Walk's evidence that infants perceive depth early.
+? Which cues can a painter use? = Monocular, or pictorial, cues.
+@ Illusions and influences
+Perception can be wrong because of its normal rules.
+- Müller-Lyer illusion: Lines of equal length look different; experience with corners may explain it.
+- Moon illusion: The moon looks larger on the horizon.
+- Perceptual set: We see what we expect.
+- Top-down and bottom-up: Using knowledge, or building from features.
+? What is a perceptual set? = A readiness to perceive things in a particular way because of earlier experience or expectation.
+
+# Consciousness
+> Consciousness is a person's awareness of everything that is going on around and inside them at a given moment.
+@ Levels and rhythms
+Consciousness ranges from full waking to altered states.
+- Altered state: A shift in quality or pattern of mental activity, for example sleep, hypnosis or intoxication.
+- Circadian rhythm: A cycle of about 24 hours, controlled by the suprachiasmatic nucleus.
+- Melatonin: Released in darkness and makes us sleepy.
+- Microsleeps: Occur when we have slept too little.
+? What starts release of melatonin? = Falling light, signalled by the suprachiasmatic nucleus to the pineal gland.
+@ Why and how we sleep
+Two theories explain sleep, and both have support.
+- Adaptive theory: Sleep evolved to avoid predators.
+- Restorative theory: Sleep repairs body and brain.
+- Stages: N1 light, N2 with sleep spindles, N3 with delta waves, and R (REM).
+- REM: Vivid dreams and sleep paralysis; REM rebound follows loss of REM.
+? What are the main features of REM sleep? = Rapid eye movements, active brain, vivid dreams and paralysed voluntary muscles.
+@ Sleep disorders
+Poor sleep has various causes.
+- Sleepwalking and night terrors: Occur in deep N3 sleep, mostly in children.
+- REM behaviour disorder: Muscles are not paralysed, so dreams are acted out.
+- Insomnia: Cannot fall asleep, stay asleep or get good sleep.
+- Sleep apnoea: Breathing stops for seconds during sleep.
+- Narcolepsy: Sudden sleep during the day, often with cataplexy.
+? How does a nightmare differ from a night terror? = A nightmare occurs in REM sleep and is remembered; a night terror occurs in deep sleep and is usually forgotten.
+@ Dreams
+Theories disagree on whether dreams have meaning.
+- Freud: Manifest content hides latent content.
+- Activation-synthesis hypothesis: The cortex makes a story from random signals; the AIM model adds details.
+- Content: Most dreams concern everyday life, with some gender and age differences.
+? How does activation-synthesis explain a dream? = The brain tries to give sense to random activity from the lower brain.
+@ Hypnosis
+Hypnosis is a state of raised suggestibility; it cannot give superhuman strength or make memory reliable.
+- What it can do: Create relaxation, change perception and give relief from pain.
+- Hilgard: Dissociation: a "hidden observer" remains aware.
+- Social-cognitive theory: People take on the role they expect.
+? What is the main dispute about hypnosis? = Whether it is a special, dissociated state or socially shaped role playing.
+@ Psychoactive drugs
+Drugs that change thinking, perception or memory may lead to dependence.
+- Physical and psychological dependence: Tolerance and withdrawal; or a feeling that the drug is needed.
+- Stimulants: Amphetamines, cocaine, nicotine and caffeine.
+- Depressants: Barbiturates, benzodiazepines, alcohol and opiates (often treated with methadone).
+- Hallucinogens: LSD, PCP, MDMA and marijuana (which is usually milder).
+? Why are alcohol and sleeping pills dangerous together? = Both are depressants, and their combined effect can stop breathing.
+
+# Learning
+> Learning is a relatively permanent change in behaviour brought about by experience or practice.
+@ Classical conditioning
+Pavlov's dogs learned to salivate to a signal paired with food.
+- Terms: Unconditioned stimulus and response; conditioned stimulus and response.
+- Timing: The conditioned stimulus should come just before the unconditioned one, repeatedly.
+- Generalisation and discrimination: Responding to similar stimuli, or only to the right one.
+- Extinction and spontaneous recovery: The response weakens when unpaired and may return.
+- Higher-order conditioning: A strong conditioned stimulus is paired with a new one.
+? In Pavlov's study, what was the conditioned stimulus? = The originally neutral sound, such as that of a metronome, after pairing with food.
+@ Classical conditioning in people
+Emotional and bodily responses can be learned in this way.
+- Little Albert: Watson conditioned fear of a white rat.
+- Conditioned taste aversion: One pairing with nausea is enough, even after a delay.
+- Vicarious conditioning: Learning from someone else's reaction.
+- Why it works: Stimulus substitution, or Rescorla's cognitive view that the signal gives information.
+? What does Rescorla's work suggest? = The conditioned stimulus must predict the unconditioned stimulus; contiguity alone is not enough.
+@ Operant conditioning
+Voluntary behaviour is changed by its consequences.
+- Thorndike: Law of effect.
+- Skinner: Reinforcement is anything that makes a response more likely.
+- Primary and secondary reinforcers: Meet basic needs, or gain value by association, such as money.
+- Positive and negative reinforcement: Adding something pleasant; removing something unpleasant.
+- Shaping: Reinforcing successive approximations.
+? A person takes a painkiller and pain ends, so they take it again. What is this? = Negative reinforcement.
+@ Schedules and punishment
+Timing of reinforcement affects the pattern and strength of learning.
+- Partial reinforcement effect: Behaviour reinforced only sometimes resists extinction longer.
+- Four schedules: Fixed interval, variable interval, fixed ratio and variable ratio (the slot machine).
+- Punishment by application and by removal: Adding something unpleasant, or taking away something pleasant.
+- Making punishment effective: Immediate, consistent and combined with reinforcement of the right behaviour.
+? Which schedule gives fast, steady responding that is hard to extinguish? = Variable ratio.
+@ Applications and biological limits
+Operant principles are used widely, but animals bring their nature with them.
+- Behaviour modification: Token economies, time-outs and applied behaviour analysis.
+- Biofeedback and neurofeedback: Learning to control bodily processes.
+- Instinctive drift: The Brelands found that trained animals returned to instinctive behaviour.
+? What did the raccoon in the Brelands' study do? = It rubbed coins together, following instinct, instead of putting them in the container.
+@ Cognitive and observational learning
+Learning can take place in the mind without immediate reward.
+- Tolman: Latent learning in rats that had explored without reward.
+- Köhler: Insight learning in the chimpanzee Sultan.
+- Seligman: Learned helplessness in dogs that could not escape shock.
+- Bandura: The Bobo doll study; children imitated an aggressive model.
+- Four elements: Attention, memory, imitation and desire (AMID).
+? What did rewarding the children for imitation show? = They had learned the behaviour even if they had not performed it.
+
+# Memory
+> Memory is an active system that receives, organises, stores and recovers information.
+@ Processes and models
+Memory needs encoding, storage and retrieval, and there are several models.
+- Information-processing model: Sensory, short-term and long-term memory.
+- Levels-of-processing: Deeper processing is remembered better.
+- Parallel distributed processing: Processes occur together across a network.
+? Which model compares memory to a computer? = The information-processing model.
+@ Sensory and short-term memory
+The first two systems hold information for a short time.
+- Iconic memory: Sperling showed large capacity with very short duration.
+- Echoic memory: Sound, lasting around 2 to 4 seconds.
+- Selective attention: Moves information to short-term memory.
+- Capacity: Miller's seven plus or minus two; chunking helps; recent estimates are lower.
+- Working memory: Active processing with a central executive.
+- Maintenance rehearsal: Keeps information present by repetition.
+? Why does chunking help? = It combines items into fewer meaningful units, so more fits into limited capacity.
+@ Long-term memory
+Its capacity seems unlimited for practical purposes.
+- Elaborative rehearsal: Links new information with what is known.
+- Nondeclarative: Skills, habits and conditioned responses; implicit.
+- Declarative: Semantic, or facts; and episodic, or personal events; explicit.
+- Organisation: Semantic network of related concepts.
+? Knowing how to ride a bicycle is which type? = Nondeclarative, or procedural, memory.
+@ Retrieval
+Cues that were present at encoding help recovery.
+- Encoding specificity: Context and mood; divers recalled words better in the setting where they learned them.
+- State-dependent learning: Being in the same psychological state helps.
+- Recall and recognition: Producing, or matching; recognition is usually easier but may give false positives.
+- Serial position effect: Primacy and recency.
+- Eyewitness: Loftus showed that later information can change what is recalled.
+- Flashbulb memories: Vivid, but not necessarily accurate.
+? Why are multiple-choice questions often easier than essays? = They test recognition, which supplies the cue.
+@ Reconstruction and forgetting
+Remembering is building, and loss has several causes.
+- Constructive processing: Memories are altered at retrieval; hindsight bias is an example.
+- Misinformation effect: Misleading information becomes part of memory.
+- Ebbinghaus: Forgetting is fastest within the first hour; distributed practice helps.
+- Reasons: Encoding failure, decay or disuse, and interference (proactive and retroactive).
+? Learning a new phone number makes it hard to recall the old one. Which interference? = Retroactive interference.
+@ Memory and the brain
+Different areas serve different forms.
+- Hippocampus: Forms new long-term declarative memories, as H.M. showed.
+- Cerebellum: Procedural memory; amygdala: fear.
+- Consolidation: Changes at synapses, including long-term potentiation.
+- Amnesia: Retrograde for the past, anterograde for new memories.
+- Infantile amnesia: Few memories before about age 3.
+- Alzheimer's disease: The most common dementia; memory loss begins with recent events.
+? What did H.M. lose? = The ability to form new declarative memories.
+
+# Cognition: Thinking, Intelligence, and Language
+> Thinking goes on in the brain when a person organises and tries to understand information and communicates it to others.
+@ Images and concepts
+We think with pictures as well as with ideas.
+- Mental images: Take longer to inspect when they are larger or need rotation.
+- Concepts: Superordinate, basic level and subordinate.
+- Formal and natural concepts: Strict rules, or formed by experience with fuzzy edges.
+- Prototype: The best example of a concept.
+? What is a prototype? = An example that closely matches the defining features of a concept and serves as a reference.
+@ Solving problems and deciding
+We use several strategies.
+- Trial and error: One try after another.
+- Algorithm: A step-by-step procedure that always leads to a solution.
+- Heuristics: Representativeness, availability and working backward.
+- Insight: A sudden solution.
+- Obstacles: Functional fixedness, mental set and confirmation bias.
+- Creativity: Divergent thinking produces many ideas.
+? Which obstacle prevents using a coin as a screwdriver? = Functional fixedness.
+@ Theories of intelligence
+Theories differ on whether intelligence is one or many abilities.
+- Spearman: A g factor and s factors.
+- Gardner: Multiple intelligences.
+- Sternberg: Analytical, creative and practical.
+- Cattell-Horn-Carroll: Fluid and crystallised abilities among others, in layers.
+? What is the difference between fluid and crystallised intelligence? = Fluid is reasoning with new problems; crystallised is acquired knowledge.
+@ Measuring intelligence
+Tests must be reliable, valid and standardised.
+- Binet: Mental age; the Stanford-Binet used IQ as mental age divided by chronological age, times 100.
+- Wechsler tests: Separate tests for different ages with index scores.
+- Deviation IQ: Based on the normal curve with a mean of 100 and standard deviation of 15.
+- Cultural bias: No test is fully free of culture.
+? A 10-year-old with a mental age of 12 has what ratio IQ? = 120.
+@ Differences and heredity
+Both extremes of ability and their causes are studied.
+- Intellectual disability: IQ below about 70 with deficits in adaptive behaviour, beginning in development.
+- Giftedness: Terman's study found gifted people generally well adjusted.
+- Heritability: About .50 on average; it applies to groups and not to individuals.
+- Flynn effect: Scores have risen over generations.
+- Stereotype threat: Fear of confirming a stereotype lowers results.
+? Does heritability of .50 mean half of a person's IQ is genetic? = No. It describes variation within a population.
+@ Language
+Language is a system for combining symbols to make an unlimited number of meaningful statements.
+- Levels: Phonemes, morphemes, grammar, syntax, semantics and pragmatics.
+- Development: Cooing, babbling, one-word speech, telegraphic speech and sentences.
+- Chomsky: Language acquisition device.
+- Piaget and Vygotsky: Thought first; or thought and language grow separately and then join.
+- Linguistic relativity: Language influences thought.
+- Animals: Kanzi learned symbols, but full syntax is doubted.
+? What is telegraphic speech? = Short two- or three-word sentences that keep only the most important words.
+
+# Development across the Life Span
+> Human development is the scientific study of changes from conception to death.
+@ Studying development
+Age differences can be studied in several ways.
+- Longitudinal: One group over a long time; costly, with loss of participants.
+- Cross-sectional: Different ages at one time; the cohort effect is a problem.
+- Cross-sequential: Combines both.
+- Nature and nurture: They interact; behavioural genetics studies this with twins and adoption.
+? What is a cohort effect? = A difference due to the historical period in which people grew up, not to age.
+@ Prenatal development
+Development passes through germinal, embryonic and fetal periods.
+- Genes: DNA in 23 pairs of chromosomes; Down syndrome has an extra 21st.
+- Twins: Monozygotic from one egg, dizygotic from two.
+- Critical periods: Times when harmful influences have most effect.
+- Teratogens: Alcohol, drugs, infections and radiation.
+? When are the organs most vulnerable to teratogens? = In the embryonic period, from about 2 to 8 weeks.
+@ Infancy and cognitive development
+Infants arrive with reflexes and working senses.
+- Reflexes: Grasping, startle, rooting, stepping and sucking.
+- Piaget: Sensorimotor, preoperational, concrete operational and formal operational stages.
+- Object permanence: Reached in the sensorimotor stage.
+- Conservation: Understood in the concrete operational stage.
+- Vygotsky: Zone of proximal development and scaffolding.
+? A child says that a tall glass has more juice than a wide one with the same amount. What is missing? = Conservation, typical of the preoperational stage.
+@ Attachment and early personality
+Emotional bonds develop in the first year.
+- Temperament: Easy, difficult and slow to warm up.
+- Ainsworth's Strange Situation: Secure, avoidant, ambivalent; later disorganised-disoriented.
+- Harlow: Baby monkeys preferred a soft surrogate; contact comfort matters more than food.
+- Erikson: Trust, autonomy, initiative and industry are the first four crises.
+? What did Harlow show about attachment? = It depends on contact comfort and not only on feeding.
+@ Adolescence
+Puberty, thinking and the search for identity mark this period.
+- Egocentric thinking: Personal fable and imaginary audience.
+- Kohlberg: Preconventional, conventional and postconventional moral reasoning; Gilligan criticised its focus on men.
+- Identity versus role confusion: Erikson's crisis of adolescence.
+- Parents: Conflicts usually concern small matters.
+? A teenager is sure that everyone is staring at a small spot on their face. What is this? = The imaginary audience.
+@ Adulthood, ageing and death
+Change continues through life.
+- Physical: Menopause and andropause; use and exercise slow decline.
+- Erikson: Intimacy, generativity and integrity.
+- Parenting styles: Authoritarian, authoritative, permissive neglectful and permissive indulgent.
+- Theories of ageing: Cellular-clock, wear-and-tear and free-radical; activity theory for adjustment.
+- Kübler-Ross: Denial, anger, bargaining, depression and acceptance; not everyone goes through them in order.
+? What does activity theory hold? = Older people adjust better when they stay active and involved.
+
+# Motivation and Emotion
+> Motivation starts, directs and keeps up behaviour. Emotion is a feeling with physical arousal, expression and awareness.
+@ Early approaches
+The first theories looked for forces inside the person.
+- Intrinsic and extrinsic: Rewarding in itself, or done for an outside reward.
+- Instinct theory: Named instincts but explained little.
+- Drive-reduction: Hull: needs create drives that restore homeostasis.
+- Primary and acquired drives: Hunger and thirst; money and approval.
+? What does drive-reduction theory not explain? = Why people act when no need exists, for example seek excitement.
+@ Needs, arousal and incentive
+Later theories look at learned needs and at what attracts us.
+- McClelland: Need for achievement, affiliation and power.
+- Dweck: Beliefs about whether ability can change affect effort.
+- Arousal theory: We seek an optimal level; the Yerkes-Dodson law relates arousal, performance and task difficulty.
+- Incentive theory: Outside stimuli pull us.
+? For a difficult task, what level of arousal is best? = Low to moderate.
+@ Humanistic and self-determination theories
+Some motives concern growth.
+- Maslow: Needs from physiological and safety to belongingness, esteem and self-actualisation.
+- Criticism: Little scientific support, and order differs between people and cultures.
+- Self-determination theory: Ryan and Deci: autonomy, competence and relatedness.
+? Which three needs support intrinsic motivation? = Autonomy, competence and relatedness.
+@ Hunger
+Eating has biological and social causes.
+- Hormones: Insulin, glucagon, leptin, ghrelin.
+- Hypothalamus: Ventromedial and lateral areas influence intake.
+- Set point and basal metabolic rate: The body defends a certain weight; metabolism slows with age.
+- Social cues: Mealtimes, culture and stress.
+- Eating disorders: Anorexia nervosa, bulimia nervosa and binge-eating disorder.
+? Why may people feel hungry at noon although they ate at eleven? = Mealtime is a conditioned cue for hunger.
+@ Emotion
+Three elements make up emotion: physiology, behaviour and labelling.
+- Amygdala: Fast "low road" and slower "high road" to fear, described by LeDoux.
+- Facial expressions: Ekman and Friesen found seven that are recognised widely.
+- Display rules: Culture tells us when to show emotion.
+? What is a display rule? = A learned way of controlling emotional expression in social settings.
+@ Theories of emotion
+They differ on what comes first.
+- Common sense: I am afraid, so I run.
+- James-Lange: The body reacts, then we feel.
+- Cannon-Bard: Both at the same time through the thalamus.
+- Schachter-Singer: Arousal plus a label from context.
+- Facial feedback: Expression influences emotion.
+- Lazarus: Appraisal comes before arousal and emotion.
+? Which theory explains why the same arousal felt as anger or joy in the 1962 study? = Schachter and Singer's cognitive arousal theory.
+
+# Sexuality and Gender
+> Sexuality has physical, psychological and social sides. Gender is the psychological part of being male or female.
+@ Physical sides of sex
+Sexual characteristics are primary or secondary.
+- Primary: Organs of reproduction, present at birth and developing in puberty.
+- Secondary: Such as breasts, body hair and voice changes.
+- Hormones: Oestrogens and androgens; testes and ovaries develop from the same tissue.
+- Intersex: Ambiguous sexual anatomy.
+? Which characteristics appear only at puberty? = Secondary sex characteristics.
+@ Gender development
+Gender depends on biology and learning.
+- Gender roles, typing and identity: Expectations of a culture, learning them, and one's own sense of gender.
+- Social learning: Imitation and reinforcement.
+- Gender schema theory: Bem: children organise information round a schema of male or female.
+- Androgyny: Flexible use of characteristics of both roles.
+- Sexism: Can be hostile or benevolent.
+? How can "benevolent" sexism harm? = It treats women as weaker and needing protection, which supports inequality.
+@ Gender differences
+Differences are smaller than stereotypes suggest.
+- Cognitive: Average differences in some spatial and verbal tasks are small and may be shrinking.
+- Social: Men are taught to report and compete, women to relate, on average.
+? Why should average differences not be used to judge a person? = The two distributions overlap, so an individual may fall anywhere.
+@ Sexual response and research
+Masters and Johnson observed four phases.
+- Phases: Excitement, plateau, orgasm and resolution (with a refractory period in men).
+- Kinsey: Large interview surveys; his sample was not representative.
+- Later surveys: Better sampling gave a different picture of behaviour.
+? What was a key weakness of Kinsey's survey? = Its sample was not representative of the population.
+@ Orientation
+Sexual orientation is attraction to other, same or both sexes.
+- Biology: Hormones before birth, genes and birth order have been studied.
+- Not a disorder: The APA stopped listing homosexuality as a disorder in 1973.
+- Asexuality: Lack of sexual attraction.
+? What is the current view on causes of orientation? = Several biological and environmental factors probably interact, and it is not a matter of choice.
+@ Sexual problems and infections
+Problems may have organic, psychological or sociocultural origins.
+- Dysfunctions: Problems with desire, arousal, orgasm or pain.
+- Paraphilic disorders: Atypical interests with distress or harm.
+- Infections: Chlamydia, syphilis and gonorrhoea are bacterial; genital herpes, HPV and HIV are viral.
+- AIDS: Late stage of HIV infection; spread through body fluids; antiviral drugs control it.
+? Can antibiotics cure genital herpes? = No, it is viral; antibiotics treat bacterial infections.
+
+# Stress and Health
+> Stress is the physical, emotional, cognitive and behavioural response to events seen as threatening or challenging.
+@ Stress and stressors
+Not every stressor is negative.
+- Distress and eustress: Harmful stress, and the optimal level that helps growth.
+- Catastrophes: Large, unpredictable events that may lead to acute stress disorder or PTSD.
+- Major life changes: Holmes and Rahe's Social Readjustment Rating Scale.
+- Hassles: Daily annoyances; they predict short-term illness better.
+? Why may hassles be more harmful than major events? = They are frequent and add up day after day.
+@ Psychological causes
+Much stress comes from how situations are arranged.
+- Pressure: Urgent demands from outside.
+- Uncontrollability: Less control means more stress.
+- Frustration: Blocked goals may lead to aggression, displacement or withdrawal.
+- Conflict: Approach-approach, avoidance-avoidance, approach-avoidance and double approach-avoidance.
+? Choosing between a dull job and unemployment is which conflict? = Avoidance-avoidance.
+@ The body under stress
+Selye described the general adaptation syndrome.
+- Stages: Alarm, resistance and exhaustion.
+- Immune system: Psychoneuroimmunology studies how stress affects it.
+- Illness: Heart disease, diabetes and possibly cancer are linked with stress.
+- Health psychology: How behaviour and mind affect health.
+? In which stage do bodily resources run out? = Exhaustion.
+@ Thinking and personality
+Appraisal and character change the effect of stress.
+- Lazarus: Primary appraisal of threat, secondary appraisal of resources.
+- Type A, B and C: Hurried and hostile, relaxed, and holding emotion in; hostility is the main risk for the heart.
+- Hardiness: Commitment, control and challenge.
+- Optimism: Linked to better health.
+? What are the three Cs of hardiness? = Commitment, control and challenge.
+@ Social factors and coping
+Society can add stress and can protect.
+- Poverty, job stress and burnout: Continued strain and loss of enthusiasm.
+- Acculturative stress: Adapting to a new culture.
+- Social support: Lowers the effect of stressors.
+- Problem-focused coping: Changes the source of stress.
+- Emotion-focused coping: Changes the reaction to it, including meditation.
+- Defence mechanisms: Denial, repression, rationalisation, projection and sublimation, among others.
+? When does emotion-focused coping make most sense? = When the stressor cannot be changed.
+
+# Social Psychology
+> Social psychology is the study of how thoughts, feelings and behaviour are influenced by the real or imagined presence of others.
+@ Conformity and groups
+Other people change what we do.
+- Asch: People gave wrong answers about line length to agree with a group.
+- Groupthink: Unity becomes more important than facts.
+- Group polarisation: Discussion produces more extreme positions.
+- Social facilitation and loafing: Better on easy tasks before others; less effort when hidden in a group.
+- Deindividuation: Loss of self-awareness in a crowd.
+? How can groupthink be avoided? = Invite disagreement and outside opinions, and let the leader stay impartial.
+@ Compliance and obedience
+People agree to requests and orders in predictable ways.
+- Techniques: Foot-in-the-door, door-in-the-face and lowball.
+- Milgram: 65 percent of participants obeyed to the end.
+- Criticism: Ethical concerns, and doubts about what participants believed.
+? What differs between compliance and obedience? = In compliance there is a request without authority; in obedience, an order from an authority.
+@ Attitudes
+An attitude has affective, behavioural and cognitive parts.
+- Formation: Direct contact, instruction, interaction and vicarious learning.
+- Persuasion: Source, message, audience and medium.
+- Elaboration likelihood model: Central and peripheral routes.
+- Cognitive dissonance: Festinger and Carlsmith's 1 dollar and 20 dollar study.
+? What is the peripheral route? = Being persuaded by surface features such as attractiveness and not by arguments.
+@ Impressions and attribution
+We quickly form ideas about others and explain what they do.
+- Primacy effect: First impressions last.
+- Social categorisation and stereotypes: Quick but often wrong.
+- Implicit personality theory: Assumptions about traits that go together.
+- Situational and dispositional causes: Outside or inside the person.
+- Fundamental attribution error: Overestimating internal causes for others' behaviour.
+? You trip because of ice, but your classmate trips because they are "clumsy". What is this? = The actor-observer bias, a form of attribution error.
+@ Prejudice
+Prejudice is a negative attitude, and discrimination is the behaviour.
+- Origins: Competition (realistic conflict theory), learning, social identity.
+- Self-fulfilling prophecy: Expectations bring their own confirmation.
+- Overcoming it: Equal status contact and the jigsaw classroom.
+? Why does the jigsaw classroom work? = Each pupil has information needed by others, so they must cooperate as equals.
+@ Attraction, aggression and helping
+Social interaction ranges from love to harm.
+- Attraction: Physical appearance, proximity, similarity and reciprocity.
+- Sternberg: Intimacy, passion and commitment.
+- Aggression: Biology, social roles and media violence; Zimbardo's prison study.
+- Bystander effect: Latané and Darley: more bystanders, less help, through diffusion of responsibility.
+- Five steps to help: Notice, define as emergency, take responsibility, plan and act.
+? Why is help less likely in a crowd? = Responsibility is spread and others' inaction suggests that there is no emergency.
+
+# Theories of Personality
+> Personality is the unique and relatively stable way in which people think, feel and behave.
+@ Freud
+The mind is largely unconscious and in conflict.
+- Id, ego and superego: Pleasure principle, reality principle and conscience.
+- Defence mechanisms: Reduce anxiety outside awareness.
+- Stages: Oral, anal, phallic, latency and genital; conflicts may lead to fixation.
+- Oedipus complex: Resolved by identification with the same-sex parent.
+? What does fixation mean? = An unresolved conflict at a stage leaves traits of that stage in the adult personality.
+@ Neo-Freudians and evaluation
+Followers changed Freud's emphasis on sex.
+- Jung: Personal and collective unconscious, and archetypes.
+- Adler: Striving for superiority, and birth order.
+- Horney: Basic anxiety.
+- Erikson: Psychosocial stages for the whole life.
+- Criticism: Based on case studies and hard to test; the unconscious remains influential.
+? How does Jung's collective unconscious differ from Freud's unconscious? = It is shared by all people and contains inherited archetypes.
+@ Behavioural and social cognitive views
+Personality is a set of learned habits, or an interaction with the environment.
+- Bandura: Reciprocal determinism among environment, person and behaviour; self-efficacy.
+- Rotter: Expectancies and internal or external locus of control.
+? What is self-efficacy? = Belief that one can carry out a behaviour effectively in a certain situation.
+@ Humanistic view
+This "third force" stresses growth and the self.
+- Rogers: Real self and ideal self; congruence supports health.
+- Positive regard: Unconditional positive regard allows people to become fully functioning.
+- Criticism: Optimistic and difficult to test.
+? What happens if real and ideal self are far apart? = Anxiety and possibly neurotic behaviour.
+@ Traits
+Trait theories describe and predict.
+- Allport: Many traits built into the nervous system.
+- Cattell: Surface and source traits; 16 factors in the 16PF.
+- Big Five: Openness, conscientiousness, extraversion, agreeableness and neuroticism.
+- Trait-situation interaction: The situation changes how a trait is expressed.
+- Genetics and culture: Personality traits are partly inherited; Hofstede described cultural dimensions.
+? What do the letters OCEAN stand for? = Openness, conscientiousness, extraversion, agreeableness and neuroticism.
+@ Assessment
+The method used often follows the theory held.
+- Interviews: Natural but open to the halo effect.
+- Projective tests: Rorschach and TAT; subjective scoring, weak reliability and validity.
+- Behavioural assessment: Direct observation, rating scales and frequency counts.
+- Inventories: NEO-PI, Myers-Briggs and MMPI-2; objective scoring, with validity scales.
+? What is the halo effect? = A first impression, good or bad, colours all later judgement of the person.
+
+# Psychological Disorders
+> A psychological disorder is a pattern of behaviour or thought that causes significant distress, harm or impaired functioning.
+@ Defining and explaining abnormality
+Views changed from spirits to several scientific models.
+- Criteria: Statistical deviance, social norm deviance, subjective discomfort and maladaptive behaviour.
+- Models: Biological, psychological, sociocultural and biopsychosocial.
+- Cultural syndromes: Patterns found in particular cultures.
+- DSM-5: Describes about 250 disorders; labels help communication but may stigmatise.
+? What did Rosenhan's study warn against? = The strong influence that a diagnostic label has on how behaviour is interpreted.
+@ Anxiety, trauma and OCD
+Excessive or unrealistic fear is the central feature.
+- Phobias: Social anxiety disorder, specific phobia and agoraphobia.
+- Panic disorder: Sudden attacks of intense panic that recur.
+- Generalized anxiety disorder: Excessive worry for 6 months or more.
+- OCD: Obsessions bring anxiety that compulsions reduce.
+- ASD and PTSD: Under a month; more than a month.
+- Causes: Learning, distorted thinking and biology.
+? What do magnification and overgeneralisation have in common? = Both are distorted ways of thinking that feed anxiety.
+@ Mood disorders
+Emotion is disturbed for a long time.
+- Major depressive disorder: Deep depression, more common in women.
+- Bipolar disorder: Periods of mania, usually with depression.
+- Causes: Learned helplessness, distorted thinking, serotonin, norepinephrine and dopamine, and genes.
+- Suicide: Any talk of suicide must be taken seriously.
+? Why is rumination harmful? = Repeated focus on negative thoughts deepens and lengthens depression.
+@ Eating, dissociative and sexual problems
+These groups are quite different in form.
+- Anorexia nervosa and bulimia nervosa: Low weight by restriction; bingeing with compensation.
+- Dissociative amnesia: Loss of personal memory; may occur with fugue.
+- Dissociative identity disorder: Two or more distinct personalities; the diagnosis is debated.
+- Causes: Repression, avoidance learning and brain differences.
+? How does dissociative amnesia differ from organic amnesia? = It is psychological in origin, and personal memories are lost while general knowledge stays.
+@ Schizophrenia
+A severe disorder with loss of contact with reality.
+- Positive symptoms: Delusions, hallucinations and disorganised speech.
+- Negative symptoms: Flat affect, poor attention and social withdrawal.
+- Diagnosis: Two or more symptoms for at least a month, with signs over 6 months.
+- Causes: Dopamine, genes, brain structure and the stress-vulnerability model.
+? What does the stress-vulnerability model say? = People with biological sensitivity develop the disorder under enough stress.
+@ Personality disorders
+Rigid patterns of behaviour damage social life.
+- Antisocial: Little or no conscience.
+- Borderline: Unstable moods, relationships and self-image.
+- Causes: Learned, genetic and family influences.
+? Why do personality disorders affect relationships so much? = The pattern is rigid and present in all areas of the person's life.
+
+# Psychological Therapies
+> Treatments may use talk, learning or medicine. Many people do best with a combination.
+@ History and types of therapy
+Care became humane only slowly.
+- Pinel: Released patients from chains.
+- Psychotherapy: Insight therapies aim at understanding, action therapies at behaviour.
+- Biomedical therapy: Drugs, surgery and other medical methods.
+? What is the difference between insight and action therapies? = The first seek understanding of motives, the second direct change of behaviour.
+@ Psychodynamic and humanistic therapies
+Both use conversation to gain insight.
+- Psychoanalysis: Dream interpretation, free association, resistance and transference.
+- Interpersonal psychotherapy: Focus on relationships; helpful in depression.
+- Person-centred therapy: Reflection, unconditional positive regard, empathy and authenticity.
+- Motivational interviewing: Directive form for ambivalence about change.
+- Gestalt therapy: Perls: planned experiences help people own their feelings.
+? What is transference? = The client places on the therapist feelings that belong to important people in the past.
+@ Behaviour therapies
+These change behaviour through conditioning.
+- Systematic desensitisation: Relaxation, a hierarchy of fears and gradual exposure.
+- Aversion therapy: Pairs a harmful habit with something unpleasant.
+- Exposure and flooding: Facing the feared thing gradually or at once; EMDR is related.
+- Operant methods: Modelling, reinforcement, token economy, contingency contracting and extinction.
+? What are the three steps of systematic desensitisation? = Learn relaxation, build a hierarchy of fears and move through it while relaxed.
+@ Cognitive therapies
+They change distorted thoughts to change emotion.
+- Beck: Arbitrary inference, selective thinking, overgeneralisation, magnification and minimisation, and personalisation.
+- CBT: Combines change of thought and of behaviour.
+- Ellis: REBT challenges irrational "must" statements.
+? "Everybody must love me, or I am a failure." How would REBT treat it? = Challenge it directly as an irrational belief.
+@ Group therapies and success
+Others can help healing, and research asks what works.
+- Family counselling: The family is seen as a system.
+- Self-help groups: Shared problems without a professional leader.
+- Advantages: Lower cost and support; disadvantages: less attention and privacy.
+- Eysenck: His early study claimed little effect; later research shows therapy helps most people.
+- Common factors: The therapeutic alliance; evidence-based treatment is preferred.
+- Culture and cybertherapy: Cultural differences may be barriers; online therapy increases access.
+? What are common factors? = Elements shared by successful therapies, such as a warm alliance and a safe setting.
+@ Biomedical treatment
+Medicine acts directly on the brain.
+- Antipsychotics: Typical and atypical; the first may cause tardive dyskinesia.
+- Antianxiety drugs: Benzodiazepines such as Xanax and Valium.
+- Mood stabilisers: Lithium and anticonvulsants.
+- Antidepressants: MAOIs, tricyclics and SSRIs.
+- ECT: For severe depression, under anaesthesia.
+- Psychosurgery: Lobotomy is no longer used; bilateral cingulotomy is a last resort.
+- Newer methods: rTMS, tDCS and deep brain stimulation.
+? When is ECT used today? = In severe depression that has not improved with other treatment or when quick help is needed.

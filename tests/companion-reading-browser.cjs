@@ -1,12 +1,12 @@
 'use strict';
-// The reading page inside PsychDesk: one layout and one set of controls for all five books,
+// The reading page inside PsychDesk: one layout and one set of controls for every book,
 // with the reader's own highlights, notes and progress still saved by each book.
 // Guest only; serve the repository on 127.0.0.1:8765. No cloud access.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
 const only = process.env.BOOK;
-const BOOKS = ['counseling-psychotherapy-corey-9e','biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013'].filter(id => !only || id === only);
+const BOOKS = ['counseling-psychotherapy-corey-9e','biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','biopsychology-pinel-11e'].filter(id => !only || id === only);
 
 async function read(browser, id) {
   const ctx = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
@@ -44,7 +44,7 @@ async function read(browser, id) {
   assert.equal(look.modes, 'Learntrue,Revisefalse,Recallfalse');
   assert.ok(look.title < 300 && look.size >= 26 && look.dim >= 4.5, JSON.stringify(look));
   assert.ok(look.off <= 2 && look.over <= 0, JSON.stringify(look));
-  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,PDF,Tools,Focus');
+  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',Tools,Focus');
 
   // Learn, Revise and Recall show different things, and Learn comes back where it was left.
   const shows = () => frame().evaluate(() => document.querySelector('.reader-shell,.reader').innerText);
@@ -78,7 +78,7 @@ async function read(browser, id) {
 
   // A topic's diagram stands beside its key points, whole and inside the window.
   const beside = await frame().evaluate(async () => { const out = []; for (const g of document.querySelectorAll('.topic-study-grid.has-figure')) { for (const i of g.querySelectorAll('img')) { i.loading = 'eager'; await i.decode(); } const a = g.querySelector('.topic-study-points').getBoundingClientRect(), b = g.querySelector('.topic-study-figures').getBoundingClientRect(); out.push(b.left > a.right && b.top < a.bottom && b.width > 480 && b.right < innerWidth && [...g.querySelectorAll('img')].every(i => i.offsetHeight > 0 && i.offsetHeight <= innerHeight - 250)); } return out; });
-  assert.ok((dsm || beside.length) && beside.every(Boolean), 'diagrams beside the key points: ' + beside);
+  assert.ok((dsm || id === 'biopsychology-pinel-11e' || beside.length) && beside.every(Boolean), 'diagrams beside the key points: ' + beside);
 
   // What the reader does is still saved by the book itself.
   await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = document.querySelector('.classroom-topic-body p[data-para],article p[data-para]'), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });

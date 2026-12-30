@@ -1,0 +1,772 @@
+# Biopsychology as a Neuroscience
+> Biopsychology is the scientific study of the biology of behaviour. It is one of the fields that together make up neuroscience.
+@ What biopsychology is
+Biopsychology uses a biological approach to psychology and draws on other neurosciences.
+- Origin: Hebb's book The Organization of Behavior (1949) proposed that brain activity could explain complex psychological phenomena.
+- Four themes: Thinking creatively, clinical implications, the evolutionary perspective and neuroplasticity.
+- Related fields: Neuroanatomy, neurochemistry, neuroendocrinology, neuropathology, neuropharmacology and neurophysiology.
+? How does biopsychology differ from neurophysiology? = It explains behaviour and psychological processes, while neurophysiology studies how the nervous system functions.
+@ Types of research
+Research differs in subjects, design and purpose.
+- Human and nonhuman subjects: Humans can follow instructions and report; animals have simpler brains and allow a comparative approach and some otherwise impossible studies.
+- Experiment: Creates conditions that differ only in the independent variable.
+- Quasiexperimental study: Compares groups that already differ, so confounded variables remain a problem.
+- Case study: A detailed study of one subject; generalisability is limited.
+- Pure and applied research: For knowledge itself, and for direct human benefit; translational research carries findings into application.
+? Why can a comparison of alcoholics and nondrinkers not prove that alcohol damages the brain? = The groups differ in other ways as well, such as diet, injury and education.
+@ Six divisions
+Each division has its own usual methods and subjects.
+- Physiological psychology: Direct manipulation of the brain in controlled animal experiments.
+- Psychopharmacology: Effects of drugs on brain and behaviour.
+- Neuropsychology: Psychological effects of brain damage in humans.
+- Psychophysiology: Physiological activity recorded from the body surface.
+- Cognitive neuroscience: Neural bases of cognition, mainly through functional imaging.
+- Comparative psychology: Comparison across species, including evolution and genetics.
+? Which division would study a patient with cortical injury? = Neuropsychology.
+@ Converging operations and inference
+No single method is free of weaknesses, so evidence should come from several.
+- Converging operations: Combining approaches whose strengths make up for each other's weaknesses, as with Korsakoff's syndrome and thiamine.
+- Scientific inference: Measuring what can be observed and reasoning about what cannot.
+? How did converging operations help explain Korsakoff's syndrome? = Human cases linked it with alcohol, while experiments on thiamine-deprived rats showed that lack of thiamine damages the brain.
+@ Critical thinking
+Claims should be judged by evidence and not by authority or headlines.
+- Delgado's bull: Stopping a charging bull by brain stimulation did not prove that a taming centre was found; simpler explanations existed.
+- Morgan's Canon: Prefer the simplest interpretation of behaviour.
+- Prefrontal lobotomy: Moniz's operation spread widely before proper evaluation of its harm.
+? What does Morgan's Canon advise? = Choose the simplest explanation consistent with the observations.
+
+# Evolution, Genetics, and Experience
+> Behaviour comes from interaction among genes, experience and the current situation. Asking whether it is inherited or learned is the wrong question.
+@ Beyond the dichotomies
+Two old ways of thinking still mislead people.
+- Physiological or psychological: Descartes's dualism separated mind and body; brain damage that changes self-awareness shows the separation is wrong.
+- Inherited or learned: Watson stressed learning, and European ethology instinct; both are too simple.
+- Better model: Genes, experience and perception of the situation interact in producing behaviour.
+? Why is it wrong to ask how much of one person's behaviour is genetic? = Genes and experience act together in an individual, so their contributions cannot be divided.
+@ Evolution
+Darwin argued that species evolve through natural selection.
+- Evidence: Fossils, structural similarities, selective breeding and observed change.
+- Fitness: The ability to survive and contribute genes to the next generation.
+- Behaviour: Social dominance and courtship displays affect reproduction.
+- Not progress: Evolution does not proceed to a perfect form, and humans have only existed briefly.
+- Exaptation: A feature evolved for one function that later serves another.
+? What does fitness mean in evolution? = Success in passing on genes, not strength.
+@ Evolution of the brain
+Brain size alone says little about intelligence.
+- Three facts: The human brain has grown during evolution, mostly in the cerebrum, with more convolutions.
+- Mate bonding: Common where young need care by both parents.
+? Which part of the brain increased most? = The cerebrum, especially its cortex.
+@ Fundamental genetics
+Mendel's work on pea plants separated genotype from phenotype.
+- Dominant and recessive: A recessive trait appears only when both alleles are recessive.
+- Chromosomes: Crossing over during meiosis raises genetic diversity.
+- Replication: DNA strands with matching bases are copied.
+- Gene expression: Transcription to messenger RNA and translation to protein.
+- Epigenetics: Changes in expression without changes to DNA, for example DNA methylation and histone remodelling.
+? How do epigenetic mechanisms differ from mutation? = They alter how genes are expressed, not the DNA sequence.
+@ Genes and psychological development
+Development shows interaction clearly.
+- Tryon's rats: Selective breeding produced maze-bright and maze-dull lines; in enriched conditions the difference nearly disappeared.
+- Phenylketonuria: A single-gene disorder whose effects are reduced by a diet low in phenylalanine.
+- Twins: Studies of twins reared apart show high similarity, including in intelligence.
+- Heritability estimate: The proportion of variation in a sample due to genetic variation; it says nothing about one individual.
+? What did the enriched environment show in Tryon-type studies? = That genetic differences in maze learning depend on the environment in which rats are raised.
+
+# Anatomy of the Nervous System
+> The nervous system has a clear overall plan. Knowing its divisions, cells and directions makes every later chapter easier.
+@ Divisions
+The central nervous system is the brain and spinal cord; the peripheral system is everything outside.
+- Somatic system: Interacts with the external environment through afferent and efferent nerves.
+- Autonomic system: Regulates the internal environment.
+- Sympathetic and parasympathetic: The first mobilises energy, the second conserves it.
+- Cranial nerves: Twelve pairs that leave from the brain.
+? Are sympathetic nerves only for emergencies? = No. Both divisions are active all the time, and organs receive influence from each.
+@ Protection
+The brain is well protected physically and chemically.
+- Meninges: Dura mater, arachnoid membrane and pia mater.
+- Cerebrospinal fluid: Supports and cushions the brain; produced in the choroid plexuses.
+- Ventricles: Four connected chambers; blocked flow causes hydrocephalus.
+- Blood-brain barrier: Tightly packed cells keep out many large and toxic molecules.
+? Why are some drugs unable to act on the brain? = Their molecules cannot pass the blood-brain barrier.
+@ Neurons and glia
+Neurons receive, conduct and transmit signals; glia support and take part in signalling.
+- Neuron types: Multipolar, bipolar, unipolar and interneurons.
+- Membrane: A lipid bilayer containing channel and signal proteins.
+- Oligodendrocytes and Schwann cells: Produce myelin in the central and peripheral systems.
+- Microglia: Respond to injury and disease.
+- Astrocytes: Control passage of chemicals from blood and influence neural activity.
+? Which glia guide regeneration of axons in mammals? = Schwann cells, in the peripheral nervous system.
+@ Studying and describing anatomy
+Stains and a shared system of directions are basic tools.
+- Golgi stain: Shows a few neurons as complete silhouettes.
+- Nissl stain: Marks cell bodies.
+- Electron microscopy: Reveals fine detail of structure.
+- Tracing: Anterograde follows axons away from cell bodies, retrograde back to them.
+- Directions: Anterior and posterior, dorsal and ventral, medial and lateral; planes are horizontal, frontal and sagittal.
+? Which stain would estimate the number of cell bodies? = The Nissl stain.
+@ Major structures
+The brain has five divisions, from myelencephalon to telencephalon.
+- Myelencephalon and metencephalon: Medulla; pons and cerebellum.
+- Mesencephalon: Tectum with colliculi, and tegmentum with the periaqueductal grey, substantia nigra and red nucleus.
+- Diencephalon: Thalamus and hypothalamus.
+- Telencephalon: Cortex, limbic system and basal ganglia.
+- Neocortex: Six layers; about 90 percent of human cortex.
+- Basal ganglia: Amygdala, striatum (caudate and putamen) and globus pallidus; linked with voluntary movement.
+? Which structure is linked with Parkinson's disease through its projection to the striatum? = The substantia nigra.
+
+# Neural Conduction and Synaptic Transmission
+> Signals are electrical within a neuron and usually chemical between neurons. Drugs mostly act on the chemical part.
+@ Resting potential
+At rest the inside of a neuron is about -70 millivolts compared with the outside.
+- Ion distribution: More sodium outside, more potassium inside.
+- Pressures: Random movement down the concentration gradient, and electrostatic pressure.
+- Sodium-potassium pump: Moves three sodium ions out for each two potassium ions in.
+- Ion channels: Resting membrane lets potassium pass more easily than sodium.
+? Why does sodium tend to enter the cell? = Both its concentration gradient and electrostatic pressure push it inwards.
+@ Postsynaptic potentials
+Transmitters produce small changes that spread and are combined.
+- EPSP: Depolarisation; raises the chance of firing.
+- IPSP: Hyperpolarisation; lowers it.
+- Graded and decremental: Size depends on the signal, and the potentials weaken as they travel fast.
+- Summation: Spatial, from different places, and temporal, from the same place in quick sequence.
+? Where is it decided whether the neuron fires? = Close to the axon hillock, at the axon initial segment, when the threshold is reached.
+@ Action potentials
+If depolarisation reaches threshold, usually about -65 mV, an all-or-none signal follows.
+- Rising phase: Voltage-activated sodium channels open and sodium rushes in.
+- Repolarisation: Potassium channels open and potassium leaves.
+- Refractory periods: Absolute and relative; they ensure one direction and limit firing rate.
+- Saltatory conduction: In myelinated axons the signal jumps between nodes of Ranvier, which is faster.
+? How does an axon signal a stronger stimulus? = By a higher rate of firing, since each action potential has the same size.
+@ Synaptic transmission
+An action potential opens calcium channels in the terminal, and vesicles release transmitter by exocytosis.
+- Ionotropic receptors: Linked to ion channels; fast effect.
+- Metabotropic receptors: Linked to signal proteins and G proteins; slower, longer and more varied.
+- Autoreceptors: Respond to the neuron's own transmitter and regulate release.
+- Ending the signal: Reuptake or enzymatic degradation.
+- Gap junctions: Direct electrical connections.
+? Which ion triggers vesicle release? = Calcium.
+@ Neurotransmitters
+Several classes are recognised.
+- Amino acids: Glutamate, the main excitatory, and GABA, the main inhibitory transmitter.
+- Monoamines: Dopamine, norepinephrine and epinephrine from tyrosine, and serotonin from tryptophan.
+- Acetylcholine: At neuromuscular junctions and in the autonomic system.
+- Unconventional: Soluble gases such as nitric oxide, and endocannabinoids, which often signal backwards.
+- Neuropeptides: For example, endogenous opioids.
+? What is unusual about endocannabinoids? = They are made just before release and act on the presynaptic neuron.
+@ How drugs act
+Agonists facilitate and antagonists inhibit the effect of a transmitter.
+- Cocaine: Blocks reuptake of dopamine and norepinephrine.
+- Benzodiazepines: Bind to the GABA-A receptor and increase its effect.
+- Atropine and curare: Block muscarinic and nicotinic acetylcholine receptors.
+- Botox: Prevents acetylcholine release at the neuromuscular junction.
+- Discoveries: Receptor subtypes, the body's own opioids, and antipsychotic drugs through dopamine.
+? Is a benzodiazepine a substitute for GABA? = No. It binds to another site and increases the binding and action of GABA.
+
+# The Research Methods of Biopsychology
+> The first half of this chapter covers methods for looking at and changing the nervous system, the second half methods for studying behaviour.
+@ Imaging the living brain
+Techniques differ in what they show.
+- CT: Computed X-rays give a three-dimensional structural image.
+- PET: Shows activity through radioactive substances such as FDG.
+- MRI: High spatial resolution using hydrogen atoms in a magnetic field.
+- Diffusion tensor MRI: Shows pathways along which water spreads.
+- fMRI: The BOLD signal reflects blood oxygen; no injection, but slow compared with neural activity.
+? Why can fMRI not follow neural events exactly in time? = Blood flow changes over seconds, while neurons act in milliseconds.
+@ Stimulation and recording in humans
+Noninvasive methods can alter or follow brain activity.
+- TMS: A magnetic field briefly turns off or activates part of the cortex, which helps show causes.
+- EEG: Gross electrical activity; alpha waves go with relaxed wakefulness.
+- Event-related potentials: Averaging brings out small responses, such as the P300 wave.
+- MEG: Measures magnetic fields.
+- Bodily measures: Muscle tension, eye movement, skin conductance and cardiovascular activity.
+? Why are many trials averaged for an event-related potential? = Random background activity cancels out and the response to the event remains.
+@ Invasive methods
+Used mostly with laboratory animals.
+- Stereotaxic surgery: Places devices precisely, with an atlas and the bregma as reference.
+- Lesions: Aspiration, radio-frequency, knife cuts and reversible cooling.
+- Electrical stimulation: Often has effects opposite to a lesion at the same place.
+- Unit recording: Intracellular, extracellular and multiple-unit.
+? Why must lesion results be interpreted with care? = Neighbouring tissue or passing fibres may also be damaged.
+@ Drugs and genes
+Chemical and genetic tools target particular systems.
+- Cannula: Delivers drugs directly into the brain, past the blood-brain barrier.
+- Neurotoxins: Destroy selected neurons, as 6-hydroxydopamine does.
+- Cerebral dialysis: Measures chemicals in a behaving animal.
+- Knockout and knockin: Remove or insert a gene; CRISPR allows editing.
+- Green fluorescent protein: Makes selected cells visible.
+- Optogenetics: Uses opsins and light to control particular neurons.
+? What is the special advantage of optogenetics? = It turns chosen neurons on or off at a precise time in a behaving animal.
+@ Neuropsychological testing
+A customised test battery follows a few general tests with specific ones suited to the patient.
+- WAIS: General intelligence and its subtests.
+- Token test: A quick check of language problems.
+- Sodium amytal and dichotic listening: Tests of language lateralisation.
+- Wisconsin Card Sorting Test: Sensitive to frontal-lobe damage.
+? Why does the customised approach work better than one fixed battery? = It uses tests that match the individual's deficits, so it describes them more exactly.
+@ Cognitive neuroscience and animal paradigms
+Behaviour must be measured as carefully as the brain.
+- Paired-image subtraction: One condition's image is subtracted from another's.
+- Default mode network: Structures active when the mind wanders.
+- Open-field and elevated plus maze: Tests of activity and anxiety.
+- Conditioned taste aversion: Challenged the idea that all associations are learned equally easily.
+- Radial arm and Morris water maze: Tests of spatial ability.
+? What does the elevated plus maze measure? = Defensiveness or anxiety, by time spent in open arms.
+
+# The Visual System
+> The visual system does not produce a copy of the world. It builds a useful perception from small, changing and partly missing signals.
+@ Light and the eye
+Light has wavelength, seen as colour, and intensity, seen as brightness.
+- Pupil: Balances sensitivity and acuity.
+- Lens: Accommodation bends light to focus near objects.
+- Binocular disparity: The small difference between the two retinal images gives depth.
+? Why does the pupil widen in dim light? = To let in more light, at some cost in sharpness.
+@ The retina
+Light passes through several layers before it reaches the receptors.
+- Fovea: Area for sharp, detailed vision.
+- Blind spot: Where the optic nerve leaves; filled in by completion.
+- Photopic and scotopic vision: Cones for detail and colour in good light, rods for sensitivity in dim light.
+- Convergence: Many rods feed one ganglion cell, few cones do.
+- Transduction: Light bleaches rhodopsin, and rods become hyperpolarised.
+? Why are rods better in dim light? = Many of them converge on one ganglion cell, so weak signals add up.
+@ From retina to cortex
+The retina-geniculate-striate pathway is the largest route.
+- Crossing: Signals from the left visual field reach the right visual cortex, and the reverse.
+- Retinotopic: Neighbouring areas of the retina keep neighbouring places in the cortex; the fovea has a large share.
+- P and M layers: Parvocellular for colour, detail and slow objects; magnocellular for movement.
+? Would damage to the left visual cortex affect only the right eye? = No. It affects the right visual field of both eyes.
+@ Edges and receptive fields
+Edges are the most informative features of a scene.
+- Contrast enhancement: Lateral inhibition makes edges look sharper, as in Mach bands.
+- Hubel and Wiesel: Mapped receptive fields of single cells.
+- On-centre and off-centre cells: Respond best to contrast between centre and surround.
+- Simple and complex cells: Respond to lines with a certain orientation; complex cells over a wider area.
+- Contextual influence: Later work shows receptive fields change with the scene.
+? What is the best stimulus for a simple cortical cell? = A straight edge in the right orientation and position.
+@ Colour vision
+Two theories describe different stages.
+- Component theory: Young and Helmholtz: three kinds of cones.
+- Opponent-process theory: Hering: red-green, blue-yellow and black-white pairs, which explains afterimages.
+- Colour constancy: Perceived colour stays the same in different light; Land's retinex theory explains it by comparison across surfaces.
+? Which stage fits opponent-process theory? = All stages after the receptors.
+@ Higher visual areas
+Information flows from primary to secondary and association cortex.
+- Scotoma: An area of blindness after damage to primary visual cortex.
+- Blindsight: Responding to things in a scotoma without awareness.
+- Dorsal and ventral streams: "Where" against "what", or behavioural control against conscious perception in Goodale and Milner's view.
+- D.F. and A.T.: Patients showing separate damage to perception and to action.
+- Prosopagnosia: Difficulty in recognising faces, linked with the fusiform face area.
+- Akinetopsia: Loss of perception of movement, linked with area MT.
+? Patient D.F. could not describe an object's orientation but posted a card correctly. What does this show? = Visual control of action can work separately from conscious perception.
+
+# Sensory Systems, Perception, and Attention
+> All senses share principles of organisation. Attention decides which part of the information becomes conscious.
+@ How sensory systems are organised
+Each has receptors, thalamic relay, and primary, secondary and association cortex.
+- Hierarchical: Higher levels analyse more complex aspects.
+- Functional segregation: Areas at one level specialise.
+- Parallel processing: Signals move through many routes at once.
+- Binding problem: How the separate parts become one perception.
+? Why is the old view of three uniform zones wrong? = Each level contains specialised areas working in parallel.
+@ Hearing
+Sound waves move the eardrum, ossicles and oval window and then the fluid of the cochlea.
+- Organ of Corti: Hair cells on the basilar membrane turn movement into signals.
+- Tonotopic organisation: Places represent frequencies.
+- Localisation: Superior olives compare differences in arrival time and loudness.
+- Auditory cortex: In the lateral fissure; anterior path for what, posterior for where.
+- Deafness: Conductive and nerve deafness; cochlear implants can help the latter.
+? Where are high frequencies best registered in the cochlea? = Near the windows, at the base of the basilar membrane.
+@ Touch and pain
+The body senses comprise touch, temperature, pain and position.
+- Receptors: Free nerve endings, Pacinian corpuscles, Merkel's disks and Ruffini endings.
+- Two pathways: Dorsal-column medial-lemniscus for touch and proprioception; anterolateral for pain and temperature.
+- Somatosensory homunculus: Penfield's map gives hands, lips and tongue large areas.
+- Pain: Has no single cortical area, and can be suppressed by a descending circuit using the periaqueductal grey and endorphins.
+- Gate-control theory: Melzack and Wall: signals from the brain can block incoming pain.
+? How can pain be blocked without drugs? = Descending signals activate the body's opioid system, as in stress or strong emotion.
+@ Phantom limbs and agnosias
+Perception of the body depends on the brain, not only on input.
+- Phantom limb: Felt after amputation; Ramachandran connected it with cortical reorganisation.
+- Astereognosia: Not recognising objects by touch.
+- Asomatognosia: Not recognising parts of one's own body, usually on the left after right parietal damage.
+- Rubber-hand illusion: A rubber hand seems to be one's own.
+? What does a phantom limb show? = The experience of a body part can be produced by the brain when the part no longer exists.
+@ Smell and taste
+The chemical senses respond to molecules and together give flavour.
+- Olfaction: Receptors in the nose project to glomeruli of the olfactory bulb, then to the amygdala and piriform cortex, without first passing through the thalamus.
+- Taste: Sweet, sour, bitter, salty and umami; receptors in taste buds.
+- Replacement: Both kinds of receptor cells are renewed regularly.
+- Anosmia and ageusia: Loss of smell and taste.
+? How does smell differ from other senses in its route? = It reaches the cortex without first passing through the thalamus.
+@ Selective attention
+Attention raises the perception of some stimuli and reduces that of others.
+- Endogenous and exogenous: Guided from within (top-down) or by outside events (bottom-up).
+- Cocktail-party phenomenon: Hearing one's own name in an ignored conversation.
+- Change blindness: Not noticing changes when attention is elsewhere.
+- Simultanagnosia: Difficulty in attending to more than one object at once.
+? What does the cocktail-party phenomenon show? = Ignored information is still monitored without awareness.
+
+# The Sensorimotor System
+> Movement is organised in a hierarchy, guided by feedback, and changed by learning.
+@ Three principles
+The system works like a large, effective company.
+- Hierarchical: Association cortex gives general orders, lower levels arrange details.
+- Sensory feedback: Guides most movements; ballistic movements are too brief for it.
+- Learning: Control moves from conscious to automatic levels.
+? Why is it useful for the highest levels to be free of details? = They can devote themselves to more complex functions.
+@ Association and secondary motor cortex
+Decisions to move start in association areas.
+- Posterior parietal cortex: Integrates information on the position of body and objects; damage can lead to apraxia or contralateral neglect.
+- Dorsolateral prefrontal cortex: Evaluates stimuli and begins a voluntary response.
+- Secondary motor areas: Premotor cortex, supplementary motor area and cingulate motor areas programme sequences.
+- Mirror neurons: Fire when an action is performed or observed.
+? What is apraxia? = Inability to carry out requested voluntary movements out of context, though the person can still move.
+@ Primary motor cortex
+The precentral gyrus is the main point of departure for cortical motor signals.
+- Motor homunculus: More area for hands and mouth, which make fine movements.
+- Current view: Neurons code end positions of movement, and areas overlap.
+- Damage: Reduces independent finger movement and may cause astereognosia, but does not remove all movement.
+? What has replaced the simple map of muscles? = The idea that areas produce complex, natural movements towards targets.
+@ Cerebellum, basal ganglia and pathways
+These structures adjust and coordinate movement.
+- Cerebellum: Timing, precision, correction and motor learning.
+- Basal ganglia: Modulate output, habits and motivation of movement; part of loops with the cortex.
+- Dorsolateral paths: Corticospinal and corticorubrospinal; control limbs and fingers.
+- Ventromedial paths: Posture and whole-body movement.
+? Which path is needed to pick up a small object with separate fingers? = The dorsolateral corticospinal tract.
+@ Spinal circuits and motor programmes
+Much movement is organised below the brain.
+- Motor unit: One motor neuron and all the muscle fibres it controls.
+- Golgi tendon organs and muscle spindles: Detect tension and length.
+- Reflexes: Stretch reflex, withdrawal reflex and reciprocal innervation.
+- Central sensorimotor programmes: Can work without conscious awareness and may develop without practice.
+- Response chunking: Practice combines separate movements into sequences.
+? What do Golgi tendon organs protect against? = Excessive muscle tension.
+
+# Development of the Nervous System
+> The brain is not built from a fixed plan. Its development depends on genes, cell signals and experience, and continues through life.
+@ Five phases of development
+Development moves from a single cell through several overlapping phases.
+- Induction: The neural plate forms and becomes the neural tube; stem cells can become many kinds of cell.
+- Proliferation: Cells multiply in the ventricular zone.
+- Migration and aggregation: Cells move along radial glia, inside out, and align with each other.
+- Axon growth: Growth cones follow chemical signals; Sperry's chemoaffinity hypothesis explained this.
+- Synapse formation: Depends on glia, especially astrocytes.
+? What does "inside-out" migration mean? = Deeper cortical layers form first and later cells pass through them.
+@ Neuron death and rearrangement
+About half of developing neurons die in a normal process.
+- Neurotrophins: Life-preserving chemicals such as nerve growth factor.
+- Apoptosis: Planned, clean cell death; necrosis is passive and causes inflammation.
+- Synapse rearrangement: Focuses output on fewer cells and increases selectivity.
+? Why is apoptosis safer than necrosis? = Its contents are packed and removed, so there is no harmful inflammation.
+@ Growth after birth
+The human brain grows for a long time outside the womb.
+- Growth: Brain volume increases greatly between birth and adulthood, through synapses, myelination and dendrites, not neuron number.
+- Prefrontal cortex: The last to mature.
+- Synaptic pruning: Loss of unused connections allows efficiency.
+- Perseveration: Infants repeat an earlier correct response, linked to an immature prefrontal cortex.
+? Why do infants of about 7 to 12 months make Piaget's A-not-B error? = Working memory and inhibition of old responses depend on an immature prefrontal cortex.
+@ Experience in development
+Experience can permit, direct or strengthen development.
+- Critical and sensitive periods: Times when experience must occur, or has the greatest effect.
+- Ocular dominance: Early closing of one eye reduces its later influence on the cortex.
+- Enrichment: Thicker cortex and more synapses.
+- Competition: Neurons and synapses that are more active survive.
+? What did early monocular deprivation show? = Input from the deprived eye loses in competition with the other eye, and vision may be damaged for good.
+@ Adult plasticity and disorders
+The adult brain also changes.
+- Adult neurogenesis: New neurons in the hippocampus and, in many mammals, olfactory bulbs; exercise increases it in rats.
+- Cortical reorganisation: Musicians' practice enlarges finger areas.
+- Autism spectrum disorder: Social and communication impairments with restricted interests; causes are varied.
+- Williams syndrome: Sociable, with good language but severe spatial deficits; linked to missing genes on chromosome 7.
+? How do Williams syndrome and autism contrast? = People with Williams syndrome are highly sociable and verbal, while autism involves difficulties in social interaction.
+
+# Brain Damage and Neuroplasticity
+> The brain can be harmed in several ways. Understanding how it responds has raised hopes for repair and rehabilitation.
+@ Tumours and strokes
+These are two main causes of brain damage.
+- Meningiomas: Encapsulated and usually benign.
+- Infiltrating tumours: Grow into tissue and are hard to remove; metastatic ones come from elsewhere, often the lungs.
+- Haemorrhage: A vessel bursts, often because of an aneurysm.
+- Ischaemia: Blocked blood supply by thrombosis, embolism or arteriosclerosis.
+- Excitotoxicity: Excess glutamate overactivates NMDA receptors and lets calcium enter, killing neurons.
+? Why is time critical after an ischaemic stroke? = Damage spreads over hours, and tissue plasminogen activator must be given early.
+@ Head injury, infection and toxins
+Other causes include injury, microbes and chemicals.
+- Contusion: Bleeding and haematoma, often on the opposite side of the blow (contrecoup).
+- Concussion: Disturbed consciousness without visible damage; repeated injury can lead to chronic traumatic encephalopathy.
+- Encephalitis: Infection by bacteria, as in syphilis and meningitis, or by viruses such as rabies.
+- Neurotoxins: Mercury, lead and some drugs; tardive dyskinesia follows long use of some antipsychotics.
+- Genes: Down syndrome comes from an extra chromosome 21.
+? What is a contrecoup injury? = A contusion on the side of the brain opposite the blow.
+@ Epilepsy and Parkinson's disease
+Both are common neurological diseases.
+- Epilepsy: Repeated spontaneous seizures; focal or generalised; auras may come before.
+- Tonic-clonic and absence seizures: Convulsion with loss of consciousness, or a brief loss of awareness with 3-per-second spike-and-wave.
+- Parkinson's disease: Tremor at rest, rigidity and slowness, from loss of dopamine cells in the substantia nigra; Lewy bodies are found.
+- Treatment: L-dopa and deep brain stimulation relieve symptoms, but do not cure.
+? Why is L-dopa used and not dopamine? = L-dopa passes the blood-brain barrier and is converted to dopamine.
+@ Huntington's, multiple sclerosis and Alzheimer's
+These progress in different ways.
+- Huntington's disease: Caused by a single dominant gene, huntingtin; jerky movement and dementia, usually after age 40.
+- Multiple sclerosis: Autoimmune damage to myelin in the central nervous system.
+- Alzheimer's disease: Plaques of amyloid and tangles of tau, with memory loss first.
+- Animal models: Kindling for epilepsy, MPTP for Parkinson's disease, transgenic mice for Alzheimer's.
+? How was MPTP discovered? = Young drug users who took contaminated synthetic opioid developed severe parkinsonism.
+@ Neural responses to damage and recovery
+Four responses can follow injury.
+- Degeneration: Anterograde, retrograde and transneuronal.
+- Regeneration: Good in peripheral nerves when the myelin sheath stays intact, little in the mammalian central system.
+- Reorganisation: Existing connections are strengthened and new collaterals sprout.
+- Recovery of function: Hard to separate from reduced swelling or learned compensation; cognitive reserve helps.
+- Treatment: Transplanted stem cells and rehabilitative training such as constraint-induced therapy.
+? What is constraint-induced therapy? = The good arm is tied down so that the affected arm must be used and trained.
+
+# Learning, Memory, and Amnesia
+> Learning is how experience changes the brain; memory is how these changes are kept and used. Amnesic patients taught us that memory is not one thing.
+@ H.M. and medial temporal lobe amnesia
+In 1953 H.M. had parts of both medial temporal lobes removed to treat epilepsy.
+- Loss: Severe anterograde amnesia for new events, and some retrograde amnesia.
+- Kept: Short-term memory, intelligence and older memories.
+- Implicit memory: Improved at mirror drawing without remembering having practised it.
+- Lessons: Medial temporal lobes have a special role in memory; short-term, long-term, implicit and explicit memory are distinct.
+? Which finding showed that H.M. could still learn? = He improved over days on mirror drawing while denying that he had done it before.
+@ Explicit memory and other amnesias
+Explicit memory includes semantic and episodic types.
+- Episodic memory: Personal events; it is particularly damaged in medial temporal lobe amnesia, as in patient K.C.
+- R.B.: Ischaemia damaged mainly the CA1 area of the hippocampus, and amnesia followed.
+- Korsakoff's syndrome: Medial diencephalic damage from thiamine deficiency; the mediodorsal nuclei are involved.
+- Concussion: Retrograde amnesia for a short time before the blow and anterograde amnesia after it.
+? What did R.B.'s brain show? = Damage restricted mainly to the CA1 cells of the hippocampus is enough to produce amnesia.
+@ Consolidation
+Memories are not fixed at once.
+- Hebb: Reverberating activity leads to structural change.
+- Electroconvulsive shock: Gradients of retrograde amnesia show that consolidation may last years.
+- Standard theory: The hippocampus stores memories temporarily until they are fixed elsewhere.
+- Reconsolidation: A retrieved memory becomes unstable again and must be stored anew.
+? Why can a recalled memory be changed? = On retrieval it returns to an unstable state until it is consolidated again.
+@ Object recognition and place memory
+Animal models clarified which structures matter.
+- Delayed nonmatching-to-sample: Used in monkeys and rats; medial temporal cortex, more than hippocampus, is needed.
+- Spatial memory: The hippocampus is important in the Morris water maze and radial arm maze.
+- Place cells: Respond when a rat is in a certain location; O'Keefe found them.
+- Grid cells: In the entorhinal cortex, with evenly spaced fields.
+- Cognitive map theory: The hippocampus stores spatial relations.
+? Which type of memory is impaired most by hippocampal lesions in rats? = Memory for spatial location.
+@ Where memories are stored
+Many structures take part, often those that were active in the original experience.
+- Inferotemporal cortex: Memory of visual patterns.
+- Amygdala: Emotional significance of events.
+- Prefrontal cortex: Order of events and working memory.
+- Cerebellum and striatum: Sensorimotor learning and habits.
+? What does the amygdala add? = It strengthens memory of emotionally significant events.
+@ Long-term potentiation
+LTP is a lasting increase in synaptic strength after high-frequency stimulation, and is a model for learning.
+- Hebb's postulate: Cells that fire together wire together; both neurons must be active.
+- NMDA receptors: Open only when glutamate binds and the neuron is already partly depolarised; calcium enters.
+- Maintenance: Needs protein synthesis and changes in both neurons.
+- Long-term depression: The opposite change, after low-frequency stimulation.
+? Why is the NMDA receptor called a coincidence detector? = It responds only if transmitter release and postsynaptic depolarisation occur together.
+
+# Hunger, Eating, and Health
+> Hunger is not simply a sign of low energy. Eating is shaped by incentive, learning and society, and long-term weight reflects a balance.
+@ Digestion and energy
+Energy is stored as fat, glycogen and proteins; about 85 percent is fat.
+- Cephalic phase: Preparation for food, begun by its sight or smell; insulin is released.
+- Absorptive phase: Energy enters the blood and needs are met; insulin is high.
+- Fasting phase: Glucagon is high and stored energy is used; the brain can use ketones.
+? Which hormone allows body cells to use glucose? = Insulin.
+@ Set points and incentive
+Set-point theories say that we eat to return to a fixed level. They do not fit the evidence well.
+- Glucostatic and lipostatic theories: Regulation by blood glucose and by body fat.
+- Problems: They conflict with our evolutionary history and do not explain taste, learning and social influence.
+- Positive-incentive theory: We are drawn to eat by expected pleasure.
+? Why is hunger not explained by falling blood glucose at mealtimes? = The drop is usually a response to the expectation of food, not a sign of energy need.
+@ What, when and how much we eat
+These choices depend mostly on learning.
+- What: Innate liking for sweet, fatty and salty tastes; learned aversions and preferences.
+- When: Mealtime hunger is a conditioned response to usual times.
+- How much: Portion size, company and variety; sensory-specific satiety lowers interest in the food just eaten.
+- Sham eating: Food that never reaches the gut; intake depends on previous experience.
+? Why does a buffet lead to overeating? = Satiety is largely specific to the taste, so variety keeps incentive high.
+@ Signals of hunger and satiety
+The old idea of two hypothalamic centres has been given up.
+- VMH lesions: Rats gain weight mainly because of raised insulin and fat storage.
+- LH lesions: Cause general loss of motivation and not only of eating.
+- Gut peptides: CCK and others decrease appetite; ghrelin raises it.
+- Arcuate nucleus: Contains neurons for both hunger and satiety.
+- Serotonin: Usually lowers intake.
+? What is wrong with calling the VMH a satiety centre? = Its lesions change metabolism, and overeating is partly a result of fat storage.
+@ Body weight
+Settling-point models explain weight better than set points.
+- Settling point: Weight drifts to the level at which many influences balance.
+- Changes in efficiency: The body wastes or saves energy as weight changes, called diet-induced thermogenesis.
+- Leptin: Released by fat; mice without it (ob/ob) are obese.
+- Calorie restriction: Linked with better health in many animal studies.
+- Obesity treatment: Exercise, serotonergic and other drugs, and gastric surgery.
+? Why does weight loss slow during a diet? = The body uses energy more efficiently and spends less as weight falls.
+@ Anorexia and bulimia
+These disorders are not yet well explained.
+- Anorexia nervosa: Severe undereating with a distorted body image.
+- Bulimia: Repeated bingeing without low weight, often with purging.
+- Pinel's hypothesis: For starving people a meal may have adverse effects that reduce its positive incentive value.
+? How does this hypothesis account for loss of appetite? = Large meals after starvation can make a person feel ill, so food gains negative associations.
+
+# Hormones and Sex
+> Hormones influence development of body, brain and behaviour, but the common idea that men and women are opposites is misleading.
+@ The neuroendocrine system
+Glands release hormones into the blood.
+- Gonads: Testes and ovaries release androgens, oestrogens and progestins.
+- Anterior pituitary: Releases tropic hormones, such as gonadotropins.
+- Hypothalamus: Controls the anterior pituitary through releasing hormones and the posterior pituitary by neurons.
+- Feedback: Mostly negative and keeps levels stable; pulsatile release.
+? How does the hypothalamus reach the anterior pituitary? = Through releasing hormones carried by the hypothalamopituitary portal system.
+@ Sexual differentiation of the body
+All embryos begin with the same structures.
+- Sry gene: On the Y chromosome; starts development of testes.
+- Internal ducts: Testosterone develops the Wolffian system; Müllerian-inhibiting substance suppresses the female ducts.
+- External organs: Dihydrotestosterone produces male form.
+- Puberty: Growth hormone and gonadal hormones cause secondary sex characteristics; androgens matter for pubic hair in both sexes.
+? What develops without the Sry gene? = Ovaries, and with no testosterone a female body plan.
+@ Brain and behaviour
+Hormones early in life may organise, and later activate.
+- Aromatisation hypothesis: Testosterone is converted to estradiol, which masculinises the rat brain; alpha-fetoprotein protects females.
+- Human brains: Average differences with much overlap; no simple male or female brain.
+- Animal behaviour: Early hormones both masculinise and defeminise later copulation.
+? Why is "male brain, female brain" too simple? = Differences are averages, overlap greatly and depend on many genetic and hormonal factors.
+@ Exceptional cases
+They show how hormones and identity are related.
+- Androgenic insensitivity syndrome: Genetic males whose bodies do not respond to androgens develop as females.
+- Congenital adrenal hyperplasia: Excess adrenal androgens lead to partly masculinised females.
+- David Reimer: Raised as a girl after a circumcision accident; the reassignment failed, which argued against a purely social view.
+? What does the case of David Reimer suggest? = That gender identity cannot simply be assigned by upbringing.
+@ Hormones, brain and sexual behaviour in adults
+In adults hormones allow behaviour more than direct it.
+- Men: Castration reduces interest, but levels within the normal range do not predict sex drive.
+- Women: Sexual interest is not closely tied to the cycle; androgens may contribute.
+- Hypothalamus: The medial preoptic area is important for males, and the ventromedial nucleus for females.
+- Oxytocin: Linked to bonding and orgasm.
+? Does more testosterone raise a normal man's sex drive? = Generally no, once the level is within the normal range.
+@ Orientation and identity
+Sexual orientation, sexual identity and gender are independent of each other.
+- Genes: Twin studies show some influence; no single gene decides it.
+- Fraternal birth order effect: The chance of homosexuality in men rises with the number of older brothers.
+- Attraction: First attraction appears near age 10, linked with adrenal androgens.
+- Transgender: Identity differs from sex assigned at birth.
+? What does the fraternal birth order effect describe? = Increased likelihood of male homosexuality with each older biological brother.
+
+# Sleep, Dreaming, and Circadian Rhythms
+> We spend about a third of life asleep. Why we sleep and how much we need are questions still under study.
+@ Stages of sleep
+Sleep is recorded by EEG, EOG and EMG.
+- NREM 1, 2 and 3: Waves become slower and larger; stage 2 has K complexes and sleep spindles, stage 3 delta waves.
+- REM sleep: Fast EEG, rapid eye movements and loss of muscle tone.
+- Cycles: About 90 minutes; REM periods grow longer towards morning.
+- Dreams: Occur mostly but not only in REM sleep; external stimuli may be included.
+? Why is REM sleep called paradoxical? = The brain seems active while the body's core muscles are relaxed.
+@ Theories of sleep and dreams
+Two groups of theories try to explain sleep.
+- Recuperation: Sleep restores the body or brain, for example its energy or removal of adenosine.
+- Adaptation: Sleep saves energy and avoids danger; time asleep depends on vulnerability and need to eat.
+- Activation-synthesis: Hobson: the cortex makes sense of random signals during REM sleep.
+- Comparison: Sleep time differs greatly among mammals and not in line with activity.
+? Which finding supports adaptation theory? = Animals that are safe while asleep and need little feeding time sleep longer.
+@ Sleep deprivation
+Lack of sleep causes sleepiness, poorer mood and lower vigilance.
+- Executive function: Particularly sensitive; logical deduction is less so.
+- Microsleeps: Brief periods in which the person does not respond.
+- REM rebound: More REM sleep after REM deprivation.
+- Efficiency: After sleep loss, people get more slow-wave sleep; short sleepers sleep efficiently.
+- Carousel studies: Rats deprived of sleep died, but stress makes it hard to interpret.
+? What does recovery sleep show? = Lost slow-wave sleep is mostly made up, which suggests that it is of special importance.
+@ Circadian rhythms
+Nearly every body process follows a daily cycle.
+- Zeitgebers: Cues such as light that set the clock.
+- Free-running rhythm: Without cues the period is usually a little over 24 hours.
+- Suprachiasmatic nuclei: The main clock in the hypothalamus, informed by the retinohypothalamic tract.
+- Jet lag: East-bound flights are harder since they require a phase advance.
+- Clock genes: Many cells contain their own molecular clock.
+? How is the internal clock set by light? = Special photosensitive retinal ganglion cells with melanopsin signal to the suprachiasmatic nuclei.
+@ Brain areas and drugs
+Several brain structures take part in sleep.
+- Hypothalamus: Von Economo linked the anterior part with sleep and the posterior part with waking.
+- Reticular formation: Promotes arousal and contains REM-sleep nuclei.
+- Hypnotics: Benzodiazepines help for a short time but lead to tolerance and addiction; Z-drugs act similarly.
+- Antihypnotics: Cocaine, amphetamine and modafinil.
+- Melatonin: From the pineal gland; helps to shift the rhythm.
+? Why are hypnotics unsuitable for long-term insomnia? = Tolerance, addiction, disturbed sleep pattern and next-day drowsiness.
+@ Sleep disorders
+Insomnia and hypersomnia are the main groups, along with REM-related problems.
+- Iatrogenic insomnia: Caused by sleeping pills.
+- Sleep apnoea: Breathing stops many times each night.
+- Restless legs syndrome: Tension that keeps people from sleeping.
+- Narcolepsy: Daytime sleep attacks and cataplexy; associated with lack of orexin.
+- REM-sleep behaviour disorder: Dreams are acted out because muscles are not relaxed.
+? Which transmitter is lost in human narcolepsy? = Orexin, also called hypocretin.
+
+# Drug Use, Drug Addiction, and the Brain's Reward Circuits
+> Addiction is habitual drug use in spite of harm and repeated efforts to stop. Its causes include learning and changes in motivation.
+@ How drugs act
+Effects depend on route, amount and the person's history.
+- Routes: Oral, injection, inhalation and absorption through mucous membranes.
+- Metabolism: Liver enzymes change active drugs to inactive forms.
+- Tolerance: Reduced sensitivity after exposure: metabolic or functional.
+- Sensitisation: Some effects become greater with repetition.
+- Withdrawal: Usually opposite to the first effects of the drug.
+? Why are withdrawal symptoms opposite to a drug's effects? = The body's compensating changes continue when the drug is no longer there.
+@ Contingent and conditioned tolerance
+Learning affects tolerance.
+- Contingent tolerance: Develops only to effects that are experienced.
+- Conditioned tolerance: Strongest in the place where the drug is usually taken.
+- Siegel: Rats more often died of a heroin overdose in a new environment, where conditioned compensatory responses were missing.
+? Why may a usual dose of heroin kill in an unfamiliar place? = Conditioned compensatory responses are not triggered, so tolerance is lower.
+@ Five common drugs
+Legal drugs do most harm.
+- Nicotine: Highly addictive; smoking causes many cancers and heart and lung disease.
+- Alcohol: A depressant; causes cirrhosis, Korsakoff's syndrome and fetal alcohol syndrome.
+- Marijuana: THC acts on endocannabinoid receptors; heavy use has some respiratory and cognitive risks.
+- Cocaine and amphetamines: Stimulants; may lead to psychosis.
+- Opioids: Heroin and morphine; withdrawal is like severe flu; overdose stops breathing.
+? Which drugs cause the most deaths worldwide? = Tobacco and alcohol.
+@ Theories of addiction
+Views have moved from avoiding withdrawal to seeking reward.
+- Physical dependence: Cannot explain relapse long after withdrawal ends.
+- Positive incentive: Craving for the pleasurable effects is primary.
+- Incentive-sensitisation theory: Robinson and Berridge: wanting grows while liking does not.
+? How can someone want a drug more but enjoy it less? = Repeated use sensitises the system for wanting, separately from the one for pleasure.
+@ Reward circuits
+Olds and Milner found that rats press a lever for stimulation of certain brain areas.
+- Mesocorticolimbic pathway: From the ventral tegmental area to the nucleus accumbens and other areas; uses dopamine.
+- Methods: Self-administration and conditioned place preference.
+- Nucleus accumbens: Related to expectation and reward.
+- Prefrontal changes: Reduced control over decisions.
+? What does conditioned place preference measure? = Time spent in the place earlier paired with the drug, tested when drug free.
+@ Relapse
+Most addicted people relapse at some time after stopping.
+- Stress: A strong trigger.
+- Drug priming: One exposure to the drug starts it again.
+- Cues: People, places and objects connected with the drug.
+- Incubation: Craving set off by cues can grow with time.
+? What are the three main triggers of relapse? = Stress, a small amount of the drug, and drug-associated cues.
+
+# Lateralization, Language, and the Split Brain
+> The two hemispheres look alike but differ in function. Most differences are of degree and not absolute.
+@ Evidence for lateralisation
+Speech is controlled by the left hemisphere in most people.
+- Broca: Found frontal damage on the left in patients with aphasia.
+- Apraxia: Also mostly linked with left damage.
+- Sodium amytal test: Numbs one hemisphere before surgery.
+- Handedness: Most right-handers and many left-handers have left-hemisphere speech.
+? What happens when the dominant hemisphere is anaesthetised? = The patient cannot speak for a couple of minutes.
+@ The split brain
+Myers and Sperry cut the corpus callosum and optic chiasm of cats, and each hemisphere learned separately.
+- Patients: Commissurotomy reduces severe epilepsy.
+- Two streams: The left hemisphere can say what is in the right visual field; the right shows its knowledge with the left hand.
+- Cross-cueing: One hemisphere signals to the other by outside means.
+- Interpreter: Gazzaniga: the left hemisphere makes up reasons for behaviour.
+? A split-brain patient sees a pencil in the left visual field. What happens? = They say they saw nothing, but the left hand can pick out a pencil.
+@ Differences between the hemispheres
+Specialisation is relative, and simple descriptions as logical or creative are wrong.
+- Left: Complex ipsilateral movement, language and some aspects of memory.
+- Right: Spatial ability, emotion and music.
+- Theories of evolution: Analytic-synthetic, motor and linguistic theories.
+- Anatomical asymmetry: The planum temporale is often larger on the left.
+? Is the "left-brained person" idea supported? = No. Both hemispheres work together in nearly every task.
+@ The Wernicke-Geschwind model
+A model of language areas arose from cases of brain damage.
+- Broca's and Wernicke's areas: Speech production, and comprehension.
+- Arcuate fasciculus: Connects them; damage would cause conduction aphasia.
+- Problems: Surgery limited to these areas often has little lasting effect; large damage and subcortical areas matter.
+? What did surgical removal of Broca's area often show? = Speech could be affected little in the long term, against the model.
+@ Cognitive neuroscience of language and dyslexia
+Language uses many areas, shared with other functions.
+- Three premises: Constituent processes, small shared areas, and overlap with other abilities.
+- Imaging: Reading activates wide areas in both hemispheres, more on the left.
+- Developmental dyslexia: A reading problem not due to low intelligence or teaching; often a phonological deficit.
+- Surface and deep dyslexia: Loss of the lexical route, or of the phonetic route.
+? Someone can sound out words but reads "have" to rhyme with "cave". Which form of dyslexia? = Surface dyslexia; the lexical procedure is lost.
+
+# Biopsychology of Emotion, Stress, and Health
+> Emotions involve feelings, the body and behaviour. Stress links them with illness.
+@ Theories of emotion
+Theories differ in the order of events.
+- Darwin: Expressions evolved from movements that signal what an animal will do next.
+- James-Lange: Bodily responses cause the feeling.
+- Cannon-Bard: Feeling and bodily response are separate.
+- Limbic theory: Papez linked emotion with a circuit of brain structures.
+- Klüver-Bucy syndrome: Loss of fear and unusual behaviour after damage to anterior temporal lobes.
+? What is the modern position? = Perception, bodily reaction and feeling can each influence the others.
+@ Bodily and facial signs
+Emotions can partly be read from the body.
+- Autonomic nervous system: Patterns differ to a degree, but not for each emotion.
+- Polygraph: Measures arousal, not lies; the guilty-knowledge technique is better.
+- Facial expression: Ekman described six primary emotions.
+- Microexpressions: Brief signs of hidden feelings; a Duchenne smile uses muscles round the eyes.
+? Why can a polygraph be wrong? = An innocent person can be aroused by anxiety when questioned.
+@ Fear, defence and aggression
+Fear is a reaction to threat, and defensive behaviour protects.
+- Aggression in rats: Differs in form and purpose, such as target-site attack and defence.
+- Testosterone: Related to social aggression in many species, but the link in humans is weak.
+- Fear conditioning: A tone paired with shock; the amygdala is essential, the hippocampus for context.
+- S.P.: A patient with amygdala damage who had trouble recognising fear in faces.
+? Which nucleus is central to auditory fear conditioning? = The amygdala, with the lateral nucleus as an important part.
+@ Stress
+Selye described the general adaptation syndrome.
+- Two systems: Anterior-pituitary adrenal-cortex, and sympathetic adrenal-medulla.
+- Subordination stress: Seen in animals low in the social order.
+- Gastric ulcers: Caused by Helicobacter pylori together with stress.
+- Hippocampus: Long-term stress and glucocorticoids reduce dendrites and neurogenesis.
+? Are ulcers caused by stress or by bacteria? = Both: bacteria are usual, but stress makes the stomach wall more vulnerable.
+@ Immunity and health
+Psychoneuroimmunology studies how mind, brain and immune system are connected.
+- Innate immunity: A fast, general response with inflammation and phagocytes.
+- Adaptive immunity: Antibody-mediated by B cells, and cell-mediated by T cells.
+- Early experience: Good maternal care leads to lower stress response in rats; epigenetic change is involved.
+- Stress and disease: Effects depend on duration; short stress may help immunity.
+? How may maternal care affect stress in adult rats? = Licking and grooming change expression of glucocorticoid receptor genes, so feedback control is better.
+
+# Biopsychology of Psychiatric Disorders
+> Psychiatric disorders are disorders of psychological function that require treatment. Drug discoveries, often made by chance, led to theories of their causes.
+@ Schizophrenia
+Symptoms are varied and may be positive or negative.
+- Genes: Many genes contribute; risk rises with relatedness; early infection and stress also matter.
+- Chlorpromazine and reserpine: Early antipsychotics that produced parkinsonian side effects, pointing to dopamine.
+- Dopamine theory: Potency relates to blocking of D2 receptors; haloperidol is an example.
+- Atypical drugs: Clozapine also acts on other receptors.
+- Glutamate: Drugs such as PCP cause similar symptoms; brain changes include larger ventricles.
+? What were the main limits of the D2 theory? = Receptors are blocked at once but improvement takes weeks, and negative symptoms respond little.
+@ Depression
+Depression may be reactive or endogenous, and often recurs.
+- Monoamine theory: Lower activity at serotonergic and noradrenergic synapses.
+- Drugs: MAO inhibitors (watch the cheese effect), tricyclics and SSRIs; benefit over placebo is clearest in severe depression.
+- Ketamine: Acts fast at NMDA receptors.
+- Neuroplasticity theory: Reduced plasticity, particularly in the hippocampus and prefrontal cortex.
+- Brain stimulation: rTMS and deep brain stimulation.
+? What is the cheese effect? = A dangerous rise in blood pressure when tyramine in food is not broken down because MAO is inhibited.
+@ Bipolar disorder
+Periods of depression alternate with mania or hypomania.
+- Mania: Excess energy, talkativeness, little sleep and poor judgement.
+- Lithium: Discovered by Cade in guinea pigs; later accepted as a mood stabiliser.
+- Causes: Strong heritability, HPA-axis and circadian disturbance.
+? Why did it take years for lithium to be accepted? = The first evidence was weak and it is a simple, unpatentable compound.
+@ Anxiety disorders
+Anxiety is chronic fear without a direct threat.
+- Types: Generalised anxiety, specific phobias, agoraphobia and panic disorder.
+- Benzodiazepines: Agonists at GABA-A receptors; side effects include sedation and addiction.
+- Buspirone: Acts on serotonin with less sedation.
+- Animal models: Elevated plus maze, defensive burying and risk assessment.
+- Brain: The amygdala is important in fear.
+? What is one advantage of buspirone? = It relieves anxiety without strong sedation or muscle relaxation.
+@ Tourette's disorder
+It begins with simple tics and usually improves in adulthood.
+- Tics: Motor and vocal; can be suppressed for a time at the cost of tension.
+- Genes: A strong genetic component; often together with OCD or ADHD.
+- Brain: Striatum and its connections with the cortex.
+- Treatment: Patient, family and teacher education, antipsychotics to reduce tics, and habit methods.
+? Which brain system is thought to be involved? = The circuit joining the striatum with the thalamus and cortex.
+@ Developing new drugs
+Clinical trials move from animals to humans in three phases.
+- Phase 1: Safety and safe dose, in healthy volunteers.
+- Phase 2: Dose and usefulness in a small group of patients.
+- Phase 3: Double-blind placebo-controlled studies with many patients.
+- Problems: Cost, conflict of interest, active placebos and orphan drugs.
+? In which phase is effectiveness finally tested on a large scale? = Phase 3.
