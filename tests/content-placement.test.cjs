@@ -67,3 +67,14 @@ test('dictionary terms are in a category the site offers and link to real terms'
  const offered=eval(read('psychology-knowledge.js').match(/const categories=(\[.*?\]);/)[1]),importable=eval(read('psychology-imports.js').match(/const CATEGORIES=(\[.*?\]);/)[1]);
  for(const t of terms){assert.ok(offered.includes(t.category),t.term);assert.ok(importable.includes(t.category),t.term);for(const r of t.related)assert.ok(ids.has(r),t.id+' → '+r);}
 });
+
+test('every Biological Psychology topic opens with whole sentences in our own words',()=>{
+ for(const p of books.biological.studyParts){
+  const copied=new Set((p.facts||[]).map(f=>f.text));
+  for(const n of p.classroomNotes){
+   assert.ok(!copied.has(n.explanation),p.id+' opens with a copied sentence: '+n.title);
+   for(const text of [n.explanation,n.followUpExplanation,...n.bullets.map(b=>b.explanation)])if(text)assert.match(text.trim(),/^[^a-z(,;][\s\S]*[.?!:)”"'’\]]$/,p.id+': '+n.title);
+  }
+  for(const f of p.classroomFigures||[])assert.ok(f.width>0&&f.height>0&&f.alt,p.id+': '+f.title);
+ }
+});
