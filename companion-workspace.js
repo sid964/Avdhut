@@ -29,7 +29,7 @@
   host.id = 'companionWorkspace';
   host.hidden = true;
   host.setAttribute('aria-label', 'Book reading workspace');
-  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><p class="companion-status" role="status" hidden></p></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
+  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><div class="companion-type" aria-hidden="true" hidden></div><div class="companion-desk" hidden><div class="companion-desk-book desk-original-cover"></div><div class="companion-wait"><span class="companion-progress is-unknown" aria-hidden="true"><i></i></span><p class="companion-status" role="status"></p></div></div><div class="companion-cover" aria-hidden="true" hidden><div class="companion-desk-book desk-original-cover"></div></div></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
   main.after(host);
   const title = host.querySelector('h1');
   const back = host.querySelector('.companion-back');
@@ -37,6 +37,11 @@
   const standalone = host.querySelector('.companion-standalone');
   const slot = host.querySelector('.companion-frame-slot');
   const status = host.querySelector('.companion-status');
+  const desk = host.querySelector('.companion-desk');
+  const cover = host.querySelector('.companion-cover');
+  const type = host.querySelector('.companion-type');
+  const progress = host.querySelector('.companion-progress');
+  const motion = () => window.PsychDeskBookMotion;
   const shell = main.closest('.app-shell');
   // The sidebar is full, icons only, or hidden. The choice is remembered on this device.
   const railToggle = document.querySelector('.academic-rail-toggle');
@@ -54,8 +59,17 @@
     }
     for (const option of document.querySelectorAll('[data-rail]')) option.setAttribute('aria-pressed', String(option.dataset.rail === state));
   }
+  // Beside an open book the names give way to the book's own contents. The saved choice is not touched.
+  let railLent = false;
+  function lendRail(on) {
+    if (on ? railState() !== 'open' : !railLent) return;
+    railLent = on;
+    shell.classList.toggle('academic-rail-collapsed', on);
+    paintRail();
+  }
   function setRail(state, move = true) {
-    if (railState() !== 'hidden') railBefore = railState();
+    if (railState() !== 'hidden') railBefore = railLent ? 'open' : railState();
+    railLent = false;
     shell.classList.toggle('academic-rail-collapsed', state === 'closed');
     shell.classList.toggle('rail-hidden', state === 'hidden');
     try { localStorage.setItem('psychdesk-rail', state); } catch {}
@@ -64,7 +78,14 @@
     if (move) (state === 'hidden' ? railShow : railHide)?.focus({ preventScroll: true });
     if (state === 'hidden') window.PsychDeskCore?.toast?.('Sidebar hidden. Use the button at the top left, or Ctrl+\\, to bring it back.');
   }
-  const flipRail = () => setRail(railState() === 'hidden' ? railBefore : 'hidden', false);
+  // The page of notes has the window to itself. Ctrl+\ lays the sidebar beside it for a moment.
+  let readingPage = false, railPeek = false;
+  function setReading(on) {
+    if (readingPage === on) return;
+    readingPage = on; railPeek = false;
+    shell.classList.toggle('companion-reading', on);
+  }
+  const flipRail = () => readingPage ? shell.classList.toggle('companion-reading', !(railPeek = !railPeek)) : setRail(railState() === 'hidden' ? railBefore : 'hidden', false);
   railToggle?.addEventListener('click', () => { setRail(railState() === 'closed' ? 'open' : 'closed', false); });
   railHide?.addEventListener('click', () => setRail('hidden'));
   railShow?.addEventListener('click', () => setRail(railBefore));
@@ -83,9 +104,15 @@
   const textNode = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
   let toolsOpen = false, lastSaved = '';
   let width = 320;
-  function setTools(value) {
+  // `slide` is for the reader's own open and close. Focus mode clears the desk at once.
+  function setTools(value, slide = false) {
+    const wasShown = !tools.hidden && !tools.inert;
     toolsOpen = value;
-    tools.hidden = !value || focused;
+    const shown = value && !focused;
+    if (!slide || !motion()?.panel(tools, shown, wasShown, () => { if (!toolsOpen || focused) tools.hidden = true; tools.inert = false; })) {
+      tools.hidden = !shown;
+      tools.inert = false;
+    }
     toolsToggle.setAttribute('aria-expanded', String(value && !focused));
     if (value && !focused) { renderLookup(); renderNotes(); }
   }
@@ -121,7 +148,7 @@
       recent.append(article);
     }
   }
-  toolsToggle.addEventListener('click', () => setTools(!toolsOpen));
+  toolsToggle.addEventListener('click', () => setTools(!toolsOpen, true));
   lookup.addEventListener('input', renderLookup);
   host.querySelector('#companionNoteForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -181,20 +208,79 @@
   }
   function watchFrame() {
     if (!frame) return;
-    clearTimeout(timer);
-    status.hidden = true;
+    // Some books load a small page first, then replace it with the real one.
+    let waiting = false;
+    try { waiting = !!frame.contentDocument.querySelector('#loadStatus,body>main#status'); } catch {}
+    if (!waiting) loaded();
     try { frame.contentWindow.addEventListener('hashchange', syncFrameRoute); } catch {}
     syncFrameRoute();
   }
   function syncReader() { try { frame?.contentWindow.dispatchEvent(new Event('psychdesk:reader-sync')); } catch {} }
+  // --- Opening ------------------------------------------------------------
+  // The closed book waits on the desk until its pages are ready, then opens onto them.
+  let opening = null, isLoaded = false, hasBar = false;
+  function begin(id, departing) {
+    const art = window.PsychDeskBooks?.cover?.(id), step = opening = { landed: false, unfolding: false };
+    for (const book of host.querySelectorAll('.companion-desk-book')) {
+      book.style.cssText = art?.style || '';
+      book.innerHTML = art?.html || '';
+    }
+    type.hidden = !motion()?.compose(type, art?.words);
+    desk.hidden = false;
+    cover.hidden = true;
+    host.classList.remove('has-reader-bar', 'is-unfolding');
+    host.classList.add('is-opening');
+    const land = () => { desk.classList.remove('is-awaiting'); step.landed = true; unfold(step); };
+    desk.classList.add('is-awaiting');
+    if (!motion()?.open(departing, desk.querySelector('.companion-desk-book'), host, land)) { motion()?.fade(desk); land(); }
+  }
+  function unfold(step) {
+    if (step !== opening || !step.landed || !isLoaded || step.unfolding) return;
+    step.unfolding = true;
+    // Two frames: the book paints its first page before the cover moves.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (step !== opening) return;
+      host.classList.add('is-unfolding');
+      host.classList.toggle('has-own-bar', hasBar);
+      cover.hidden = false;
+      if (!motion()?.unfold(frame, desk, cover, type, () => { if (step === opening) settle(); })) settle();
+    }));
+  }
+  function settle() {
+    opening = null;
+    desk.hidden = cover.hidden = type.hidden = true;
+    host.classList.remove('is-opening', 'is-unfolding', 'has-own-bar');
+    host.classList.toggle('has-reader-bar', hasBar);
+  }
+  function loaded() {
+    clearTimeout(timer);
+    isLoaded = true;
+    if (opening) unfold(opening);
+    else host.classList.toggle('has-reader-bar', hasBar);
+  }
+  function setProgress(ratio) {
+    if (isLoaded || !(ratio >= 0 && ratio <= 1)) return;
+    progress.classList.remove('is-unknown');
+    progress.firstElementChild.style.transform = 'scaleX(' + ratio + ')';
+    motion()?.ajar(desk, ratio);
+    // The words behind the book light up line by line as its chapters arrive.
+    [...type.children].forEach((line, i, all) => line.classList.toggle('is-lit', i < Math.round(ratio * all.length)));
+  }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({
-    exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
-    rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), ready: () => { host.classList.add('has-reader-bar'); status.hidden = true; }
+    exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
+    rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), progress: setProgress,
+    reading: on => setReading(on && !host.hidden),
+    // A book that cannot load shows its own message, under this window's header.
+    failed: loaded, ready: () => { hasBar = true; loaded(); }
   });
   function createFrame(target) {
+    setReading(false);
     if (frame) frame.remove();
     host.classList.remove('has-reader-bar');
+    isLoaded = hasBar = false;
+    progress.classList.add('is-unknown');
+    progress.firstElementChild.removeAttribute('style');
     active = { ...target };
     const src = bookURL(target.id, target.anchor);
     frame = document.createElement('iframe');
@@ -203,8 +289,7 @@
     frame.src = src.href;
     frame.addEventListener('load', watchFrame);
     status.textContent = 'Opening ' + books[target.id] + '…';
-    status.hidden = false;
-    slot.append(frame);
+    desk.after(frame);
     clearTimeout(timer);
     timer = setTimeout(() => {
       status.textContent = 'Still opening the book. You can also open it separately using the link above.';
@@ -212,7 +297,7 @@
   }
   function show(target) {
     const wasHidden = host.hidden;
-    const departing = wasHidden && window.PsychDeskBookMotion?.capture(target.id);
+    const departing = wasHidden ? motion()?.capture(target.id) : null;
     if (wasHidden) {
       previousFocus = document.activeElement;
       scroll = window.scrollY;
@@ -220,15 +305,14 @@
     }
     host.hidden = false;
     main.hidden = true;
+    if (wasHidden) lendRail(true);
     shell?.classList.add('companion-open');
     title.textContent = books[target.id];
     if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     standalone.href = bookURL(target.id, target.anchor).href;
-    if (!frame || active.id !== target.id || (target.anchor && active.anchor !== target.anchor)) {
-      createFrame(target);
-    } else {
-      syncFrameRoute();
-    }
+    const fresh = !frame || active.id !== target.id || (target.anchor && active.anchor !== target.anchor);
+    if (fresh) createFrame(target);
+    else syncFrameRoute();
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
       // Reconcile its URL even when document.open() removes the hash listener.
@@ -236,28 +320,38 @@
       routePoll = setInterval(syncFrameRoute, 250);
       window.scrollTo({ top: 0, behavior: 'instant' });
       title.focus({ preventScroll: true });
-      // Navigation is already complete here. The flight only decorates it.
-      window.PsychDeskBookMotion?.open(departing, slot);
     }
+    // Navigation is already complete here. The rest only decorates it.
+    if (fresh || (wasHidden && (departing || !isLoaded))) begin(target.id, departing);
+    else if (wasHidden) motion()?.fade(slot);
     const crumb = document.getElementById('railCurrentSection');
     if (crumb) crumb.textContent = books[target.id];
   }
   function hide() {
     if (host.hidden) return;
     clearInterval(routePoll);
-    const surface = slot.getBoundingClientRect(), returning = active?.id;
-    window.PsychDeskBookMotion?.cancel();
+    const page = host.getBoundingClientRect(), returning = active?.id;
+    // Leaving before the book has opened sends the closed book straight back.
+    const closed = opening && !host.classList.contains('is-unfolding') ? motion()?.whereabouts(desk) : null;
+    settle();
+    motion()?.cancel();
+    motion()?.still(frame);
     setFocus(false);
     host.hidden = true;
     main.hidden = false;
     shell?.classList.remove('companion-open');
+    setReading(false);
+    lendRail(false);
+    // The page folds away beside the sidebar at the width it returns to, never across its names.
+    const edge = Math.max(page.left, document.querySelector('.desktop-rail')?.getBoundingClientRect().right || 0);
+    const surface = new DOMRect(edge, page.top, page.right - edge, page.height);
     const crumb = document.getElementById('railCurrentSection');
     if (crumb && active && crumb.textContent === books[active.id]) crumb.textContent = previousCrumb;
     requestAnimationFrame(() => {
       if (!host.hidden) return;
       window.scrollTo({ top: scroll, behavior: 'instant' });
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
-      if (returning) window.PsychDeskBookMotion?.close(returning, surface);
+      if (returning) motion()?.close(returning, surface, closed);
     });
   }
   function readRoute() {

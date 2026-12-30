@@ -194,7 +194,9 @@
  }
  let marks=0,known=new Set();
  function remember(page){const all=[...page.querySelectorAll('mark')];marks=all.length;known=new Set(all.map(el=>el.textContent));}
- const targets=page=>[...page.querySelectorAll([TITLES,INTROS,HEADINGS,TEXT,RULES].join(','))]
+ // The notes page inside PsychDesk brings its own text into focus: reader-type.js.
+ const elsewhere=()=>root.classList.contains('pd-type');
+ const targets=page=>elsewhere()?[]:[...page.querySelectorAll([TITLES,INTROS,HEADINGS,TEXT,RULES].join(','))]
   .filter(el=>!(el.matches('p')&&el.closest('li,.glossary-entries>div,summary,figure')));
  function watch(page,quiet){
   for(const el of targets(page)){
@@ -243,7 +245,7 @@
  function begin(){
   root.classList.add('silk');route=null;
   // Never hold the title back for long if the type engine is slow to arrive.
-  root.classList.add('silk-wait');
+  if(!elsewhere())root.classList.add('silk-wait');
   const late=setTimeout(()=>{root.classList.remove('silk-wait');first='late';},400);
   engine().then(()=>{
    clearTimeout(late);

@@ -1,5 +1,5 @@
 /* Academic workspace: restrained surfaces, typography and reading-first layout. */
-#companionWorkspace[hidden],#main[hidden],.companion-status[hidden]{display:none!important}
+#companionWorkspace[hidden],#main[hidden],.companion-desk[hidden],.companion-cover[hidden]{display:none!important}
 #companionWorkspace{min-width:0;min-height:0;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .companion-toolbar{display:flex;align-items:center;gap:18px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--paper);min-height:48px}
 .companion-toolbar h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 18px/1.25 var(--font-ui);margin:0;letter-spacing:0}
@@ -9,7 +9,6 @@
 .companion-frame-slot{position:relative;display:flex;flex:1;min-height:0;min-width:0;overflow:hidden}
 #companionFrame{display:block;flex:1;width:100%;height:100%;min-height:0;min-width:0;border:0;background:#f6f3eb}
 html[data-theme=dark] #companionFrame{background:#000}
-.companion-status{position:absolute;z-index:1;right:16px;bottom:16px;max-width:360px;margin:0;padding:10px 14px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:12px;pointer-events:none}
 .desktop-bookshelf .desk-bookshelf-header h1{font-weight:400;letter-spacing:-.035em}
 .desktop-bookshelf .desk-kicker{display:none}
 .desktop-bookshelf .desk-book-cover{border-radius:2px;box-shadow:2px 4px 8px #0002;transition:box-shadow .16s ease}
@@ -38,7 +37,7 @@ html[data-theme=dark] #companionFrame{background:#000}
   .app-shell.companion-focused .companion-toolbar h1{font-size:14px}
 }
 @media(max-width:899px){
-  #companionWorkspace{min-height:70dvh;height:calc(100dvh - 160px)}
+  #companionWorkspace{height:100dvh}
   .companion-toolbar{padding:6px;gap:4px;flex-wrap:wrap}
   .companion-toolbar h1{min-width:90px;font-size:14px}
   .companion-toolbar :is(button,a){font-size:12px;padding:4px}

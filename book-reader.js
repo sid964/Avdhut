@@ -148,12 +148,16 @@
    '<span class="book3d-front"><span class="book3d-endpaper"></span><span class="book3d-art">'+art+'<span class="book3d-sheen"></span></span></span></span>';
  }
  const SHELF=[
-  {id:'biological-psychology-14e',title:'Biological Psychology',spine:'Biological Psychology',by:'James W. Kalat · 14th edition',board:'#1d2766',about:'448 topics in 14 chapters, from the neuron to memory, sleep and emotion.'},
-  {id:'psychopathology-9e',title:'Psychopathology',spine:'Psychopathology',by:'Barlow, Durand & Hofmann · 9th edition',board:'#12586b',about:'588 topics in 16 chapters, with original diagrams.',checking:true},
-  {id:'singh-research-methods',title:'Tests, Measurements and Research Methods in Behavioural Sciences',spine:'Research Methods',by:'A. K. Singh',board:'#24444f',about:'222 topics in 24 chapters, with worked examples.',checking:true},
-  {id:'dsm5-2013',title:'DSM-5',spine:'DSM-5',by:'American Psychiatric Association · 2013',board:'#ece6d8',ink:'#26282a',about:'428 topics from the 2013 manual. For study, not diagnosis.',checking:true},
-  {id:'counseling-psychotherapy-corey-9e',title:'Theory and Practice of Counseling and Psychotherapy',spine:'Counseling and Psychotherapy',by:'Gerald Corey · 9th edition',board:'#2f5446',about:'236 topics in 16 chapters, from psychoanalysis to family therapy.',checking:true}
+  {id:'biological-psychology-14e',title:'Biological Psychology',spine:'Biological Psychology',words:['Biological','Psychology','Neuron','Memory','Sleep','Emotion'],by:'James W. Kalat · 14th edition',board:'#1d2766',about:'448 topics in 14 chapters, from the neuron to memory, sleep and emotion.'},
+  {id:'psychopathology-9e',title:'Psychopathology',spine:'Psychopathology',words:['Psychopathology','Assessment','Diagnosis','Anxiety','Mood','Treatment'],by:'Barlow, Durand & Hofmann · 9th edition',board:'#12586b',about:'588 topics in 16 chapters, with original diagrams.',checking:true},
+  {id:'singh-research-methods',title:'Tests, Measurements and Research Methods in Behavioural Sciences',spine:'Research Methods',words:['Research','Methods','Measurement','Reliability','Validity','Sampling'],by:'A. K. Singh',board:'#24444f',about:'222 topics in 24 chapters, with worked examples.',checking:true},
+  {id:'dsm5-2013',title:'DSM-5',spine:'DSM-5',words:['DSM-5','Diagnosis','Criteria','Disorders','Assessment','Manual'],by:'American Psychiatric Association · 2013',board:'#ece6d8',ink:'#26282a',about:'428 topics from the 2013 manual. For study, not diagnosis.',checking:true},
+  {id:'counseling-psychotherapy-corey-9e',title:'Theory and Practice of Counseling and Psychotherapy',spine:'Counseling and Psychotherapy',words:['Counseling','Psychotherapy','Theory','Practice','Therapy','Person'],by:'Gerald Corey · 9th edition',board:'#2f5446',about:'236 topics in 16 chapters, from psychoanalysis to family therapy.',checking:true}
  ];
+ const boards=b=>'--board:'+b.board+(b.ink?';--board-ink:'+b.ink:'');
+ const printed=(b,lazy)=>hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(lazy?'lazy':'eager')+'" decoding="async" width="506" height="648">');
+ // The same bound book, for the reading workspace to show while it opens.
+ function cover(id){const b=SHELF.find(item=>item.id===id);return b?{style:boards(b),html:printed(b),words:b.words}:null;}
  // Where this browser last had a book open. Written by companion-workspace.js.
  function lastRead(){
   try{const v=JSON.parse(localStorage.getItem('psychdesk-last-read')||'null'),book=v&&SHELF.find(b=>b.id===v.id);
@@ -168,7 +172,7 @@
    (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
    '<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">All five books</h2>'+
    '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
-    '<a class="desk-book-cover desk-original-cover" style="--board:'+b.board+(b.ink?';--board-ink:'+b.ink:'')+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(solid?'lazy':'eager')+'" decoding="async" width="506" height="648">')+'</a>'+
+    '<a class="desk-book-cover desk-original-cover" style="'+boards(b)+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+printed(b,solid)+'</a>'+
     '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html">Open study notes</a></div></article>').join('')+'</div></section>'+
    renderExplore()+
    '<p class="desk-suggest">Is there a book you need? <button type="button" class="link-btn" data-book-suggest="open">Suggest a book</button></p></section>';
@@ -469,6 +473,6 @@ function renderBlock(block, highlights) {
   focus = false;
   current = {};
  });
- window.PsychDeskBooks = {render,renderHome,afterRender,sourceLink,open,latestBook,validateCatalog};
+ window.PsychDeskBooks = {render,renderHome,cover,afterRender,sourceLink,open,latestBook,validateCatalog};
  if (/^#books(?:\/|$)/.test(location.hash)) readRoute();
 })();

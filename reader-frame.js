@@ -18,21 +18,151 @@
  if(!desk)return;
  root.classList.add('is-embedded');
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
- const ICON={rail:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',tools:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',focus:'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',leave:'<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>'};
+ const ICON={search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',rail:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',tools:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',focus:'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',leave:'<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>'};
  const make=(name,label,html,run)=>{const b=document.createElement('button');b.type='button';b.className='pd-bar '+name;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=html;b.addEventListener('click',run);return b;};
  const bar=()=>document.getElementById('topbar')||document.querySelector('body>header');
- function sync(){const s=desk.state(),r=document.querySelector('.pd-rail');if(r)r.hidden=s.rail!=='hidden'||s.focus;const t=document.querySelector('.pd-tools'),f=document.querySelector('.pd-focus');if(t)t.setAttribute('aria-pressed',String(s.tools));if(f&&f.getAttribute('aria-pressed')!==String(s.focus)){const label=s.focus?'Leave focus mode':'Focus mode';f.setAttribute('aria-pressed',String(s.focus));f.setAttribute('aria-label',label);f.title=label;f.innerHTML=icon(s.focus?ICON.leave:ICON.focus);}}
+ function sync(){const s=desk.state();root.classList.toggle('pd-focused',s.focus);const r=document.querySelector('.pd-rail');if(r)r.hidden=s.rail!=='hidden'||s.focus;const t=document.querySelector('.pd-tools'),f=document.querySelector('.pd-focus');if(t)t.setAttribute('aria-pressed',String(s.tools));if(f&&f.getAttribute('aria-pressed')!==String(s.focus)){const label=s.focus?'Leave focus mode':'Focus mode';f.setAttribute('aria-pressed',String(s.focus));f.setAttribute('aria-label',label);f.title=label;f.innerHTML=icon(s.focus?ICON.leave:ICON.focus);}}
  function join(){
   const head=bar();if(!head||head.querySelector('.pd-back'))return;
   const start=head.querySelector('.top-start')||head.firstElementChild,end=head.querySelector('.top-end')||head.lastElementChild;if(!start||!end)return;
+  const caption=head.querySelector('.top-caption'),home=document.getElementById('homeBtn'),contents=head.querySelector('[data-open=contents]');
   start.prepend(make('pd-rail','Show sidebar',icon(ICON.rail),()=>desk.rail()),make('pd-back','Back to Bookshelf',icon(ICON.back)+'<span>Bookshelf</span>',()=>desk.exit()));
+  // Contents and the book's name sit with Bookshelf, so the middle is free for Learn, Revise and Recall.
+  if(contents)start.append(contents);
+  if(caption){start.append(caption);book=caption.querySelector('strong')?.textContent||'';place=caption.querySelector('small')?.textContent||'';}
+  const modes=document.createElement('div');modes.className='pd-modes';modes.setAttribute('role','group');modes.setAttribute('aria-label','Learning mode');
+  for(const name of MODES){const b=document.createElement('button');b.type='button';b.dataset.pdMode=name.toLowerCase();b.textContent=name;b.addEventListener('click',()=>setMode(b.dataset.pdMode));modes.append(b);}
+  start.after(modes);
+  if(!head.querySelector('[data-open=search]')&&$('#searchInput'))end.prepend(make('pd-search','Search this book (Ctrl+K)',icon(ICON.search),()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))));
   const split=document.createElement('span');split.className='pd-split';
   end.append(split,make('pd-tools','Dictionary and sticky notes',icon(ICON.tools),()=>{desk.tools();sync();}),make('pd-focus','Focus mode',icon(ICON.focus),()=>{desk.focus();sync();}));
-  const caption=head.querySelector('.top-caption'),home=document.getElementById('homeBtn');
-  if(caption&&home){caption.style.cursor='pointer';caption.title='Book overview';caption.addEventListener('click',()=>document.getElementById('homeBtn')?.click());}
+  for(const b of head.querySelectorAll('button:not([title])'))if(b.id!=='bookmarkBtn'&&b.id!=='toggleContents')b.title=b.textContent.trim();
+  if(caption&&home){caption.title='Book overview';caption.addEventListener('click',()=>document.getElementById('homeBtn')?.click());}
   sync();
  }
- join();if(bar())new MutationObserver(join).observe(bar(),{childList:true});
+ // --- Reading page ---------------------------------------------------------
+ // One layout for five books. Nothing here rewrites the notes or what the reader saved:
+ // each new control presses the book's own, and those keep doing the work.
+ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],MODES=['Learn','Revise','Recall'];
+ const view=$('#viewport'),wide=matchMedia('(min-width:900px)');
+ let book='',place='',part='',own='learn',spots={},spied=null,passed=null;
+ const native=()=>$$('#coreyModes button,#learningModes button,.modebar [data-mode]');
+ const nameOf=b=>b.dataset.coreyMode||b.dataset.mode;
+ const reading=()=>!!$('.reader-title,.reader>.modebar');
+ // Two books have notes, key points and questions but no modes; there the page is filtered here.
+ const filtered=()=>!native().length&&!!$('.classroom-topic')&&!!$('.self-check-item');
+ const mode=()=>native().length?nameOf(native().find(b=>b.getAttribute('aria-pressed')==='true')||native()[0]):own;
+ // The page of notes labels its controls in words, like the edge of a proof sheet.
+ const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-tools','Tools'],['.pd-focus','Focus']];
+ function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q))if(b.dataset.word!==word)b.dataset.word=word;}
+ function setMode(next){
+  const now=mode();if(next===now)return;
+  spots[now]=scrollY;
+  if(filtered()){own=next;const recap=$('.pd-revision');if(recap)recap.open=next==='revise';}else native().find(b=>nameOf(b)===next)?.click();
+  dress();scrollTo({top:spots[next]||0,behavior:'instant'});
+ }
+ function dress(){
+  join();words();
+  const on=reading(),key=location.hash,has=on&&(native().length>0||filtered());
+  desk.reading?.(on&&wide.matches);
+  if(key!==part){part=key;own='learn';spots={};shelf(false);}
+  root.classList.toggle('pd-reading',on);root.classList.toggle('pd-learn',!has||mode()==='learn');
+  if(on&&filtered())root.dataset.pdMode=own;else delete root.dataset.pdMode;
+  for(const b of $$('.pd-modes button')){b.disabled=!has;b.setAttribute('aria-pressed',String(has&&b.dataset.pdMode===mode()));}
+  const bar=$('.pd-modes');if(bar)bar.hidden=!has;
+  if(on)page();
+  contents();footer();passed=null;spied=null;track();
+  dispatchEvent(new Event('psychdesk:page'));
+ }
+ function page(){
+  const row=$('.reader-meta-row,.reader>.meta'),title=$('.reader-title,.reader>h1');
+  if(!row||row.classList.contains('pd-dressed'))return;row.classList.add('pd-dressed');
+  const chapter=$('.reader-subtitle');
+  if(chapter)chapter.hidden=chapter.textContent.trim()===title.textContent.trim();
+  const pages=$('.source-pill');if(pages)pages.textContent=pages.textContent.replace(/ · Study notes$/,'');
+  const source=$('.reader>h1+.meta');if(source){row.append(...source.childNodes);source.remove();}
+  // The small note at the foot of the opening. In DSM-5 it is the caution that closes the page.
+  const caution=$$('.reader>.notice').pop();if(caution&&$('.reader article')){caution.classList.add('pd-note');row.parentElement.querySelector('h1').after(caution);}
+  for(const p of $$('.classroom-topic-body>p,.reader-opening>p,.reader article>p:not(.subtle)')){const n=p.textContent.length;p.dataset.size=n>700?'s':n>380?'m':'l';}
+  const gallery=$('.module-diagrams'),notes=$('.classroom-module');
+  if(!notes)return;
+  if(gallery){
+   notes.after(gallery); // Each diagram is already beside its topic; the set follows the notes.
+   const n=gallery.querySelectorAll('figure').length,b=make('pd-act','Go to all '+n+' diagrams','Diagrams · '+n,()=>{gallery.open=true;gallery.scrollIntoView({block:'start',behavior:'instant'});});row.append(b);
+  }
+  const topics=()=>$$('.classroom-topic'),fold=make('pd-act pd-fold','Collapse all topics','Collapse all',()=>{const open=topics().some(t=>t.open);$(open?'#collapseClassroom':'#expandClassroom')?.click();const label=open?'Expand all':'Collapse all';fold.textContent=label;fold.title=label+' topics';fold.setAttribute('aria-label',label+' topics');});
+  row.append(fold);
+  // Psychopathology keeps its revision list at the end of the page. Revise opens it on its own.
+  const recap=$$('.module-recap').find(d=>/^\s*REVISE/.test(d.textContent));if(recap){recap.classList.add('pd-revision');recap.closest('.reader-copy')?.classList.add('has-revision');}
+ }
+ function contents(){
+  for(const chapter of $$('.study-chapter')){
+   const only=chapter.querySelectorAll('.study-module');if(only.length!==1||chapter.classList.contains('pd-single'))continue;
+   chapter.classList.add('pd-single');only[0].open=true; // One module per chapter needs no level of its own.
+   const open=chapter.querySelector('.study-module-open');if(open)open.textContent='Start of chapter';
+  }
+  const toggle=opener();
+  if(toggle){toggle.title='Contents';toggle.setAttribute('aria-label','Contents');toggle.setAttribute('aria-expanded',String(root.classList.contains('pd-contents')));}
+ }
+ // Contents lies over the page and leaves with a choice, Escape or a press beside it.
+ const opener=()=>$('.top-start [data-open=contents],#toggleContents'),list=()=>$('#studySidebar,#sidebar');
+ function shelf(open,back){
+  if(root.classList.contains('pd-contents')===open)return;
+  root.classList.toggle('pd-contents',open);contents();
+  if(open){spied=null;track();(list().querySelector('[aria-current=true]')||list().querySelector('summary'))?.focus({preventScroll:true});}
+  else if(back)opener()?.focus({preventScroll:true});
+ }
+ function footer(){
+  const controls=$('#footerbar .foot-controls'),done=$('#markReadBtn');
+  if(controls&&done&&!controls.querySelector('.pd-mark')){
+   const yes=done.getAttribute('aria-pressed')==='true',b=document.createElement('button');b.type='button';b.className='pd-mark';b.disabled=done.disabled;b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'✓ Studied':'Mark as studied';b.addEventListener('click',()=>$('#markReadBtn')?.click());
+   controls.insertBefore(b,$('#nextBtn'));
+  }
+  const foot=$('#footer');if(!foot)return;
+  if(!foot.querySelector('.pd-spot')){const spot=document.createElement('span');spot.className='pd-spot';foot.prepend(spot);const line=document.createElement('div');line.className='progress-track';line.innerHTML='<span></span>';foot.prepend(line);}
+  const search=$('#searchInput'),list=$$('#toc .topic');
+  if(search&&!search.value&&list.length){const at=list.findIndex(b=>b.getAttribute('aria-current')==='true');foot.querySelector('.pd-spot').textContent=at<0?'':'Notes '+(at+1)+'/'+list.length;}
+ }
+ // The title moves into the header once it has scrolled away, and the contents follow the reader.
+ function track(){
+  const caption=$('.top-caption'),strong=caption?.querySelector('strong'),small=caption?.querySelector('small');if(!strong||!small)return;
+  const title=$('.reader-title,.reader>h1'),on=reading(),gone=on&&title.getBoundingClientRect().bottom<64;
+  if(gone!==passed){passed=gone;root.classList.toggle('pd-passed',gone);
+   const chapter=$('.reader-subtitle'),section=$('.reader>.meta .kicker');
+   strong.textContent=gone?title.textContent.trim():book;
+   small.textContent=gone&&chapter&&!chapter.hidden?chapter.textContent.trim():on&&section?section.textContent.trim():place;
+  }
+  const line=$('#footer .progress-track span');if(line){const max=root.scrollHeight-innerHeight;line.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';}
+  const topics=$$('.classroom-topic');if(!topics.length)return;
+  let now=null;if(topics[0].offsetParent)for(const t of topics){if(t.getBoundingClientRect().top>140)break;now=t;}
+  const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied)return;spied=id;
+  for(const b of $$('.study-topic[aria-current]'))b.removeAttribute('aria-current');
+  // Before the first topic, and in Revise and Recall, no single topic is current.
+  const row=id&&$('.study-topic[data-study-topic="'+CSS.escape(id)+'"]');if(!row)return;
+  row.setAttribute('aria-current','true');
+  const side=$('.study-chapter-list'),r=row.getBoundingClientRect(),l=side.getBoundingClientRect();
+  if(l.height&&(r.top<l.top+40||r.bottom>l.bottom-40))side.scrollTop+=r.top-l.top-l.height/3;
+ }
+ let due=0;const soon=()=>{due||=requestAnimationFrame(()=>{due=0;track();});};
+ addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
+ const shade=document.createElement('div');shade.className='pd-shade';shade.addEventListener('click',()=>shelf(false,true));document.body.append(shade);
+ document.addEventListener('click',event=>{
+  if(!wide.matches||!reading())return;
+  if(event.target.closest?.('.top-start [data-open=contents],#toggleContents')){event.stopPropagation();shelf(!root.classList.contains('pd-contents'),true);}
+  else if(event.target.closest?.('.study-topic,.study-module-open,#toc .topic'))setTimeout(()=>shelf(false));
+ },true);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&root.classList.contains('pd-contents')&&!$('dialog[open]')){event.preventDefault();shelf(false,true);}
+  // DSM-5 searches inside its contents, so the two open together.
+  else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&$('#sidebar')&&wide.matches&&reading())shelf(true);
+ },true);
+ wide.addEventListener('change',()=>{shelf(false);dress();});
+ // The page has a typeface of its own, so the reader's first font choice is named after it.
+ new MutationObserver(()=>{const o=$('dialog[open] #fontChoice option[value=Georgia]');if(o&&o.textContent!=='Instrument Sans'&&reading()&&wide.matches)o.textContent='Instrument Sans';}).observe(document.body,{subtree:true,childList:true});
+ // DSM-5 highlights from a button; it appears when there is something to highlight.
+ if($('#footer'))document.addEventListener('selectionchange',()=>{const s=getSelection(),node=s.rangeCount&&!s.isCollapsed&&s.toString().trim()?s.anchorNode?.parentElement:null;root.classList.toggle('pd-selecting',!!node?.closest('p[data-para]'));});
+ dress();
+ const watch=new MutationObserver(dress);for(const node of [bar(),view,$('#footerbar'),$('#studySidebar'),$('#toc')])if(node)watch.observe(node,{childList:true});
  addEventListener('psychdesk:reader-sync',sync);
  addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&!event.altKey&&!event.shiftKey&&event.key==='\\'){event.preventDefault();desk.rail();}});
  desk.ready();
