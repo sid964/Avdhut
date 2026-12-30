@@ -3,9 +3,9 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
-const screens={today:/Bookshelf/,concepts:/mind works/i,dictionary:/Dictionary/,timeline:/Timeline/,files:/Library/,'reader-fast':/PDF reader/,research:/References/,stickies:/Sticky notes/,focus:/Focus/,tools:/All tools/};
+const screens={today:/Bookshelf/,concepts:/mind works/i,dictionary:/Dictionary/,timeline:/Timeline/,files:/Library/,'reader-fast':/PDF reader/,research:/References/,stickies:/Sticky notes/,focus:/Focus/,cards:/My cards/,tools:/All tools/};
 // Screens from earlier designs. Old links and bookmarks to them must still land somewhere useful.
-const retired={psychology:'tools',university:'tools',psychopathology:'tools',ink:'tools',voice:'tools',recall:'tools',planner:'tools',board:'tools',mindmap:'tools',connections:'tools',insights:'tools',notes:'files'};
+const retired={psychology:'tools',university:'tools',psychopathology:'tools',ink:'tools',voice:'tools',recall:'cards',planner:'tools',board:'tools',mindmap:'tools',connections:'tools',insights:'tools',notes:'files'};
 const blocked=/gstatic|googleapis|google\.com|jsdelivr|cdnjs/;
 async function visit(browser,options={}){
  const context=await browser.newContext({viewport:{width:1280,height:850},serviceWorkers:'block',reducedMotion:'reduce',...options});

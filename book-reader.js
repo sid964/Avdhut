@@ -178,16 +178,18 @@
   return '<section class="desk-bookshelf-section desk-chapters" aria-labelledby="deskBooks"><h2 id="deskBooks">Books</h2><p class="desk-section-lead">All '+books.reduce((n,b)=>n+b.chapters.length,0)+' chapters of the twelve books. '+(ready?ready+' of '+books.length+' books are ready to read in this browser.':'Add your own book files once to read them here; they stay in this browser.')+' <a href="./textbooks.html#add">'+(ready?'Manage files':'Add book files')+'</a></p>'+
    books.map(b=>'<details><summary><i style="background:'+(SHELF.find(x=>x.id===b.id)?.board||'')+'" aria-hidden="true"></i><strong>'+esc(b.title)+'</strong><span>'+esc(b.by)+'</span><small>'+b.chapters.length+' chapters</small></summary><ol>'+b.chapters.map(([title],i)=>'<li><a href="./textbooks.html#'+b.id+'/c'+(i+1)+'">'+esc(title)+'</a></li>').join('')+'</ol></details>').join('')+'</section>';
  }
+ // Flat covers stand on the stage until the 3D books are ready. index.html paints the same five first.
+ const still='<div class="shelf3d-still" aria-hidden="true">'+[10,11,0,1,2].map(i=>'<img src="./book-covers/'+SHELF[i].id+'.webp" alt="" width="506" height="648">').join('')+'</div>';
  function renderHome(){
   const last=lastRead(),solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
   const notes='<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">Notes</h2><p class="desk-section-lead">Every topic explained in short, with key points and questions.</p>'+
    '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
     '<a class="desk-book-cover desk-original-cover" style="'+boards(b)+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+printed(b,solid)+'</a>'+
-    '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html">Open study notes</a></div></article>').join('')+'</div></section>';
+    '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html" aria-label="Open study notes: '+esc(b.title)+'">Open study notes</a></div></article>').join('')+'</div></section>';
   return '<section class="desktop-bookshelf'+(solid?' has-shelf3d is-arriving':'')+'" aria-label="Bookshelf">'+
    '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
-   (solid?'<div class="shelf3d shelf3d-wait"><div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
+   (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
    (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
    // Without the 3D shelf the covers themselves are the shelf, so they come first.
    (solid?renderBooks()+notes:notes+renderBooks())+

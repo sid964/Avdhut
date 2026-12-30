@@ -1,4 +1,5 @@
 /* PsychDesk v3: per-Google-account sync. Uses the public Firebase Web SDK. */
+import './page-ready.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
 import {
   getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup,
@@ -16,7 +17,7 @@ const limitBytes = 750000; // Keep comfortably below Firestore's 1 MiB document 
 let auth = null, db = null, user = null, unsubscribe = null;
 let revision = 0, signedInReady = false, busy = false, dirty = false, conflict = false;
 let syncTimer = null, changes = 0, localGuest = null, lastError = '', accountEpoch = 0;
-const status = (text, state='idle') => { if (accountBtn) { accountBtn.textContent = text; accountBtn.dataset.state=state; accountBtn.title=text; }};
+const status = (text, state='idle') => { if (accountBtn) { accountBtn.textContent = text; accountBtn.dataset.state=state; accountBtn.title=text; accountBtn.setAttribute('aria-label',text+': Google account and sync status'); }};
 const uidKey = (part) => `psychdesk-${part}-${user?.uid || 'guest'}`;
 const valid = (d) => Boolean(d && [1,2].includes(d.version) && ['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k])) && (!d.notes || Array.isArray(d.notes)) && (!d.stickies || Array.isArray(d.stickies)) && ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].every(k=>!d[k]||Array.isArray(d[k])));
 const isCustomized = (d) => Boolean(d.bookReading?.length || d.pdfReading?.length || d.tasks?.length || d.cards?.length || d.notes?.length || d.stickies?.length || d.inkNotes?.length || d.research?.length || d.boardItems?.length || d.mindMaps?.length || d.pdfHighlights?.length || d.dictionaryEntries?.length || d.dictionaryBookmarks?.length || d.timelineEvents?.length || d.timelineBookmarks?.length || d.timelineAnnotations?.length || d.sessions?.length || d.reviews?.length || Number(d.preferences?.dailyGoal||60)!==60 || d.subjects?.length!==5 || d.subjects?.some((s,i)=>s.name!==['Cognitive Psychology','Biological Psychology','Developmental Psychology','Social Psychology','Research Methods'][i]));
@@ -140,7 +141,7 @@ async function accountChanged(next){
  // A cached signed-in workspace must still switch safely back to guest below.
  if(!next&&!user&&core.getStorageKey()==='psychdesk-v1'){updateBadge();return;}
  // Flush the old account's editor while it still has its original owner.
- core.closeModal();
+ core.closeModal({force:true});
  accountEpoch++;
  // Clear independent Drive authority and pending file operations, including sign-out in another tab.
  window.PsychDeskCloud?.resetSession?.({keepRefreshSession:Boolean(next && (!user || user.uid===next.uid))});
@@ -289,8 +290,9 @@ function exportAccountBackup(){
 async function leaveAccount(button){
  if(!user)return;
  if(dirty && !confirm('There are unsynced changes on this device. Sign out anyway? Local account data will stay in this browser but may not appear elsewhere.'))return;
+ // Writing that could not be stored stays open; signing out would take it away.
+ if(core.closeModal()===false)return;
  const finish=window.PsychDeskFeedback?.(button);
- core.closeModal();
  try{await signOut(auth);finish?.('success');}
  catch(error){finish?.('error');throw error;}
 }

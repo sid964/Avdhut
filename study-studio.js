@@ -10,7 +10,7 @@ const prompts={
  notes:[['Start with “I used to think… now I think…”.','Write one thing a lecture or reading changed your mind about.'],['Make a one-minute explanation.','Use a definition, an example and one question you still have.']],
  ink:[['Draw the idea before describing it.','Try a diagram of a process, then label the links from memory.'],['Try a visual comparison.','Divide the page in two. Put a theory on each side and draw what connects them.']],
  stickies:[['One sticky, one thought.','Capture a question or a useful example. You can organize it later.'],['Make a reminder for your future self.','Write the distinction you keep mixing up, with one example.']],
- recall:[['Answer first. Peek second.','Say the answer or write a quick version before revealing the card.'],['Add an example to the definition.','After recalling a term, use it in a situation you have not memorized.']],
+ cards:[['Answer first. Peek second.','Say the answer or write a quick version before revealing the card.'],['Add an example to the definition.','After recalling a term, use it in a situation you have not memorized.']],
  focus:[['Give this session a finish line.','For example: read two pages and explain the main claim. Minutes are a guide, not the learning outcome.'],['Finish with one sentence.','What do you understand now that you could not explain at the start?']],
  materials:[['Read with a question in mind.','Write one question before you open the book. Look for evidence that answers it.'],['Keep one useful passage.','After reading, save a short explanation in your own words, with the source.']],
  reader:[['Pause after a paragraph.','Look away and explain its main idea. Then reread to check it.'],['Highlight less, explain more.','Choose one passage and write why it matters instead of marking the whole page.']],
@@ -61,7 +61,7 @@ function enhance(root,tab){
   const b=document.createElement('button');b.className='secondary studio-surprise';b.type='button';b.textContent=tab==='dictionary'?'Surprise me':'Pick one for me';
   b.addEventListener('click',()=>{const k=window.PsychDeskKnowledge,list=tab==='dictionary'?k.glossary():k.history();if(!list.length)return;const previous=choices.get(tab+':id');const pool=list.filter(x=>x.id!==previous);const source=pool.length?pool:list;const item=source[Math.floor(Math.random()*source.length)];choices.set(tab+':id',item.id);if(tab==='dictionary')k.openTerm(item.id);else k.openEvent(item.id);const target=root.querySelector(tab==='dictionary'?'#psyDefinitionDetail':'#psyEventDetail');if(target){target.setAttribute('tabindex','-1');target.scrollIntoView({block:'nearest'});target.focus({preventScroll:true});}});root.querySelector('.hero')?.append(b);
  }
- if(tab==='recall'){
+ if(tab==='cards'){
   fold(root.querySelector('.study-recall-panel'),'Make cards from notes · when you need it','generate');
   const heading=[...root.querySelectorAll('.section-row')].find(row=>row.querySelector('h2')?.textContent==='Your deck');
   if(heading){const box=document.createElement('div');heading.before(box);let node=heading;while(node&&!node.classList.contains('spacer')&&!node.classList.contains('studio-disclosure')){const next=node.nextElementSibling;box.append(node);node=next;}fold(box,'Browse & edit your flashcards','deck');}

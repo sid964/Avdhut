@@ -95,9 +95,10 @@ html[data-theme="dark"]{
 
 /* The invitation uses a small floating paper card; it never locks the website. */
 #psychdeskTourInvite{
- position:fixed;z-index:320;right:24px;bottom:24px;
+ /* Top corner: the bookshelf keeps its own buttons at the bottom of the stage. */
+ position:fixed;z-index:320;right:24px;top:20px;
  max-width:min(445px,calc(100vw - 40px));box-sizing:border-box;
- display:grid;grid-template-columns:35px minmax(0,1fr) auto 24px;
+ display:grid;grid-template-columns:35px minmax(0,1fr) auto 44px;
  align-items:center;gap:12px;padding:16px;
  color:var(--tour-ink);background:var(--tour-paper);
  border:1px solid var(--tour-line);border-radius:14px;
@@ -108,15 +109,16 @@ html[data-theme="dark"]{
 #psychdeskTourInvite .tour-invite-copy{display:grid;gap:2px}
 #psychdeskTourInvite .tour-invite-copy strong{font-size:12px;font-weight:770}
 #psychdeskTourInvite .tour-invite-copy span{font-size:12px;color:var(--tour-muted)}
-#psychdeskTourInvite button{min-height:36px;padding:8px 11px;border-radius:8px;border:1px solid var(--tour-line);font:700 12px var(--font-ui);white-space:nowrap}
+#psychdeskTourInvite button{min-height:44px;padding:8px 11px;border-radius:8px;border:1px solid var(--tour-line);font:700 12px var(--font-ui);white-space:nowrap}
 #psychdeskTourInvite button[data-tour-invite="start"]{background:var(--tour-accent);color:var(--tour-paper);border-color:var(--tour-accent)}
-#psychdeskTourInvite button[data-tour-invite="dismiss"]{border:0;padding:0;min-height:30px;background:transparent;color:var(--tour-muted);font-size:24px}
+#psychdeskTourInvite button[data-tour-invite="dismiss"]{border:0;padding:0;min-width:44px;background:transparent;color:var(--tour-muted);font-size:24px}
 #psychdeskTourInvite button:focus-visible{outline:2px solid var(--tour-ink);outline-offset:2px}
+/* One row under the top bar, over the introduction line only. It scrolls away with the page. */
+@media(max-width:899px){
+ #psychdeskTourInvite{position:absolute;top:76px;right:14px;left:14px;max-width:440px;margin-inline:auto;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;padding:8px 6px 8px 16px}
+ #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span){display:none}
+}
 @media(max-width:750px){
- #psychdeskTourInvite{grid-template-columns:30px minmax(0,1fr) auto;right:14px;bottom:92px;gap:9px;max-width:calc(100vw - 28px)}
- #psychdeskTourInvite button[data-tour-invite="dismiss"]{grid-column:3;grid-row:1}
- #psychdeskTourInvite button[data-tour-invite="start"]{grid-column:2 / 4;grid-row:2}
- #psychdeskTourInvite .tour-invite-symbol{width:30px;height:30px}
  #psychdeskTour{width:min(405px,calc(100vw - 20px));max-height:calc(100dvh - 16px)}
  #psychdeskTour .tour-intro-path{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

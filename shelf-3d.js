@@ -400,7 +400,7 @@ export async function mountShelf({main,engine,onReady}) {
   active=i;const b=BOOKS[i];new Image().src='./book-covers/'+b.id+'.webp'; // Ready before the book is opened.
   if(quiet){title.textContent=b.title;title.setAttribute('aria-label',b.title);}else scramble(b.title);title.classList.toggle('is-long',b.title.length>26);
   $('.shelf3d-meta').innerHTML='<b>'+pad(i+1)+' / '+pad(N)+'</b><span>'+esc(b.author)+'</span><span>'+[b.edition,b.year].filter(Boolean).join(' · ')+'</span>';
-  $('.shelf3d-about').textContent=b.about;$('.shelf3d-open').href='./'+b.id+'.html';$('.shelf3d-open').setAttribute('aria-label','Open '+(b.short||b.title)+' study notes');$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
+  $('.shelf3d-about').textContent=b.about;$('.shelf3d-open').href='./'+b.id+'.html';$('.shelf3d-open').setAttribute('aria-label','Open study notes: '+b.title);$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
   canvas.setAttribute('aria-label',b.title+', '+b.author+'. Book '+(i+1)+' of '+N+'. Use the left and right arrow keys to move along the row and Enter to take the book out.');
   if(!quiet)$('.shelf3d-live').textContent=b.title;
  }

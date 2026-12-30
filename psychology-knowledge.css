@@ -2,7 +2,7 @@
 :root{--psy-panel:#111;--psy-panel-soft:#111;--psy-ink:#eee;--psy-muted:#aaa;--psy-line:#333;--psy-accent:#eee;--psy-accent-ink:#111;--psy-input:#000}
 html[data-theme="light"]{--psy-panel:#fff;--psy-panel-soft:#eee;--psy-ink:#292929;--psy-muted:#666;--psy-line:#ddd;--psy-accent:#292929;--psy-accent-ink:#fff;--psy-input:#fff}
 .psy-hero h1,.ref-hero h1{font-family:var(--font-ui);letter-spacing:-1.5px}
-.psy-info-strip{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 21px}.psy-info-strip span{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--psy-muted);border:1px solid var(--psy-line);border-radius:30px;padding:7px 12px;background:var(--psy-panel)}
+
 .psy-top-tools{display:flex;align-items:end;gap:12px;margin:20px 0}.psy-top-tools>.primary{padding:13px 15px;white-space:nowrap;flex:none}
 .psy-input-label{flex:1;min-width:0;display:grid;gap:8px;color:var(--psy-ink);font-size:12px;font-weight:800;letter-spacing:1px}
 .psy-input-label input,.ref-controls input,.ref-controls select,.ref-doi-row input,.ref-edit-form :is(input,textarea,select),.psy-event-notes{width:100%;border:1px solid var(--psy-line)!important;background:var(--psy-input)!important;color:var(--psy-ink)!important;border-radius:12px;padding:13px 14px;outline:0;font-size:13px;line-height:1.5}

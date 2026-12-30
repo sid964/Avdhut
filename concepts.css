@@ -73,6 +73,8 @@
 .clab-card em {display:block;margin-top:2px;font:400 12px/1.4 var(--font-ui);color:var(--soft)}
 .clab .clab-more {display:block;min-height:48px;margin-top:var(--space-4);padding:0;color:var(--coral)}
 .clab-more[hidden] {display:none}
+.clab .clab-mine {margin-top:var(--space-5);padding-top:var(--space-3);border-top:1px solid #6b655d}
+.clab .clab-mine .clab-more {display:inline-block;margin:var(--space-2) var(--space-3) 0 0}
 
 /* Questions */
 .clab-list {max-width:860px}

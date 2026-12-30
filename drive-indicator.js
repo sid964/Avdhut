@@ -10,13 +10,14 @@ function update(){
  if(node.dataset.state===state&&node.dataset.checking===String(busy))return;
  node.dataset.state=state;node.dataset.checking=String(busy);
  const label=!signed?'Sign in for Drive':connected?'Drive connected':busy?'Checking Drive…':'Drive reconnect';
- node.title=label;node.setAttribute('aria-label',label);
  const text=connected?'Connected':busy?'Connecting…':signed?'Not connected':'Drive';
+ // The spoken name starts with the words on the button.
+ node.title=label;node.setAttribute('aria-label',label.toLowerCase().includes(text.toLowerCase())?label:text+': '+label);
  node.innerHTML='<svg class="pd-icon" aria-hidden="true"><use href="#i-drive"/></svg><span class="drive-status-dot" aria-hidden="true"></span><span class="drive-chip-label">'+text+'</span>';
 }
 async function click(){
  if(busy)return;
- if(!auth()?.getUserId?.()){auth()?.openAccount?.();return;}
+ if(!auth()?.getUserId?.()){if(auth())auth().openAccount?.();else $('#accountBtn')?.click();return;}
  if(cloud()?.isConnected?.()){cloud()?.openSettings?.();return;}
  const finish=window.PsychDeskFeedback?.($('#driveStatusChip'));
  busy=true;update();

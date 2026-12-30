@@ -4,29 +4,74 @@ const core=window.PsychDeskCore;if(!core)return;
 const prefix='psychdesk-note-history-v1:',maxVersions=8,versionInterval=90*1000;
 const esc=core.esc;
 const owner=()=>{try{return window.PsychDeskFirebase?.getUserId?.()||localStorage.getItem('psychdesk-last-user-v3')||'guest'}catch{return 'guest'}};
-const key=(kind,id)=>prefix+owner()+':'+kind+':'+(id||'new');
+const key=(kind,id,who=owner())=>prefix+who+':'+kind+':'+(id||'new');
+// Writing this browser could not store. It lives only as long as the page, so leaving asks first.
+const held=new Map(),atRisk=new Set();
+const askBeforeLeaving=event=>{event.preventDefault();event.returnValue='';};
+function setRisk(token,on){
+ const before=atRisk.size;
+ if(on)atRisk.add(token);else atRisk.delete(token);
+ if(!before&&atRisk.size)window.addEventListener('beforeunload',askBeforeLeaving);
+ if(before&&!atRisk.size)window.removeEventListener('beforeunload',askBeforeLeaving);
+}
 const safeRead=(k,defaultValue)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??defaultValue}catch{return defaultValue}};
 function isValue(v){return v&&typeof v==='object'&&typeof v.title==='string'&&typeof v.body==='string'}
 function restoreDraft(note){
- const saved=safeRead(key('draft',note?.id),null);
+ const k=key('draft',note?.id),stored=safeRead(k,null),kept=held.get(k);
+ const saved=kept&&!(Date.parse(stored?.savedAt)>Date.parse(kept.savedAt))?kept:stored;
  if(!isValue(saved)||!saved.savedAt)return note;
  // Never restore an older draft over a newer Firestore-synced note.
  if(note?.updatedAt&&Date.parse(note.updatedAt)>=Date.parse(saved.savedAt))return note;
  return {...note,title:saved.title,body:saved.body,tags:saved.tags||'',subjectId:saved.subjectId||'',draftRestored:true};
 }
-function saveDraft(form){
- if(!form?.isConnected)return false;
- const data=new FormData(form),id=String(data.get('id')||'');
- const draft={
+function draftOf(form){
+ const data=new FormData(form);
+ return {id:String(data.get('id')||''),draft:{
   title:String(data.get('title')||'').slice(0,140),
   body:String(data.get('body')||'').slice(0,100000),
   tags:String(data.get('tags')||'').slice(0,150),
   subjectId:String(data.get('subjectId')||''),
   savedAt:new Date().toISOString()
- };
- try{localStorage.setItem(key('draft',id),JSON.stringify(draft));return true}catch{return false}
+ }};
 }
-function clearDraft(id){try{localStorage.removeItem(key('draft',id))}catch{}}
+// True only when the draft really is on this device.
+function saveDraft(form,who){
+ if(!form)return false;
+ const {id,draft}=draftOf(form),k=key('draft',id,who);
+ try{localStorage.setItem(k,JSON.stringify(draft));}catch{return false}
+ held.delete(k);setRisk(k,false);return true;
+}
+// Last resort for an editor that has to close: store the draft, or keep it in memory for this visit.
+function holdDraft(form,who){
+ if(saveDraft(form,who))return 'stored';
+ const {id,draft}=draftOf(form),k=key('draft',id,who);
+ held.set(k,draft);setRisk(k,true);return 'memory';
+}
+function clearDraft(id){const k=key('draft',id);held.delete(k);setRisk(k,false);try{localStorage.removeItem(k)}catch{}}
+// Copy and download work without storage, for any editor marked with data-rescue-form.
+function rescueActions(retryLabel){
+ return '<button type="button" class="primary" data-rescue="retry">'+esc(retryLabel)+'</button>'+
+  '<button type="button" class="secondary" data-rescue="copy">Copy text</button>'+
+  '<button type="button" class="secondary" data-rescue="download">Download .txt</button>';
+}
+function writingIn(root){
+ const title=root?.querySelector('[data-rescue-title],[name=title]')?.value.trim()||'',body=root?.querySelector('[data-rescue-body],[name=body]')?.value||'';
+ return {title,text:(title&&!body.trimStart().startsWith(title)?title+'\n\n':'')+body};
+}
+async function rescue(button){
+ const root=button.closest('[data-rescue-form]'),{title,text}=writingIn(root);
+ if(button.dataset.rescue==='copy'){
+  let copied=false;
+  try{await navigator.clipboard.writeText(text);copied=true;}
+  catch{const field=root.querySelector('[data-rescue-body],[name=body]');field?.focus();field?.select();try{copied=document.execCommand('copy');}catch{}}
+  core.toast(copied?'Copied. Paste it somewhere safe before closing.':'The text is selected. Press Ctrl+C or ⌘C to copy it.');
+ }else if(button.dataset.rescue==='download'){
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');
+  link.href=url;link.download=(title||'psychdesk-note').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60).toLowerCase()+'.txt';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  core.toast('Download started. Check the file before closing.');
+ }
+}
 function recordVersion(note){
  if(!isValue(note)||!note.id)return false;
  const k=key('versions',note.id),raw=safeRead(k,[]),items=Array.isArray(raw)?raw.filter(isValue):[];
@@ -55,6 +100,8 @@ function restoreVersion(id,index){
  return true;
 }
 document.addEventListener('click',event=>{
+ const help=event.target.closest('[data-rescue=copy],[data-rescue=download]');
+ if(help){event.preventDefault();void rescue(help);return;}
  const btn=event.target.closest('[data-note-restore]');
  if(!btn)return;
  event.preventDefault();
@@ -63,5 +110,5 @@ document.addEventListener('click',event=>{
   core.toast('Earlier version loaded. Autosave will keep this restoration.');
  }
 });
-window.PsychDeskNoteHistory={saveDraft,clearDraft,recordVersion,versions,historyHTML,restoreDraft,restoreVersion};
+window.PsychDeskNoteHistory={owner,saveDraft,holdDraft,setRisk,rescueActions,clearDraft,recordVersion,versions,historyHTML,restoreDraft,restoreVersion};
 })();

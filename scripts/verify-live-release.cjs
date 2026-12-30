@@ -11,7 +11,12 @@ const crypto=require('node:crypto');
 const CRITICAL_FILES=Object.freeze([
  'index.html','app.js','app.css','reader-theme.css','reader-frame.js','sw.js','tour.js','tour.css','desktop-bookshelf.css','fast-pdf-reader.js','bio-book-index.js','book-suggestions.js','book-suggestions.config.js','study-clarity.css','autopilot/studio.js',
  'book-catalog.js','book-reader.js','book-reader.css','book-reference.css',
- 'pdf-reader.js','pdf-reader.css','reader-studio.css','firebase-sync.js',
+ 'pdf-reader.js','pdf-reader.css','reader-studio.css','firebase-sync.js','page-ready.js',
+ 'cloud.js','note-history.js',
+ // The 3D bookshelf and Concept Lab load these by themselves, so a stale one would go unnoticed.
+ 'book-motion.js','shelf-3d.js','shelf-3d.css','vendor/three/three.subset.min.js',
+ 'concepts.js','concepts.css','concept-scene.js','concept-experiments.js','concept-icons.js','concepts/index.json',
+ 'manifest.webmanifest','sitemap.xml',
  'psychopathology-graph.js','psychopathology-graph.css',
  'world/index.html','world/world.js','world/world.css','world/life.js'
 ]);

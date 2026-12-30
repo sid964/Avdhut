@@ -11,7 +11,7 @@
   return match?Math.round(Number(match[1])*(match[2]==='s'?1000:1)):fallbackTiming[name];
  }
  const active=engine?.animations||new Map(),positions=new Map(),seen=new Map(),completed=new Map(),exits=new Set();
- const order=['today','concepts','university','psychology','planner','connections','notes','ink','stickies','recall','focus','materials','research','dictionary','timeline','tools','insights','search','reader','voice','board','mindmap'];
+ const order=['today','concepts','university','psychology','planner','connections','notes','ink','stickies','cards','focus','materials','research','dictionary','timeline','tools','insights','search','reader','voice','board','mindmap'];
  const direct='input,textarea,select,[contenteditable],.ink-paper,.ink-editor,.ink-toolbar,.board-card,.mind-node,.reader-pages,canvas';
  let lastTab=null,pending=null,observer=null,dialog=null,drag=null,homeActive=false;
  // Sample a critically damped spring once. Browser animation scheduling follows the display.
@@ -35,7 +35,10 @@
  }
  function offset(el,axis){try{return new DOMMatrixReadOnly(getComputedStyle(el).transform)[axis==='X'?'m41':'m42'];}catch{return 0;}}
  function disconnect(){observer?.disconnect();observer=null;}
- function beforeRender(root){releaseScene?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
+ let painted=false; // The heading in index.html was already on screen: do not hide it to reveal it again.
+ function beforeRender(root){
+  const first=root.querySelector?.('[data-first-paint] h1');if(first&&Number(getComputedStyle(first).opacity)>.1)painted=true;
+  releaseScene?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
  function navigate(from,to){if(from===to)return;positions.set(from,scrollY);const source=order.indexOf(from),destination=order.indexOf(to);pending={direction:source>=0&&destination>=0&&destination<source?-1:1};}
  function observeSections(root,tab){
   disconnect();if(presentation.has(tab)&&cinematic())return; // These pages follow the scroll instead.
@@ -125,7 +128,7 @@
   if(!presentation.has(tab)||!cinematic()||root.querySelector('.bk-reader'))return false;
   const key=tab==='books'?'materials':tab,title=root.querySelector('h1');
   if(!title)return false;
-  if(!introduced.has(key))introduced.set(key,performance.now());
+  if(!introduced.has(key))introduced.set(key,painted&&key==='today'?-INTRO:performance.now());
   // A data refresh can replace the page mid-reveal. Continue from the same moment.
   const elapsed=performance.now()-introduced.get(key);
   if(elapsed>=INTRO)return false;

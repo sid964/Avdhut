@@ -1,6 +1,6 @@
 {
   "id": "/",
-  "name": "PsychDesk — Psychology Study Planner",
+  "name": "PsychDesk: psychology study notes and tools",
   "short_name": "PsychDesk",
   "start_url": "./index.html",
   "scope": "./",
@@ -21,7 +21,7 @@
       "purpose": "any maskable"
     }
   ],
-  "description": "Five psychology textbooks rewritten as study notes, with a psychology dictionary, a history timeline, interactive concepts, a PDF reader and a focus timer.",
+  "description": "Twelve psychology textbooks rewritten as study notes, with a psychology dictionary, a history timeline, interactive concepts, a PDF reader and a focus timer.",
   "share_target": {
     "action": "./index.html",
     "method": "GET",

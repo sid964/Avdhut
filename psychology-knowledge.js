@@ -43,8 +43,11 @@ function renderDictionary(){
  const entries=findTerms();
  if(!entries.some(x=>x.id===dictSelected))dictSelected=entries[0]?.id||'';
  return '<section class="hero psy-hero page-head"><h1>Dictionary</h1><p>'+(corpus.definitions.length+list('dictionaryEntries').length)+' psychology terms in plain language.</p></section>'+
- '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the dictionary</span><input type="search" id="psyDictionaryQuery" aria-label="Search psychology dictionary" value="'+h(dictQuery)+'" placeholder="Try: negative reinforcement, validity, memory…"></label>'+
- '<button type="button" data-psy="addTerm" class="primary">Add a term</button></div>'+
+ '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the dictionary</span><input type="search" id="psyDictionaryQuery" aria-label="Search psychology dictionary" value="'+h(dictQuery)+'" placeholder="Try: negative reinforcement, validity, memory…" aria-describedby="psySearchPrivacy"></label>'+
+ '<button type="button" data-psy="addTerm" class="primary">Add a term</button><button type="button" data-tab="cards" class="secondary">My cards</button></div>'+
+ '<div class="psy-online-ask"><p id="psySearchPrivacy">Your search stays on this device. <strong>Search Wikipedia</strong> sends the words you typed to wikipedia.org, and nothing else.</p><button type="button" id="psyOnlineSearch" class="secondary">Search Wikipedia</button></div>'+
+ // psychology-imports.js puts the glossary import here.
+ '<div id="psyDictionaryTools"></div>'+
  '<div class="psy-tabs" aria-label="Filter dictionary by topic">'+categories.map(cat=>'<button data-psy="category" data-value="'+h(cat)+'" class="'+(cat===dictCategory?'active':'')+'">'+h(cat)+'</button>').join('')+'</div>'+
  '<div class="psy-layout"><div><div class="psy-list-heading"><span id="psyDictionaryCount">'+entries.length+' definitions</span><button type="button" data-psy="toggleSaved" class="'+(dictSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(dictSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-entry-list" id="psyDictionaryResults">'+dictionaryResults(entries)+'</div></div>'+
@@ -67,7 +70,7 @@ function dictionaryDetail(entry){
  '<div class="psy-detail-actions"><button type="button" data-psy="bookmark" data-id="'+h(entry.id)+'">'+(isMarked('dictionaryBookmarks',entry.id)?'Bookmarked':'Bookmark')+'</button>'+
  '<button type="button" data-psy="noteTerm" data-id="'+h(entry.id)+'">Save to Library</button>'+
  '<button type="button" data-psy="stickyTerm" data-id="'+h(entry.id)+'">Make sticky</button>'+
-
+ '<button type="button" data-psy="cardTerm" data-id="'+h(entry.id)+'">Add to My cards</button>'+
  (entry.personal?'<button type="button" data-psy="editTerm" data-id="'+h(entry.id)+'">Edit</button><button type="button" data-psy="deleteTerm" data-id="'+h(entry.id)+'">Delete</button>':'')+
  '</div></article>';
 }
@@ -93,9 +96,9 @@ function addSticky(title,body){
 }
 function addFlashcard(question,answer){
  const d=data();d.cards=Array.isArray(d.cards)?d.cards:[];
- if(d.cards.some(c=>c.question?.toLocaleLowerCase()===question.toLocaleLowerCase())){core.toast('This question is already in your deck.');return;}
+ if(d.cards.some(c=>c.question?.toLocaleLowerCase()===question.toLocaleLowerCase())){core.toast('Already in My cards.');return;}
  const before=d.cards.slice();d.cards.push({id:core.id(),question:question.slice(0,500),answer:answer.slice(0,1500),subjectId:'',due:core.today(),interval:0,reps:0});
- if(core.save()===false){d.cards=before;return;}core.toast('Flashcard saved for review.');
+ if(core.save()===false){d.cards=before;return;}core.toast('Added to My cards, ready to review.');
 }
 function termEditor(entry){
  const existing=Boolean(entry?.personal);

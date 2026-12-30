@@ -79,17 +79,17 @@ function bookmarkedOnly(){
  return Boolean(document.querySelector('[data-psy="toggleSaved"].selected'));
 }
 function sectionMarkup(){
- return '<div id="psyPackUtility" class="psy-pack-utility"><div class="psy-pack-summary"><strong>Extended dictionary</strong>'+
- '<small>Fast indexed searches. Imported references stay on this device, separate from your account-synced study data.</small></div>'+
+ return '<div id="psyPackUtility" class="psy-pack-utility"><div class="psy-pack-summary"><strong>Your own glossary</strong>'+
+ '<small>Import a CSV, JSONL or NDJSON file with term and definition fields. It stays on this device. Only import material you have permission to use.</small></div>'+
  '<div class="psy-pack-controls"><span id="psyPackTotal" aria-live="polite">Loading terms…</span>'+
  '<button type="button" id="psyPackImportBtn" class="secondary">Import term collection</button>'+
  '<input type="file" id="psyPackFile" accept=".jsonl,.ndjson,.csv,text/csv,application/x-ndjson" hidden></div></div>'+
- '<p id="psyPackStatus" class="psy-pack-status" aria-live="polite">Import CSV or JSONL with term and definition fields. Include category, example and source where available. Only import material you have permission to use.</p>';
+ '<p id="psyPackStatus" class="psy-pack-status" aria-live="polite"></p>';
 }
 async function mount(){
- const host=document.querySelector('.psy-info-strip');
+ const host=el('psyDictionaryTools');
  if(!host)return;
- if(!el('psyPackUtility'))host.insertAdjacentHTML('afterend',sectionMarkup());
+ if(!el('psyPackUtility'))host.innerHTML=sectionMarkup();
  mounted=true;
  try{
   const db=await openDB();
@@ -110,13 +110,15 @@ async function updateResults(sequence){
  const container=el('psyDictionaryResults');
  if(!container)return;
  const query=normalize(el('psyDictionaryQuery')?.value),category=activeCategory();
- let result;
+ let result,imported=0;
  try{
   const db=await openDB();
   result=bookmarkedOnly()?await markedRows(db,query,category):await searchIndex(db,query,category);
+  imported=result.count||await readCount(db);
  }catch(e){status('Indexed search unavailable: '+e.message,true);return;}
  if(sequence!==searchSequence||!el('psyDictionaryResults'))return;
  el('psyDictionaryImportedResults')?.remove();
+ if(!imported)return; // Nothing imported yet: the built-in results say enough.
  const nativeEntries=window.PsychDeskKnowledge?.findTerms?.()||[];
  const empty=container.querySelector(':scope > .psy-empty');
  if(empty)empty.hidden=result.count>0;
@@ -254,7 +256,7 @@ function selectedDetails(entry){
  (entry.source.startsWith('https://en.wikipedia.org/wiki/')?'<p class="psy-pack-hint">Text: Wikipedia contributors, <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>':'')+
  '<p class="psy-pack-hint">Imported wording is not independently verified by PsychDesk. Confirm important facts against your textbook or original source.</p>'+
  '<div class="psy-detail-actions">'+action('bookmark',marked?'✦ Bookmarked':'☆ Bookmark')+
- action('note','Save to Library')+action('flash','Make flashcard')+action('copy','Copy definition')+'</div></article>';
+ action('note','Save to Library')+action('flash','Add to My cards')+action('copy','Copy definition')+'</div></article>';
 }
 function actionOnSelected(action){
  const e=selectedImport;if(!e)return;
@@ -274,7 +276,7 @@ function actionOnSelected(action){
  if(action==='flash'){
   d.cards=Array.isArray(d.cards)?d.cards:[];
   const question='Define '+e.term+'.';
-  if(d.cards.some(c=>c.question?.toLowerCase()===question.toLowerCase())){core.toast('Already in your flashcards.');return;}
+  if(d.cards.some(c=>c.question?.toLowerCase()===question.toLowerCase())){core.toast('Already in My cards.');return;}
   const before=d.cards.slice();d.cards.push({id:core.id(),question,answer:e.definition.slice(0,1500),subjectId:'',due:core.today(),interval:0,reps:0});
   if(core.save()===false){d.cards=before;return;}core.toast('Flashcard saved.');
  }
@@ -301,9 +303,8 @@ document.addEventListener('click',event=>{
  }
  const action=event.target.closest('[data-pack-action]');
  if(action){event.preventDefault();actionOnSelected(action.dataset.packAction);return;}
- if(event.target.closest('[data-psy]'))setTimeout(()=>{if(el('psyPackUtility'))scheduleSearch(0);else if(document.querySelector('.psy-info-strip'))void mount();},0);
+ if(event.target.closest('[data-psy]'))setTimeout(()=>{if(el('psyPackUtility'))scheduleSearch(0);},0);
 });
-window.addEventListener('psychdesk:tab-changed',()=>setTimeout(()=>{if(document.querySelector('.psy-info-strip')&&el('psyDictionaryResults'))void mount();},0));
 async function saveTerm(row){
  const entry=makeRecord(row);
  if(!entry){
