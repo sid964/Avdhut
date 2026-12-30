@@ -59,6 +59,7 @@ function card(n,preview=false){
  out+='<div class="sticky-actions"><button data-sticky="edit" data-id="'+esc(n.groupId||n.id)+'">Edit</button><button data-sticky="pin" data-id="'+esc(n.id)+'">'+(n.pinned?'Unpin':'Pin')+'</button><button data-sticky="duplicate" data-id="'+esc(n.groupId||n.id)+'">Duplicate</button><button data-sticky="delete" data-id="'+esc(n.groupId||n.id)+'">Delete</button></div>';
  return out+'</article>';
 }
+const cardCount=n=>n+(n===1?" card":" cards");
 function getPreview(){
  const pages=generate(raw,heading,subjectId,paper,groupId||'preview',[]);
  return pages.length?pages.slice(0,2).map(n=>card(n,true)).join('')+(pages.length>2?'<p class="sticky-more">+ '+(pages.length-2)+' more paper cards</p>':''):'<div class="sticky-preview-empty">Your thoughts become handwritten sticky notes here as you type.</div>';
@@ -75,7 +76,7 @@ function redraw(){
 }
 function preview(){
  const el=$('#stickyLivePreview');if(el)el.innerHTML=getPreview();
- const count=$('#stickyPageCount');if(count)count.textContent=generate(raw,heading,subjectId,paper,'preview').length+' cards';
+ const count=$('#stickyPageCount');if(count)count.textContent=cardCount(generate(raw,heading,subjectId,paper,'preview').length);
  const chars=$('#stickyCharCount');if(chars)chars.textContent=String(raw.length)+'/'+LIMIT;
 }
 function save(){
@@ -95,7 +96,7 @@ function save(){
  }
  unsaved=false;
  redraw();
- const composerTitle=$('#stickyComposerTitle');if(composerTitle)composerTitle.textContent='Editing a sticky';
+ const composerTitle=$('#stickyComposerTitle');if(composerTitle)composerTitle.textContent='Editing a note';
  setStatus('✓ Saved on device · Account sync follows the top status');
  return true;
 }
@@ -110,7 +111,7 @@ function newDraft(){
  const t=$('#stickyText'),h=$('#stickyTitle'),s=$('#stickySubject');
  if(t)t.value='';if(h)h.value='';if(s)s.value='';
  const chosen=$('input[name="stickyPaper"][value="butter"]');if(chosen)chosen.checked=true;
- const name=$('#stickyComposerTitle');if(name)name.textContent='Write a new sticky';
+ const name=$('#stickyComposerTitle');if(name)name.textContent='New note';
  setStatus('Auto-save begins when you type.');preview();
 }
 function edit(id){
@@ -143,8 +144,8 @@ function render(){
  const subjects=d.subjects.map(s=>'<option value="'+esc(s.id)+'"'+(subjectId===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('');
  const filters=d.subjects.map(s=>'<option value="'+esc(s.id)+'"'+(filter===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('');
  const swatches=palette.map(p=>'<label title="'+p[0]+' paper"><input type="radio" name="stickyPaper" value="'+p[0]+'"'+(paper===p[0]?' checked':'')+'><span style="background:'+p[1]+'"></span><small>'+p[0]+'</small></label>').join('');
- return '<section class="hero sticky-hero"><div class="eyebrow">QUICK CAPTURE</div><h1>Sticky Notes <span>✳</span></h1><p>Write short notes and display them as handwritten paper.</p></section>'+
- '<div class="sticky-workspace"><section class="sticky-compose"><div class="sticky-compose-head"><div><small>YOUR PAPER DESK</small><h2 id="stickyComposerTitle">'+(groupId?'Editing a sticky':'Write a new sticky')+'</h2></div><button data-sticky="new" class="secondary">+ New</button></div>'+
+ return '<section class="hero sticky-hero page-head"><h1>Sticky notes</h1><p>Write a short thought and keep it as a handwritten note.</p></section>'+
+ '<div class="sticky-workspace"><section class="sticky-compose"><div class="sticky-compose-head"><div><h2 id="stickyComposerTitle">'+(groupId?'Editing a note':'New note')+'</h2></div><button data-sticky="new" class="secondary">Start another</button></div>'+
  '<label for="stickyText">Your thoughts</label><textarea id="stickyText" maxlength="'+LIMIT+'" rows="9" placeholder="Type or paste a theory, definition, example or bullet points…">'+esc(raw)+'</textarea>'+
  '<div class="sticky-input-meta"><span id="stickySaveStatus" role="status">Auto-save after you pause typing.</span><span id="stickyCharCount">'+raw.length+'/'+LIMIT+'</span></div>'+
  '<details class="studio-disclosure"><summary>Title & subject · optional</summary>'+
@@ -152,10 +153,10 @@ function render(){
  '<label for="stickySubject">Subject</label><select id="stickySubject"><option value="">General notes</option>'+subjects+'</select>'+
  '</details>'+
  '<div class="sticky-palette"><span>Paper color</span><div class="sticky-swatches">'+swatches+'</div></div>'+
- '<div class="sticky-compose-actions"><button data-sticky="save" class="primary">Save now</button><button data-sticky="notes" class="secondary">Open notebook ↗</button></div>'+
+ '<div class="sticky-compose-actions"><button data-sticky="save" class="primary">Save now</button></div>'+
  '<p class="sticky-fineprint">Saved locally and synced with your PsychDesk account when signed in. Longer writing automatically flows onto more cards.</p></section>'+
- '<section class="sticky-live" aria-label="Live sticky note preview"><div class="sticky-live-head"><strong>LIVE PREVIEW</strong><span id="stickyPageCount">'+generate(raw,heading,subjectId,paper,'preview').length+' cards</span></div><div id="stickyLivePreview" class="sticky-preview-grid">'+getPreview()+'</div></section></div>'+
- '<section class="sticky-gallery"><div class="sticky-gallery-head"><div><small>YOUR COLLECTION</small><h2>On the wall <span id="stickyTotal">'+d.stickies.length+'</span></h2></div><label>Filter <select id="stickyFilter"><option value="all">All subjects</option>'+filters+'</select></label></div>'+
+ '<section class="sticky-live" aria-label="Live sticky note preview"><div class="sticky-live-head"><strong>Preview</strong><span id="stickyPageCount">'+cardCount(generate(raw,heading,subjectId,paper,'preview').length)+'</span></div><div id="stickyLivePreview" class="sticky-preview-grid">'+getPreview()+'</div></section></div>'+
+ '<section class="sticky-gallery"><div class="sticky-gallery-head"><div><h2>On the wall <span id="stickyTotal">'+d.stickies.length+'</span></h2></div><label>Filter <select id="stickyFilter"><option value="all">All subjects</option>'+filters+'</select></label></div>'+
  '<div id="stickyWall" class="sticky-wall">'+getWall()+'</div></section>';
 }
 function fromNote(note){

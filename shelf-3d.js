@@ -14,17 +14,14 @@ const BOOKS=[
   "year": "2024",
   "kind": "Textbook",
   "cover": "biological-psychology-14e.webp",
-  "size": [
-   160,
-   205
-  ],
-  "board": "#1b2468",
-  "ink": "#f4f1e8",
+  "size": [760, 973],
+  "board": "#1d2766",
+  "ink": "#fbf3e6",
   "depth": 0.2,
   "chapters": 14,
   "modules": 42,
   "headings": 448,
-  "about": "Classroom-style explanations and source-based key points are available for every indexed topic across all 14 chapters. Search the full topic index. Bookmarks, highlights, notes, and achievements remain in this browser.",
+  "about": "Notes on every topic in all 14 chapters: 448 explanations with key points, figures and a glossary.",
   "excerpt": "Biological psychology asks how bodily processes make behavior and experience possible, without assuming that a brain explanation makes social or cognitive explanations irrelevant. It studies neural activity, hormones, genes, development and evolution together.",
   "first": "The Cellular Foundations of Behavior"
  },
@@ -36,17 +33,14 @@ const BOOKS=[
   "year": "2023",
   "kind": "Textbook",
   "cover": "psychopathology-9e.webp",
-  "size": [
-   160,
-   194
-  ],
-  "board": "#0f6fa6",
-  "ink": "#f4f7f8",
+  "size": [760, 973],
+  "board": "#12586b",
+  "ink": "#f3f8f7",
   "depth": 0.22,
   "chapters": 16,
   "modules": 78,
   "headings": 588,
-  "about": "403 explained topics, 76 original diagrams, and 88 textbook learning objectives across 78 modules. This is still an expanded learning draft, not a complete audited replacement: 185 indexed headings still need individual explanations, and figure and research audits remain open. Bookmarks, highlights, notes, and achievements remain in this browser.",
+  "about": "588 topics across 16 chapters, with 146 original diagrams. Some shorter headings do not have their own note yet.",
   "excerpt": "A psychological disorder is not simply an unusual thought, emotion, or behavior. In this textbook, the starting point is a pattern of psychological dysfunction associated with clinically meaningful suffering or interference in life, understood in its cultural setting. These considerations work together: a person can feel distressed without being mentally disordered, behave unusually without needing treatment, or experience a real difficulty that is too mild to be classified as a disorder.",
   "first": "Psychopathology in Historical Context"
  },
@@ -55,16 +49,18 @@ const BOOKS=[
   "title": "Tests, Measurements and Research Methods in Behavioural Sciences",
   "short": "Research Methods",
   "author": "A. K. Singh",
-  "edition": "Edition unverified",
+  "edition": "",
   "year": "",
   "kind": "Textbook",
-  "board": "#2b5260",
-  "ink": "#f4efe3",
+  "cover": "singh-research-methods.webp",
+  "size": [760, 973],
+  "board": "#24444f",
+  "ink": "#f6efe1",
   "depth": 0.17,
   "chapters": 24,
   "modules": 24,
   "headings": 246,
-  "about": "All 24 chapters · 222 main-topic classroom drafts. Full body-heading, research, figure and claim-level verification is pending. Bookmarks, highlights and notes stay in this browser.",
+  "about": "222 topics across 24 chapters, with worked examples. The notes are still being checked against the book.",
   "excerpt": "Measurement is the rule-governed assignment of numerals to attributes of persons, events or objects. Evaluation is a different operation: it judges what those results mean in relation to a standard. Singh introduces this distinction through Tyler and Nunnally's definitions, emphasizing that measuring a person does not mean quantifying the whole person. A numerical description becomes meaningful only when the rule connecting an observed performance to a score is specified.",
   "first": "Introduction to Measurement"
  },
@@ -76,17 +72,14 @@ const BOOKS=[
   "year": "2013",
   "kind": "Reference manual",
   "cover": "dsm5-2013.webp",
-  "size": [
-   160,
-   242
-  ],
-  "board": "#dedbd2",
+  "size": [760, 973],
+  "board": "#ece6d8",
   "ink": "#26282a",
   "depth": 0.26,
   "chapters": 37,
   "modules": 441,
   "headings": 3009,
-  "about": "315 teaching and study drafts · 113 clinical-context references · 13 source-only entries · 15 original diagrams. This is not an exhaustively verified replacement for the manual.",
+  "about": "428 topics from the 2013 manual, with 15 original diagrams. For study, not for diagnosis.",
   "excerpt": "The DSM-5 revision aimed to improve the usefulness and reliability of mental-disorder classification for clinical work, research and public health. A diagnostic classification is a shared descriptive language, not a complete theory of psychological causation.",
   "first": "Introduction"
  },
@@ -98,13 +91,15 @@ const BOOKS=[
   "edition": "9th edition",
   "year": "2013",
   "kind": "Textbook",
-  "board": "#36584c",
-  "ink": "#f3ecd9",
+  "cover": "counseling-psychotherapy-corey-9e.webp",
+  "size": [760, 973],
+  "board": "#2f5446",
+  "ink": "#f6eedc",
   "depth": 0.16,
   "chapters": 16,
   "modules": 16,
   "headings": 690,
-  "about": "Checkpoint: original teaching notes for selected topics in all 16 chapters. Many headings remain index-only. Search the full topic index. Bookmarks, highlights, notes, and achievements remain in this browser.",
+  "about": "236 topics across 16 chapters, from psychoanalysis to family therapy. Full cases and tables are in the book itself.",
   "excerpt": "Learning a counseling theory means developing a coherent explanation of how problems develop, what maintains them, and what a therapist can do to support change. Corey presents eleven approaches, not as a competition for one universally correct model, but as frameworks whose value depends on their assumptions, the client, and the context.",
   "first": "Introduction and Overview"
  }
@@ -121,8 +116,7 @@ export async function mountShelf({main,engine,onReady}) {
  // --- Page furniture ---------------------------------------------------------
  const stage=make('div','shelf3d','<canvas tabindex="0" role="img"></canvas>'+
   '<div class="shelf3d-tag" aria-hidden="true"><span></span><em></em></div>'+
-  '<div class="shelf3d-info"><p class="shelf3d-meta"></p><h2 class="shelf3d-title"></h2></div>'+
-  '<p class="shelf3d-about"></p>'+
+  '<div class="shelf3d-info"><p class="shelf3d-meta"></p><h2 class="shelf3d-title"></h2><p class="shelf3d-about"></p><div class="shelf3d-go"><a class="primary shelf3d-open">Open study notes</a><button type="button" data-shelf="look">Look inside</button></div></div>'+
   '<div class="shelf3d-tools"><button type="button" data-shelf="index">Index</button>'+
   '<div class="shelf3d-views" role="group" aria-label="Arrange the books"><button type="button" data-shelf="wave" aria-pressed="true">Wave</button><button type="button" data-shelf="line" aria-pressed="false">Shelf</button></div>'+
   '<button type="button" class="shelf3d-icon" data-shelf="random" aria-label="Random book">'+icon('<path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/>')+'</button>'+
@@ -180,15 +174,15 @@ export async function mountShelf({main,engine,onReady}) {
   x.fillStyle='#f4eedf';x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,100,0);g.addColorStop(0,'#3c281447');g.addColorStop(1,'#3c281400');x.fillStyle=g;x.fillRect(0,0,100,h);
   x.fillStyle='#1b1712';x.textAlign='center';x.font='500 22px '+SANS;x.fillText(b.author,w/2,150);
   const long=b.title.length>30;x.font="300 "+(long?54:78)+"px 'PsychDesk Display',Georgia,serif";let y=280;for(const l of lines(x,b.title,w-150)){x.fillText(l,w/2,y);y+=long?62:84;}
-  x.font='italic 400 25px Georgia,serif';x.fillText(b.edition+(b.year?' · '+b.year:''),w/2,y+12);x.fillRect(w/2-20,y+50,40,2);
+  x.font='italic 400 25px Georgia,serif';x.fillText([b.edition,b.year].filter(Boolean).join(' · '),w/2,y+12);x.fillRect(w/2-20,y+50,40,2);
   x.font='500 20px '+SANS;x.fillText('Begins with',w/2,h-190);x.font='italic 400 27px Georgia,serif';let f=h-150;for(const l of lines(x,b.first,w-180)){x.fillText(l,w/2,f);f+=34;}});
  const image=src=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.src=src;});
  // Covers without artwork keep the printed-title design the shelf already uses.
- const cover=(b,art)=>surface(art?b.size[0]*4:760,art?b.size[1]*4:973,(x,w,h)=>{
+ const cover=(b,art)=>surface(760,973,(x,w,h)=>{
   if(art){x.imageSmoothingQuality='high';x.drawImage(art,0,0,w,h);return;}
-  x.fillStyle=b.board;x.fillRect(0,0,w,h);x.fillStyle=b.ink;x.font='600 23px '+SANS;x.fillText(b.edition==='Edition unverified'?'RESEARCH METHODS':(b.edition+' · '+b.year).toUpperCase(),74,104);
+  x.fillStyle=b.board;x.fillRect(0,0,w,h);x.fillStyle=b.ink;x.font='600 23px '+SANS;x.fillText([b.edition,b.year].filter(Boolean).join(' · '),74,104);
   x.font="300 82px 'PsychDesk Display',Georgia,serif";const all=lines(x,b.title,w-140);let y=h/2-all.length*41+60;for(const l of all){x.fillText(l,72,y);y+=84;}
-  x.font='600 23px '+SANS;x.fillText(b.author.toUpperCase(),74,h-76);});
+  x.font='600 23px '+SANS;x.fillText(b.author,74,h-76);});
 
  // --- Books ------------------------------------------------------------------
  const board=o=>small?new MeshStandardMaterial({roughness:.6,...o}):new MeshPhysicalMaterial({roughness:.62,clearcoat:.28,clearcoatRoughness:.5,...o});
@@ -252,9 +246,9 @@ export async function mountShelf({main,engine,onReady}) {
   const step=()=>{frame++;const n=Math.min(text.length,Math.floor(frame*Math.max(1.4,text.length/26)));title.textContent=text.slice(0,n)+[...text.slice(n)].map(c=>c===' '?' ':pool[Math.random()*pool.length|0]).join('');if(n<text.length)shuffle=requestAnimationFrame(step);};step();
  }
  function show(i,quiet){
-  active=i;const b=BOOKS[i];scramble(b.title);title.classList.toggle('is-long',b.title.length>26);
-  $('.shelf3d-meta').innerHTML='<b>'+pad(i+1)+' / '+pad(N)+'</b><span>'+esc(b.author)+'</span><span>'+b.edition+(b.year?' · '+b.year:'')+'</span>';
-  $('.shelf3d-about').textContent=b.about;$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
+  active=i;const b=BOOKS[i];if(quiet){title.textContent=b.title;title.setAttribute('aria-label',b.title);}else scramble(b.title);title.classList.toggle('is-long',b.title.length>26);
+  $('.shelf3d-meta').innerHTML='<b>'+pad(i+1)+' / '+pad(N)+'</b><span>'+esc(b.author)+'</span><span>'+[b.edition,b.year].filter(Boolean).join(' · ')+'</span>';
+  $('.shelf3d-about').textContent=b.about;$('.shelf3d-open').href='./'+b.id+'.html';$('.shelf3d-open').setAttribute('aria-label','Open '+(b.short||b.title)+' study notes');$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
   canvas.setAttribute('aria-label',b.title+', '+b.author+'. Book '+(i+1)+' of '+N+'. Use the left and right arrow keys to move along the row and Enter to take the book out.');
   if(!quiet)$('.shelf3d-live').textContent=b.title;
  }
@@ -359,7 +353,7 @@ export async function mountShelf({main,engine,onReady}) {
  const seek=x=>{const r=d('.shelf3d-bars').getBoundingClientRect();time=clamp((x-r.left)/r.width)*SECONDS;readUI();};
  d('.shelf3d-bars').addEventListener('click',ev=>seek(ev.clientX));
  d('.shelf3d-bars').addEventListener('keydown',ev=>{const s={ArrowRight:1.2,ArrowLeft:-1.2}[ev.key];if(s){ev.preventDefault();ev.stopPropagation();time=clamp(time+s,0,SECONDS);readUI();}});
- const actions={index:()=>toggleIndex(),wave:()=>arrange(0),line:()=>arrange(1),random:()=>goBook((active+1+(Math.random()*(N-1)|0))%N),previous:()=>go(Math.round(to)-1),next:()=>go(Math.round(to)+1),
+ const actions={look:()=>enter(),index:()=>toggleIndex(),wave:()=>arrange(0),line:()=>arrange(1),random:()=>goBook((active+1+(Math.random()*(N-1)|0))%N),previous:()=>go(Math.round(to)-1),next:()=>go(Math.round(to)+1),
   back:()=>leave(),open:cover3,play(){if(time>=SECONDS)time=0;reading=!reading;readUI();wake();},restart(){time=0;reading=true;readUI();wake();}};
  for(const box of[stage,detail])box.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-shelf],[data-go]');if(!b)return;
@@ -405,7 +399,7 @@ export async function mountShelf({main,engine,onReady}) {
 
  function attach(){
   const shelf=main.querySelector('.desktop-bookshelf');if(!shelf||stage.parentElement===shelf)return;
-  shelf.classList.add('has-shelf3d');shelf.prepend(stage);sight.observe(stage);resize.observe(stage);size();
+  shelf.classList.add('has-shelf3d');shelf.querySelector('.shelf3d-wait')?.remove();shelf.prepend(stage);requestAnimationFrame(()=>shelf.classList.remove('is-arriving'));sight.observe(stage);resize.observe(stage);size();
  }
  const api={rect,arrive,attach,get active(){return stage.isConnected&&!gone;},
   unmount(){

@@ -28,7 +28,7 @@ test('curated dictionary includes accurate, searchable concepts without storing 
  assert.match(dict.termById('negative-reinforcement').definition,/removing or reducing an aversive stimulus/i);
  assert.equal(a.state.dictionaryEntries.length,0);
  assert.equal(a.state.dictionaryBookmarks.length,0);
- assert.match(dict.renderDictionary(),/Psychology Dictionary/);
+ assert.match(dict.renderDictionary(),/<h1>Dictionary<\/h1>/);
 });
 test('timeline links to sourced milestones and retains personal selection',()=>{
  const a=env(),knowledge=a.window.PsychDeskKnowledge;
@@ -38,7 +38,7 @@ test('timeline links to sourced milestones and retains personal selection',()=>{
  assert.ok(knowledge.timelineEntries('2022').some(x=>/ICD-11/i.test(x.title)));
  assert.ok(knowledge.timelineEntries('2015').some(x=>/reproducibility/i.test(x.title)));
 
- assert.match(knowledge.renderTimeline(),/Psychology Timeline/);
+ assert.match(knowledge.renderTimeline(),/<h1>Timeline<\/h1>/);
  knowledge.openTerm('working-memory');assert.equal(a.tab,'dictionary');
  knowledge.openEvent('milestone-2');assert.equal(a.tab,'timeline');
 });

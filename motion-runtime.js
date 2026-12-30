@@ -105,6 +105,10 @@
  // Quiet Room is an existing UI mode. Watch class changes, not animation frames.
  const watch=()=>{if(document.body)new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
- window.PsychDeskMotionEngine={animations,play,stop,cancel,queueScroll,cancelScroll,isEnabled:canAnimate,getMode:()=>mode,setMode,refresh};
+ // Asked once, before the first page is drawn, so the shelf can reserve its room.
+ let solid=null;
+ const canDraw3D=()=>{if(solid===null)try{const gl=document.createElement('canvas').getContext('webgl2');solid=Boolean(gl);gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{solid=false;}return solid&&canAnimate();};
+ const no3D=()=>{solid=false;};
+ window.PsychDeskMotionEngine={canDraw3D,no3D,animations,play,stop,cancel,queueScroll,cancelScroll,isEnabled:canAnimate,getMode:()=>mode,setMode,refresh};
  refresh();
 })();

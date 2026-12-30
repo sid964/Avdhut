@@ -135,7 +135,7 @@ test('academic lookup maps Europe PMC, PubMed MeSH and OpenAlex into source-link
 });
 test('script loading, study-data isolation, and PWA updates remain intact',()=>{
  const html=script('index.html'),sw=script('sw.js');
- for(const file of ['note-history.js','psychology-connections.js','psychology-academic.js','study-connections.css']){
+ for(const file of ['note-history.js','psychology-connections.js','psychology-academic.js','app.css']){
   assert.ok(html.includes(file));
   assert.ok(sw.includes(file));
  }

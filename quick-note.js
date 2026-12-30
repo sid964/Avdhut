@@ -95,7 +95,7 @@ function submit(sticky){
  }
  try{sessionStorage.removeItem(draftKey())}catch{}
  try{localStorage.removeItem(lastingKey())}catch{}
- core.closeModal();core.render();core.toast(sticky?'Sticky saved to your wall':'Note saved to your notebook');
+ core.closeModal();core.render();core.toast(sticky?'Sticky saved to your wall':'Note saved to your Library');
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#quickNoteBtn')){e.preventDefault();open();return;}

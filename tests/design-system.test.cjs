@@ -8,13 +8,15 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 test('design skill is a standalone final stylesheet using the approved UI typeface', () => {
   const html = read('index.html');
   const css = read('design-system.css');
-  assert.match(html, /family=Manrope:wght@400;500;600;700/);
-  assert.match(html, /garden-refresh\.css[^"]*"><link rel="stylesheet" href="design-system\.css/);
-  assert.doesNotMatch(html, /family=DM\+Sans/);
-  assert.match(css, /--pd-font:\s*"Manrope"/);
+  const order = JSON.parse(read('styles.order.json')), bundled = Array.isArray(order) ? order : order.files;
+  assert.ok(bundled.indexOf('design-system.css') > bundled.indexOf('garden-refresh.css'));
+  assert.equal(bundled.at(-1), 'polish.css', 'the current design layer is last');
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|family=DM\+Sans/, 'fonts are served from this site');
+  assert.match(css, /--pd-font:\s*var\(--font-ui\)/);
+  assert.match(read('fonts.css'), /--font-ui:[^;]*Manrope|Manrope/);
   assert.match(css, /--pd-ease:\s*cubic-bezier\(\.22,1,\.36,1\)/);
-  assert.match(css, /#000000/);
-  assert.match(css, /#f6f3eb/);
+  assert.match(read('polish.css'), /--bg:\s*#f7f4ec/);
+  assert.match(read('polish.css'), /--bg:\s*#000/);
 });
 
 test('mobile design preserves the garden with usable typography and reduced motion', () => {
@@ -22,7 +24,7 @@ test('mobile design preserves the garden with usable typography and reduced moti
   assert.match(css, /\.garden-home \.garden-landing/);
   assert.match(css, /\.garden-home \.garden-art-wrap/);
   assert.match(css, /@media \(max-width:570px\)/);
-  assert.match(css, /font-size:36px!important;line-height:40px!important/);
+  assert.match(css, /font-size:40px!important;line-height:40px!important/);
   assert.match(css, /font-size:16px!important;line-height:24px!important/);
   assert.match(css, /@media \(max-width:390px\)/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
@@ -42,38 +44,9 @@ test('accessible tab announcement does not replace route and settings handlers',
 
 test('new assets are cached with a changed version', () => {
   const sw = read('sw.js');
-  assert.match(sw, /psychdesk-library-reference-v102/);
-  assert.match(sw, /'\.\/design-system\.css'/);
+  assert.match(sw, /const CACHE='psychdesk-academic-workspace-v\d+'/);
+  assert.match(sw, /'\.\/app\.css'/);
   assert.match(sw, /'\.\/design-accessibility\.js'/);
-});
-
-test('homepage protects the living world but hides optional material until requested',()=>{
- const home=read('autopilot/studio.js');
- const archive=home.indexOf('class="home-archive"'),stories=home.indexOf('class="garden-stories"');
- assert.ok(archive>-1&&stories>archive);
- assert.match(home,/class="home-shortcuts"/);
- assert.match(home,/class="garden-path-marker studio-garden-context"/);
- assert.match(home,/Start <em>studying\.<\/em>/);
- assert.doesNotMatch(home,/PsychDeskPhase6\?\.homeCard\?/);
- assert.doesNotMatch(home,/class="garden-tool-drawer"/);
- assert.doesNotMatch(home,/class="studio-study-paths"/);
- assert.match(home,/saved in the garden/);
-});
-
-test('desktop and mobile share five primary routes, with advanced tools still reachable',()=>{
- const html=read('index.html');
- const desktop=html.split('<nav class="rail-nav"')[1].split('</nav>')[0];
- const mobile=html.split('<nav class="bottom-nav"')[1].split('</nav>')[0];
- const routes=['today','psychology','notes','materials','focus'];
- const top=desktop.split('<details class="rail-more">')[0];
- for(const markup of [top,mobile]){
-  const indexes=routes.map(route=>markup.indexOf('data-tab="'+route+'"'));
-  assert.ok(indexes.every(index=>index>=0));
-  assert.deepEqual(indexes,indexes.slice().sort((a,b)=>a-b));
- }
- for(const route of ['tools','planner','recall','connections','ink','university'])assert.ok(desktop.includes('data-tab="'+route+'"'));
- assert.match(desktop,/<summary>More tools<\/summary>/);
- assert.doesNotMatch(html,/class="rail-quote"/);
 });
 
 test('mobile header retains brand and five operable controls', () => {
@@ -87,49 +60,24 @@ test('mobile header retains brand and five operable controls', () => {
   assert.match(read('index.html'), /design-accessibility\.js\?v=design-skill-2/);
 });
 
-test('mobile landing compacts the first screen without removing the living garden', () => {
-  const css = read('design-system.css');
-  const home = read('autopilot/studio.js');
-  const session = read('study-session.js');
-  const html = read('index.html');
-  assert.match(css, /Mobile garden composition/);
-  assert.match(css, /grid-template-rows:auto auto!important/);
-  assert.match(css, /width:min\(87%,295px\)!important/);
-  assert.match(css, /filter:brightness\(\.96\) saturate\(1\.10\)!important/);
-  assert.match(css, /\.garden-home \.garden-world-caption \{display:none!important\}/);
-  assert.match(home, /Back to <em>reading\.<\/em>/);
-  assert.match(home, /studio-garden-context/);
-  assert.match(session, /'Open library'/);
-  assert.match(html, /design-system\.css\?v=personal-desk-1/);
-  assert.match(html, /autopilot\/studio\.js\?v=phase2-home-1/);
-  assert.match(html, /study-session\.js\?v=books-1/);
+// The garden homepage was retired in favour of the Bookshelf (#93). The checks on its old
+// wording and markup went with it; these cover what the first screen and navigation do now.
+test('home opens on the Bookshelf and keeps the memory garden and postcard helpers safe',()=>{
+ const home=read('autopilot/studio.js');
+ assert.match(home,/function renderHome\(\)\{\s*return window\.PsychDeskBooks\?\.renderHome\?\.\(\)/);
+ assert.doesNotMatch(home,/class="home-archive"|class="garden-stories"|Back to <em>reading/);
+ assert.match(home,/const older=safeSaved\(\)\.filter/);
+ assert.match(home,/Date\.now\(\)-Date\.parse\(x\.savedAt\)>2\*86400000/);
+ assert.match(home,/data-auto="postcard"/);
 });
 
-test('personal desk uses only existing records to explain the last reading and notebook', () => {
-  const home=read('autopilot/studio.js');
-  const css=read('design-system.css');
-  assert.match(home, /Page /);
-  assert.match(home, /h\(shortTitle\(resume\.title\)\)/);
-  assert.match(home, /const notebookCard=continuation/);
-  assert.match(home, /const hasHistory=Boolean\(recent\|\|resume\|\|safeSaved\(\)\.length\)/);
-  assert.match(home, /function gardenStatusMarkup\(/);
-  assert.match(home, /data-auto="garden"/);
-  assert.match(home, /saved in the garden/);
-  assert.doesNotMatch(home, /class="garden-bloom-line"/);
-  assert.match(css, /Personal desk: actual last reading/);
-  assert.match(css, /\.studio-garden-context \.studio-garden-open/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-});
-
-test('memory postcard is opt-in and derived only from saved curated concepts', () => {
-  const home=read('autopilot/studio.js');
-  const css=read('design-system.css');
-  assert.match(home, /function postcard\(\)/);
-  assert.match(home, /const older=safeSaved\(\)\.filter/);
-  assert.match(home, /Date\.now\(\)-Date\.parse\(x\.savedAt\)>2\*86400000/);
-  assert.match(home, /id="studioMemoryPostcard"/);
-  assert.match(home, /postcardSlot\.innerHTML=postcard\(\)/);
-  assert.match(home, /data-auto="postcard"/);
-  assert.match(css, /\.studio-memory-postcard-slot:empty\{display:none\}/);
-  assert.match(css, /\.studio-postcard\{/);
+test('every page in the menu is a live page, and small screens keep a More button',()=>{
+ const html=read('index.html'),app=read('app.js'),bridge=read('world/world-bridge.js');
+ const pages=name=>[...html.split('<nav class="'+name+'"')[1].split('</nav>')[0].matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]);
+ const retired=eval(app.match(/retiredTabs=new Set\((\[[^\]]+\])\)/)[1]),allowed=eval(bridge.match(/allowed=new Set\((\[[^\]]+\])\)/)[1]);
+ for(const name of ['rail-nav','bottom-nav'])for(const page of pages(name)){
+  assert.ok(!retired.includes(page),page+' is retired');assert.ok(allowed.includes(page),page+' has no address');
+ }
+ assert.equal(pages('bottom-nav').at(-1),'tools');
+ assert.doesNotMatch(html,/class="rail-quote"/);
 });

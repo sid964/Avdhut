@@ -19,16 +19,14 @@
   load('vendor/gsap/Flip.min.js?v=3.15.1'),load('vendor/gsap/CustomEase.min.js?v=3.15.1')
  ])).then(()=>{gsap.registerPlugin(Flip,CustomEase);});
  let ready=false,shelf=null,trying=false;
- const canDraw=()=>{try{const gl=document.createElement('canvas').getContext('webgl2');gl?.getExtension('WEBGL_lose_context')?.loseContext();return Boolean(gl);}catch{return false;}};
- let drawable=null;
  // The full 3D shelf replaces the CSS cascade where the device can draw it.
  async function raise(){
   if(shelf){shelf.attach();return;}
   if(trying)return;trying=true;
   try{
-   drawable??=canDraw();
-   if(drawable){const {mountShelf}=await import('./shelf-3d.js?v=1');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
-  }catch(error){drawable=false;console.warn('3D shelf unavailable; using the standard shelf.',error);}
+   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=2');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
+  }catch(error){engine.no3D();console.warn('3D shelf unavailable; using the standard shelf.',error);}
+  if(!shelf){const room=main.querySelector('.desktop-bookshelf.has-shelf3d');room?.classList.remove('has-shelf3d','is-arriving');room?.querySelector('.shelf3d-wait')?.remove();}
   trying=false;
  }
  function warm(){

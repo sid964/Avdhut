@@ -12,7 +12,7 @@ function update(){
  const label=!signed?'Sign in for Drive':connected?'Drive connected':busy?'Checking Drive…':'Drive reconnect';
  node.title=label;node.setAttribute('aria-label',label);
  const text=connected?'Connected':busy?'Connecting…':signed?'Not connected':'Drive';
- node.innerHTML='<span class="drive-status-dot" aria-hidden="true"></span><span class="drive-chip-label">'+text+'</span>';
+ node.innerHTML='<svg class="pd-icon" aria-hidden="true"><use href="#i-drive"/></svg><span class="drive-status-dot" aria-hidden="true"></span><span class="drive-chip-label">'+text+'</span>';
 }
 async function click(){
  if(busy)return;

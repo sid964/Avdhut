@@ -1,8 +1,8 @@
 
 /* Neutral surfaces and intentional study paths: no decorative green controls. */
-.garden-home{--ui-accent:#aaa1d5}
-html[data-theme="dark"] .garden-home .garden-landing{background:radial-gradient(ellipse at 78% 32%,#61586a21,transparent 60%),#060609!important;border-color:#2b2930!important;box-shadow:none!important}
-html[data-theme="light"] .garden-home .garden-landing{background:#f6f3ef!important;border-color:#e3ded8!important;box-shadow:none!important}
+.garden-home{--ui-accent:#a9a0da}
+html[data-theme="dark"] .garden-home .garden-landing{background:radial-gradient(ellipse at 78% 32%,#61586a21,transparent 60%),#000!important;border-color:#2b2930!important;box-shadow:none!important}
+html[data-theme="light"] .garden-home .garden-landing{background:#f6f3eb!important;border-color:#e3ded8!important;box-shadow:none!important}
 .garden-home .garden-landing::before{display:none!important}
 .garden-home .garden-heading h1{max-width:18ch!important}
 html[data-theme="dark"] .garden-home .garden-heading h1 em{color:#dad6f2!important;-webkit-text-fill-color:#dad6f2!important}
@@ -21,7 +21,7 @@ html[data-theme="light"] .garden-home .garden-heading h1 em{color:#655c89!import
 .garden-home .studio-study-paths button:hover{border-color:#a9a0da}
 .garden-home .studio-study-paths button:focus-visible{outline:2px solid #a9a0da;outline-offset:2px}
 .garden-home .studio-study-paths strong{font-size:13px;font-weight:700}
-.garden-home .studio-study-paths small{font-size:11px;color:var(--muted);line-height:1.5}
+.garden-home .studio-study-paths small{font-size:12px;color:var(--muted);line-height:1.5}
 .garden-home .studio-garden-context{margin:4px 0 12px!important;justify-content:flex-start}
 .garden-home .studio-garden-context .studio-garden-empty{text-align:left}
 .garden-home .garden-entry{flex-wrap:wrap}
@@ -33,7 +33,7 @@ html[data-theme="light"] .garden-home .garden-heading h1 em{color:#655c89!import
 .garden-home .studio-study-paths button{min-height:49px;padding:8px 10px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
 .garden-home .studio-study-paths button:last-child{border-right:0}
 .garden-home .studio-study-paths button:hover{background:var(--paper)}
-@media(max-width:720px){.garden-home .studio-study-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.garden-home .studio-study-paths button{min-height:49px;padding:8px}.garden-home .studio-study-paths button strong{font-size:11px;line-height:1.35}.garden-home .studio-study-paths button small{display:none}}
+@media(max-width:720px){.garden-home .studio-study-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.garden-home .studio-study-paths button{min-height:49px;padding:8px}.garden-home .studio-study-paths button strong{font-size:12px;line-height:1.35}.garden-home .studio-study-paths button small{display:none}}
 
 /* Phase 2: five primary routes; optional tools and discoveries stay accessible. */
 @media(min-width:900px){
@@ -56,7 +56,7 @@ html[data-theme="light"] .garden-home .garden-heading h1 em{color:#655c89!import
 .garden-home .home-archive{border-top:1px solid var(--line);margin:10px 0 0;padding:0 0 14px}
 .garden-home .home-archive>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:50px;padding:12px 2px;list-style:none;font-size:14px;font-weight:650;color:var(--muted)}
 .garden-home .home-archive>summary::-webkit-details-marker{display:none}
-.garden-home .home-archive>summary>span:last-child{font-size:17px;transition:transform .18s ease}
+.garden-home .home-archive>summary>span:last-child{font-size:18px;transition:transform .18s ease}
 .garden-home .home-archive[open]>summary>span:last-child{transform:rotate(180deg)}
 .garden-home .home-archive[open]>.studio-garden-context{margin-top:4px!important}
 .garden-home .home-archive .desk-shelf{padding-top:12px!important}
@@ -64,8 +64,8 @@ html[data-theme="light"] .garden-home .garden-heading h1 em{color:#655c89!import
 @media(max-width:570px){
  .garden-home .home-shortcuts{gap:20px}
  .garden-home .home-archive>summary{font-size:13px}
- .bottom-nav>.nav-item{font-size:10px!important}
- .bottom-nav>.nav-item>.nav-ico{font-size:19px!important}
+ .bottom-nav>.nav-item{font-size:12px!important}
+ .bottom-nav>.nav-item>.nav-ico{font-size:20px!important}
 }
 @media(prefers-reduced-motion:reduce){.rail-more>summary::after,.garden-home .home-archive>summary>span:last-child{transition:none}}
 
@@ -85,7 +85,7 @@ html[data-theme="light"] .garden-home .garden-heading h1 em{color:#655c89!import
 .study-tools-more>summary::-webkit-details-marker{display:none}
 .study-tools-more>summary::after{content:"⌄";margin-left:auto;color:var(--muted)}
 .study-tools-more[open]>summary::after{content:"⌃"}
-.study-tools-more>summary span{font-size:11px;line-height:1.5;font-weight:400;color:var(--muted)}
+.study-tools-more>summary span{font-size:12px;line-height:1.5;font-weight:400;color:var(--muted)}
 .study-tools-more-content{padding:8px 0 0}
 .study-tools-more-content>.tool-group{margin-bottom:26px}
 @media(max-width:570px){

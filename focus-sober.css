@@ -1,32 +1,32 @@
 /* Focus room — sober timer-first interface. The Focus Garden illustration is intentionally removed.
    The timer, local persistence, audio and study-session logging remain in the existing modules. */
 .focus-room{
- --fr-surface:#fffdfa;
+ --fr-surface:#fffcf6;
  --fr-muted:#736f69;
- --fr-ink:#302f2c;
- --fr-line:#dedbd6;
- --fr-soft:#f1f0ec;
+ --fr-ink:#34302b;
+ --fr-line:#d6d3ce;
+ --fr-soft:#eee;
  --fr-accent:#404d43;
  width:min(100%,940px);margin:0 auto;padding-bottom:36px;
- color:var(--fr-ink);font-family:'DM Sans',system-ui,sans-serif;
+ color:var(--fr-ink);font-family:var(--font-ui);
 }
 html[data-theme=dark] .focus-room{
- --fr-surface:#0b0b0b;
- --fr-muted:#a4a5a1;
- --fr-ink:#eeefeb;
- --fr-line:#2b2b2a;
- --fr-soft:#141514;
+ --fr-surface:#111;
+ --fr-muted:#aaa;
+ --fr-ink:#eee;
+ --fr-line:#292929;
+ --fr-soft:#111;
  --fr-accent:#a8b6a8;
 }
 .focus-room *, .focus-room *::before, .focus-room *::after{box-sizing:border-box}
 .focus-room-intro{padding:24px 0 29px}
 .focus-room-overline{
- color:var(--fr-muted);font-size:10px;font-weight:750;
+ color:var(--fr-muted);font-size:12px;font-weight:750;
  letter-spacing:1.7px;line-height:1.5;
 }
 .focus-room-intro h1{
  margin:12px 0 9px;color:var(--fr-ink);
- font:500 clamp(38px,4.8vw,58px)/1.12 'Fraunces',Georgia,serif;letter-spacing:-1.7px;
+ font:500 clamp(40px,4.8vw,56px)/1.12 var(--font-display);letter-spacing:-1.7px;
 }
 .focus-room-intro p{margin:0;color:var(--fr-muted);font-size:14px;line-height:1.7}
 .focus-room-panel,.focus-room-summary,.focus-room-topic,.focus-room-optional{
@@ -38,11 +38,11 @@ html[data-theme=dark] .focus-room{
 .focus-room-panel-top{
  display:flex;align-items:center;justify-content:space-between;
  gap:12px;margin-bottom:26px;
- color:var(--fr-muted);letter-spacing:1.35px;font-size:10px;font-weight:800;
+ color:var(--fr-muted);letter-spacing:1.35px;font-size:12px;font-weight:800;
 }
 .focus-room-status{
  background:var(--fr-soft);border-radius:100px;border:1px solid var(--fr-line);
- letter-spacing:.15px;font-size:11px;font-weight:650;
+ letter-spacing:.15px;font-size:12px;font-weight:650;
  padding:7px 12px;color:var(--fr-ink);white-space:nowrap;
 }
 .focus-room-layout{
@@ -67,18 +67,18 @@ html[data-theme=dark] .focus-room{
 }
 .focus-room .timer-ring .focus-clock{
  margin:0!important;color:var(--fr-ink)!important;
- font:400 clamp(43px,4.6vw,58px)/1 'Fraunces',Georgia,serif!important;
+ font:400 clamp(40px,4.6vw,56px)/1 var(--font-display)!important;
  letter-spacing:-1.8px;font-variant-numeric:tabular-nums;
 }
 .focus-room-clock-inner>span{
- color:var(--fr-muted);font-size:9px;font-weight:800;
+ color:var(--fr-muted);font-size:12px;font-weight:800;
  letter-spacing:1.9px;
 }
 .focus-room-settings{min-width:0}
 .focus-room-field{margin-bottom:22px;min-width:0}
 .focus-room-field-label{
  display:block;margin-bottom:11px;color:var(--fr-muted);
- font-size:10px;font-weight:800;letter-spacing:1.25px;
+ font-size:12px;font-weight:800;letter-spacing:1.25px;
 }
 .focus-room .select-strip{
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
@@ -98,7 +98,7 @@ html[data-theme=dark] .focus-room .select-strip button{
  color:var(--fr-ink)!important;
 }
 html[data-theme=dark] .focus-room .select-strip button.active{
- background:#d0d9cd!important;border-color:#d0d9cd!important;color:#111411!important;
+ background:#d0d9cd!important;border-color:#d0d9cd!important;color:#111!important;
 }
 .focus-room .select-strip button:disabled{opacity:.55}
 .focus-room-field select{
@@ -117,7 +117,7 @@ html[data-theme=dark] .focus-room-field select{
  border:1px solid var(--fr-accent)!important;min-width:0;
 }
 html[data-theme=dark] .focus-room .focus-room-primary{
- background:#d6e0d3!important;border-color:#d6e0d3!important;color:#141714!important;
+ background:#d0d9cd!important;border-color:#d0d9cd!important;color:#141714!important;
 }
 .focus-room .focus-room-finish{
  border:1px solid var(--fr-line)!important;background:var(--fr-soft)!important;
@@ -131,17 +131,17 @@ html[data-theme=dark] .focus-room .focus-room-primary{
 }
 .focus-room-timer-help{
  border-top:1px solid var(--fr-line);margin:24px 0 0;padding:16px 0 0;
- color:var(--fr-muted);font-size:11px;line-height:1.7;
+ color:var(--fr-muted);font-size:12px;line-height:1.7;
 }
 .focus-room-topic{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 22px;margin-top:14px}
 .focus-room-topic h2{
- font:500 20px/1.3 'Fraunces',Georgia,serif;color:var(--fr-ink);margin:4px 0 0;
+ font:500 20px/1.3 var(--font-ui);color:var(--fr-ink);margin:4px 0 0;
  overflow-wrap:anywhere;
 }
 .focus-room-topic button{
  flex:none;border:1px solid var(--fr-line);border-radius:9px;
  background:var(--fr-soft);color:var(--fr-ink);
- padding:10px 13px;font-size:11px;font-weight:750;
+ padding:10px 13px;font-size:12px;font-weight:750;
 }
 .focus-room-optional{overflow:hidden;margin-top:14px}
 .focus-room-optional>summary{
@@ -150,9 +150,9 @@ html[data-theme=dark] .focus-room .focus-room-primary{
  display:flex;justify-content:space-between;align-items:center;gap:15px;
 }
 .focus-room-optional>summary::-webkit-details-marker{display:none}
-.focus-room-optional>summary::after{content:'+';font-size:23px;font-weight:300;color:var(--fr-muted);margin-left:5px}
+.focus-room-optional>summary::after{content:'+';font-size:24px;font-weight:300;color:var(--fr-muted);margin-left:5px}
 .focus-room-optional[open]>summary::after{content:'−'}
-.focus-room-optional>summary span{color:var(--fr-muted);font-size:11px;font-weight:450;margin-left:auto;text-align:right}
+.focus-room-optional>summary span{color:var(--fr-muted);font-size:12px;font-weight:450;margin-left:auto;text-align:right}
 .focus-room-optional[open]>summary{border-bottom:1px solid var(--fr-line)}
 .focus-room .study-focus-extras{
  padding:20px 22px 22px;border:0!important;border-radius:0;
@@ -160,9 +160,9 @@ html[data-theme=dark] .focus-room .focus-room-primary{
  color:var(--fr-ink);margin:0;
 }
 .focus-room .study-focus-extras .study-panel-heading{margin:0 0 12px}
-.focus-room .study-focus-extras .study-panel-heading h2{font:500 20px/1.3 'Fraunces',Georgia,serif;color:var(--fr-ink);margin:0 0 7px}
+.focus-room .study-focus-extras .study-panel-heading h2{font:500 20px/1.3 var(--font-ui);color:var(--fr-ink);margin:0 0 7px}
 .focus-room .study-focus-extras .study-panel-heading span,
-.focus-room .study-focus-extras p{font-size:11px;line-height:1.7;color:var(--fr-muted)}
+.focus-room .study-focus-extras p{font-size:12px;line-height:1.7;color:var(--fr-muted)}
 .focus-room .study-voice-label{display:block;font-size:12px;font-weight:650;color:var(--fr-ink);margin:15px 0}
 .focus-room #focusIntention{
  width:100%;min-height:44px;background:var(--fr-soft);color:var(--fr-ink);
@@ -171,7 +171,7 @@ html[data-theme=dark] .focus-room .focus-room-primary{
 .focus-room .study-sound-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .focus-room .study-sound-controls button{
  min-height:40px;border-radius:8px;padding:8px 12px;border:1px solid var(--fr-line);
- background:var(--fr-soft);color:var(--fr-ink);font-size:11px;
+ background:var(--fr-soft);color:var(--fr-ink);font-size:12px;
 }
 .focus-room .study-sound-controls button.active{
  border-color:var(--fr-accent);color:var(--fr-ink);
@@ -180,11 +180,11 @@ html[data-theme=dark] .focus-room .focus-room-primary{
 .focus-room-summary{margin-top:14px;padding:22px 26px}
 .focus-room-summary-title{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .focus-room-summary-title h2{
- font:500 25px/1.18 'Fraunces',Georgia,serif;color:var(--fr-ink);margin:6px 0 0;
+ font:500 24px/1.18 var(--font-ui);color:var(--fr-ink);margin:6px 0 0;
 }
 .focus-room-tally{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
-.focus-room-tally strong{font:500 33px/1 'Fraunces',Georgia,serif;color:var(--fr-ink);font-variant-numeric:tabular-nums}
-.focus-room-tally span{font-size:9px;color:var(--fr-muted);font-weight:800;letter-spacing:1.2px}
+.focus-room-tally strong{font:500 32px/1 var(--font-display);color:var(--fr-ink);font-variant-numeric:tabular-nums}
+.focus-room-tally span{font-size:12px;color:var(--fr-muted);font-weight:800;letter-spacing:1.2px}
 .focus-room-session-list{margin-top:16px;border-top:1px solid var(--fr-line)}
 .focus-room-session{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--fr-line);font-size:12px;color:var(--fr-ink)}
 .focus-room-session>span{min-width:0;overflow-wrap:anywhere}
@@ -200,17 +200,17 @@ html[data-theme=dark] .focus-room .focus-room-primary{
 }
 @media(max-width:570px){
  .focus-room-intro{padding:15px 0 22px}
- .focus-room-intro h1{font-size:43px;letter-spacing:-1.3px}
+ .focus-room-intro h1{font-size:40px;letter-spacing:-1.3px}
  .focus-room-intro p{font-size:12px}
  .focus-room-panel{padding:19px 17px;border-radius:15px}
  .focus-room-panel-top{margin-bottom:18px}
  .focus-room .timer-ring.focus-room-ring{width:192px;height:192px}
- .focus-room .timer-ring .focus-clock{font-size:50px!important}
+ .focus-room .timer-ring .focus-clock{font-size:48px!important}
  .focus-room-layout{gap:20px}
  .focus-room .select-strip{gap:5px}
- .focus-room .select-strip button{font-size:11px;min-height:44px}
+ .focus-room .select-strip button{font-size:12px;min-height:44px}
  .focus-room-optional>summary{padding:17px 16px;font-size:12px}
- .focus-room-optional>summary span{font-size:10px}
+ .focus-room-optional>summary span{font-size:12px}
  .focus-room-summary{padding:20px 17px}
 }
 @media(max-width:360px){

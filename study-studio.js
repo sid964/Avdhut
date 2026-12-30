@@ -38,12 +38,13 @@ function group(root,selectors,label,key){
 function spark(root,tab){
  const items=prompts[tab];if(!items)return;
  const box=document.createElement('details');box.className='studio-spark';
- const name=tab==='notes'?'Need a writing prompt?':'Optional study prompt';
+ const name=tab==='notes'?'Need a writing prompt?':'A question to study with';
  box.innerHTML='<summary>'+name+'</summary><div class="studio-spark-body"><h2></h2><p class="note"></p><button type="button" class="link-btn" data-studio="another">Another idea ↻</button></div>';
  const draw=()=>{const row=items[(choices.get(tab)||0)%items.length];box.querySelector('h2').textContent=row[0];box.querySelector('p').textContent=row[1]};draw();
  box.querySelector('button').hidden=items.length<2;
  box.querySelector('button').addEventListener('click',()=>{choices.set(tab,(choices.get(tab)||0)+1);draw()});
- const hero=root.querySelector('.hero');if(hero)hero.after(box);
+ // Tools come first; the prompt waits at the end of the page.
+ if(root.querySelector('.hero'))root.append(box);
 }
 function enhance(root,tab){
  current=tab;root.dataset.studyLayout=tab;
@@ -57,7 +58,7 @@ function enhance(root,tab){
  }
  spark(root,tab);
  if(tab==='dictionary'||tab==='timeline'){
-  const b=document.createElement('button');b.className='secondary studio-surprise';b.type='button';b.textContent=tab==='dictionary'?'Surprise me with a concept ↗':'Explore a milestone ↗';
+  const b=document.createElement('button');b.className='secondary studio-surprise';b.type='button';b.textContent=tab==='dictionary'?'Surprise me':'Pick one for me';
   b.addEventListener('click',()=>{const k=window.PsychDeskKnowledge,list=tab==='dictionary'?k.glossary():k.history();if(!list.length)return;const previous=choices.get(tab+':id');const pool=list.filter(x=>x.id!==previous);const source=pool.length?pool:list;const item=source[Math.floor(Math.random()*source.length)];choices.set(tab+':id',item.id);if(tab==='dictionary')k.openTerm(item.id);else k.openEvent(item.id);const target=root.querySelector(tab==='dictionary'?'#psyDefinitionDetail':'#psyEventDetail');if(target){target.setAttribute('tabindex','-1');target.scrollIntoView({block:'nearest'});target.focus({preventScroll:true});}});root.querySelector('.hero')?.append(b);
  }
  if(tab==='recall'){
@@ -65,11 +66,6 @@ function enhance(root,tab){
   const heading=[...root.querySelectorAll('.section-row')].find(row=>row.querySelector('h2')?.textContent==='Your deck');
   if(heading){const box=document.createElement('div');heading.before(box);let node=heading;while(node&&!node.classList.contains('spacer')&&!node.classList.contains('studio-disclosure')){const next=node.nextElementSibling;box.append(node);node=next;}fold(box,'Browse & edit your flashcards','deck');}
  }
- if(tab==='research'){
-  fold(root.querySelector('.ref-metrics'),'Your source collection in numbers','metrics');
-  const labels=[...root.querySelectorAll('.ref-controls>label')].slice(1);if(labels.length){const box=document.createElement('div');box.className='studio-reference-filters';labels[0].before(box);labels.forEach(label=>box.append(label));fold(box,'Filter & sort your sources','ref-filters');}
- }
- if(tab==='dictionary'||tab==='timeline')fold(root.querySelector('.psy-info-strip'),'About this collection','collection');
  if(tab==='insights')fold(root.querySelector('.summary-grid'),'Your week in numbers','week-numbers');
  if(tab==='voice')group(root,['.study-voice-label:has(#voiceTitle)','.study-voice-label:has(#voiceSubject)'],'Title & subject · optional','voice-meta');
  if(tab==='ink'){

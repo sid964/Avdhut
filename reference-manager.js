@@ -86,14 +86,14 @@ function filterRows(){
 function render(){
  const list=filterRows(),d=data();
  const opts=d.subjects.map(s=>'<option value="'+h(s.id)+'"'+(subjectFilter===s.id?' selected':'')+'>'+h(s.name)+'</option>').join('');
- return '<section class="hero ref-hero"><div class="eyebrow">YOUR ACADEMIC LIBRARY</div><h1>Reference Manager.</h1><p>Collect psychological research, verify source details, and build a personal bibliography.</p></section>'+
- '<div class="ref-metrics"><div><strong>'+rows().length+'</strong><span>Saved sources</span></div><div><strong>'+rows().filter(r=>validDOI(cleanDOI(r.doi))).length+'</strong><span>DOIs recorded</span></div><div><strong>'+list.length+'</strong><span>Matching results</span></div></div>'+
- '<section class="ref-quick-add"><div><small>ADD A REFERENCE</small><h2>Start with a DOI or enter metadata.</h2><p>Look up published work through Crossref. Every field remains editable after lookup.</p></div>'+
- '<div class="ref-doi-row"><input type="text" id="refLookupInput" autocomplete="off" placeholder="10.1037/… or DOI link" aria-label="Reference DOI"><button type="button" data-ref="lookup" class="primary">Find DOI</button><button type="button" data-ref="add" class="secondary">+ Manual entry</button></div><p id="refLookupStatus" role="status"></p></section>'+
- '<details class="ref-advanced"><summary>Import / export files (optional)</summary><div class="ref-toolbar"><div><button data-ref="import" class="secondary">↑ Import RIS / BibTeX</button><button data-ref="exportRIS" class="secondary">↓ Export RIS</button><button data-ref="exportBIB" class="secondary">↓ Export BibTeX</button></div>'+
+ return '<section class="hero ref-hero page-head"><h1>References</h1><p>Collect sources, check their details and build your bibliography.</p></section>'+
+ (rows().length?'<div class="ref-metrics"><div><strong>'+rows().length+'</strong><span>'+(rows().length===1?'source':'sources')+' saved</span></div><div><strong>'+rows().filter(r=>validDOI(cleanDOI(r.doi))).length+'</strong><span>with a DOI</span></div></div>':'')+
+ '<section class="ref-quick-add"><div><h2>Add a source</h2><p>Paste a DOI and the details fill in from Crossref. You can edit everything afterwards.</p></div>'+
+ '<div class="ref-doi-row"><input type="text" id="refLookupInput" autocomplete="off" placeholder="10.1037/… or DOI link" aria-label="Reference DOI"><button type="button" data-ref="lookup" class="primary">Look up</button><button type="button" data-ref="add" class="secondary">Enter by hand</button></div><p id="refLookupStatus" role="status"></p></section>'+
+ '<details class="ref-advanced"><summary>Import or export</summary><div class="ref-toolbar"><div><button data-ref="import" class="secondary">Import RIS or BibTeX</button><button data-ref="exportRIS" class="secondary">Export RIS</button><button data-ref="exportBIB" class="secondary">Export BibTeX</button></div>'+
  '<input type="file" id="referenceImportFile" accept=".ris,.bib,.bibtex,.txt,text/plain,application/x-bibtex" hidden>'+
  '<span>Compatible with reference managers such as Zotero. Imports are reviewed before saving.</span></div></details>'+
- '<div class="ref-controls"><label>Search bibliography<input id="refSearch" type="search" value="'+h(search)+'" placeholder="Title, author, DOI, keywords…"></label>'+
+ '<div class="ref-controls"><label>Search your sources<input id="refSearch" type="search" value="'+h(search)+'" placeholder="Title, author, DOI, keywords…"></label>'+
  '<label>Subject<select id="refSubjectFilter"><option value="all">All subjects</option>'+opts+'</select></label>'+
  '<label>Type<select id="refTypeFilter"><option value="all">All types</option>'+types.map(([id,name])=>'<option value="'+id+'"'+(typeFilter===id?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'+
  '<label>Sort<select id="refSort"><option value="newest"'+(sort==='newest'?' selected':'')+'>Recently added</option><option value="year"'+(sort==='year'?' selected':'')+'>Year</option><option value="title"'+(sort==='title'?' selected':'')+'>Title A–Z</option></select></label></div>'+
@@ -101,11 +101,11 @@ function render(){
  '<p class="psy-disclaimer">Citation previews are APA-style drafts, not certified APA 7 output. Check author names, capitalization, italics, issue numbers, page ranges, and official publication metadata before submitting academic work. Export/import may not carry attachments or Zotero collections.</p>';
 }
 function cards(list=filterRows()){
- if(!list.length)return '<div class="psy-empty">No references found. Use the DOI lookup, enter a paper manually, or import an existing RIS/BibTeX file.</div>';
+ if(!list.length)return '<div class="psy-empty">No sources here yet. Look one up by DOI, or import a RIS or BibTeX file.</div>';
  return list.map(r=>'<article class="ref-item"><div class="ref-item-top"><span>'+h(typeName(r.type))+' · '+h(r.year||'n.d.')+'</span><span>'+h(data().subjects.find(s=>s.id===r.subjectId)?.name||'General')+'</span></div>'+
  '<h3>'+h(r.title)+'</h3><p>'+h(r.authors||'Author information not entered')+'</p>'+
  (r.journal?'<div class="ref-journal">'+h(r.journal)+(r.volume?' · '+h(r.volume):'')+'</div>':'')+
- '<div class="ref-citation"><span>APA-STYLE DRAFT</span><p>'+h(apaDraft(r))+'</p></div>'+
+ '<div class="ref-citation"><span>APA-style draft</span><p>'+h(apaDraft(r))+'</p></div>'+
  '<div class="ref-item-actions">'+(safeURL(r.url)||doiURL(r.doi)?'<a href="'+h(safeURL(r.url)||doiURL(r.doi))+'" target="_blank" rel="noopener noreferrer">Open source ↗</a>':'')+
  '<button data-ref="copy" data-id="'+h(r.id)+'">Copy citation</button><button data-ref="edit" data-id="'+h(r.id)+'">Edit</button><button data-ref="remove" data-id="'+h(r.id)+'">Delete</button></div></article>').join('');
 }

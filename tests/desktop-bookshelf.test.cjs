@@ -10,12 +10,13 @@ test('desktop navigation exposes approved study tools while preserving core cont
  const html=src('index.html');
  const desktop=html.match(/<nav class="rail-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
  assert.ok(desktop,'desktop navigation missing');
- assert.deepEqual([...desktop.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['today','concepts','dictionary','timeline','research','stickies','reader-fast','focus','tools']);
+ assert.deepEqual([...desktop.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['today','concepts','dictionary','timeline','files','reader-fast','research','stickies','focus']);
  const mobile=html.match(/<nav class="bottom-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
- assert.deepEqual([...mobile.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['today','concepts','focus','tools']);
+ assert.deepEqual([...mobile.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['today','concepts','dictionary','focus','tools']);
  for(const id of ['themeToggle','accountBtn','driveStatusChip','settingsBtn'])assert.match(html,new RegExp('id="'+id+'"'));
  assert.doesNotMatch(html,/PSYCHOLOGY STUDIES/);
- assert.match(html,/desktop-bookshelf\.css/);
+ assert.match(html,/app\.css\?v=/);
+ assert.ok(JSON.parse(src('styles.order.json')).includes('desktop-bookshelf.css'));
 });
 
 test('bookshelf renders curated reference titles without exposing private Drive books or changing saved records',()=>{
@@ -30,11 +31,11 @@ test('bookshelf renders curated reference titles without exposing private Drive 
  vm.runInNewContext(src('book-reader.js'),{window,document,location:{hash:''},setTimeout,clearTimeout,history:{}});
  const html=window.PsychDeskBooks.renderHome();
  assert.match(html,/<h1>Bookshelf<\/h1>/);
- assert.match(html,/Psychology reference books/);
- assert.match(html,/Reference collection/);
+ assert.match(html,/Five psychology textbooks/);
+ assert.match(html,/All five books/);
  assert.match(html,/Biological Psychology/);
  assert.match(html,/biological-psychology-14e\.html/);
- for(const file of ['biological-psychology-14e.webp','psychopathology-9e.webp','dsm5-2013.webp']){
+ for(const file of ['biological-psychology-14e.webp','psychopathology-9e.webp','dsm5-2013.webp','singh-research-methods.webp','counseling-psychotherapy-corey-9e.webp']){
   assert.ok(html.includes('src="./book-covers/'+file+'"'),file+' missing from bookshelf');
   const bytes=fs.readFileSync(path.join(__dirname,'..','book-covers',file));
   assert.equal(bytes.toString('ascii',0,4),'RIFF');
@@ -48,7 +49,7 @@ test('bookshelf renders curated reference titles without exposing private Drive 
  assert.doesNotMatch(html,/Add a book|My Drive books|Study companions/);
  assert.match(html,/Psychopathology/);
  assert.ok(html.includes('psychopathology-9e.html'));
- assert.match(html,/Academic verification in progress/);
+ assert.match(html,/Still being checked against the book/);
  assert.equal(JSON.stringify(data),snapshot,'render may not mutate existing private records');
 });
 
@@ -88,7 +89,7 @@ test('Focus owns World launcher and Drive connection status has no rotating orna
 test('new browser-native PDF viewer stays separate from the annotated PDF.js reader and both are cached',()=>{
  const html=src('index.html'),sw=src('sw.js'),fast=src('fast-pdf-reader.js');
  for(const name of ['fast-pdf-reader.js','pdf-reader.js'])assert.ok(html.includes(name),name+' missing from app');
- for(const name of ['fast-pdf-reader.js','desktop-bookshelf.css','bio-book-index.js'])assert.ok(sw.includes("'./"+name+"'"),name+' missing from offline cache');
+ for(const name of ['fast-pdf-reader.js','app.css','bio-book-index.js'])assert.ok(sw.includes("'./"+name+"'"),name+' missing from offline cache');
  assert.match(fast,/fetchStudyMaterial/);
  assert.match(fast,/URL\.createObjectURL/);
  assert.match(fast,/window\.PsychDeskFastPDF=/);
@@ -116,7 +117,6 @@ test('suggestions link to private Google Forms, require a PDF there and never fa
  assert.match(linked.link,/docs\.google\.com/);
  assert.equal(build('https://example.org/receive-pdf').link,'');
  const app=src('app.js');
- assert.match(app,/\['reader-fast','▤','PDF reader'/);
- assert.doesNotMatch(app,/\['reader-fast','▤','Fast PDF reader'/);
- assert.doesNotMatch(app,/\['reader','▤','Annotated PDF reader'/);
+ assert.match(app,/\['reader-fast','pdf','PDF reader'/);
+ assert.doesNotMatch(app,/Fast PDF reader|\['reader',[^\]]*'Annotated PDF reader'/);
 });

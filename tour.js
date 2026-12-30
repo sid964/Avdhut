@@ -7,10 +7,10 @@
  const $=selector=>document.querySelector(selector);
  const core=()=>window.PsychDeskCore;
  const steps=[
-  {tag:'01 · READING',title:'Begin at the bookshelf.',copy:'The reference collection starts with Biological Psychology. Open its cover for the complete study companion and chapter notes.',tab:'today',selector:'.desk-original-cover',icon:'▤'},
-  {tag:'02 · FOCUS',title:'One study session at a time.',copy:'Focus has the study timer and the 3D World. Choose a duration and begin whenever you are ready.',tab:'focus',selector:'.focus-room-intro',icon:'◷'},
-  {tag:'03 · RESOURCES',title:'Only the tools worth keeping.',copy:'Find the PDF reader, References, Sticky Notes, Psychology Dictionary and Timeline under More tools.',tab:'tools',selector:'.desktop-tool-home .study-tools-grid',icon:'✧'},
-  {tag:'04 · YOUR SPACE',title:'Keep your work connected.',copy:'Google sign-in is optional for exploring. When you sign in, supported study records can sync to your account. Your private Drive files remain separate.',tab:null,selector:'#accountBtn',icon:'☁'}
+  {tag:'Reading',title:'Begin at the bookshelf.',copy:'The reference collection starts with Biological Psychology. Open its cover for the complete study companion and chapter notes.',tab:'today',selector:'.desk-original-cover',icon:'▤'},
+  {tag:'Focus',title:'One study session at a time.',copy:'Focus has the study timer and the 3D World. Choose a duration and begin whenever you are ready.',tab:'focus',selector:'.focus-room-intro',icon:'◷'},
+  {tag:'Tools',title:'Only the tools worth keeping.',copy:'The PDF reader, References, Sticky notes, Dictionary and Timeline are always in the menu. This page lists every tool.',tab:'tools',selector:'.desktop-tool-home .study-tools-grid',icon:'✧'},
+  {tag:'Your account',title:'Keep your work connected.',copy:'Google sign-in is optional for exploring. When you sign in, supported study records can sync to your account. Your private Drive files remain separate.',tab:null,selector:'#accountBtn',icon:'☁'}
  ];
  let active=false,stage=-1,panel=null,shield=null,spotlight=null,previousFocus=null;
  let invite=null,resizeFrame=0,observe=null,changedByTour=false,stopped=false;
@@ -142,10 +142,10 @@
  }
  function welcomeMarkup(){
   return '<div class="tour-scene"><div class="tour-sky" aria-hidden="true"><div class="tour-day"></div></div>'+
-   '<div class="tour-welcome-meta"><span class="tour-mini-rule"></span> A SPACE FOR PSYCHOLOGY</div>'+
+   '<div class="tour-welcome-meta"><span class="tour-mini-rule"></span> A space for psychology</div>'+
    '<div class="tour-welcome-symbol" aria-hidden="true">ψ</div>'+
    '<div class="tour-intro-path" aria-label="Four things you can explore">'+
-   '<span><b>01</b> Bookshelf</span><span><b>02</b> Focus</span><span><b>03</b> Resources</span><span><b>04</b> Your account</span></div></div>';
+   '<span><b>01</b> Bookshelf</span><span><b>02</b> Focus</span><span><b>03</b> Tools</span><span><b>04</b> Your account</span></div></div>';
  }
  function paint(){
   if(!active)return;
@@ -155,8 +155,8 @@
   shield.className='tour-shield '+(welcome||complete?'tour-shield-soft':'tour-shield-clear');
   const progress=Math.max(0,Math.min(stage+1,steps.length));
   const bar=$('#tourProgress');if(bar){bar.value=progress;bar.max=steps.length;}
-  setText('tourCount',welcome?'FIRST VISIT':complete?'READY TO STUDY':String(stage+1).padStart(2,'0')+' / '+steps.length);
-  setText('tourStepLabel',welcome?'WELCOME TO PSYCHDESK':complete?'INTRO COMPLETE':steps[stage].tag);
+  setText('tourCount',welcome?'First visit':complete?'Ready to study':String(stage+1).padStart(2,'0')+' / '+steps.length);
+  setText('tourStepLabel',welcome?'Welcome to PsychDesk':complete?'Introduction finished':steps[stage].tag);
   setText('tourTitle',welcome?'A space to study psychology.':complete?'The desk is ready.':steps[stage].title);
   setText('tourText',welcome?'Reference books, a quiet focus room, and the tools needed for studying. Here is where everything lives.':complete?'Start with a book or explore at your own pace. This introduction is always available again in Settings.':steps[stage].copy);
   const extra=$('#tourExtra');if(extra)extra.innerHTML=welcome?welcomeMarkup():'';
@@ -177,7 +177,12 @@
    el?.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});
   }
   schedule();
-  requestAnimationFrame(()=>{schedule();focusPanel()});
+  requestAnimationFrame(()=>{
+   schedule();focusPanel();
+   // Pages slide in as they open, so measure again once they have settled.
+   const page=$('#main'),moving=page?.getAnimations?.({subtree:true}).filter(a=>a.effect?.getComputedTiming().endTime<2000)||[];
+   Promise.allSettled(moving.map(a=>a.finished)).then(schedule);setTimeout(schedule,700);
+  });
  }
  function show(next){
   if(!active)return;
@@ -228,7 +233,7 @@
   panel.setAttribute('aria-labelledby','tourTitle');panel.setAttribute('aria-describedby','tourText');
   panel.innerHTML=
    '<header class="tour-head"><span class="tour-brand"><span class="tour-brand-mark" aria-hidden="true">ψ</span><span>PsychDesk</span></span><button id="tourClose" type="button" data-tour="skip" aria-label="Skip introduction">×</button></header>'+
-   '<div class="tour-progress-head"><span id="tourCount">FIRST VISIT</span><span id="tourStepLabel">WELCOME TO PSYCHDESK</span></div>'+
+   '<div class="tour-progress-head"><span id="tourCount">First visit</span><span id="tourStepLabel">Welcome to PsychDesk</span></div>'+
    '<progress id="tourProgress" max="4" value="0" aria-label="Introduction progress"></progress>'+
    '<div class="tour-body"><h2 id="tourTitle" tabindex="-1"></h2><p id="tourText"></p><div id="tourExtra"></div></div>'+
    '<p class="tour-status" id="tourStatus" role="status"></p>'+

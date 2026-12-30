@@ -77,7 +77,7 @@ function render(items){
   (r.abstract?'<p class="psy-academic-abstract">'+h(r.abstract)+(r.abstract.length===420?'…':'')+'</p>':'')+
   (r.meshHeadings?.length?'<small>Indexed MeSH topics: '+h(r.meshHeadings.join(', '))+'</small>':'')+
   '<div class="psy-academic-actions"><a href="'+h(r.url)+'" target="_blank" rel="noopener noreferrer">Open paper ↗</a>'+
-  '<button type="button" data-academic-save="'+i+'">Save to Reference Manager</button></div></article>'
+  '<button type="button" data-academic-save="'+i+'">Save to References</button></div></article>'
  ).join('');
 }
 async function search(){
@@ -122,7 +122,7 @@ function save(index){
   type:'journal',subjectId:'',createdAt:now,updatedAt:now};
  data.research.push(saved);
  if(core.save()===false){data.research=data.research.filter(x=>x!==saved);core.toast('Could not save the paper. Free storage and retry.');return;}
- core.toast('Paper saved to Reference Manager.');
+ core.toast('Paper saved to References.');
 }
 document.addEventListener('click',event=>{
  if(event.target.closest('#psyAcademicSearch')){event.preventDefault();void search();return;}

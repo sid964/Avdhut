@@ -60,23 +60,14 @@ test('the course renders independently of existing personal mind maps and notes'
  assert.equal(JSON.stringify(data),before);
  assert.equal(store.size,0,'render must not write progress or change account data');
 });
-test('navigation, assets and cache release include the new course',()=>{
+// The graph course was retired in favour of the Psychopathology study notes (#93).
+// Its data and saved progress stay in the repository; the site no longer loads or links it.
+test('the retired graph course is not loaded or linked, and its page redirects',()=>{
  const html=read('index.html'),app=read('app.js'),sw=read('sw.js');
- for(const file of ['psychopathology-course-data.js','psychopathology-graph.js','psychopathology-graph.css']){
-  assert.ok(html.includes(file),'missing HTML asset '+file);
-  assert.ok(sw.includes('./'+file),'missing service-worker asset '+file);
- }
- assert.ok(!html.includes('data-tab="psychopathology"'),'subject should not be a standalone sidebar navigation item');
- assert.ok(app.includes('class="psychology-subject-card"'),'subject card is inside Overall Psychology Learning');
- assert.ok(app.includes('Psychology subjects'));
- assert.ok(app.includes('data-tab="psychopathology"'));
- assert.ok(!app.includes("['psychopathology','◈','Psychopathology course'"),'not a separate Explore launcher');
- assert.ok(app.includes("tab==='psychopathology'"));
- assert.ok(app.includes('PsychDeskPsychopathology?.mount()'));
- assert.ok(html.includes('data-tab="psychology"'),'existing overall psychology section preserved');
- assert.ok(html.includes('data-tab="mindmap"')||app.includes("tab==='mindmap'"),'personal mind map route preserved');
- assert.match(read('psychopathology-graph.js'),/← Overall psychology learning/);
- assert.match(read('world\/world-bridge.js'),/psychopathology/);
+ for(const file of ['psychopathology-course-data.js','psychopathology-graph.js'])assert.ok(!html.includes(file),file+' should not load');
+ assert.ok(!html.includes('data-tab="psychopathology"'));
+ assert.match(app,/retiredTabs=new Set\([^)]*'psychopathology'/);
+ assert.ok(sw.includes("'./psychopathology-9e.html'"),'the study notes replace it');
 });
 
 test('reattached ninth edition page references and Janelle case are accurately attributed',()=>{

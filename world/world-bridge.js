@@ -3,7 +3,9 @@
 (()=>{'use strict';
 const main=document.getElementById('main');
 if(!main)return;
-const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts']);
+const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts','files']);
+// Pages that have moved: notes are kept in Library, and recall is practised in Concept Lab.
+const moved={notes:'files',recall:'concepts'};
 const KEY='psychdeskViewV1';
 const isCompanionRoute=()=>/^#companion\/[a-z0-9-]+(?:\/|$)/.test(location.hash);
 const isBookRoute=()=>/^#books(?:\/|$)/.test(location.hash);
@@ -21,7 +23,8 @@ function routeFromHash(){
  if(!match)return null;
  if(match[1]==='world')return {kind:'world',from:'today'};
  if(match[1]==='garden')return {kind:'garden',from:'today'};
- return allowed.has(match[1])?{kind:'tab',tab:match[1]}:null;
+ const name=moved[match[1]]||match[1];
+ return allowed.has(name)?{kind:'tab',tab:name}:null;
 }
 function urlFor(view){
  const next=new URL(location.href);
@@ -113,8 +116,9 @@ function receive(event){
  const data=event.data;
  if(!data||typeof data!=='object')return;
  if(data.type==='psychworld:close'){requestClose();return;}
- if(data.type!=='psychworld:visit'||!allowed.has(data.tab)||data.tab==='today')return;
- const destination=data.tab;
+ if(data.type!=='psychworld:visit')return;
+ const destination=moved[data.tab]||data.tab;
+ if(destination==='today'||destination!=='garden'&&!allowed.has(destination))return;
  destroyWorld();
  // Keep the World entry: Back restores it and Forward restores the room.
  if(destination==='garden'){

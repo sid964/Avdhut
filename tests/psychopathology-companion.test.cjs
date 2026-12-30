@@ -47,7 +47,7 @@ test('Psychopathology companion is complete, source-mapped and linked in Bookshe
   assert.match(svg,/<svg /);
   assert.match(svg,/ORIGINAL EXPLANATORY STUDY DIAGRAM/);
  }
- assert.match(fs.readFileSync(path.join(root,'book-reader.js'),'utf8'),/psychopathology-9e.html/);
+ assert.match(fs.readFileSync(path.join(root,'book-reader.js'),'utf8'),/id:'psychopathology-9e'/);
  const files=fs.readdirSync(path.join(root,'psychopathology-assets'));
  assert.equal(files.filter(file=>file.endsWith('.pdf')).length,0);
 });

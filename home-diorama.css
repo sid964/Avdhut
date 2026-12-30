@@ -1,6 +1,6 @@
 /* Home-only material system. Artwork uses shaded vector geometry, no canvas or GPU loop. */
 .garden-home{
- --desk-surface:#121613;--desk-edge:#343d34;--desk-light:#e1dfcf;
+ --desk-surface:#141714;--desk-edge:#3a4038;--desk-light:#e1dfcf;
  position:relative;isolation:isolate;
  background:radial-gradient(ellipse 62% 36% at 76% 17%,#a5b6a00a,transparent 85%);
 }
@@ -8,8 +8,8 @@
  display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
  grid-template-rows:auto!important;align-items:center;gap:16px!important;
  min-height:420px!important;padding:36px!important;overflow:hidden;
- border-radius:24px!important;border:1px solid #30382f!important;
- background:radial-gradient(ellipse at 80% 24%,#9eaea318,transparent 55%),linear-gradient(160deg,#101411,#030504 80%)!important;
+ border-radius:24px!important;border:1px solid #30362d!important;
+ background:radial-gradient(ellipse at 80% 24%,#9eaea318,transparent 55%),linear-gradient(160deg,#141714,#000 80%)!important;
  box-shadow:inset 0 1px #c7d0bd14,0 24px 48px -32px #000!important;
 }
 .garden-home .garden-landing::before{
@@ -26,9 +26,9 @@
  grid-column:1!important;grid-row:1!important;position:relative;
  width:100%!important;max-width:none!important;padding:0!important;
 }
-.garden-home .garden-heading h1{font-size:clamp(34px,3.7vw,53px)!important;line-height:1.13!important;letter-spacing:-.045em!important;max-width:13ch!important}
+.garden-home .garden-heading h1{font-size:clamp(32px,3.7vw,56px)!important;line-height:1.13!important;letter-spacing:-.045em!important;max-width:13ch!important}
 .garden-home .garden-heading h1 em{font-style:normal!important}
-.garden-home .garden-heading .studio-kicker{font-size:10px!important;letter-spacing:.12em!important;line-height:1.7!important}
+.garden-home .garden-heading .studio-kicker{font-size:12px!important;letter-spacing:.12em!important;line-height:1.7!important}
 .garden-home .garden-heading p{font-size:15px!important;line-height:1.65!important;max-width:36ch!important}
 .garden-home .garden-art-wrap{
  position:relative!important;inset:auto!important;grid-column:2!important;grid-row:1!important;
@@ -37,15 +37,15 @@
 .garden-home .garden-art{filter:none!important;overflow:visible}
 .garden-home .garden-world{aspect-ratio:660/480!important}
 .garden-home .garden-entry button{min-height:46px!important;border-radius:12px!important;white-space:normal}
-.garden-home .garden-main-btn{box-shadow:inset 0 1px #eaf4df70,0 4px 0 #455b43,0 8px 16px #0004!important}
-.garden-home .garden-soft-btn{box-shadow:inset 0 1px #d5dfc711,0 3px 0 #030603!important}
+.garden-home .garden-main-btn{box-shadow:inset 0 1px #eaf4df70,0 4px 0 #465a49,0 8px 16px #0004!important}
+.garden-home .garden-soft-btn{box-shadow:inset 0 1px #d5dfc711,0 3px 0 #000!important}
 .garden-home .garden-entry button:active{transform:translateY(2px)!important}
 .garden-home .studio-garden-context{margin:16px 0 26px!important}
 /* A recessed desk tray contains two distinct objects: a bound notebook and an idea card. */
 .garden-home .desk-shelf{
  position:relative;margin:0 3px 26px;padding:20px 24px 32px;
- border:1px solid #353a32;border-bottom:8px solid #22281f;border-radius:13px 13px 18px 18px;
- background:linear-gradient(178deg,#181d18,#0c100d 85%);
+ border:1px solid #30362d;border-bottom:8px solid #28291f;border-radius:13px 13px 18px 18px;
+ background:linear-gradient(178deg,#181d18,#111 85%);
  box-shadow:inset 0 2px 6px #0007,0 1px #646e5940,0 18px 28px -20px #000;
 }
 .garden-home .desk-shelf::after{
@@ -53,14 +53,14 @@
  background:linear-gradient(90deg,transparent,#bec4a733,transparent);
 }
 .garden-home .desk-shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
-.garden-home .desk-shelf-heading>.studio-kicker{color:var(--muted);font-size:11px;letter-spacing:.13em}
+.garden-home .desk-shelf-heading>.studio-kicker{color:var(--muted);font-size:12px;letter-spacing:.13em}
 .garden-home .desk-shelf-heading button{min-height:44px;font-size:13px;color:var(--ink);padding:8px 0;background:none;border:0}
 .garden-home .garden-stories{gap:26px;align-items:stretch;perspective:1200px}
 html[data-theme="dark"] .garden-home .garden-notebook,
 html[data-theme="dark"] .garden-home .garden-seed{
- background:linear-gradient(110deg,#1e2720,#131a15)!important;
+ background:linear-gradient(110deg,#1e2720,#181d18)!important;
  border:1px solid #495142!important;
- box-shadow:inset 1px 1px #dbe1c920,3px 4px 0 #30382d,5px 6px 0 #777b5e55,7px 9px 0 #252c23,10px 18px 20px -8px #0009!important;
+ box-shadow:inset 1px 1px #dbe1c920,3px 4px 0 #30362d,5px 6px 0 #777b5e55,7px 9px 0 #1e2720,10px 18px 20px -8px #0009!important;
 }
 .garden-home .garden-notebook{
  border-radius:5px 14px 14px 5px!important;padding:28px 26px 25px 34px!important;
@@ -76,7 +76,7 @@ html[data-theme="dark"] .garden-home .garden-seed{
 .garden-home .garden-notebook h3{font-size:clamp(24px,2.4vw,32px)!important;line-height:1.2!important;margin:20px 0 12px!important;max-width:24ch}
 .garden-home .garden-notebook-copy p{font-size:14px!important;line-height:1.7!important}
 html[data-theme="dark"] .garden-home .garden-seed{
- background:linear-gradient(140deg,#28291f,#1a1e17)!important;border-color:#4a4c3b!important;
+ background:linear-gradient(140deg,#28291f,#181d18)!important;border-color:#4a4c3b!important;
 }
 .garden-home .garden-seed{border-radius:9px!important;transform:rotateY(-3deg);padding:26px!important}
 .garden-home .garden-seed h2{font-size:clamp(24px,2.4vw,32px)!important}
@@ -86,9 +86,9 @@ html[data-theme="dark"] .garden-home .garden-seed{
 /* Saved ideas become small brass plant markers; each retains its real concept action. */
 .garden-home .garden-flower{width:44px;height:44px;padding:8px;display:grid;place-items:center;filter:none;transform:translate(-50%,-50%)}
 .garden-home .garden-flower:hover,.garden-home .garden-flower:focus-visible{transform:translate(-50%,-55%)}
-.garden-home .garden-flower:focus-visible{outline:2px solid #f0dfb3;outline-offset:2px}
+.garden-home .garden-flower:focus-visible{outline:2px solid #eee1b9;outline-offset:2px}
 .idea-sprout{position:relative;display:block;width:3px;height:23px;background:linear-gradient(90deg,#5f7550,#bbc39a);box-shadow:3px 3px 3px #0005;transform:rotate(-8deg)}
-.idea-sprout::before,.idea-sprout::after{content:"";position:absolute;top:0;width:13px;height:9px;background:linear-gradient(135deg,#e1d8a7,#798d66);border-radius:2px 12px 2px 12px;box-shadow:0 1px 1px #203422}
+.idea-sprout::before,.idea-sprout::after{content:"";position:absolute;top:0;width:13px;height:9px;background:linear-gradient(135deg,#e1d0a2,#798d66);border-radius:2px 12px 2px 12px;box-shadow:0 1px 1px #23372b}
 .idea-sprout::before{right:2px;transform:rotate(15deg)}
 .idea-sprout::after{left:2px;top:-5px;transform:scaleX(-1) rotate(30deg)}
 .garden-home .garden-flower-0{left:25%;top:65%}.garden-home .garden-flower-1{left:37%;top:59%}
@@ -100,11 +100,11 @@ html[data-theme="dark"] .garden-home .garden-seed{
 .garden-home .garden-art{animation:none!important}
 .garden-home .garden-canopy{animation-duration:9s!important}
 .garden-home .garden-pond-ripple{animation-duration:7s!important}
-html[data-theme="light"] .garden-home{--desk-surface:#ece9dd;--desk-edge:#c6c6b2}
-html[data-theme="light"] .garden-home .garden-landing{background:radial-gradient(ellipse at 80% 20%,#fbf8e9,transparent 60%),linear-gradient(140deg,#eaece0,#dce3d5)!important;border-color:#cbd3c1!important}
-html[data-theme="light"] .garden-home .desk-shelf{background:linear-gradient(#e4e3d5,#d6d9c9);border-color:#b6bdab;border-bottom-color:#b7bfab;box-shadow:inset 0 2px 5px #6a725122,0 14px 26px -22px #354231}
-html[data-theme="light"] .garden-home .garden-notebook{background:linear-gradient(105deg,#f6f3e7,#e9ebdd)!important;border-color:#bac4aa!important;box-shadow:3px 4px #b9c1a9,5px 6px #eff0e0,7px 9px #aab69d,10px 18px 20px -8px #4a5b4133!important}
-html[data-theme="light"] .garden-home .garden-seed{background:linear-gradient(140deg,#fff9e8,#f0eddc)!important;box-shadow:3px 4px #c9c8b2,5px 6px #f8f6e8,7px 9px #b8bda6,10px 18px 20px -8px #4a5b4133!important}
+html[data-theme="light"] .garden-home{--desk-surface:#eee9e1;--desk-edge:#c7c4b5}
+html[data-theme="light"] .garden-home .garden-landing{background:radial-gradient(ellipse at 80% 20%,#fff9e9,transparent 60%),linear-gradient(140deg,#e1e9dd,#d7e3d4)!important;border-color:#c9d1bc!important}
+html[data-theme="light"] .garden-home .desk-shelf{background:linear-gradient(#e1dfcf,#d0d9cd);border-color:#b6bdab;border-bottom-color:#b6bdab;box-shadow:inset 0 2px 5px #6a725122,0 14px 26px -22px #354231}
+html[data-theme="light"] .garden-home .garden-notebook{background:linear-gradient(105deg,#f6f3eb,#e1e9dd)!important;border-color:#b6bdab!important;box-shadow:3px 4px #b9c1a9,5px 6px #e7f0df,7px 9px #a7bba8,10px 18px 20px -8px #4a5b4133!important}
+html[data-theme="light"] .garden-home .garden-seed{background:linear-gradient(140deg,#fff9e9,#eee7d8)!important;box-shadow:3px 4px #c9c8b2,5px 6px #fff9e9,7px 9px #b9c1a9,10px 18px 20px -8px #4a5b4133!important}
 @media(max-width:899px){
  .garden-home .garden-landing{grid-template-columns:minmax(0,1fr)!important;padding:26px!important;gap:0!important;min-height:0!important}
  .garden-home .garden-heading h1{max-width:20ch!important}
@@ -121,10 +121,10 @@ html[data-theme="light"] .garden-home .garden-seed{background:linear-gradient(14
  .garden-home .studio-garden-context{margin:12px 0 20px!important}
  .garden-home .desk-shelf{padding:10px 14px 25px;margin-inline:0}
  .garden-home .desk-shelf-heading{margin-bottom:12px}
- .garden-home .desk-shelf-heading>.studio-kicker{font-size:10px}
+ .garden-home .desk-shelf-heading>.studio-kicker{font-size:12px}
  .garden-home .garden-notebook{padding:22px 18px 20px 24px!important;min-height:0!important}
  .garden-home .garden-seed{padding:20px!important}
- .garden-home .garden-notebook h3{font-size:25px!important;margin-top:16px!important}
+ .garden-home .garden-notebook h3{font-size:24px!important;margin-top:16px!important}
  .garden-home .garden-stories{gap:24px!important}
 }
 @media(prefers-reduced-motion:reduce){
@@ -203,13 +203,13 @@ html[data-motion="off"] .garden-home :is(.garden-notebook,.garden-seed,.garden-e
 }
 /* Neutral interface palette. Botanical SVG fills remain natural. */
 html[data-theme="dark"]{
- --bg:#000;--paper:#171717;--nav:#101010;--ink:#f2f0eb;
- --muted:#b3b0aa;--line:#343434;--green:#e4dfd5;--greenlight:#282726;
- --ui-accent:#e4dfd5;--ui-on-accent:#242321;--ui-surface:#171717;--ui-text:#f2f0eb;--ui-muted:#b3b0aa;--ui-border:#343434;
+ --bg:#000;--paper:#111;--nav:#111;--ink:#f6f3eb;
+ --muted:#b3b0aa;--line:#333;--green:#dcded4;--greenlight:#292929;
+ --ui-accent:#dcded4;--ui-on-accent:#222;--ui-surface:#111;--ui-text:#f6f3eb;--ui-muted:#b3b0aa;--ui-border:#333;
 }
 html[data-theme="light"]{
- --ink:#302e2b;--muted:#6d6860;--line:#d8d3ca;--green:#514c45;--greenlight:#e9e4db;
- --ui-accent:#514c45;--ui-on-accent:#fffdf8;--ui-surface:#fffcf6;--ui-text:#302e2b;--ui-muted:#6d6860;--ui-border:#d8d3ca;
+ --ink:#34302b;--muted:#716960;--line:#d6d3ce;--green:#514c45;--greenlight:#eee9e1;
+ --ui-accent:#514c45;--ui-on-accent:#fffcf6;--ui-surface:#fffcf6;--ui-text:#34302b;--ui-muted:#716960;--ui-border:#d6d3ce;
 }
 html[data-theme] .garden-home :is(h1,h1 em,h2,h3,.studio-kicker,.studio-concept,.studio-story-mark,.garden-text-btn,.studio-garden-open,.studio-garden-open span){
  color:var(--ui-text)!important;-webkit-text-fill-color:var(--ui-text)!important;
@@ -220,13 +220,13 @@ html[data-theme] :is(.primary,.garden-main-btn,.study-flow-entry-primary),
 html[data-theme] .garden-home .garden-seed .studio-explore{
  background:var(--ui-accent)!important;color:var(--ui-on-accent)!important;border-color:var(--ui-accent)!important;
 }
-html[data-theme] .garden-home .garden-main-btn{box-shadow:inset 0 1px #ffffff30,0 3px 0 #67635c,0 7px 14px #0003!important}
+html[data-theme] .garden-home .garden-main-btn{box-shadow:inset 0 1px #ffffff30,0 3px 0 #686056,0 7px 14px #0003!important}
 html[data-theme] :is(.secondary,.garden-soft-btn,.mini-btn,.filter,.icon-btn,.card,.stat,.subject-card,.note-card,.task-row,.material-card,.modal,.study-flow-entry-secondary),
 html[data-theme] .garden-home .garden-seed .studio-save{
  background:var(--ui-surface)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important;
 }
 html[data-theme] :is(.topbar,.bottom-nav,.desktop-rail){border-color:var(--ui-border)!important}
-html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail){background:#0b0b0b!important}
+html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail){background:#111!important}
 html[data-theme] .desktop-rail .rail-link{color:var(--ui-muted)!important}
 html[data-theme] .desktop-rail .rail-link.active,
 html[data-theme] .nav-item.active .nav-ico{background:var(--greenlight)!important;color:var(--ui-text)!important}
@@ -259,11 +259,11 @@ html[data-theme="dark"] .garden-home .studio-kicker{color:#c2bdb4!important}
 html[data-theme="light"] .garden-home .garden-heading .studio-kicker,
 html[data-theme="light"] .garden-home .studio-kicker{color:#615d57!important}
 html[data-theme="dark"] .garden-home .garden-main-btn{
- background:#e6e2d9!important;border-color:#e6e2d9!important;color:#1d1c19!important;
+ background:#dcded4!important;border-color:#dcded4!important;color:#1b1b1b!important;
  box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
 }
 html[data-theme="dark"] .garden-home .garden-soft-btn{
- background:#1c1b1a!important;border-color:#3e3b36!important;color:#e9e5dc!important;
+ background:#1b1b1b!important;border-color:#363732!important;color:#eee9e1!important;
  box-shadow:none!important;
 }
 html[data-theme="dark"] .garden-home .desk-shelf,
@@ -274,24 +274,24 @@ html[data-theme="light"] .garden-home .desk-shelf{
 .garden-home .desk-shelf::after{display:none!important}
 html[data-theme="dark"] .garden-home .garden-notebook,
 html[data-theme="dark"] .garden-home .garden-seed{
- background:linear-gradient(145deg,#1c1b19,#111110)!important;
- border:1px solid #37342f!important;border-left-color:#403c35!important;
+ background:linear-gradient(145deg,#1b1b1b,#111)!important;
+ border:1px solid #34302b!important;border-left-color:#403c35!important;
  box-shadow:0 12px 26px -22px #000!important;
 }
 html[data-theme="light"] .garden-home .garden-notebook,
 html[data-theme="light"] .garden-home .garden-seed{
- background:linear-gradient(145deg,#faf8f3,#f0ece4)!important;
- border:1px solid #d6d0c5!important;box-shadow:0 12px 24px -22px #3e3326!important;
+ background:linear-gradient(145deg,#fffcf6,#eee9e1)!important;
+ border:1px solid #d9d2c2!important;box-shadow:0 12px 24px -22px #3e3326!important;
 }
 html[data-theme="dark"] .garden-home .garden-seed .studio-explore{
- background:#e6e2d9!important;border-color:#e6e2d9!important;color:#171717!important;
+ background:#dcded4!important;border-color:#dcded4!important;color:#111!important;
 }
 html[data-theme="dark"] .garden-home .garden-seed .studio-save{
- color:#e6e2d9!important;border-color:#55504a!important;
+ color:#dcded4!important;border-color:#514c45!important;
 }
 html[data-theme="dark"] .garden-home .garden-seed .studio-concept,
 html[data-theme="dark"] .garden-home .garden-seed .studio-feature-credit,
-html[data-theme="dark"] .garden-home .studio-garden-context{color:#bbb5aa!important}
+html[data-theme="dark"] .garden-home .studio-garden-context{color:#bcb0a3!important}
 @media(max-width:570px){
  .garden-home .garden-landing{padding:20px 8px 6px!important}
  .garden-home .desk-shelf{padding:5px 0 20px!important}

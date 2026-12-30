@@ -10,13 +10,13 @@
 #main .has-shelf3d .desk-book-cover {display:none}
 .shelf3d {position:absolute;z-index:1;top:0;left:calc(-1 * var(--gutter));right:calc(-1 * var(--edge));height:var(--stage);color:var(--ink);overflow:clip}
 .shelf3d canvas {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px!important}
-.shelf3d button,.shelf3d-detail button,.shelf3d-read {font:600 13px/1 Manrope,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+.shelf3d button,.shelf3d-detail button,.shelf3d-read {font:600 13px/1 var(--font-ui);color:inherit;background:none;border:0;cursor:pointer}
 .shelf3d-info {position:absolute;left:var(--gutter);bottom:var(--space-3);width:min(56%,760px);pointer-events:none}
 .shelf3d-meta {display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:12px;color:var(--muted)}
 .shelf3d-meta b {color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-#main .shelf3d-title {margin:0;font:600 clamp(34px,4.9vw,74px)/1 Manrope,system-ui,sans-serif;letter-spacing:-.05em;color:var(--ink);text-shadow:0 0 28px var(--bg),0 0 8px var(--bg)}
+#main .shelf3d-title {margin:0;font:600 clamp(32px,4.9vw,72px)/1 var(--font-ui);letter-spacing:-.05em;color:var(--ink);text-shadow:0 0 28px var(--bg),0 0 8px var(--bg)}
 #main .shelf3d-title.is-long {font-size:clamp(24px,2.7vw,40px);line-height:1.06}
-.shelf3d-about {position:absolute;right:var(--edge);bottom:76px;width:300px;margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);pointer-events:none;text-shadow:0 0 12px var(--bg)}
+.shelf3d-about {position:absolute;right:var(--edge);bottom:76px;width:300px;margin:0;font-size:13px;line-height:1.5;color:var(--muted);pointer-events:none;text-shadow:0 0 12px var(--bg)}
 /* Beside the spines there is room for the description; in the wave it would sit on a book. */
 .shelf3d:not(.is-line) .shelf3d-about {display:none}
 .shelf3d-tools {position:absolute;right:var(--edge);bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-1)}
@@ -29,15 +29,15 @@
 .shelf3d svg {width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .shelf3d-tag {position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s}
 .shelf3d-tag::before {content:"";position:absolute;left:-5px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 25%,transparent)}
-.shelf3d-tag span {display:block;width:max-content;margin-left:14px;padding:4px 11px 5px;background:var(--ink);color:var(--bg);font:700 21px/1 Caveat,cursive}
-.shelf3d-tag em {display:block;width:max-content;margin:3px 0 0 14px;padding:5px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 10.5px/1 Manrope,sans-serif}
+.shelf3d-tag span {display:block;width:max-content;margin-left:14px;padding:4px 11px 5px;background:var(--ink);color:var(--bg);font:700 20px/1 var(--font-hand)}
+.shelf3d-tag em {display:block;width:max-content;margin:3px 0 0 14px;padding:5px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 12px/1 var(--font-ui)}
 .shelf3d-live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .shelf3d-index {position:absolute;inset:0;z-index:4;padding:var(--space-5) var(--edge) var(--space-4) var(--gutter);background:color-mix(in srgb,var(--bg) 94%,transparent);overflow:auto}
 .shelf3d-index[hidden] {display:none}
 .shelf3d-index>button {min-height:44px;padding:0 14px;border:1px solid var(--line)}
 .shelf3d-index ol {list-style:none;margin:var(--space-3) 0 0;padding:0}
 .shelf3d-index li button {display:grid;grid-template-columns:3em 1fr auto;gap:16px;align-items:baseline;width:100%;padding:18px 4px;text-align:left;border-bottom:1px solid var(--line)}
-.shelf3d-index b {font:500 clamp(18px,2.2vw,30px)/1.2 Manrope,sans-serif;letter-spacing:-.03em}
+.shelf3d-index b {font:500 clamp(18px,2.2vw,32px)/1.2 var(--font-ui);letter-spacing:-.03em}
 .shelf3d-index span {color:var(--muted);font-weight:500}
 
 /* A book in the hand. */
@@ -56,27 +56,27 @@
 .shelf3d-detail .shelf3d-read {background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 .shelf3d-sample {min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 20px}
 .shelf3d-spot[data-spot="1"] {height:min(34svh,300px);width:220px;flex:none}
-.shelf3d-sample h2 {margin:36px 0 8px;max-width:22ch;font:600 clamp(26px,3vw,42px)/1.08 Manrope,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.shelf3d-sample h2 {margin:36px 0 8px;max-width:22ch;font:600 clamp(28px,3vw,40px)/1.08 var(--font-ui);letter-spacing:-.04em;text-wrap:balance}
 .shelf3d-by {margin:0;font-size:13px;color:var(--muted)}
 .shelf3d-bars {width:min(520px,86vw);height:36px;margin:32px 0 20px;display:flex;align-items:center;gap:2px;cursor:pointer}
 .shelf3d-bars i {flex:1;border-radius:1px;background:var(--line);transition:background .15s}
 .shelf3d-bars i.on {background:var(--ink)}
 .shelf3d-play {display:flex;gap:var(--space-1)}
-.shelf3d-excerpt {width:min(640px,88vw);margin:34px 0 0;font:400 clamp(18px,1.6vw,23px)/1.5 Georgia,serif;text-wrap:pretty;color:var(--muted)}
+.shelf3d-excerpt {width:min(640px,88vw);margin:34px 0 0;font:400 clamp(18px,1.6vw,24px)/1.5 var(--font-ui);text-wrap:pretty;color:var(--muted)}
 .shelf3d-excerpt span {transition:color .35s}
 .shelf3d-excerpt span.on {color:var(--ink)}
 .shelf3d-specs {display:grid;grid-template-columns:1.2fr 1fr 230px;gap:var(--space-5);align-items:start;padding:var(--space-5) var(--edge) 96px;border-top:1px solid var(--line);min-height:70svh}
-.shelf3d-specs p {margin:0;font-size:clamp(16px,1.5vw,21px);line-height:1.5;max-width:34em}
+.shelf3d-specs p {margin:0;font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:34em}
 .shelf3d-detail dl {margin:0}
 .shelf3d-specs dl div {display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
 .shelf3d-detail dt {color:var(--muted);font-weight:500}
 .shelf3d-detail dd {margin:0;font-weight:600;text-align:right}
 .shelf3d-spot[data-spot="2"] {height:270px}
 .shelf3d-end {padding:var(--space-5) var(--edge) 150px;border-top:1px solid var(--line)}
-.shelf3d-end h3 {margin:0;font:300 clamp(52px,11.5vw,178px)/.95 'PsychDesk Display',Georgia,serif!important;letter-spacing:-.045em!important;text-wrap:balance}
+.shelf3d-end h3 {margin:0;font:300 clamp(56px,11.5vw,178px)/.95 var(--font-display)!important;letter-spacing:-.045em!important;text-wrap:balance}
 .shelf3d-end dl {display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin:var(--space-6) 0 var(--space-5)}
 .shelf3d-end dl div {border-top:1px solid var(--line);padding-top:12px;font-size:13px}
-.shelf3d-end dd {margin-top:8px;text-align:left;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.04em;line-height:1}
+.shelf3d-end dd {margin-top:8px;text-align:left;font-size:clamp(32px,4.6vw,64px);letter-spacing:-.04em;line-height:1}
 html.shelf3d-open {overflow:hidden}
 @media(max-width:899px) {
  #main .desktop-bookshelf.has-shelf3d {--stage:clamp(560px,calc(100svh - 168px),900px)}

@@ -29,7 +29,7 @@
   host.id = 'companionWorkspace';
   host.hidden = true;
   host.setAttribute('aria-label', 'Book reading workspace');
-  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">‹ Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><p class="companion-status" role="status" hidden></p></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
+  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><p class="companion-status" role="status" hidden></p></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
   main.after(host);
   const title = host.querySelector('h1');
   const back = host.querySelector('.companion-back');
@@ -44,7 +44,8 @@
     railToggle.setAttribute('aria-expanded', String(!collapsed));
     railToggle.setAttribute('aria-label', collapsed ? 'Expand workspace navigation' : 'Collapse workspace navigation');
     railToggle.title = collapsed ? 'Expand navigation' : 'Collapse navigation';
-    railToggle.textContent = collapsed ? '»' : '«';
+    railToggle.innerHTML = '<svg class="pd-icon" aria-hidden="true"><use href="#i-' + (collapsed ? 'expand' : 'collapse') + '"/></svg>';
+    try { localStorage.setItem('psychdesk-rail', collapsed ? 'closed' : 'open'); } catch {}
   });
   const toolsToggle = host.querySelector('.companion-tools-toggle');
   const tools = host.querySelector('#companionTools');
@@ -56,7 +57,7 @@
   const resizer = host.querySelector('.companion-resizer');
   const core = () => window.PsychDeskCore;
   const textNode = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
-  let toolsOpen = false;
+  let toolsOpen = false, lastSaved = '';
   let width = 320;
   function setTools(value) {
     toolsOpen = value;
@@ -148,6 +149,10 @@
       const next = '#companion/' + active.id + (url.hash ? '/' + encodeURIComponent(url.hash.slice(1)) : '');
       if (location.hash !== next) history.replaceState(history.state, '', next);
       active.anchor = url.hash.slice(1);
+      if (active.anchor.startsWith('read=')) {
+        const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
+        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read', JSON.stringify({ id: active.id, anchor: active.anchor, title: heading })); }
+      }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
   function watchFrame() {
@@ -157,8 +162,15 @@
     try { frame.contentWindow.addEventListener('hashchange', syncFrameRoute); } catch {}
     syncFrameRoute();
   }
+  const syncReader = () => { try { frame?.contentWindow.dispatchEvent(new Event('psychdesk:reader-sync')); } catch {} };
+  // The book's own header takes over from this one as soon as it has drawn.
+  window.PsychDeskCompanion = Object.freeze({
+    exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
+    state: () => ({ tools: toolsOpen, focus: focused }), ready: () => { host.classList.add('has-reader-bar'); status.hidden = true; }
+  });
   function createFrame(target) {
     if (frame) frame.remove();
+    host.classList.remove('has-reader-bar');
     active = { ...target };
     const src = bookURL(target.id, target.anchor);
     frame = document.createElement('iframe');
@@ -281,7 +293,7 @@
     hide();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && focused && !document.querySelector('#modalRoot .modal')) setFocus(false);
+    if (event.key === 'Escape' && focused && !document.querySelector('#modalRoot .modal')) { setFocus(false); syncReader(); }
   });
   let noteScope = core()?.getStorageKey();
   function refreshAccount() {

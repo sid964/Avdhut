@@ -477,10 +477,13 @@ test('malformed imported subject color does not become arbitrary CSS or an exter
  const old=JSON.parse(JSON.stringify(env.core.getData()));
  old.subjects.push({id:'unsafe-style',name:'Unsafe color test',color:'url(https://untrusted.example/track)'});
  env.core.replaceData(old);
- env.core.setTab('planner');
- const html=env.context.document.querySelector('#main').innerHTML;
- assert.doesNotMatch(html,/url\(https:\/\/untrusted\.example/);
- assert.match(html,/#888888/);
+ for(const page of ['today','focus','files','research','tools']){
+  env.core.setTab(page);
+  assert.doesNotMatch(env.context.document.querySelector('#main').innerHTML,/url\(https:\/\/untrusted\.example/,page);
+ }
+ const rule=source('app.js').match(/const safeColor=(.+?);/)[1],safeColor=eval(rule);
+ assert.equal(safeColor('url(https://untrusted.example/track)'),'#888888');
+ assert.equal(safeColor('#a3213a'),'#a3213a');
 });
 
 test('new edits during slow initial cloud loading are preserved and flagged for resolution',async()=>{

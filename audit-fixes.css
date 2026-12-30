@@ -2,15 +2,15 @@
 @media(max-width:570px){
  .topbar{gap:5px;padding-left:14px;padding-right:14px;min-width:0}
  .topbar .brand{min-width:0;gap:6px;margin-right:auto}
- .topbar .brand-mark{width:34px;height:34px;min-width:34px;border-radius:10px;font-size:22px}
+ .topbar .brand-mark{width:34px;height:34px;min-width:34px;border-radius:10px;font-size:24px}
  .topbar .brand strong{font-size:16px}
- .topbar .brand span{font-size:7px;letter-spacing:.6px}
+ .topbar .brand span{font-size:12px;letter-spacing:.6px}
  .topbar .icon-btn{width:35px;min-width:35px;height:35px;padding:0;margin-left:0}
- .topbar .account-chip{max-width:105px;min-width:0;margin:0;padding:8px 9px;font-size:10px}
+ .topbar .account-chip{max-width:105px;min-width:0;margin:0;padding:8px 9px;font-size:12px}
  .topbar .quick-note-launch{margin-left:0}
  .topbar .drive-status-chip{margin-left:0}
  .bottom-nav{padding-left:3px;padding-right:3px}
- .nav-item{font-size:9px}
+ .nav-item{font-size:12px}
 }
 @media(max-width:405px){
  .topbar .brand>div:not(.brand-mark){display:none}
@@ -25,20 +25,20 @@
  .topbar{gap:4px;padding-inline:9px}
  .topbar .account-chip{max-width:88px}
  .topbar .brand-mark{width:31px;min-width:31px;height:31px}
- .bottom-nav .nav-item{font-size:8.5px}
+ .bottom-nav .nav-item{font-size:12px}
 }
 html[data-theme=light] .quick-capture-heading span,
-html:not([data-theme=dark]) .quick-capture-heading span{color:#616161}
+html:not([data-theme=dark]) .quick-capture-heading span{color:#666}
 html[data-theme=light] .quick-capture-heading p,
 html:not([data-theme=dark]) .quick-capture-heading p{color:#222}
 html[data-theme=light] .quick-capture>textarea,
 html:not([data-theme=dark]) .quick-capture>textarea{
- background:#fff!important;color:#222!important;border-color:#bdbdbd
+ background:#fff!important;color:#222!important;border-color:#bbb
 }
 html[data-theme=light] .quick-more,
-html:not([data-theme=dark]) .quick-more{background:#f7f7f7;border-color:#d0d0d0}
+html:not([data-theme=dark]) .quick-more{background:#fff;border-color:#cecece}
 html[data-theme=light] .quick-more summary,
-html:not([data-theme=dark]) .quick-more summary{color:#343434}
+html:not([data-theme=dark]) .quick-more summary{color:#333}
 html[data-theme=light] .quick-more label,
 html:not([data-theme=dark]) .quick-more label{color:#333}
 html[data-theme=light] .quick-more input,
@@ -60,14 +60,14 @@ html:not([data-theme=dark]) .quick-privacy{color:#555}
 @media(max-width:570px){
  .notes-toolbar{margin-bottom:13px}
  .notes-toolbar-actions{width:100%;margin-left:0;gap:9px}
- .notes-toolbar-actions button{flex:1;min-height:42px;font-size:11px;padding:10px 8px}
+ .notes-toolbar-actions button{flex:1;min-height:42px;font-size:12px;padding:10px 8px}
 }
 /* Neutral AMOLED accents across dashboard and sidebar, not green-tinted panels. */
 html[data-theme=dark] :is(.progress>div,.progress-fill,.stat::before){
- background-color:#929292!important;background-image:none!important
+ background-color:#999!important;background-image:none!important
 }
 html[data-theme=dark] :is(.rail-section-label,.rail-brand small,.rail-caption,.rail-quote,.rail-footer,.crumb-overline){
- color:#9d9d9d!important
+ color:#999!important
 }
 html[data-theme=dark] .dashboard-page .hero::after{color:#555!important}
 
@@ -78,13 +78,13 @@ html[data-theme=dark] .dashboard-page .hero::after{color:#555!important}
 }
 
 /* Emergency recovery view: never hide the original malformed study data. */
-.recovery-warning{display:grid;gap:12px;max-width:100%;margin:8px 0 24px!important;padding:19px!important;background:#161616!important;color:#eee!important;border:1px solid #777!important;border-radius:14px!important}
+.recovery-warning{display:grid;gap:12px;max-width:100%;margin:8px 0 24px!important;padding:19px!important;background:#111!important;color:#eee!important;border:1px solid #737373!important;border-radius:14px!important}
 .recovery-warning strong{font-size:15px}
-.recovery-warning p{font-size:12px;line-height:1.65;margin:0;overflow-wrap:anywhere;color:#ccc}
+.recovery-warning p{font-size:12px;line-height:1.65;margin:0;overflow-wrap:anywhere;color:#c5c5c5}
 .recovery-warning .button-row{display:flex;gap:9px;flex-wrap:wrap}
 .recovery-warning button{min-height:42px;font-size:12px}
-html[data-theme=light] .recovery-warning{background:#f4f4f4!important;color:#202020!important;border-color:#aaa!important}
-html[data-theme=light] .recovery-warning p{color:#454545!important}
+html[data-theme=light] .recovery-warning{background:#eee!important;color:#222!important;border-color:#aaa!important}
+html[data-theme=light] .recovery-warning p{color:#444!important}
 
 /* Stable dialogs, keyboard navigation and long user-created content. */
 html{scrollbar-gutter:stable}
@@ -111,10 +111,10 @@ body.modal-open{overflow:hidden}
 }
 
 /* Pseudo-elements cannot be matched inside :is(); keep the AMOLED accent neutral. */
-html[data-theme=dark] .stat::before{background:#929292!important;background-image:none!important}
+html[data-theme=dark] .stat::before{background:#999!important;background-image:none!important}
 @media(min-width:900px){
  .topbar .account-chip,.topbar .icon-btn{margin-left:0}
  .rail-symbol{flex-shrink:0;white-space:nowrap;width:22px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
  .rail-link[data-tab=dictionary] .rail-symbol{font-size:12px;letter-spacing:-.5px}
 }
-@media(max-width:570px){.bottom-nav .nav-item{font-size:10px}}
+@media(max-width:570px){.bottom-nav .nav-item{font-size:12px}}

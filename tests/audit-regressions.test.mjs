@@ -18,17 +18,13 @@ const invoke=(e,action,id)=>e.api.invoke(action,{dataset:{id}});
 test('storage access denied at startup still renders the recovery controls',()=>{
  const e=environment({readError:true});assert.ok(e.core);assert.match(e.document.querySelector('#main').innerHTML,/Saved study data needs recovery/);assert.equal(e.core.save(),false);
 });
-test('handwriting accepts input immediately, even before the next animation frame',()=>{
+// The handwriting page was retired (#93). Saved pages must still survive a visit to its old address.
+test('opening a saved handwriting page keeps its strokes although the page is retired',()=>{
  const e=environment({deferFrames:true});e.load('ink-notes.js');
- const canvas=e.document.querySelector('#inkCanvas');
- canvas.getBoundingClientRect=()=>({left:0,top:0,width:600,height:800});
- canvas.getContext=()=>new Proxy({},{get:()=>()=>{}});
- canvas.setPointerCapture=()=>{};
- e.core.getData().inkNotes.push({id:'immediate',title:'My page',strokes:[]});
+ const strokes=[{points:[[10,10],[30,30]]}];
+ e.core.getData().inkNotes.push({id:'immediate',title:'My page',strokes});e.core.save();
  e.window.PsychDeskInk.openPage('immediate');
- const pointer={currentTarget:canvas,pointerId:1,pointerType:'mouse',isPrimary:true,button:0,buttons:1,clientX:10,clientY:10,preventDefault(){}};
- assert.equal(typeof canvas.listeners.pointerdown,'function');
- canvas.listeners.pointerdown(pointer);canvas.listeners.pointerup({...pointer,clientX:30,clientY:30});
+ assert.match(e.document.querySelector('#main').innerHTML,/All tools/);
  assert.equal(e.core.getData().inkNotes[0].strokes.length,1);
  assert.equal(JSON.parse(e.storage.get('psychdesk-v1')).inkNotes[0].strokes.length,1);
 });
@@ -98,9 +94,9 @@ test('account switch clears a selected focus topic even if another account reuse
  const e=environment();
  e.core.commitChange(d=>d.tasks.push({id:'shared-id',title:'Previous account task',subjectId:'cog',minutes:25,done:false}));
  assert.equal(e.core.openStudyTopic('shared-id'),true);
- assert.match(e.document.querySelector('#main').innerHTML,/CURRENT TOPIC/);
+ assert.match(e.document.querySelector('#main').innerHTML,/Current topic/i);
  e.core.useStorageKey('psychdesk-user-new');
  e.core.commitChange(d=>d.tasks.push({id:'shared-id',title:'New account task',subjectId:'cog',minutes:25,done:false}));
  e.core.render();
- assert.doesNotMatch(e.document.querySelector('#main').innerHTML,/CURRENT TOPIC/);
+ assert.doesNotMatch(e.document.querySelector('#main').innerHTML,/Current topic/i);
 });
