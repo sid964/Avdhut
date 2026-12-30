@@ -586,3 +586,14 @@ test('a failed save after merging another tab never drops that tab\'s work later
  assert.equal(two.core.commitChange(data=>data.notes.push({id:'later',title:'later'})),true);
  assert.deepEqual(JSON.parse(storage.get('psychdesk-v1')).notes.map(note=>note.id).sort(),['kept','later']);
 });
+test('a backup can bring back a note that was deleted earlier, in every tab',()=>{
+ const storage=new Map(),one=environment(storage),two=environment(storage),ids=()=>JSON.parse(storage.get('psychdesk-v1')).notes.map(note=>note.id);
+ one.core.save();one.core.commitChange(data=>data.notes.push({id:'back',title:'back'}));
+ const saved=JSON.stringify(one.core.getData());
+ one.core.commitChange(data=>{data.notes=data.notes.filter(note=>note.id!=='back')});
+ two.core.commitChange(data=>data.notes.push({id:'other',title:'other'}));
+ assert.deepEqual(ids(),['other'],'The deletion holds after another tab saves');
+ one.window.receiveBackup(saved);assert.deepEqual(ids(),['back']);
+ two.core.commitChange(data=>data.notes.push({id:'after',title:'after'}));
+ assert.deepEqual(ids().sort(),['after','back']);
+});

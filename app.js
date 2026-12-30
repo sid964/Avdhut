@@ -50,8 +50,46 @@ function validateSnapshot(value){
 let data;
 // The study record as this tab last read or wrote it. Another open tab may have saved since.
 let lastRaw=null;
+/* Browsers pass saved data between tabs with a short delay, so one tab can overwrite another
+   without having seen it. Each save therefore also stores the versions it was built on, and a
+   tab keeps its last few versions: that finds the point where two tabs parted. */
+let line=[],versions=new Map();
+// Records seen at the last save, and when each deleted record was deleted (or, as a negative
+// time, put back). The latest of these decides, so a merge cannot bring a deletion back.
+let known=new Set(),gone=new Map();
+const lineKey=()=>'psychdesk-line:'+storageKey;
+function mark(text){
+ let a=0xdeadbeef,b=0x41c6ce57;
+ for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
+ return (a>>>0).toString(36)+(b>>>0).toString(36)+text.length.toString(36);
+}
+// What was stored beside this text: its line and the deleted records. Null when it belongs to other text.
+function storedLine(raw){
+ try{const value=JSON.parse(localStorage.getItem(lineKey())||'null');return Array.isArray(value?.line)&&value.gone&&typeof value.gone==='object'&&value.line.at(-1)===mark(raw)?value:null;}catch{return null}
+}
+const rowKey=row=>typeof row==='string'?row:row&&typeof row==='object'&&!Array.isArray(row)?row.id??row.bookId??row.materialId??null:null;
+function recordIds(study){
+ const ids=new Set();
+ for(const [name,rows] of Object.entries(study))if(Array.isArray(rows))for(const row of rows){const key=rowKey(row);if(key!=null)ids.add(name+'/'+key);}
+ return ids;
+}
+function noteDeletions(){
+ const now=recordIds(data),time=id=>Math.max(Date.now(),Math.abs(gone.get(id)||0)+1);
+ for(const id of known)if(!now.has(id))gone.set(id,time(id));
+ for(const id of now)if(!known.has(id)&&gone.get(id)>0)gone.set(id,-time(id));
+ known=now;
+}
+function joinDeletions(theirs){
+ for(const [id,time] of Object.entries(theirs||{}))if(Number.isFinite(time)&&Math.abs(time)>Math.abs(gone.get(id)||0))gone.set(id,time);
+}
+function remember(raw,from){
+ lastRaw=raw;if(!raw){line=[];versions=new Map();return;}
+ const id=mark(raw);line=[...from.filter(item=>item!==id),id].slice(-60);
+ versions.delete(id);versions.set(id,raw);
+ while(versions.size>6)versions.delete(versions.keys().next().value);
+}
 try{
- const raw=localStorage.getItem(storageKey);lastRaw=raw;
+ const raw=localStorage.getItem(storageKey),saved=raw&&storedLine(raw);remember(raw,saved?.line||[]);gone=new Map(Object.entries(saved?.gone||{}));
  data=raw?JSON.parse(raw):initial();
  if(!data||![1,2].includes(data.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(data[k]))||
    ['notes','stickies','inkNotes','research','boardItems','mindMaps','pdfHighlights'].some(k=>data[k]!=null&&!Array.isArray(data[k])))
@@ -69,6 +107,7 @@ function normalizePreferences(raw={}){
  return prefs;
 }
 data.materials=Array.isArray(data.materials)?data.materials:[];data.stickies=Array.isArray(data.stickies)?data.stickies:[];data.inkNotes=Array.isArray(data.inkNotes)?data.inkNotes:[];for(const key of ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'])data[key]=Array.isArray(data[key])?data[key]:[];data.sessions ||= [];data.reviews ||= [];data.notes ||= [];data.preferences=normalizePreferences(data.preferences);data.version=2;
+known=recordIds(data);
 let tab='today',taskFilter='upcoming',subjectFilter='all',recallSubjectFilter='all',focusTopicId='',flip=false,selectedReviewId=null;
 const timerKey=()=> 'psychdesk-timer-v2:'+storageKey;
 const freshTimer=()=>({duration:25,remaining:25*60,endsAt:0,running:false,subjectId:data.subjects[0]?.id||'',startedTotal:25*60});
@@ -97,7 +136,6 @@ const niceDay=s=>{if(!s)return 'No due date';let [y,m,d]=s.split('-').map(Number
 const today=()=>localDay();
 const same=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
 const plain=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
-const rowKey=row=>typeof row==='string'?row:plain(row)?row.id??row.bookId??row.materialId??null:null;
 // Rows by their own id, or null when the list has none (pen strokes, for example).
 function keyed(rows){
  const map=new Map();
@@ -133,28 +171,41 @@ function mergeStudy(base,mine,theirs){
  }
  return mine;
 }
-// Take in what another tab saved. True when this tab's copy changed.
+// Take in what another tab saved. `changed`: this tab's copy is different now.
+// `missing`: the stored copy lacks something this tab has, so it has to be saved again.
 function takeOtherTab(){
- let raw;try{raw=localStorage.getItem(storageKey)}catch{return false}
- if(!raw||raw===lastRaw||!lastRaw||blockedKey===storageKey)return false;
- let merged;
- try{merged=mergeStudy(JSON.parse(lastRaw),data,validateSnapshot(JSON.parse(raw)));validateSnapshot(merged);}catch{return false}
- lastRaw=raw;
- if(same(merged,data))return false;
+ const nothing={changed:false,missing:false};
+ let raw;try{raw=localStorage.getItem(storageKey)}catch{return nothing}
+ if(!raw||raw===lastRaw||!lastRaw||blockedKey===storageKey)return nothing;
+ const beside=storedLine(raw),theirLine=beside?.line||[],shared=theirLine.findLast(id=>versions.has(id));
+ noteDeletions();joinDeletions(beside?.gone);
+ const deleted=(name,row)=>gone.get(name+'/'+rowKey(row))>0;
+ let theirs,merged;
+ // Without a shared version nothing is treated as deleted: both copies are kept.
+ try{theirs=validateSnapshot(JSON.parse(raw));merged=mergeStudy(shared?JSON.parse(versions.get(shared)):{},data,theirs);
+  for(const [name,rows] of Object.entries(merged))if(Array.isArray(rows)&&rows.some(row=>deleted(name,row)))merged[name]=rows.filter(row=>!deleted(name,row));
+  validateSnapshot(merged);}catch{return nothing}
+ known=recordIds(merged);
+ remember(raw,[...line.filter(id=>!theirLine.includes(id)),...theirLine]);
+ const missing=!same(merged,theirs);
+ if(same(merged,data))return {changed:false,missing};
  for(const key of Object.keys(data))if(!(key in merged))delete data[key];
  Object.assign(data,merged);
- return true;
+ return {changed:true,missing};
 }
 const save=(silent=false,replace=false)=>{
  if(blockedKey===storageKey){toast('Local data needs recovery. Download the original before saving.');return false;}
- const before=lastRaw;
+ const before={lastRaw,line,versions:new Map(versions),known,gone:new Map(gone)};
  if(!replace)takeOtherTab();
  try{
-  const raw=JSON.stringify(data);
-  localStorage.setItem(storageKey,raw);lastRaw=raw;
+  noteDeletions();
+  const raw=JSON.stringify(data),now=localStorage.getItem(storageKey);
+  // A restore or a cloud copy replaces whatever is stored, and so follows on from it.
+  const from=replace&&now?[...line,...(storedLine(now)?.line||[]),mark(now)]:line,next=[...from.filter(id=>id!==mark(raw)),mark(raw)].slice(-60);
+  localStorage.setItem(lineKey(),JSON.stringify({line:next,gone:Object.fromEntries([...gone].sort((a,b)=>Math.abs(a[1])-Math.abs(b[1])).slice(-400))}));localStorage.setItem(storageKey,raw);remember(raw,from);
   if(!silent)window.dispatchEvent(new Event('psychdesk:changed'));
   return true;
- }catch(e){lastRaw=before;toast('Storage is unavailable. Export your data to avoid losing it.');return false;}
+ }catch(e){({lastRaw,line,versions,known,gone}=before);toast('Storage is unavailable. Export your data to avoid losing it.');return false;}
 };
 // A failed disk write must not change the visible workspace or dismiss an editor.
 function commitChange(change){
@@ -449,7 +500,7 @@ function useStorageKey(key){
  if(accountSwitch){timer=loadTimer();subjectFilter='all';recallSubjectFilter='all';selectedReviewId=null;focusTopicId='';}
  let raw;
  try{
-  raw=localStorage.getItem(key);lastRaw=raw;
+  raw=localStorage.getItem(key);versions=new Map();const saved=raw&&storedLine(raw);remember(raw,saved?.line||[]);gone=new Map(Object.entries(saved?.gone||{}));known=new Set();
   if(raw){
    const d=JSON.parse(raw);
    // Treat this as a local read, not a replacement that immediately rewrites the file.
@@ -480,7 +531,10 @@ function useStorageKey(key){
 // Another tab saved or changed the timer: follow it, but never redraw over something being written.
 window.addEventListener('storage',event=>{
  if(event.key===timerKey()){timer=loadTimer();if(tab==='focus')render();return;}
- if(event.key!==storageKey||!takeOtherTab())return;
+ if(event.key!==storageKey)return;
+ const {changed,missing}=takeOtherTab();
+ if(missing)save();
+ if(!changed)return;
  window.dispatchEvent(new Event('psychdesk:other-tab'));
  if(document.querySelector('#modalRoot .modal')||['reader-fast','ink'].includes(tab))return;
  if([...main.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(field=>field.value!==field.defaultValue))return;

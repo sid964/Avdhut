@@ -10,7 +10,8 @@ const prepare=async context=>{
 };
 const open=async context=>{const page=await context.newPage();await page.goto(base);await page.waitForFunction(()=>window.PsychDeskCore&&document.querySelector('#main')?.children.length);return page;};
 const change=(page,code)=>page.evaluate(code=>PsychDeskCore.commitChange(data=>new Function('data',code)(data)),code);
-const stored=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('psychdesk-v1')));
+// Browsers pass storage between tabs with a short delay.
+const stored=async page=>{await page.waitForTimeout(250);return page.evaluate(()=>JSON.parse(localStorage.getItem('psychdesk-v1')));};
 
 async function twoTabs(browser){
  const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await prepare(context);
@@ -23,6 +24,22 @@ async function twoTabs(browser){
  await Promise.all([change(one,note('third','c')),change(two,note('fourth','d'))]);
  await one.waitForTimeout(300);
  assert.equal((await stored(one)).notes.length,4,'Simultaneous saves both survive');
+ // Three tabs saving as fast as they can, each also deleting some of its own notes.
+ const three=await open(context),before=(await stored(one)).notes.length;
+ await Promise.all([one,two,three].map((page,index)=>page.evaluate(async index=>{
+  for(let i=0;i<30;i++){
+   const id='rush-'+index+'-'+i;
+   PsychDeskCore.commitChange(data=>data.notes.push({id,title:id,body:''}));
+   if(i%5===4)PsychDeskCore.commitChange(data=>{data.notes=data.notes.filter(note=>note.id!=='rush-'+index+'-'+(i-2))});
+   await new Promise(done=>setTimeout(done,Math.random()*6));
+  }
+ },index)));
+ await one.waitForTimeout(700);
+ const rushed=(await stored(one)).notes.map(note=>note.id),expected=[0,1,2].flatMap(index=>Array.from({length:30},(_,i)=>i).filter(i=>i%5!==2).map(i=>'rush-'+index+'-'+i));
+ assert.deepEqual(expected.filter(id=>!rushed.includes(id)),[],'No note is lost in a rush');
+ assert.equal(rushed.length,before+expected.length,'Deleted notes stay deleted, and nothing is doubled');
+ for(const page of [one,two,three])assert.equal(await page.evaluate(()=>PsychDeskCore.getData().notes.length),rushed.length,'Every tab ends with the same notes');
+ await three.close();
  // Different fields of one note, and a deletion that must stay deleted.
  await change(one,"data.notes.find(n=>n.id==='first').title='New title'");
  await change(two,"data.notes.find(n=>n.id==='first').body='New body';data.notes=data.notes.filter(n=>n.id!=='second')");
