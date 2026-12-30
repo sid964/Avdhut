@@ -6,17 +6,32 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const context=await browser.newContext({viewport:{width,height:width<700?844:900},serviceWorkers:'block'});await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
- assert.match(await page.textContent('.clab-count'),/of 1,977 concepts/);
- await page.fill('.clab-hero [data-query]','memory');assert(await page.locator('.clab-found button').count()>1,'the first search box lists matches');
- await page.fill('#clabSearch','transference');assert(await page.locator('.clab-card').count()>0);
- const spill=()=>page.evaluate(()=>[...document.querySelectorAll('.clab *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.clab-arc')&&!e.closest('svg')).length);
+ const y=()=>page.evaluate(()=>Math.round(scrollY)),settle=ms=>page.waitForTimeout(ms);
+ assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);assert.match(await page.textContent('.clab-hero'),/1,977 concepts/);
+ // Nothing holds the page still: the experiments follow straight after the first screen.
+ assert(await page.evaluate(()=>{const s=document.querySelector('.clab-story'),l=document.querySelector('.clab-labs');return l.getBoundingClientRect().top-s.getBoundingClientRect().bottom<2&&s.offsetHeight<=Math.max(innerWidth<700?1500:0,innerHeight);}),'the first screen is no taller than the window');
+ if(width>=900){await page.mouse.move(900,400);await page.mouse.wheel(0,300);await settle(500);assert.equal(await y(),300,'the wheel scrolls over the model');}
+ for(const part of ['check','labs','catalogue']){await page.click('.clab-nav [data-jump='+part+']');await page.waitForFunction(p=>{const t=document.querySelector('[data-part='+p+']').getBoundingClientRect().top;return Math.abs(t)<90||scrollY+innerHeight>=document.documentElement.scrollHeight-2;},part);}
+ // Chapters open, and a visit to a concept comes back to the same place.
+ await page.click('[data-book="3"]');await page.locator('.clab-shelf details').nth(5).locator('summary').click();const card=page.locator('.clab-shelf details').nth(5).locator('.clab-card').nth(3);await card.scrollIntoViewIfNeeded();await settle(300);const was=await y();await card.click();await page.waitForSelector('.clab-lesson');assert.equal(await y(),0);
+ await page.reload();await page.waitForSelector('.clab-lesson',{timeout:60000});await page.goBack();await page.waitForSelector('.clab-story');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
+ await page.click('[data-book="3"]');const again=page.locator('.clab-shelf .clab-card').first();await again.scrollIntoViewIfNeeded();await settle(300);await page.evaluate(()=>addEventListener('click',()=>{window.clickedAt=Math.round(document.querySelector('.clab-shelf .clab-card').getBoundingClientRect().top);},{capture:true,once:true}));await again.click();const at=await page.evaluate(()=>clickedAt);await page.waitForSelector('.clab-lesson');
+ if(await page.locator('.clab-next [data-open]').count()){await page.locator('.clab-next [data-open]').first().click();await settle(300);}
+ await page.click('[data-home]');await page.waitForSelector('.clab-story');await settle(300);const back=await page.evaluate(()=>Math.round(document.querySelector('.clab-shelf .clab-card').getBoundingClientRect().top));assert(Math.abs(back-at)<3,'the card was at '+at+' and is now at '+back);assert(was>0);
+ await page.evaluate(()=>scrollTo(0,0));await page.fill('.clab-hero [data-query]','ocd');assert.match(await page.textContent('.clab-found'),/Obsessive-Compulsive/);await page.fill('.clab-hero [data-query]','memory');assert(await page.locator('.clab-found button').count()>1,'the first search box lists matches');
+ await page.fill('#clabSearch','transference');assert(await page.locator('.clab-shelf .clab-card').count()>0);await page.click('[data-book="0"]');assert.equal(await page.inputValue('#clabSearch'),'');
+ const first=await page.textContent('#clabQuiz');await page.click('[data-five]');await page.waitForFunction(t=>document.querySelector('#clabQuiz').textContent!==t,first);
+ const spill=()=>page.evaluate(()=>[...document.querySelectorAll('.clab *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('svg')).length);
  assert.equal(await spill(),0,'home overflows at '+width);
- for(let i=0;i<10;i++){await page.evaluate(i=>PsychDeskConcepts.openLab(i),i);await page.waitForSelector('.clab-lesson');const act=page.locator('.clab-actions button').first();if(await act.count())await act.click();
+ for(let i=0;i<10;i++){await page.evaluate(i=>PsychDeskConcepts.openLab(i),i);await page.waitForSelector('.clab-bay');const act=page.locator('.clab-actions button').first();if(await act.count())await act.click();
   const range=page.locator('.clab-panel input').first();if(await range.count()){const before=await page.textContent('.clab-panel dl');await range.focus();for(let k=0;k<6;k++)await range.press('ArrowRight');assert.notEqual(await page.textContent('.clab-panel dl'),before,'experiment '+i+' ignores its control');}
   assert.equal(await spill(),0,'experiment '+i+' overflows at '+width);assert(await page.textContent('.clab-lead'));await page.goBack();await page.waitForSelector('.clab-story');}
- await page.evaluate(()=>PsychDeskConcepts.open(4,60));await page.waitForSelector('.clab-lesson');await page.click('[data-point="1"]');assert.match(await page.textContent('.clab-say'),/reality principle/);
-  // The model arrives with a labelled line to each key point, or as a picture where 3D is not possible.
-  await page.waitForSelector('.clab-bay.is-ready,.clab-flat',{timeout:60000});assert.equal(await page.locator('.clab-leads g').count(),await page.locator('.clab-pick button').count());
+ // The number keys answer the memory game.
+ await page.evaluate(()=>PsychDeskConcepts.openLab(2));await page.waitForSelector('.clab-keys');await page.click('[data-act=hold]');await page.waitForFunction(()=>/number keys/.test(document.querySelector('.clab-say').textContent),null,{timeout:15000});for(let k=0;k<4;k++)await page.keyboard.press('5');await page.waitForFunction(()=>/It was|Correct/.test(document.querySelector('.clab-panel dl').textContent));
+ // Three kinds of picture: a region of the brain, a figure of the book, a drawing.
+ await page.evaluate(()=>PsychDeskConcepts.open(0,57));await page.waitForSelector('.is-model');assert.match(await page.textContent('.is-model figcaption'),/thalamus/);
+ await page.evaluate(()=>PsychDeskConcepts.open(0,12));await page.waitForFunction(()=>document.querySelector('.is-print img')?.naturalWidth>100);
+ await page.evaluate(()=>PsychDeskConcepts.open(4,60));await page.waitForFunction(()=>document.querySelector('.is-drawn img')?.naturalWidth>100);assert(await page.locator('.clab-points li').count()>0);assert.equal(await spill(),0,'a concept overflows at '+width);
  await page.click('.clab-source');await page.waitForFunction(()=>location.hash.includes('corey9-ch04-m01'));
  assert.deepEqual(errors,[]);console.log(width,'ok');await context.close();}
 await browser.close();})().catch(e=>{console.error(e);process.exit(1);});
