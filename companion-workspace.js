@@ -78,7 +78,14 @@
     if (move) (state === 'hidden' ? railShow : railHide)?.focus({ preventScroll: true });
     if (state === 'hidden') window.PsychDeskCore?.toast?.('Sidebar hidden. Use the button at the top left, or Ctrl+\\, to bring it back.');
   }
-  const flipRail = () => setRail(railState() === 'hidden' ? railBefore : 'hidden', false);
+  // The page of notes has the window to itself. Ctrl+\ lays the sidebar beside it for a moment.
+  let readingPage = false, railPeek = false;
+  function setReading(on) {
+    if (readingPage === on) return;
+    readingPage = on; railPeek = false;
+    shell.classList.toggle('companion-reading', on);
+  }
+  const flipRail = () => readingPage ? shell.classList.toggle('companion-reading', !(railPeek = !railPeek)) : setRail(railState() === 'hidden' ? railBefore : 'hidden', false);
   railToggle?.addEventListener('click', () => { setRail(railState() === 'closed' ? 'open' : 'closed', false); });
   railHide?.addEventListener('click', () => setRail('hidden'));
   railShow?.addEventListener('click', () => setRail(railBefore));
@@ -263,10 +270,12 @@
   window.PsychDeskCompanion = Object.freeze({
     exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
     rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), progress: setProgress,
+    reading: on => setReading(on && !host.hidden),
     // A book that cannot load shows its own message, under this window's header.
     failed: loaded, ready: () => { hasBar = true; loaded(); }
   });
   function createFrame(target) {
+    setReading(false);
     if (frame) frame.remove();
     host.classList.remove('has-reader-bar');
     isLoaded = hasBar = false;
@@ -331,6 +340,7 @@
     host.hidden = true;
     main.hidden = false;
     shell?.classList.remove('companion-open');
+    setReading(false);
     lendRail(false);
     // The page folds away beside the sidebar at the width it returns to, never across its names.
     const edge = Math.max(page.left, document.querySelector('.desktop-rail')?.getBoundingClientRect().right || 0);

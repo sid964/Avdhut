@@ -44,7 +44,7 @@
  // One layout for five books. Nothing here rewrites the notes or what the reader saved:
  // each new control presses the book's own, and those keep doing the work.
  const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],MODES=['Learn','Revise','Recall'];
- const view=$('#viewport'),wide=matchMedia('(min-width:1040px)');
+ const view=$('#viewport'),wide=matchMedia('(min-width:900px)');
  let book='',place='',part='',own='learn',spots={},spied=null,passed=null;
  const native=()=>$$('#coreyModes button,#learningModes button,.modebar [data-mode]');
  const nameOf=b=>b.dataset.coreyMode||b.dataset.mode;
@@ -52,6 +52,9 @@
  // Two books have notes, key points and questions but no modes; there the page is filtered here.
  const filtered=()=>!native().length&&!!$('.classroom-topic')&&!!$('.self-check-item');
  const mode=()=>native().length?nameOf(native().find(b=>b.getAttribute('aria-pressed')==='true')||native()[0]):own;
+ // The page of notes labels its controls in words, like the edge of a proof sheet.
+ const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-tools','Tools'],['.pd-focus','Focus']];
+ function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q))if(b.dataset.word!==word)b.dataset.word=word;}
  function setMode(next){
   const now=mode();if(next===now)return;
   spots[now]=scrollY;
@@ -59,15 +62,17 @@
   dress();scrollTo({top:spots[next]||0,behavior:'instant'});
  }
  function dress(){
-  join();
+  join();words();
   const on=reading(),key=location.hash,has=on&&(native().length>0||filtered());
-  if(key!==part){part=key;own='learn';spots={};}
+  desk.reading?.(on&&wide.matches);
+  if(key!==part){part=key;own='learn';spots={};shelf(false);}
   root.classList.toggle('pd-reading',on);root.classList.toggle('pd-learn',!has||mode()==='learn');
   if(on&&filtered())root.dataset.pdMode=own;else delete root.dataset.pdMode;
   for(const b of $$('.pd-modes button')){b.disabled=!has;b.setAttribute('aria-pressed',String(has&&b.dataset.pdMode===mode()));}
   const bar=$('.pd-modes');if(bar)bar.hidden=!has;
   if(on)page();
   contents();footer();passed=null;spied=null;track();
+  dispatchEvent(new Event('psychdesk:page'));
  }
  function page(){
   const row=$('.reader-meta-row,.reader>.meta'),title=$('.reader-title,.reader>h1');
@@ -76,6 +81,9 @@
   if(chapter)chapter.hidden=chapter.textContent.trim()===title.textContent.trim();
   const pages=$('.source-pill');if(pages)pages.textContent=pages.textContent.replace(/ · Study notes$/,'');
   const source=$('.reader>h1+.meta');if(source){row.append(...source.childNodes);source.remove();}
+  // The small note at the foot of the opening. In DSM-5 it is the caution that closes the page.
+  const caution=$$('.reader>.notice').pop();if(caution&&$('.reader article')){caution.classList.add('pd-note');row.parentElement.querySelector('h1').after(caution);}
+  for(const p of $$('.classroom-topic-body>p,.reader-opening>p,.reader article>p:not(.subtle)')){const n=p.textContent.length;p.dataset.size=n>700?'s':n>380?'m':'l';}
   const gallery=$('.module-diagrams'),notes=$('.classroom-module');
   if(!notes)return;
   if(gallery){
@@ -89,12 +97,20 @@
  }
  function contents(){
   for(const chapter of $$('.study-chapter')){
-   const list=chapter.querySelectorAll('.study-module');if(list.length!==1||chapter.classList.contains('pd-single'))continue;
-   chapter.classList.add('pd-single');list[0].open=true; // One module per chapter needs no level of its own.
+   const only=chapter.querySelectorAll('.study-module');if(only.length!==1||chapter.classList.contains('pd-single'))continue;
+   chapter.classList.add('pd-single');only[0].open=true; // One module per chapter needs no level of its own.
    const open=chapter.querySelector('.study-module-open');if(open)open.textContent='Start of chapter';
   }
-  const toggle=$('.top-start [data-open=contents],#toggleContents');
-  if(toggle){const shut=document.body.classList.contains('sidebar-collapsed');toggle.title=shut?'Show contents':'Hide contents';toggle.setAttribute('aria-expanded',String(!shut));if(toggle.dataset.open)toggle.setAttribute('aria-label',toggle.title);}
+  const toggle=opener();
+  if(toggle){toggle.title='Contents';toggle.setAttribute('aria-label','Contents');toggle.setAttribute('aria-expanded',String(root.classList.contains('pd-contents')));}
+ }
+ // Contents lies over the page and leaves with a choice, Escape or a press beside it.
+ const opener=()=>$('.top-start [data-open=contents],#toggleContents'),list=()=>$('#studySidebar,#sidebar');
+ function shelf(open,back){
+  if(root.classList.contains('pd-contents')===open)return;
+  root.classList.toggle('pd-contents',open);contents();
+  if(open){spied=null;track();(list().querySelector('[aria-current=true]')||list().querySelector('summary'))?.focus({preventScroll:true});}
+  else if(back)opener()?.focus({preventScroll:true});
  }
  function footer(){
   const controls=$('#footerbar .foot-controls'),done=$('#markReadBtn');
@@ -124,17 +140,25 @@
   // Before the first topic, and in Revise and Recall, no single topic is current.
   const row=id&&$('.study-topic[data-study-topic="'+CSS.escape(id)+'"]');if(!row)return;
   row.setAttribute('aria-current','true');
-  const list=$('.study-chapter-list'),r=row.getBoundingClientRect(),l=list.getBoundingClientRect();
-  if(l.height&&(r.top<l.top+40||r.bottom>l.bottom-40))list.scrollTop+=r.top-l.top-l.height/3;
+  const side=$('.study-chapter-list'),r=row.getBoundingClientRect(),l=side.getBoundingClientRect();
+  if(l.height&&(r.top<l.top+40||r.bottom>l.bottom-40))side.scrollTop+=r.top-l.top-l.height/3;
  }
  let due=0;const soon=()=>{due||=requestAnimationFrame(()=>{due=0;track();});};
  addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
- // On a wide window Contents shows or hides the list beside the page, in every book.
+ const shade=document.createElement('div');shade.className='pd-shade';shade.addEventListener('click',()=>shelf(false,true));document.body.append(shade);
  document.addEventListener('click',event=>{
-  const b=event.target.closest?.('.top-start [data-open=contents]'),side=$('#studySidebarToggle');
-  if(b&&side&&wide.matches&&reading()){event.stopPropagation();side.click();contents();}
-  else if(event.target.closest?.('#toggleContents,.top-start [data-open=contents]'))setTimeout(contents);
+  if(!wide.matches||!reading())return;
+  if(event.target.closest?.('.top-start [data-open=contents],#toggleContents')){event.stopPropagation();shelf(!root.classList.contains('pd-contents'),true);}
+  else if(event.target.closest?.('.study-topic,.study-module-open,#toc .topic'))setTimeout(()=>shelf(false));
  },true);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&root.classList.contains('pd-contents')&&!$('dialog[open]')){event.preventDefault();shelf(false,true);}
+  // DSM-5 searches inside its contents, so the two open together.
+  else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&$('#sidebar')&&wide.matches&&reading())shelf(true);
+ },true);
+ wide.addEventListener('change',()=>{shelf(false);dress();});
+ // The page has a typeface of its own, so the reader's first font choice is named after it.
+ new MutationObserver(()=>{const o=$('dialog[open] #fontChoice option[value=Georgia]');if(o&&o.textContent!=='Instrument Sans'&&reading()&&wide.matches)o.textContent='Instrument Sans';}).observe(document.body,{subtree:true,childList:true});
  // DSM-5 highlights from a button; it appears when there is something to highlight.
  if($('#footer'))document.addEventListener('selectionchange',()=>{const s=getSelection(),node=s.rangeCount&&!s.isCollapsed&&s.toString().trim()?s.anchorNode?.parentElement:null;root.classList.toggle('pd-selecting',!!node?.closest('p[data-para]'));});
  dress();

@@ -371,3 +371,7 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
   .app-shell.academic-rail-collapsed .topbar {gap:0!important;padding:8px!important}
  }
 }
+@layer polish {
+ .app-shell.companion-reading {--rail:0px!important}
+ .app-shell.companion-reading :is(.desktop-rail,.topbar) {display:none!important}
+}

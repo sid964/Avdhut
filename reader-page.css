@@ -1,0 +1,253 @@
+/* The page of notes inside PsychDesk, on a computer.
+   Laid out after "On-Scroll Blur Reveal Animations" by Codrops (MIT),
+   https://github.com/codrops/ScrollBlurTypography: one large thought at a time on black with a
+   little grain, small typewriter labels at the edges, and nothing else. Same page for all five books.
+   reader-frame.js supplies the pd- controls, reader-type.js brings the letters into focus. */
+@media (min-width:900px) {
+ .pd-reading {--type:'Instrument Sans',Manrope,'UI Fallback',system-ui,sans-serif;--pd-read:var(--type);--mono:'Geist Mono',ui-monospace,Consolas,monospace;--edge:24px;
+  --column:min(calc(var(--measure) + 280px),calc(100vw - 2*var(--edge)));--large:calc(var(--size)*2.2)}
+ .pd-reading body {--warm:var(--ink);--study-accent:var(--ink);--soft:color-mix(in srgb,var(--ink) 8%,transparent);--quiet:color-mix(in srgb,var(--ink) 62%,var(--canvas));background:var(--canvas)!important;font-family:var(--type)!important}
+ .pd-reading body[data-theme=dark] {--canvas:#000;--paper:#000;--study-matte:#000;--ink:#e3e2dc;--muted:#9b9a95;--hair:#2a2a28}
+ .pd-reading body:not([data-theme=dark]) {--paper:var(--canvas);--study-matte:var(--canvas)}
+ .pd-reading body::after {content:'';position:fixed;z-index:40;inset:0;background:url(./reader-grain.png) 0 0/128px;pointer-events:none}
+ .pd-reading body:not([data-theme=dark])::after {filter:invert(1)}
+
+ /* Small labels */
+ .pd-reading :is(.topbar,body>header) button,.pd-reading .top-caption :is(strong,small),.pd-reading :is(.footerbar,.footer) :is(button,span,.position-info),.pd-reading .pd-dressed :is(span,button),
+ .pd-reading :is(.pd-note,.reader-subtitle,.classroom-counter,.classroom-page,.classroom-label,.classroom-source,.study-eyebrow,.topic-study-points strong,.point h3,.takeaway h3,.pd-lead,figcaption,figcaption *,.reading-context *,.reader-outro>p,.reader-outro .read-finish,.study-chapter-label,.section-label,.sidebook span,.study-side-book span,#sideCount,.state,.subtle),
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary,.pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary * {font:400 12px/1.5 var(--mono)!important;letter-spacing:0!important;text-transform:uppercase!important}
+
+ /* The frame: words along the top and foot of the window, over a page that fades beneath them. */
+ .pd-reading body :is(#topbar,body>header) {position:fixed!important;z-index:20;inset:0 0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:32px!important;width:100%;height:64px!important;min-height:64px!important;padding:0 var(--edge)!important;border:0!important;background:none!important;opacity:1!important}
+ .pd-reading body :is(#topbar,body>header)::before,.pd-reading :is(.footerbar,.footer)::before {content:'';position:absolute;z-index:-1;inset:0 0 -28px;background:linear-gradient(var(--canvas) 58%,transparent);pointer-events:none}
+ .pd-reading :is(.footerbar,.footer)::before {inset:-28px 0 0;background:linear-gradient(transparent,var(--canvas) 42%)}
+ .pd-reading body :is(#topbar,body>header)>div {display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:20px!important;min-width:0;overflow:visible}
+ .pd-reading body :is(#topbar,body>header)>div:last-child {justify-content:flex-end!important}
+ .pd-reading body :is(#topbar,body>header) button {display:inline-flex!important;flex:none;align-items:center;gap:0!important;width:auto!important;min-width:0!important;height:32px!important;padding:0!important;border:0!important;border-radius:3px!important;background:none!important;color:var(--quiet)!important;white-space:nowrap}
+ .pd-reading body :is(#topbar,body>header) :is(button[hidden],.pd-rail,.brand,#libraryBack,#bookmarkBtn:disabled),.pd-reading :is(.pd-split,.topbar svg) {display:none!important}
+ .pd-reading body :is(#topbar,body>header) button::before {display:none!important}
+ .pd-reading body>header button svg {display:none}
+ .pd-reading body :is(#topbar,body>header) button[data-word] {font-size:0!important}
+ .pd-reading button[data-word]::after {content:attr(data-word);font:400 12px/1.5 var(--mono);text-transform:uppercase}
+ .pd-reading #bookmarkBtn[aria-pressed=true]::after {content:'Saved'}
+ .pd-reading body :is(#topbar,body>header) button:is([aria-pressed=true],[aria-expanded=true]) {color:var(--ink)!important}
+ .pd-reading .pd-back::before {content:none!important}
+ .pd-reading .top-caption {display:flex!important;flex:0 1 auto;min-width:0;padding:8px 0;border:0;background:none;cursor:pointer;overflow:hidden}
+ .pd-reading .top-caption strong {overflow:hidden;color:var(--ink)!important;text-overflow:ellipsis;white-space:nowrap}
+ .pd-reading .top-caption small {display:none!important}
+ .pd-reading .pd-modes:not([hidden]) {display:flex}
+ .pd-reading .pd-modes button[aria-pressed=true] {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+ .pd-reading :is(#coreyModes,#learningModes,.modebar [data-mode],.classroom-toolbar,.study-sidebar-toggle,.study-side-head,.study-side-footer,.sidebook .kicker) {display:none!important}
+
+ .pd-reading :is(.footerbar,.footer):not([hidden]) {position:fixed;z-index:19;inset:auto 0 0!important;display:flex!important;align-items:center;justify-content:space-between!important;gap:20px;width:100%;height:56px!important;padding:0 var(--edge)!important;border:0!important;background:none!important}
+ .pd-reading :is(.pd-spot,.position-info) {display:block;margin-right:auto;color:var(--quiet)!important}
+ .pd-reading .foot-controls {display:flex;align-items:center;gap:20px}
+ .pd-reading .pd-mark {display:inline-flex}
+ .pd-reading :is(.footerbar,.footer) button {align-items:center;width:auto!important;min-width:0!important;height:32px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:none!important;box-shadow:none!important;color:var(--quiet)!important}
+ .pd-reading :is(.footerbar,.footer) .footer-short {display:none!important}
+ .pd-reading #nextBtn {color:var(--ink)!important}
+ .pd-reading :is(.footerbar,.footer) button:disabled {opacity:.45}
+ .pd-reading .progress-track {position:absolute;inset:auto 0 0!important;height:1px!important;background:none!important}
+ .pd-reading .progress-track span {display:block;height:100%;background:var(--ink)!important}
+
+ /* The opening: labels, one title, and a small note to the right. */
+ .pd-reading body #viewport {display:block;width:100%!important;margin:0!important;padding:0!important;background:none!important}
+ .pd-reading body .workspace {display:block}
+ .pd-reading body #viewport :is(.reader-shell,.reader) {width:var(--column);max-width:none!important;margin:0 auto!important;padding:clamp(120px,19vh,220px) 0 0!important}
+ .pd-reading :is(.reader-meta-row,.reader>.meta).pd-dressed {display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:12px!important;margin:0 0 28px!important;padding:0!important;border:0!important}
+ .pd-reading .pd-dressed :is(span,button) {display:inline-flex!important;align-items:center;width:auto!important;min-width:0!important;height:24px!important;min-height:0!important;margin:0!important;padding:0 6px!important;border:1px solid color-mix(in srgb,var(--ink) 34%,var(--canvas))!important;border-radius:3px!important;background:none!important;color:var(--quiet)!important}
+ .pd-reading .reader>.meta.pd-dressed .pill:not(:only-child) {display:none!important}
+ .pd-reading body :is(.reader-title,.reader>h1) {max-width:14ch!important;margin:0 0 0 -.04em!important;font:400 clamp(56px,7.4vw,112px)/.98 var(--type)!important;font-variation-settings:normal;letter-spacing:-.05em!important;color:var(--ink);text-wrap:balance}
+ .pd-reading :is(.pd-note,.reader-subtitle),.pd-reading:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]) .reader-opening {display:block;width:300px;max-width:none!important;margin:16vh 0 0 auto!important;padding:0!important;border:0!important;background:none!important;color:var(--quiet)!important}
+ .pd-reading .reader-subtitle[hidden] {display:none!important}
+ .pd-reading:is([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods])  #viewport .reader-opening>p[data-size] {margin:0!important;font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;color:inherit!important}
+ .pd-reading .reader-copy {font-family:var(--type)!important}
+
+ /* A large thought. Longer passages step down, so that a screen still holds one. */
+ .pd-reading body #viewport :is(.classroom-topic-body>p,.reader-opening>p,.reader article>p:not(.subtle),.takeaway p) {max-width:none!important;max-inline-size:none!important;margin:0 0 .7em!important;font:400 calc(var(--large)*var(--step,1))/var(--lead,1.2) var(--body-font)!important;letter-spacing:var(--track,-.03em);color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important;text-wrap:pretty}
+ .pd-reading body #viewport p[data-size=m] {--step:.8;--lead:1.26;--track:-.024em}
+ .pd-reading body #viewport p[data-size='s'] {--step:.66;--lead:1.34;--track:-.016em}
+ .pd-reading:not([data-book=counseling-psychotherapy-corey-9e],[data-book=singh-research-methods]) .reader-opening {margin:20vh 0 0!important;padding:0!important;border:0!important;background:none!important}
+
+ /* Topics: a number in the middle of the page, the heading and its text as one block. */
+ .pd-reading body[data-screen=reader] .classroom-module {margin:0}
+ .pd-reading body[data-screen=reader] .classroom-topic[data-depth] {margin:0 0 24vh!important;padding:0!important;border:0!important;scroll-margin-top:0}
+ .pd-reading .classroom-topic {--rule:0!important}
+ .pd-reading .classroom-topic::before,.pd-reading .classroom-topic::after {display:none!important}
+ .pd-reading body[data-screen=reader] .classroom-topic[data-depth]>summary {position:relative;display:grid!important;grid-template:auto auto/1fr auto 1fr!important;gap:9vh 16px!important;align-items:center!important;margin:0;padding:88px 0 10px!important;font:600 var(--large)/1.16 var(--type)!important;letter-spacing:-.03em}
+ .pd-reading body[data-screen=reader] .classroom-topic[data-depth]:first-of-type>summary {padding-top:14vh!important}
+ .pd-reading body .classroom-topic>summary>.classroom-counter {position:static;grid-area:1/2;width:auto;margin:0;padding:0;color:var(--quiet)!important;text-align:center}
+ .pd-reading body .classroom-topic>summary>span:nth-child(2) {grid-area:2/1/auto/-1;max-width:none;font-family:var(--type)!important;font-weight:600!important;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+ .pd-reading body[data-screen=reader] .classroom-topic>summary>.classroom-page {grid-area:1/3;justify-self:end;padding:0 22px 0 0!important;color:var(--quiet)}
+ .pd-reading body[data-screen=reader] .classroom-topic[data-depth]>summary::after {position:static!important;grid-area:1/3;justify-self:end;margin:0!important;font:400 14px/1 var(--mono)!important;color:var(--quiet)}
+ .pd-reading body[data-screen=reader] .classroom-topic:not([open]) {margin-bottom:0!important}
+ .pd-reading body[data-screen=reader] .classroom-topic .classroom-topic-body {max-width:none;margin:0;padding:0!important}
+
+ /* What supports it: two quiet columns, then the diagram. */
+ .pd-reading body[data-screen=reader] .topic-study-grid {display:block!important;margin:11vh 0 0!important}
+ .pd-reading body .classroom-label {margin:0 0 24px!important;color:var(--quiet)!important}
+ .pd-reading body[data-screen=reader] .classroom-bullets {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,88px)!important;margin:0!important;padding:0!important;list-style:none}
+ .pd-reading body #viewport .classroom-bullets li {max-inline-size:none!important;margin:0;padding:0!important}
+ .pd-reading .classroom-bullets li::before {display:none!important}
+ .pd-reading body .topic-study-points strong {display:block;margin:0 0 10px;color:var(--ink)}
+ .pd-reading body #viewport :is(.classroom-bullets li p,.topic-study-points>.classroom-followup,.point p) {max-width:none!important;max-inline-size:none!important;margin:0!important;font:400 calc(var(--size)*1.02)/1.5 var(--body-font)!important;letter-spacing:-.012em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important}
+ .pd-reading body .topic-study-points>.classroom-followup {max-width:640px!important;margin:56px 0 0!important}
+ .pd-reading body[data-screen=reader] .topic-study-figures:not(:empty) {margin:11vh 0 0}
+ .pd-reading .book-figure,.pd-reading .figure {margin:0 0 32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+ .pd-reading :is(.book-figure,.figure) button:has(img) {display:block;width:100%;padding:0!important;border:0;background:none}
+ .pd-reading :is(.book-figure,.figure) img {display:block;width:100%;height:auto;max-height:none!important;border-radius:7px;transition:filter .3s ease}
+ .pd-reading body[data-theme=dark] :is(.book-figure,.figure) img {filter:brightness(.82)}
+ .pd-reading body[data-theme=dark] :is(.book-figure,.figure) :is(button:hover,button:focus-visible) img {filter:none}
+ .pd-reading figcaption {display:flex;justify-content:space-between;gap:24px;padding:12px 0 0!important;color:var(--quiet)!important}
+ .pd-reading .figure-enlarge {display:none!important}
+ .pd-reading :is(.classroom-source,figcaption button,.fact-link) {width:auto;min-height:0!important;margin:32px 0 0!important;padding:4px 0!important;border:0!important;background:none!important;color:var(--quiet)!important;text-decoration:none!important}
+ .pd-reading figcaption button {margin:0!important;padding:0!important}
+
+ /* DSM-5 has one topic to a page, so its sections take the numbers. */
+ .pd-reading .reader article {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,88px);counter-reset:part;font-family:var(--type)!important}
+ .pd-reading .reader article>:not(.point) {grid-column:1/-1}
+ .pd-reading .workspace #viewport .reader article>h2 {counter-increment:part;margin:12vh 0 -38px!important;font:600 var(--large)/1.16 var(--type)!important;letter-spacing:-.03em;color:var(--ink)}
+ .pd-reading .reader article>h2::before {content:counter(part,decimal-leading-zero);display:block;margin-bottom:9vh;color:var(--quiet);font:400 12px/1.5 var(--mono);letter-spacing:0;text-align:center}
+ .pd-reading .reader .point {margin:0!important;padding:0!important;border:0!important}
+ .pd-reading .workspace #viewport .reader article>h2:has(+.point) {margin-bottom:0!important}
+ .pd-reading .workspace #viewport .reader :is(.point,.takeaway) h3 {font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-transform:uppercase;margin:0 0 10px!important;color:var(--ink)}
+ .pd-reading .reader .takeaway {margin:12vh 0 0!important;padding:0!important;border:0!important}
+ .pd-reading .reader .takeaway h3 {margin-bottom:24px!important;color:var(--quiet)!important}
+ .pd-reading:not(.pd-learn) .workspace #viewport .reader article>h2 {display:none}
+ .pd-reading:not(.pd-learn) .reader article {margin-top:12vh}
+ .pd-reading:not(.pd-learn) .reader article>p.subtle {width:300px;margin:0 0 0 auto!important;color:var(--quiet)}
+ .pd-reading .modebar {display:contents!important}
+ .pd-reading #highlightBtn {display:none}
+ .pd-reading.pd-selecting #highlightBtn:not(:disabled),.pd-reading .selection-menu:not([hidden]) {position:fixed;z-index:27;bottom:80px;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--ink);color:var(--canvas);box-shadow:none;font:400 12px/1 var(--mono);text-transform:uppercase}
+ .pd-reading .selection-menu:not([hidden]) {padding:0 6px}
+ .pd-reading .selection-menu button {border-radius:2px;color:inherit;font:400 12px/1 var(--mono);text-transform:uppercase}
+
+ /* Everything after the notes: plain rows. */
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details {margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--hair)!important;background:none!important}
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary {display:flex;justify-content:space-between;gap:24px;padding:20px 0!important;color:var(--quiet)!important;list-style:none;cursor:pointer}
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary::-webkit-details-marker {display:none}
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary::before {content:none!important}
+ .pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary * {color:inherit!important}
+ .pd-reading .module-diagrams {scroll-margin-top:72px}
+ .pd-reading .module-figure-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:16px 0 40px}
+ .pd-reading .classroom-research {margin:0 0 20vh!important;padding:0!important;border:0!important}
+ .pd-reading .reading-context {margin:12vh 0 0!important;padding:0!important;border:0!important;background:none!important;color:var(--quiet)}
+ .pd-reading .reading-context :is(p,button) {color:var(--quiet)!important}
+ .pd-reading .reading-context em {font-style:normal!important}
+ .pd-reading .reading-context button {padding:0!important;border:0!important;background:none!important}
+ .pd-reading .reader-shell>.reading-context+details {margin-top:40px!important}
+ .pd-reading .reader-outro {display:grid!important;gap:40px;margin:0!important;padding:26vh 0 24vh!important;border:0!important;border-top:1px solid var(--hair)!important;background:none!important}
+ .pd-reading .reader-outro::before {display:none!important}
+ .pd-reading .reader-outro>p {margin:0;color:var(--quiet)}
+ .pd-reading .reader-outro .row-actions {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:24px;width:100%}
+ .pd-reading .reader-outro button {width:auto;min-height:0;padding:0!important;border:0!important;background:none!important;color:var(--quiet)!important}
+ .pd-reading .reader-outro #nextPartBtn {order:-1;margin-left:-.04em;color:var(--ink)!important;font:400 clamp(56px,7.4vw,112px)/1 var(--type)!important;letter-spacing:-.05em}
+ .pd-reading .reader:not(.reader-shell) {padding-bottom:24vh!important}
+ .pd-reading .reader>details {margin-top:20vh!important}
+
+ /* Recall: a list of questions, each as large as a heading. */
+ .pd-reading .self-check {margin:0!important;padding:20vh 0!important;border:0!important;background:none!important}
+ .pd-reading .self-check::before {display:none!important}
+ .pd-reading .self-check .study-eyebrow {display:none}
+ .pd-reading .self-check h2 {margin:0 0 24px!important;font:600 var(--large)/1.16 var(--type)!important;letter-spacing:-.03em}
+ .pd-reading .self-check>p {max-width:340px;margin:0 0 9vh auto!important;color:var(--quiet)!important;font:400 12px/1.5 var(--mono)!important;text-transform:uppercase}
+ .pd-reading body :is(.self-check-item,.q) {margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;background:none!important}
+ .pd-reading body .workspace article {counter-reset:part q}
+ .pd-reading body :is(.self-check-item,.q)>summary {position:relative;display:block!important;padding:32px 56px 32px 88px!important;list-style:none;cursor:pointer;font:400 calc(var(--large)*.72)/1.24 var(--type)!important;letter-spacing:-.03em;color:var(--ink)!important}
+ .pd-reading .q {counter-increment:q;grid-column:1/-1;margin-bottom:-48px!important}
+ .pd-reading .q>summary::before {content:counter(q,decimal-leading-zero);position:absolute;left:0;top:41px;color:var(--quiet);font:400 12px/1.5 var(--mono);letter-spacing:0}
+ .pd-reading .review-number {position:absolute;left:0;top:41px;color:var(--quiet)!important;font:400 12px/1.5 var(--mono)!important;letter-spacing:0}
+ .pd-reading body :is(.self-check-item,.q)>summary::-webkit-details-marker {display:none}
+ .pd-reading body :is(.self-check-item,.q)>summary::after {content:'+'!important;position:absolute!important;right:0!important;top:38px!important;color:var(--quiet);font:400 16px/1.5 var(--mono)!important}
+ .pd-reading body :is(.self-check-item,.q)[open]>summary::after {content:'−'!important}
+ .pd-reading body :is(.self-check-item,.q)>p {max-width:760px!important;margin:0!important;padding:0 0 40px 88px!important;font:400 calc(var(--size)*1.1)/1.5 var(--body-font)!important;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))!important}
+ .pd-reading:not(.pd-learn) .self-check {padding-top:14vh!important}
+ .pd-reading:not(.pd-learn) .self-check h2 {display:none}
+
+ /* Revise: the short version, heading by heading. */
+ .pd-reading :is(#coreyRevision,.revision-panel) {margin:0!important;padding:16vh 0 0!important}
+ .pd-reading :is(#coreyRevision,.revision-panel)>h2 {margin:0!important;color:var(--quiet);font:400 12px/1.5 var(--mono)!important;letter-spacing:0;text-align:center;text-transform:uppercase}
+ .pd-reading :is(#coreyRevision,.revision-panel)>h3 {margin:15vh 0 16px!important;font:600 calc(var(--large)*.8)/1.18 var(--type)!important;letter-spacing:-.035em;color:var(--ink)}
+ .pd-reading :is(#coreyRevision,.revision-panel)>p {max-width:none!important;margin:0 0 32px!important;font:400 calc(var(--large)*.8)/1.24 var(--body-font)!important;letter-spacing:-.03em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))}
+ .pd-reading :is(#coreyRevision,.revision-panel)>ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(32px,6vw,88px);margin:0!important;padding:0!important;list-style:none}
+ .pd-reading :is(#coreyRevision,.revision-panel) li {margin:0!important;padding:0!important;font:400 var(--size)/1.5 var(--body-font)!important;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))}
+ .pd-reading :is(#coreyRevision,.revision-panel) li :is(b,strong) {font-weight:600;color:var(--ink)}
+ [data-pd-mode=revise] .reader-shell .reader-copy>.pd-revision {border:0!important}
+ [data-pd-mode=revise] .pd-revision ol {margin:16vh 0 0!important;padding:0!important;list-style:none;counter-reset:r}
+ [data-pd-mode=revise] .pd-revision li {position:relative;counter-increment:r;margin:0!important;padding:32px 0 32px 88px!important;border-top:1px solid var(--hair);font:400 calc(var(--large)*.64)/1.32 var(--body-font)!important;letter-spacing:-.022em;color:color-mix(in srgb,var(--ink) 80%,var(--canvas))}
+ [data-pd-mode=revise] .pd-revision li::before {content:counter(r,decimal-leading-zero);position:absolute;left:0;top:40px;color:var(--quiet);font:400 12px/1.5 var(--mono);letter-spacing:0}
+ [data-pd-mode=revise] .pd-revision li strong {color:var(--ink)}
+ [data-pd-mode=revise] .pd-revision li button {margin:0 0 0 8px!important}
+ [data-pd-mode=revise] :is(.self-check,.reader-opening,.module-diagrams,.classroom-source-extra,.module-objectives,.glossary-deep,.module-recap:not(.pd-revision),.classroom-research,.topic-study-figures,.classroom-source:not(.pd-revision *),.classroom-label),
+ [data-pd-mode=revise] .classroom-topic-body>p,[data-pd-mode=revise] .has-revision .classroom-module,
+ [data-pd-mode=recall] .reader-copy,[data-pd-mode=revise] .pd-revision>summary,
+ .pd-reading:not(.pd-learn) :is(.pd-act,.pd-note,.reader-subtitle) {display:none!important}
+ [data-pd-mode=revise] .topic-study-grid {margin-top:32px!important}
+ [data-pd-mode=revise] body[data-screen=reader] .classroom-topic[data-depth] {margin-bottom:10vh!important}
+
+ .pd-reading .scrim {background:color-mix(in srgb,var(--canvas) 62%,transparent)!important;backdrop-filter:blur(10px)}
+
+ /* Contents: laid over the page when asked for. */
+ .pd-reading .pd-shade {position:fixed;z-index:24;inset:0;display:block;background:color-mix(in srgb,var(--canvas) 84%,transparent);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s .24s}
+ .pd-reading.pd-contents .pd-shade {opacity:1;visibility:visible;transition:opacity .24s ease}
+ .pd-reading body :is(.study-sidebar,.workspace>aside) {position:fixed!important;z-index:25!important;inset:0 auto 0 0!important;display:flex!important;flex-direction:column;width:min(520px,90vw)!important;height:100dvh!important;padding:28px var(--edge) 0!important;border:0!important;background:none!important;overflow:hidden;visibility:hidden;opacity:0;transform:translateX(-16px);transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1),visibility 0s .2s}
+ .pd-reading.pd-contents body :is(.study-sidebar,.workspace>aside) {visibility:visible;opacity:1;transform:none;transition:opacity .3s cubic-bezier(.23,1,.32,1),transform .3s cubic-bezier(.23,1,.32,1)}
+ .pd-reading body .workspace>aside {overflow-y:auto}
+ .pd-reading :is(.study-side-book,.sidebook) {display:grid;flex:none;gap:0;margin:0 0 32px;padding:0;border:0}
+ .pd-reading :is(.study-side-book,.sidebook) strong {font:400 12px/1.5 var(--mono)!important;text-transform:uppercase!important;letter-spacing:0!important;color:var(--ink)}
+ .pd-reading :is(.study-side-book,.sidebook) span {color:var(--quiet)}
+ .pd-reading .study-chapter-list {flex:1;min-height:0;margin:0 calc(-1*var(--edge));padding:0 var(--edge) 56px;overflow-y:auto}
+ .pd-reading :is(.study-chapter,details.chapter) {border:0;padding:0}
+ .pd-reading body :is(.study-chapter,details.chapter)>summary {position:relative;display:block;padding:9px 0!important;border-radius:3px;background:none!important;list-style:none;cursor:pointer;color:var(--quiet);font:500 24px/1.15 var(--type)!important;letter-spacing:-.035em!important}
+ .pd-reading body :is(.study-chapter,details.chapter)>summary::-webkit-details-marker {display:none}
+ .pd-reading body :is(.study-chapter,details.chapter)>summary::after {display:none!important}
+ .pd-reading .study-chapter-title {max-width:none!important;font:inherit!important;letter-spacing:inherit!important}
+ .pd-reading .study-sidebar .study-chapter-label {display:block;margin-bottom:2px;color:var(--quiet)!important}
+ .pd-reading .study-chapter.pd-single:has(.study-check) .study-chapter-label::after {content:' · studied'}
+ .pd-reading body :is(.study-chapter,details.chapter)[open]>summary {color:var(--ink)}
+ .pd-reading .pd-single .study-module>summary,.pd-reading .study-topic-dot {display:none}
+ .pd-reading .study-module>summary {display:flex;gap:16px;padding:8px 0;background:none!important;font:500 16px/1.4 var(--type)!important;color:var(--quiet)}
+ .pd-reading .study-module[open]>summary {color:var(--ink)}
+ .pd-reading .study-module-no {width:auto;font:400 12px/1.85 var(--mono)!important;color:var(--quiet)}
+ .pd-reading .study-topic-list {margin:0 0 20px;padding:0;border:0}
+ .pd-reading body :is(.study-topic,.topic,.study-module-open) {display:block;width:100%;margin:0;padding:6px 0!important;border:0;border-radius:3px;background:none!important;color:var(--quiet);font:400 16px/1.4 var(--type)!important;text-align:left}
+ .pd-reading body :is(.study-topic,.topic)[aria-current=true] {color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+ .pd-reading #searchInput:is(aside *) {flex:none;width:100%;height:auto;padding:10px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,var(--canvas));border-radius:0;background:none;color:var(--ink);font:400 24px/1.3 var(--type);letter-spacing:-.03em}
+ .pd-reading #sideCount {margin:12px 0 8px;color:var(--quiet)}
+ .pd-reading .workspace .section-label {margin:32px 0 8px;color:var(--quiet)}
+
+ @media (hover:hover) {
+  .pd-reading body :is(#topbar,body>header,.footerbar,.footer) button:not(:disabled):hover,.pd-reading .pd-dressed button:hover,.pd-reading :is(.classroom-source,figcaption button,.reading-context button,.reader-outro button):hover,.pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary:hover {background:none!important;color:var(--ink)!important}
+  .pd-reading .pd-dressed button:hover {border-color:var(--ink)!important}
+  .pd-reading body :is(.study-chapter,details.chapter,.study-module)>summary:hover,.pd-reading body :is(.study-topic,.topic,.study-module-open):hover {background:none!important;color:var(--ink)}
+ }
+ .pd-reading :is(button,summary,input):focus-visible {outline:1px solid var(--ink)!important;outline-offset:4px!important}
+
+ /* Focus: the frame steps back until it is needed. */
+ .pd-reading.pd-focused :is(#topbar,body>header,.footerbar,.footer)>* {opacity:.28;transition:opacity .24s ease}
+ .pd-reading.pd-focused :is(#topbar,body>header,.footerbar,.footer):is(:hover,:focus-within)>* {opacity:1}
+}
+@media (min-width:900px) and (max-width:1240px) {
+ .pd-reading {--large:calc(var(--size)*1.9)}
+ .pd-reading body :is(#topbar,body>header)>div {gap:14px!important}
+ .pd-reading .top-caption {display:none!important}
+}
+@media (prefers-reduced-motion:reduce) {.pd-reading body :is(.study-sidebar,.workspace>aside) {transform:none}}
+
+/* Letters on their way into focus. Painted over the text, which stays whole underneath. */
+body ::highlight(pd-blur-0) {color:transparent;text-shadow:0 0 11px rgb(41 42 39/0.2)}
+body ::highlight(pd-blur-1) {color:transparent;text-shadow:0 0 9.5px rgb(41 42 39/0.36)}
+body ::highlight(pd-blur-2) {color:transparent;text-shadow:0 0 8px rgb(41 42 39/0.48)}
+body ::highlight(pd-blur-3) {color:transparent;text-shadow:0 0 6.5px rgb(41 42 39/0.58)}
+body ::highlight(pd-blur-4) {color:transparent;text-shadow:0 0 5px rgb(41 42 39/0.68)}
+body ::highlight(pd-blur-5) {color:transparent;text-shadow:0 0 3.5px rgb(41 42 39/0.78)}
+body ::highlight(pd-blur-6) {color:transparent;text-shadow:0 0 2px rgb(41 42 39/0.88)}
+body ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 1px rgb(41 42 39/0.95)}
+body[data-theme=dark] ::highlight(pd-blur-0) {color:transparent;text-shadow:0 0 11px rgb(227 226 220/0.2)}
+body[data-theme=dark] ::highlight(pd-blur-1) {color:transparent;text-shadow:0 0 9.5px rgb(227 226 220/0.36)}
+body[data-theme=dark] ::highlight(pd-blur-2) {color:transparent;text-shadow:0 0 8px rgb(227 226 220/0.48)}
+body[data-theme=dark] ::highlight(pd-blur-3) {color:transparent;text-shadow:0 0 6.5px rgb(227 226 220/0.58)}
+body[data-theme=dark] ::highlight(pd-blur-4) {color:transparent;text-shadow:0 0 5px rgb(227 226 220/0.68)}
+body[data-theme=dark] ::highlight(pd-blur-5) {color:transparent;text-shadow:0 0 3.5px rgb(227 226 220/0.78)}
+body[data-theme=dark] ::highlight(pd-blur-6) {color:transparent;text-shadow:0 0 2px rgb(227 226 220/0.88)}
+body[data-theme=dark] ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 1px rgb(227 226 220/0.95)}
