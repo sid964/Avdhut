@@ -6,12 +6,12 @@ Biopsychology uses a biological approach to psychology and draws on other neuros
 - Four themes: Thinking creatively, clinical implications, the evolutionary perspective and neuroplasticity.
 - Related fields: Neuroanatomy, neurochemistry, neuroendocrinology, neuropathology, neuropharmacology and neurophysiology.
 ? How does biopsychology differ from neurophysiology? = It explains behaviour and psychological processes, while neurophysiology studies how the nervous system functions.
-@ Types of research
-Research differs in subjects, design and purpose.
+@ How biopsychologists do research
+Biopsychology is a science of the brain and behaviour, so chapter 1 of the book also explains the kinds of study it relies on. They differ in subjects, design and purpose.
 - Human and nonhuman subjects: Humans can follow instructions and report; animals have simpler brains and allow a comparative approach and some otherwise impossible studies.
-- Experiment: Creates conditions that differ only in the independent variable.
-- Quasiexperimental study: Compares groups that already differ, so confounded variables remain a problem.
-- Case study: A detailed study of one subject; generalisability is limited.
+- Experiment: Creates conditions that differ only in the independent variable. For example, rats given a drug are compared with rats given salt water.
+- Quasiexperimental study: Compares groups that already differ, such as the brains of people who drink heavily and people who do not. Other differences, such as poor diet, may explain the result.
+- Case study: A detailed study of one subject, such as a patient with a rare brain injury; generalisability is limited.
 - Pure and applied research: For knowledge itself, and for direct human benefit; translational research carries findings into application.
 ? Why can a comparison of alcoholics and nondrinkers not prove that alcohol damages the brain? = The groups differ in other ways as well, such as diet, injury and education.
 @ Six divisions
@@ -43,7 +43,7 @@ Two old ways of thinking still mislead people.
 - Inherited or learned: Watson stressed learning, and European ethology instinct; both are too simple.
 - Better model: Genes, experience and perception of the situation interact in producing behaviour.
 ? Why is it wrong to ask how much of one person's behaviour is genetic? = Genes and experience act together in an individual, so their contributions cannot be divided.
-@ Evolution
+@ Evolution of the brain and behaviour
 Darwin argued that species evolve through natural selection.
 - Evidence: Fossils, structural similarities, selective breeding and observed change.
 - Fitness: The ability to survive and contribute genes to the next generation.
@@ -74,14 +74,14 @@ Development shows interaction clearly.
 
 # Anatomy of the Nervous System
 > The nervous system has a clear overall plan. Knowing its divisions, cells and directions makes every later chapter easier.
-@ Divisions
+@ Divisions of the nervous system
 The central nervous system is the brain and spinal cord; the peripheral system is everything outside.
 - Somatic system: Interacts with the external environment through afferent and efferent nerves.
 - Autonomic system: Regulates the internal environment.
 - Sympathetic and parasympathetic: The first mobilises energy, the second conserves it.
 - Cranial nerves: Twelve pairs that leave from the brain.
 ? Are sympathetic nerves only for emergencies? = No. Both divisions are active all the time, and organs receive influence from each.
-@ Protection
+@ How the brain is protected
 The brain is well protected physically and chemically.
 - Meninges: Dura mater, arachnoid membrane and pia mater.
 - Cerebrospinal fluid: Supports and cushions the brain; produced in the choroid plexuses.
@@ -153,7 +153,7 @@ Several classes are recognised.
 - Unconventional: Soluble gases such as nitric oxide, and endocannabinoids, which often signal backwards.
 - Neuropeptides: For example, endogenous opioids.
 ? What is unusual about endocannabinoids? = They are made just before release and act on the presynaptic neuron.
-@ How drugs act
+@ How drugs act at the synapse
 Agonists facilitate and antagonists inhibit the effect of a transmitter.
 - Cocaine: Blocks reuptake of dopamine and norepinephrine.
 - Benzodiazepines: Bind to the GABA-A receptor and increase its effect.
@@ -187,7 +187,7 @@ Used mostly with laboratory animals.
 - Electrical stimulation: Often has effects opposite to a lesion at the same place.
 - Unit recording: Intracellular, extracellular and multiple-unit.
 ? Why must lesion results be interpreted with care? = Neighbouring tissue or passing fibres may also be damaged.
-@ Drugs and genes
+@ Drugs and genes as research tools
 Chemical and genetic tools target particular systems.
 - Cannula: Delivers drugs directly into the brain, past the blood-brain barrier.
 - Neurotoxins: Destroy selected neurons, as 6-hydroxydopamine does.
@@ -437,7 +437,7 @@ Explicit memory includes semantic and episodic types.
 - Korsakoff's syndrome: Medial diencephalic damage from thiamine deficiency; the mediodorsal nuclei are involved.
 - Concussion: Retrograde amnesia for a short time before the blow and anterograde amnesia after it.
 ? What did R.B.'s brain show? = Damage restricted mainly to the CA1 cells of the hippocampus is enough to produce amnesia.
-@ Consolidation
+@ Memory consolidation
 Memories are not fixed at once.
 - Hebb: Reverberating activity leads to structural change.
 - Electroconvulsive shock: Gradients of retrograde amnesia show that consolidation may last years.
@@ -546,7 +546,7 @@ In adults hormones allow behaviour more than direct it.
 - Hypothalamus: The medial preoptic area is important for males, and the ventromedial nucleus for females.
 - Oxytocin: Linked to bonding and orgasm.
 ? Does more testosterone raise a normal man's sex drive? = Generally no, once the level is within the normal range.
-@ Orientation and identity
+@ Sexual orientation and gender identity
 Sexual orientation, sexual identity and gender are independent of each other.
 - Genes: Twin studies show some influence; no single gene decides it.
 - Fraternal birth order effect: The chance of homosexuality in men rises with the number of older brothers.
@@ -605,7 +605,7 @@ Insomnia and hypersomnia are the main groups, along with REM-related problems.
 
 # Drug Use, Drug Addiction, and the Brain's Reward Circuits
 > Addiction is habitual drug use in spite of harm and repeated efforts to stop. Its causes include learning and changes in motivation.
-@ How drugs act
+@ How drugs enter and change the body
 Effects depend on route, amount and the person's history.
 - Routes: Oral, injection, inhalation and absorption through mucous membranes.
 - Metabolism: Liver enzymes change active drugs to inactive forms.
@@ -640,7 +640,7 @@ Olds and Milner found that rats press a lever for stimulation of certain brain a
 - Nucleus accumbens: Related to expectation and reward.
 - Prefrontal changes: Reduced control over decisions.
 ? What does conditioned place preference measure? = Time spent in the place earlier paired with the drug, tested when drug free.
-@ Relapse
+@ Relapse in addiction
 Most addicted people relapse at some time after stopping.
 - Stress: A strong trigger.
 - Drug priming: One exposure to the drug starts it again.
@@ -709,7 +709,7 @@ Fear is a reaction to threat, and defensive behaviour protects.
 - Fear conditioning: A tone paired with shock; the amygdala is essential, the hippocampus for context.
 - S.P.: A patient with amygdala damage who had trouble recognising fear in faces.
 ? Which nucleus is central to auditory fear conditioning? = The amygdala, with the lateral nucleus as an important part.
-@ Stress
+@ Stress and the body
 Selye described the general adaptation syndrome.
 - Two systems: Anterior-pituitary adrenal-cortex, and sympathetic adrenal-medulla.
 - Subordination stress: Seen in animals low in the social order.

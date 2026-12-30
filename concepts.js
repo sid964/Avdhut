@@ -9,8 +9,8 @@
   {id:'singh-research-methods',name:'Research Methods',by:'A. K. Singh'},{id:'dsm5-2013',name:'DSM-5',by:'American Psychiatric Association'},{id:'counseling-psychotherapy-corey-9e',name:'Counseling and Psychotherapy',by:'Gerald Corey'}];
  const state={view:'home',book:-1,query:'',shown:15,lesson:null};let index=null;const files=new Map();
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Concept notes unavailable ('+r.status+')');return r.json();};
- const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=1').then(v=>index=v);
- const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=1').catch(e=>{files.delete(b);throw e;}));return files.get(b);};
+ const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=2').then(v=>index=v);
+ const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=2').catch(e=>{files.delete(b);throw e;}));return files.get(b);};
  const calm=()=>!engine?.isEnabled()||engine.getMode()!=='gentle';
  const spectrum='<div class="clab-spectrum" aria-hidden="true"></div>';
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -51,7 +51,7 @@
    '<div class="clab-hero"><button type="button" class="clab-back" data-home>← Concept Lab</button><div class="clab-title"><p>'+esc(book.name)+' · '+esc(data.chapters[c.c])+(c.n?' · p. '+c.n:'')+'</p><h1>'+esc(title)+'</h1></div>'+
    '<aside class="clab-glass clab-panel" aria-label="'+(e?'Controls and readings':'Key points')+'"><h2>'+(e?esc(e.invite)+'.':'Touch a point to open it.')+'</h2>'+(e?'<dl></dl>':'')+controls+'<p class="clab-say" role="status"></p></aside></div></section>'+
    '<section class="clab-explain"><p class="clab-kicker">The idea</p><h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'')+'</section>'+
-   (c.d?'<section class="clab-diagrams"><p class="clab-kicker">Study diagram</p>'+c.d.map(d=>'<figure><img src="concepts/diagrams/'+d.f+'" alt="'+esc(d.a)+'" loading="lazy" width="760" height="380"><figcaption><b>'+esc(d.t)+'</b> '+esc(d.c)+'</figcaption></figure>').join('')+'</section>':'')+
+   (c.d?'<section class="clab-diagrams"><p class="clab-kicker">Study diagram</p>'+c.d.map(d=>'<figure><img src="concepts/diagrams/'+d.f+'?v=2" alt="'+esc(d.a)+'" loading="lazy" width="760" height="380"><figcaption><b>'+esc(d.t)+'</b> '+esc(d.c)+'</figcaption></figure>').join('')+'</section>':'')+
    '<section class="clab-points"><p class="clab-kicker">Key points</p><ul class="clab-three">'+c.b.map(([l,t],n)=>'<li><h3><b>'+(n+1)+'</b> '+esc(l)+'</h3><p>'+esc(t)+'</p></li>').join('')+'</ul>'+(c.x?'<p class="clab-example"><b>For example</b> '+esc(typeof c.x==='string'?c.x:c.x.text||'')+'</p>':'')+'</section>'+
    (checks.length?'<section class="clab-check"><h2>Can you explain it?</h2><div class="clab-list">'+checks.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></section>':'')+
    '<section class="clab-next"><a class="clab-source" href="'+route+'"><span>From the notes'+(c.n?' · p. '+c.n:'')+'</span><strong>Read this in '+esc(book.name)+'</strong><em>'+(c.g?'Includes textbook Figure '+c.g.map(g=>esc(g[0])).join(', ')+'. ':'')+esc(book.by)+' →</em></a>'+

@@ -331,7 +331,7 @@ Biological vulnerability meets social pressure and personal traits.
 - Individual factors: Dieting, body dissatisfaction, perfectionism, negative affect and childhood sexual abuse.
 - Family: Families may stress thinness and appearance, though family problems may also be an effect of the illness.
 ? Why is dieting considered a risk factor? = Restriction increases hunger and preoccupation with food, which can lead to bingeing and to more rigid control.
-@ Treatment
+@ Treating eating disorders
 Priority in anorexia is restoring weight; in bulimia, breaking the cycle of dieting and bingeing.
 - Family therapy: The treatment of choice for adolescents with anorexia, known as the Maudsley model.
 - CBT for bulimia: Normalises eating and changes beliefs about shape and weight; it works better than medication alone.
@@ -347,26 +347,26 @@ Obesity is defined by a body mass index of 30 or more and results from genes, bi
 
 # Personality Disorders
 > A personality disorder is a long-standing, inflexible pattern that departs from cultural expectations and causes distress or impairment.
-@ General features and problems of diagnosis
+@ General features of personality disorders and problems of diagnosis
 The pattern is stable, pervasive and begins by adolescence or early adulthood. Others may be more troubled by it than the person.
 - Clusters: A is odd or eccentric, B dramatic or erratic, and C anxious or fearful.
 - Diagnosis is difficult: Criteria are less precise, categories overlap, and people often meet criteria for more than one disorder.
 - Five-factor model: Describes personality disorders as extreme variants of neuroticism, extraversion, openness, agreeableness and conscientiousness.
 ? Why do many researchers favour a dimensional system? = Traits vary by degree and disorders overlap, so fixed categories lose information.
-@ Cluster A
+@ Cluster A personality disorders
 These people seem odd or detached and often distrust others.
 - Paranoid: Pervasive suspicion and a tendency to blame others, without clear psychosis.
 - Schizoid: Little interest in relationships and restricted emotion.
 - Schizotypal: Social deficits with odd beliefs, perceptions and speech; it is part of the schizophrenia spectrum.
 ? What separates schizoid from schizotypal personality? = Schizotypal personality adds cognitive and perceptual distortions and eccentricity.
-@ Cluster B
+@ Cluster B personality disorders
 These patterns are dramatic, emotional or erratic.
 - Histrionic: Excessive attention-seeking and emotionality.
 - Narcissistic: Grandiosity, need for admiration and lack of empathy.
 - Antisocial: Disregard for others' rights since age 15, with conduct disorder before that; the person must be at least 18.
 - Borderline: Instability in relationships, self-image and mood, with impulsivity and often self-injury.
 ? Why do people with borderline personality disorder need careful risk assessment? = Self-harm is common, and a proportion eventually die by suicide.
-@ Cluster C
+@ Cluster C personality disorders
 Anxiety and fearfulness are at the centre here.
 - Avoidant: Wants contact but avoids it because of fear of criticism or rejection.
 - Dependent: Extreme need to be cared for, with clinging and submissive behaviour.
@@ -472,14 +472,14 @@ Dysfunctions are problems in desire, arousal, orgasm or pain, and must be persis
 
 # Schizophrenia and Other Psychotic Disorders
 > Schizophrenia involves a loss of contact with reality and affects just under 1 percent of people at some time. It is neither split personality nor a single, simple illness.
-@ Clinical picture
+@ Clinical picture of schizophrenia
 Symptoms are grouped as positive, negative and disorganised.
 - Delusions: Fixed false beliefs held in spite of evidence.
 - Hallucinations: Perceptions without a stimulus; hearing voices is most common.
 - Disorganised speech and behaviour: Loose associations, and difficulty with goal-directed activity.
 - Negative symptoms: Reduced expression, alogia, and avolition; they predict poorer functioning.
 ? Why is schizophrenia not "split personality"? = The split is within thinking, emotion and reality, not between separate personalities.
-@ Diagnosis and related psychoses
+@ Diagnosing schizophrenia and related psychoses
 DSM-5 requires two or more key symptoms for a month and signs of disturbance for at least 6 months.
 - Schizoaffective disorder: Psychosis together with severe mood disorder.
 - Schizophreniform disorder: Similar symptoms lasting between 1 and 6 months.
@@ -645,7 +645,7 @@ Social values enter treatment, and access is not equal.
 
 # Contemporary and Legal Issues in Abnormal Psychology
 > The final chapter looks at prevention, hospitals and community care, and the law about commitment and responsibility.
-@ Prevention
+@ Preventing mental disorders
 Prevention programmes aim to stop problems before they begin or before they become severe.
 - Universal: Directed at the whole population.
 - Selective: Directed at groups at higher risk, such as adolescents in certain settings.

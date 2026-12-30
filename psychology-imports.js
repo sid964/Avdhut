@@ -3,7 +3,7 @@
 const core=window.PsychDeskCore;
 if(!core)return;
 const DB_NAME='psychdesk-dictionary-packs-v1', STORE='terms', PAGE_SIZE=40;
-const CATEGORIES=['Learning','Cognition','Biological','Development','Social','Research','Clinical','Other'];
+const CATEGORIES=['Learning','Cognition','Biological','Emotion and motivation','Personality','Development','Social','Work','Research','Clinical','Other'];
 const el=id=>document.getElementById(id);
 const esc=value=>core.esc(String(value??''));
 const normalize=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();

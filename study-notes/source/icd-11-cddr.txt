@@ -89,7 +89,7 @@ Sudden psychosis without a prodrome reaches full severity within 2 weeks.
 - No negative symptoms: They do not occur during the episode.
 - Duration: Not more than 3 months, most often a few days to 1 month.
 ? What are three signs that favour this over schizophrenia? = Acute onset, rapidly changing symptoms, and duration of less than 3 months.
-@ Symptom and course specifiers
+@ Symptom and course specifiers for psychosis
 Symptoms can be rated over time, whatever the diagnosis.
 - Six symptom domains: Positive, negative, depressive, manic, psychomotor and cognitive.
 - Course: First episode, multiple episodes or continuous.
@@ -98,19 +98,19 @@ Symptoms can be rated over time, whatever the diagnosis.
 
 # Catatonia
 > Catatonia is a syndrome of marked psychomotor disturbance. ICD-11 gives it a group of its own because it occurs in several conditions.
-@ Features
+@ Features of catatonia
 Three or more symptoms of decreased, increased or abnormal psychomotor activity are required.
 - Decreased activity: Staring, ambitendency, negativism, stupor and mutism.
 - Increased activity: Extreme hyperactivity or agitation without purpose.
 - Abnormal activity: Grimacing, mannerisms, posturing, stereotypy, rigidity, echophenomena, verbigeration, waxy flexibility and catalepsy.
 ? What is waxy flexibility? = Slight, even resistance when the examiner moves the limbs.
-@ Forms
+@ Forms of catatonia
 The cause decides the category.
 - With another mental disorder: For example mood disorders, schizophrenia or autism.
 - Induced by substances or medications: Including antipsychotics.
 - Secondary catatonia: Caused by a medical condition.
 ? Does catatonia always mean schizophrenia? = No. It is often seen in mood disorders and can have medical or drug causes.
-@ Risks
+@ Risks of catatonia
 Severe catatonia can be life-threatening.
 - Complications: Dehydration, poor nutrition, venous thrombosis and infection.
 - Autonomic signs: Abnormal temperature, pulse or blood pressure suggest great danger.
@@ -145,7 +145,7 @@ Here there has never been a manic, mixed or hypomanic episode.
 - Mixed depressive and anxiety disorder: Both kinds of symptom for 2 weeks or more, neither enough for its own diagnosis.
 - Premenstrual dysphoric disorder: Symptoms in most cycles in the past year that improve after menses begins.
 ? What distinguishes dysthymic disorder at the start? = During the first 2 years no 2-week period meets full requirements for a depressive episode.
-@ Specifiers
+@ Specifiers for mood episodes
 They describe the current episode and help choose care.
 - Severity: Mild, moderate or severe; moderate and severe may have psychotic symptoms.
 - Remission: Partial or full.
@@ -320,7 +320,7 @@ An intense, lasting wish to have a significant physical disability, such as loss
 
 # Disorders due to Substance Use or Addictive Behaviours
 > The same clinical patterns are applied to every class of substance, and gambling and gaming are included.
-@ Harmful use
+@ Harmful use of substances
 Harm to physical or mental health of the person, or to the health of others through the person's behaviour.
 - Episode of harmful use: A single occasion, without a known pattern.
 - Harmful pattern: At least 12 months if episodic, or at least 1 month if continuous.
@@ -391,7 +391,7 @@ An enduring disturbance in functioning of the self and in relations with others,
 - Interpersonal: Close relationships, understanding others' views and handling conflict.
 - Shown in: Cognition, emotion and behaviour across many situations.
 ? What are the two areas of functioning assessed? = Self functioning and interpersonal functioning.
-@ Severity
+@ Severity of personality disorder
 Severity is the main classification.
 - Mild: Some areas are affected and some relationships are kept.
 - Moderate: Several areas are affected, with marked problems in most relationships.
