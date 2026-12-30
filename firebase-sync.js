@@ -58,6 +58,17 @@ function rememberRevision(value){
  if(user)try{localStorage.setItem(uidKey('revision'),String(value));}
  catch{lastError='Cloud revision saved, but browser storage is unavailable. Export a backup.';}
 }
+// Tabs of one browser share the stored record, so a cloud copy written by any of them is not "another device".
+const browserId=(()=>{
+ try{let value=localStorage.getItem('psychdesk-browser-id');if(!value){value=crypto.randomUUID();localStorage.setItem('psychdesk-browser-id',value);}return value;}
+ catch{return '';}
+})();
+const storedText=()=>{try{return localStorage.getItem(core.getStorageKey())}catch{return null}};
+const pendingInStorage=()=>{try{return localStorage.getItem(uidKey('pending'))==='1'}catch{return false}};
+function adoptStoredRevision(){
+ core.takeOtherTab?.();
+ try{revision=Math.max(revision,Number(localStorage.getItem(uidKey('revision')))||0);}catch{}
+}
 const messageError = e => (e?.message || e?.code || String(e)).slice(0,280);
 function updateBadge(){
  if(!configured)return status('Set up Google', 'error');
@@ -201,6 +212,11 @@ async function initializeAccount(){
   const record=snap.data(), nextRev=Number(record.revision)||0;
   if(nextRev<=revision)return;
   if(busy)return; // This may be the acknowledgement of our own transaction.
+  if(browserId&&record.browser===browserId){
+   core.takeOtherTab?.();rememberRevision(nextRev);if(dirty)scheduleSync();else updateBadge();return;
+  }
+  // Another tab still has work to upload; replacing the shared record here would lose it.
+  if(!dirty&&pendingInStorage())return;
   if(dirty||document.querySelector('#modalRoot .modal')){
    conflict=true;updateBadge();return;
   }
@@ -214,7 +230,8 @@ async function initializeAccount(){
 async function syncNow(force=false,button){
  if(!user||!signedInReady||busy||(!dirty&&!force)||conflict&&!force)return;
  if(!navigator.onLine){lastError='Offline';updateBadge();return;}
- const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes;
+ adoptStoredRevision();
+ const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes, sent=storedText();
  let encoded;
  try{encoded=encodeCloudData(core.getData());}
  catch(e){lastError=messageError(e);updateBadge();return;}
@@ -225,12 +242,14 @@ async function syncNow(force=false,button){
    const snap=await tx.get(ref),currentRev=snap.exists()?Number(snap.data().revision)||0:0;
    if(!force && currentRev!==oldRev) throw Error('CHANGED_ELSEWHERE');
    const nr=currentRev+1;
-   tx.set(ref,{revision:nr,...encoded,updatedAt:serverTimestamp()});
+   tx.set(ref,{revision:nr,...encoded,browser:browserId,updatedAt:serverTimestamp()});
    return nr;
   });
   if(epoch!==accountEpoch||!user||user.uid!==startUid)return;
   rememberRevision(newRev);
-  if(seq===changes){notePending(false)}else{notePending(true)}
+  if(seq!==changes)notePending(true);
+  else if(storedText()===sent)notePending(false);
+  else dirty=false; // A second tab saved meanwhile. It uploads that itself; the stored flag stays set.
   conflict=false;lastError='';
   finish?.('success');
  }catch(e){

@@ -531,3 +531,58 @@ test('malformed Drive listings are not interpreted as an empty safe folder',asyn
  env.context.fetch=async()=>({ok:true,status:200,text:async()=>JSON.stringify({nextPageToken:'other-page'})});
  await assert.rejects(env.cloud.findFile('psychdesk-backup.json','root'),/invalid|incomplete|malformed|missing|listing/i);
 });
+/* Two tabs of one browser: separate pages over one storage and one cloud record. */
+async function twoSyncedTabs(){
+ const storage=new Map(),remote={record:{revision:1,data:backup()},listeners:[]};
+ const snapshot=()=>({exists:()=>true,data:()=>remote.record,metadata:{hasPendingWrites:false}});
+ const tab=async()=>{
+  const env=environment(storage);env.context.crypto={randomUUID:()=>'browser-one'};
+  const fb=firebase(env,{getDocFromServer:async()=>snapshot(),serverTimestamp:()=>0,
+   runTransaction:async(_,fn)=>{let next;const value=await fn({get:async()=>snapshot(),set:(ref,record)=>{next=record}});remote.record=next;return value},
+   onSnapshot:(_,fn)=>{remote.listeners.push(fn);return()=>{}}});
+  await fb.change({uid:'alice'});await fb.api.syncNow();
+  return {env,fb,listener:remote.listeners.at(-1),state:()=>fb.api.getState(),conflict:()=>env.window.PsychDeskFirebase.getConnectionStatus().conflict,
+   ids:()=>Array.from(env.core.getData().notes,note=>note.id),add:id=>env.core.commitChange(data=>data.notes.push({id,title:id,body:''}))};
+ };
+ const one=await tab(),two=await tab();
+ return {storage,remote,snapshot,one,two,cloudIds:()=>JSON.parse(remote.record.dataJson).notes.map(note=>note.id)};
+}
+test('two signed-in tabs both reach the cloud without a false conflict',async()=>{
+ const {remote,snapshot,one,two,cloudIds}=await twoSyncedTabs();
+ one.add('from-one');two.add('from-two');
+ await one.fb.api.syncNow();
+ // The second tab hears about it while its own note is still waiting to upload.
+ two.listener(snapshot());assert.equal(two.conflict(),false);
+ await two.fb.api.syncNow();one.listener(snapshot());
+ assert.deepEqual(cloudIds().sort(),['from-one','from-two']);
+ assert.equal(one.conflict()||two.conflict(),false);
+ assert.deepEqual(one.ids().sort(),['from-one','from-two']);
+ assert.equal(one.state().revision,remote.record.revision);
+});
+test('a tab that uploads first does not mark the other tab\'s unsaved work as uploaded',async()=>{
+ const {storage,one,two}=await twoSyncedTabs();
+ one.add('from-one');
+ const original=one.env.context.runTransaction;
+ one.env.context.runTransaction=async(...args)=>{const value=await original(...args);two.add('late');return value};
+ await one.fb.api.syncNow();
+ assert.equal(storage.get('psychdesk-pending-alice'),'1');
+ await two.fb.api.syncNow();assert.equal(storage.get('psychdesk-pending-alice'),'0');
+});
+test('an update from another device waits while a sibling tab still has work to upload',async()=>{
+ const {storage,remote,snapshot,one,two}=await twoSyncedTabs();
+ one.add('not-uploaded');
+ remote.record={revision:remote.record.revision+1,browser:'phone',data:{...backup(),notes:[{id:'phone',title:'phone'}]}};
+ two.listener(snapshot());
+ assert.ok(JSON.parse(storage.get('psychdesk-user-alice')).notes.some(note=>note.id==='not-uploaded'));
+ one.listener(snapshot());assert.equal(one.conflict(),true,'The tab with the work asks which copy to keep');
+});
+test('a failed save after merging another tab never drops that tab\'s work later',()=>{
+ const storage=new Map(),one=environment(storage),two=environment(storage);
+ one.core.save();two.core.save();
+ one.core.commitChange(data=>data.notes.push({id:'kept',title:'kept'}));
+ const set=two.context.localStorage.setItem;two.context.localStorage.setItem=()=>{throw Error('full')};
+ assert.equal(two.core.commitChange(data=>data.notes.push({id:'lost',title:'lost'})),false);
+ two.context.localStorage.setItem=set;
+ assert.equal(two.core.commitChange(data=>data.notes.push({id:'later',title:'later'})),true);
+ assert.deepEqual(JSON.parse(storage.get('psychdesk-v1')).notes.map(note=>note.id).sort(),['kept','later']);
+});

@@ -1,67 +1,18 @@
 name: PsychDesk browser smoke (lightweight)
 on:
-  pull_request:
-    paths:
-      - 'index.html'
-      - 'book-catalog.js'
-      - 'book-reader.js'
-      - 'book-reader.css'
-      - 'book-reference.css'
-      - 'tests/desktop-bookshelf-browser.cjs'
-      - 'tests/transitions-browser.cjs'
-      - 'tests/textbooks-browser.cjs'
-      - 'tests/first-visit-intro-browser.cjs'
-      - 'tour.js'
-      - 'tour.css'
-      - 'desktop-bookshelf.css'
-      - 'fast-pdf-reader.js'
-      - 'bio-book-index.js'
-      - 'pdf-reader.js'
-      - 'pdf-reader.css'
-      - 'reader-studio.css'
-      - 'tests/phase11-achievements-browser.cjs'
-      - 'tests/pdf-reader-browser.cjs'
-      - 'tests/book-reader-browser.cjs'
-      - 'app.js'
-      - 'sw.js'
-      - 'firebase-sync.js'
-      - 'motion-runtime.js'
-      - 'sticky-notes.js'
-      - 'reference-manager.js'
-      - 'autopilot/**'
-      - 'tests/repair-browser.cjs'
-      - 'tests/release-upgrade-browser.cjs'
-      - 'tests/phase2-browser.cjs'
-      - 'tests/phase4-browser.cjs'
-      - 'tests/phase6-browser.cjs'
-      - 'study-clarity.css'
-      - 'world/**'
-      - 'psychopathology-*'
-      - 'tests/world-*.cjs'
-      - 'tests/psychopathology-*.cjs'
-      - '.github/workflows/browser-audit.yml'
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'app.js'
-      - 'sw.js'
-      - 'firebase-sync.js'
-      - 'motion-runtime.js'
-      - 'sticky-notes.js'
-      - 'reference-manager.js'
-      - 'autopilot/**'
-      - 'tests/repair-browser.cjs'
-      - 'tests/release-upgrade-browser.cjs'
-      - 'tests/phase2-browser.cjs'
-      - 'tests/phase4-browser.cjs'
-      - 'tests/phase6-browser.cjs'
-      - 'study-clarity.css'
-      - 'world/**'
-      - 'psychopathology-*'
-      - 'tests/world-*.cjs'
-      - 'tests/psychopathology-*.cjs'
+    paths: &site
+      - '**.js'
+      - '**.cjs'
+      - '**.css'
+      - '**.html'
+      - '**.json'
+      - '**.webp'
+      - '**/part-*.txt'
       - '.github/workflows/browser-audit.yml'
+  pull_request:
+    paths: *site
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,15 +22,17 @@ concurrency:
 jobs:
   chromium-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the update test needs the previous release
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Install one browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
+          npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4
           npx playwright install --with-deps chromium
       - name: Start local site
         run: |
@@ -92,6 +45,25 @@ jobs:
         run: node tests/desktop-bookshelf-browser.cjs
       - name: Transitions, closing dialogs and the shelf without 3D
         run: node tests/transitions-browser.cjs
+      - name: Two tabs, hostile backups and offline books
+        run: node tests/data-safety-browser.cjs
+      - name: Every screen at six widths
+        run: node tests/site-screens-browser.cjs
+      - name: Accessibility of every screen and book page
+        run: node tests/accessibility-browser.cjs
+      - name: World, account set-up and Biological Psychology
+        run: |
+          node tests/repair-browser.cjs
+          node tests/world-navigation-browser.cjs
+          node tests/biological-companion-browser.cjs
+      - name: Chapter reader and document reader
+        run: |
+          node tests/book-reader-browser.cjs
+          node tests/pdf-reader-browser.cjs
+      - name: Update from the previous release
+        run: node tests/release-upgrade-browser.cjs
+        env:
+          PSYCHDESK_PREVIOUS_REF: HEAD^1
       - name: Books by chapter, from the reader's own files
         run: node tests/textbooks-browser.cjs
       - name: First-visit intro and replay walkthrough

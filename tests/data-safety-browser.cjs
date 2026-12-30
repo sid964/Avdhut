@@ -1,0 +1,88 @@
+/* Study data is not lost or misused: two open tabs keep each other's work, a hostile
+   backup stays plain text, and every book that was opened once also opens offline.
+   Uses a throwaway browser profile; nothing is sent to an account. */
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
+const prepare=async context=>{
+ await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
+ await context.route(/gstatic|googleapis|google\.com|jsdelivr|cdnjs/,route=>route.abort());
+};
+const open=async context=>{const page=await context.newPage();await page.goto(base);await page.waitForFunction(()=>window.PsychDeskCore&&document.querySelector('#main')?.children.length);return page;};
+const change=(page,code)=>page.evaluate(code=>PsychDeskCore.commitChange(data=>new Function('data',code)(data)),code);
+const stored=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('psychdesk-v1')));
+
+async function twoTabs(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await prepare(context);
+ const one=await open(context),two=await open(context);
+ const note=(id,body)=>`data.notes.push({id:'${id}',title:'${id}',body:'${body}',subjectId:'',updatedAt:new Date().toISOString()})`;
+ await change(one,note('first','a'));await change(two,note('second','b'));
+ assert.deepEqual((await stored(one)).notes.map(n=>n.id).sort(),['first','second'],'Both tabs keep their note');
+ await one.waitForFunction(()=>PsychDeskCore.getData().notes.length===2,null,{timeout:5000});
+ // Saved in the same moment, before either tab has heard from the other.
+ await Promise.all([change(one,note('third','c')),change(two,note('fourth','d'))]);
+ await one.waitForTimeout(300);
+ assert.equal((await stored(one)).notes.length,4,'Simultaneous saves both survive');
+ // Different fields of one note, and a deletion that must stay deleted.
+ await change(one,"data.notes.find(n=>n.id==='first').title='New title'");
+ await change(two,"data.notes.find(n=>n.id==='first').body='New body';data.notes=data.notes.filter(n=>n.id!=='second')");
+ await change(one,"data.preferences.dailyGoal=45");
+ const end=await stored(one),first=end.notes.find(n=>n.id==='first');
+ assert.deepEqual([first.title,first.body,end.preferences.dailyGoal],['New title','New body',45]);
+ assert.ok(!end.notes.some(n=>n.id==='second'),'A note deleted in one tab does not come back from the other');
+ // Someone is typing in one tab: a save in the other must not redraw the page under them.
+ await one.evaluate(()=>PsychDeskCore.setTab('dictionary'));
+ await one.waitForSelector('#main input[type=search]');
+ await one.fill('#main input[type=search]','mem');
+ await one.evaluate(()=>{document.querySelector('#main input[type=search]').dataset.kept='yes'});
+ await change(two,note('fifth','e'));await one.waitForFunction(()=>PsychDeskCore.getData().notes.some(n=>n.id==='fifth'));
+ assert.equal(await one.locator('#main input[data-kept=yes]').inputValue(),'mem');
+ await context.close();
+}
+
+async function hostileBackup(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',reducedMotion:'reduce'});await prepare(context);
+ const page=await open(context);
+ const accepted=await page.evaluate(()=>{
+  const bad='x"><img src=x onerror="window.__ran=1"><b class="injected">',now=new Date().toISOString();
+  const row={};for(const key of ['title','name','body','text','question','answer','term','definition','example','color','subject','due','day','createdAt','updatedAt','url','link','source','doi','authors','year','journal','era','people','description','note','quote','type','kind','status','category','summary','label'])row[key]=bad;
+  const data=structuredClone(PsychDeskCore.getData()),done=[];
+  data.subjects[0].name=bad;data.subjects[0].color=bad;
+  for(const key of ['notes','tasks','cards','sessions','reviews','materials','stickies','inkNotes','research','boardItems','pdfHighlights','dictionaryEntries','timelineEvents','timelineAnnotations']){
+   data[key]=[...(data[key]||[]),{...row,id:'bad-'+key,subjectId:data.subjects[0].id,minutes:5,page:1,materialId:'m',eventId:'bad-timelineEvents'}];done.push(key);
+  }
+  data.mindMaps=[{...row,id:'bad-map',nodes:[{...row,id:'n1',x:10,y:10},{...row,id:'n2',x:90,y:90}],edges:[{...row,id:'e1',from:'n1',to:'n2'}]}];
+  data.dictionaryBookmarks=[bad];data.timelineBookmarks=[bad];
+  PsychDeskCore.replaceData(data);return done.length;
+ });
+ assert.equal(accepted,14);
+ const tabs=['today','concepts','dictionary','timeline','files','materials','reader-fast','research','stickies','ink','notes','focus','tools','recall','planner','board','mindmap','connections','insights','subjects','psychology','university'];
+ for(const tab of tabs){
+  await page.evaluate(tab=>PsychDeskCore.setTab(tab),tab);await page.waitForTimeout(250);
+  const found=await page.evaluate(()=>[window.__ran||0,document.querySelectorAll('.injected').length,document.querySelectorAll('a[href^="javascript:" i]').length]);
+  assert.deepEqual(found,[0,0,0],'Backup text ran or became page markup on '+tab);
+ }
+ await page.evaluate(()=>{PsychDeskCore.setTab('timeline')});
+ await page.evaluate(()=>document.querySelector('[data-psy=selectEvent][data-id="bad-timelineEvents"]')?.click());await page.waitForTimeout(200);
+ assert.equal(await page.evaluate(()=>window.__ran||document.querySelectorAll('.injected').length),0);
+ await context.close();
+}
+
+async function offlineBooks(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800}});await prepare(context);
+ const page=await open(context);
+ await page.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:30000});
+ const books=['biological-psychology-14e','psychopathology-9e','dsm5-2013','counseling-psychotherapy-corey-9e','social-psychology-branscombe-baron-14e'];
+ const read=book=>(async()=>{const tab=await context.newPage();await tab.goto(base+book+'.html');
+  await tab.waitForFunction(()=>document.body&&document.body.innerText.length>1000,null,{timeout:20000}).catch(()=>{});
+  const length=await tab.evaluate(()=>document.body.innerText.length);await tab.close();return length;})();
+ for(const book of books)assert.ok(await read(book)>1000,book+' opens online');
+ await page.waitForTimeout(500);await context.setOffline(true);
+ for(const book of books)assert.ok(await read(book)>1000,book+' opens offline');
+ await context.close();
+}
+(async()=>{
+ const browser=await chromium.launch({args:['--disable-3d-apis']});
+ try{await Promise.all([twoTabs(browser),hostileBackup(browser),offlineBooks(browser)]);console.log('Data safety passed');}
+ finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

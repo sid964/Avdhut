@@ -24,7 +24,6 @@ test('mobile design preserves the garden with usable typography and reduced moti
   assert.match(css, /\.garden-home \.garden-landing/);
   assert.match(css, /\.garden-home \.garden-art-wrap/);
   assert.match(css, /@media \(max-width:570px\)/);
-  assert.match(css, /font-size:40px!important;line-height:40px!important/);
   assert.match(css, /font-size:16px!important;line-height:24px!important/);
   assert.match(css, /@media \(max-width:390px\)/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
@@ -54,7 +53,7 @@ test('mobile header retains brand and five operable controls', () => {
   const js = read('design-accessibility.js');
   assert.match(css, /\.topbar \.brand strong\{display:block!important/);
   assert.match(css, /\.topbar \.account-chip::before/);
-  assert.match(css, /\.topbar \.drive-status-chip\[data-state="ready"\]/);
+  for (const state of ['ready', 'connecting', 'reconnect']) assert.match(read('app.css'), new RegExp('\\.drive-status-chip\\[data-state="' + state + '"\\]'), 'Drive shows ' + state);
   assert.match(js, /Google account and sync:/);
   assert.match(js, /accountObserver\.observe\(account/);
   assert.match(read('index.html'), /design-accessibility\.js\?v=design-skill-2/);

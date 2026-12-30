@@ -2,10 +2,12 @@
    No refresh tokens are sent to the browser or written to GitHub/Firestore study snapshots. */
 'use strict';
 const {onRequest}=require('firebase-functions/v2/https');
-const admin=require('firebase-admin');
+const {initializeApp}=require('firebase-admin/app');
+const {getAuth}=require('firebase-admin/auth');
+const {getFirestore,FieldValue}=require('firebase-admin/firestore');
 const {CLIENT_ID,SCOPE,ORIGINS,encrypt,decrypt,originAllowed,normalizeEmail,verifyIdentity,scopeAllowed}=require('./lib/oauth');
-admin.initializeApp();
-const db=admin.firestore();
+initializeApp();
+const db=getFirestore();
 const URL_TOKEN='https://oauth2.googleapis.com/token';
 const ALLOWED=[...ORIGINS];
 function send(res,status,data){
@@ -40,7 +42,7 @@ exports.psychdeskDriveAuth=onRequest({
  const auth=String(req.headers.authorization||'');
  if(!auth.startsWith('Bearer ')||auth.length>10000)return send(res,401,{error:'NOT_AUTHENTICATED'});
  let decoded;
- try{decoded=await admin.auth().verifyIdToken(auth.slice(7),true);}catch{return send(res,401,{error:'NOT_AUTHENTICATED'});}
+ try{decoded=await getAuth().verifyIdToken(auth.slice(7),true);}catch{return send(res,401,{error:'NOT_AUTHENTICATED'});}
  if(!verifyIdentity(decoded))return send(res,403,{error:'GOOGLE_ACCOUNT_REQUIRED'});
  const secret=process.env.GOOGLE_DRIVE_CLIENT_SECRET,key=process.env.DRIVE_TOKEN_KEY;
  if(!secret||!key)return send(res,503,{error:'BACKEND_NOT_CONFIGURED'});
@@ -72,7 +74,7 @@ exports.psychdeskDriveAuth=onRequest({
    const refresh=grant.refresh_token||(old.exists?decrypt(old.data().token,key):'');
    if(!refresh)return send(res,409,{error:'REFRESH_TOKEN_NOT_ISSUED',
     message:'Remove this app from Google Account third-party connections, then reconnect to grant offline access.'});
-   await ref.set({token:encrypt(refresh,key),email:googleEmail,scope:SCOPE,updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+   await ref.set({token:encrypt(refresh,key),email:googleEmail,scope:SCOPE,updatedAt:FieldValue.serverTimestamp()});
    return send(res,200,{connected:true,accessToken:grant.access_token,expiresIn:Number(grant.expires_in)||3000});
   }
   if(action==='token'){
@@ -92,7 +94,7 @@ exports.psychdeskDriveAuth=onRequest({
    const email=await getDriveOwner(refreshed.access_token);
    if(!email||email!==normalizeEmail(decoded.email))return send(res,403,{error:'WRONG_GOOGLE_ACCOUNT'});
    if(refreshed.refresh_token)await ref.update({token:encrypt(refreshed.refresh_token,key),
-    updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+    updatedAt:FieldValue.serverTimestamp()});
    return send(res,200,{connected:true,accessToken:refreshed.access_token,expiresIn:Number(refreshed.expires_in)||3000});
   }
   return send(res,400,{error:'UNKNOWN_ACTION'});

@@ -34,6 +34,21 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
     // A page arrives with a fade and a short step.
     const frames=await page.evaluate(()=>{PsychDeskCore.setTab('dictionary');return document.querySelector('#main').getAnimations()[0].effect.getKeyframes().map(f=>[+f.opacity,Math.abs(parseFloat(f.transform.match(/\((-?[\d.]+)/)?.[1]||0))]);});
     assert.equal(frames[0][0],0);assert.ok(Math.max(...frames.map(f=>f[1]))<=24,'No page slides out from under the sidebar');
+    // Forwards comes from the right, backwards from the left; then everything is still.
+    const step=tab=>page.evaluate(tab=>{PsychDeskCore.setTab(tab);return parseFloat(document.querySelector('#main').getAnimations()[0].effect.getKeyframes()[0].transform.match(/\((-?[\d.]+)/)[1])},tab);
+    const moving=()=>page.evaluate(()=>document.querySelector('#main').getAnimations().length);
+    await page.waitForTimeout(600);assert.ok(await step('timeline')>0,'Forward enters from the right');
+    await page.waitForTimeout(600);assert.ok(await step('dictionary')<0,'Backward enters from the left');
+    await page.waitForTimeout(600);assert.equal(await moving(),0);
+    assert.equal(await page.evaluate(()=>{PsychDeskCore.render();return document.querySelector('#main').getAnimations().length}),0,'Saving does not replay the movement');
+    await page.evaluate(()=>scrollTo({top:500,behavior:'instant'}));await page.waitForTimeout(300);
+    const place=await page.evaluate(()=>{const y=scrollY;PsychDeskCore.setTab('timeline');PsychDeskCore.setTab('dictionary');return [y,scrollY]});
+    assert.ok(place[0]>200&&Math.abs(place[0]-place[1])<3,'A screen keeps its scroll position: '+place);
+    await page.evaluate(()=>{for(const tab of ['focus','files','timeline','dictionary'])PsychDeskCore.setTab(tab)});
+    assert.match(await page.locator('#main h1').innerText(),/Dictionary/,'Fast switching ends on the last screen');
+    await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(500);
+    await page.evaluate(()=>PsychDeskCore.setTab('timeline'));assert.equal(await moving(),0,'Reduced motion: no movement');
+    await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(200);
     // One theme at a time.
     await page.waitForTimeout(500);
     assert.equal(await page.evaluate(()=>{document.querySelector('#themeToggle').click();return document.getAnimations().filter(a=>a instanceof CSSTransition).length;}),0,'No colour lags behind a theme change');

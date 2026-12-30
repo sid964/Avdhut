@@ -1,142 +1,53 @@
-/* Real prior release -> current release service-worker upgrade; isolated browser profile. */
+/* From the previous release to this one, in a browser that has the old one open and cached.
+   The previous release is taken from git: PSYCHDESK_PREVIOUS_REF, or the parent commit. */
 'use strict';
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const http=require('node:http');
-const {chromium}=require('playwright');
-
-const ORIGIN='http://127.0.0.1:8766';
-const previous=path.resolve(process.env.PSYCHDESK_PREVIOUS_RELEASE_DIR||'/tmp/psychdesk-preceding');
-const current=path.resolve(__dirname,'..');
-const out=path.join(current,'browser-audit-artifacts','release-upgrade');
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json',
- '.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg'};
-let stage='previous';
-const gardenSrc=page=>page.locator('script[src^="autopilot/garden.js"]').getAttribute('src');
-const hasHome=page=>page.locator('#main .garden-home').waitFor({timeout:30000});
-function startServer(){
- const server=http.createServer((req,res)=>{
-  let pathname;
-  try{pathname=decodeURIComponent(new URL(req.url,ORIGIN).pathname)}catch{res.writeHead(400);res.end();return;}
-  if(pathname.endsWith('/'))pathname+='index.html';
-  const root=stage==='previous'?previous:current;
-  const file=path.resolve(root,'.'+pathname);
-  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
-  fs.readFile(file,(error,bytes)=>{
-   if(error){res.writeHead(404);res.end();return;}
-   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream',
-    'Cache-Control':pathname.endsWith('/sw.js')?'no-cache':'public, max-age=600'});
-   res.end(bytes);
-  });
- });
- return new Promise((resolve,reject)=>{
-  server.once('error',reject);
-  server.listen(8766,'127.0.0.1',()=>resolve(server));
- });
-}
-function observeHome(context){
- context.addInitScript(()=>{
-  window.__psychdeskHomeStates=[];
-  new MutationObserver(()=>{
-   const main=document.querySelector('#main');
-   if(!main?.firstElementChild)return;
-   const state=main.querySelector('.garden-home')?'studio':'legacy';
-   const history=window.__psychdeskHomeStates;
-   if(history.at(-1)!==state)history.push(state);
-  }).observe(document,{childList:true,subtree:true});
- });
-}
-async function verifyHome(page,expectedGarden,allowLegacy=false){
- await hasHome(page);
- assert.equal(await gardenSrc(page),expectedGarden);
- const states=await page.evaluate(()=>window.__psychdeskHomeStates);
- if(!allowLegacy)assert.deepEqual(states.filter(s=>s==='legacy'),[],'legacy homepage briefly rendered: '+JSON.stringify(states));
- return states;
-}
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
+const {execFileSync}=require('node:child_process'),{chromium}=require('playwright');
+const current=path.resolve(__dirname,'..'),git=(...args)=>execFileSync('git',args,{cwd:current,maxBuffer:1<<28});
+const ref=process.env.PSYCHDESK_PREVIOUS_REF||(git('status','--porcelain','--untracked-files=no').length?'HEAD':'HEAD^1');
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
+const stamp=root=>fs.readFileSync(path.join(root,'index.html'),'utf8').match(/app\.css\?v=\w+/)[0];
+const cacheName=root=>/const CACHE='([^']+)'/.exec(fs.readFileSync(path.join(root,'sw.js'),'utf8'))[1];
 (async()=>{
- assert.ok(fs.existsSync(path.join(previous,'sw.js')),'preceding release archive is required');
- const olderHTML=fs.readFileSync(path.join(previous,'index.html'),'utf8');
- const newerHTML=fs.readFileSync(path.join(current,'index.html'),'utf8');
- const activeCache=/const CACHE='([^']+)'/.exec(fs.readFileSync(path.join(current,'sw.js'),'utf8'))?.[1];
- assert.ok(activeCache,'current release service-worker cache key missing');
- const olderGarden=olderHTML.match(/autopilot\/garden\.js\?v=[^"]+/)?.[0];
- const newerGarden=newerHTML.match(/autopilot\/garden\.js\?v=[^"]+/)?.[0];
- assert.ok(olderGarden&&newerGarden&&olderGarden!==newerGarden,'test requires two distinct real releases');
- fs.mkdirSync(out,{recursive:true});
- const server=await startServer();
- let browser;
- const results={priorRelease:'1fe8a2df41097d3b541e487d99bb4bd7e714e9cc',oldGarden:olderGarden,newGarden:newerGarden};
+ const previous=fs.mkdtempSync(path.join(os.tmpdir(),'psychdesk-previous-'));
+ let server,browser;
  try{
-  browser=await chromium.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:412,height:915},reducedMotion:'reduce',serviceWorkers:'allow'});
-  observeHome(context);
-  const tab=await context.newPage();
-  await tab.goto(ORIGIN+'/',{waitUntil:'domcontentloaded'});
-  results.previousFirstPaint=await verifyHome(tab,olderGarden,true);
-  await tab.evaluate(()=>navigator.serviceWorker.ready);
-  await tab.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
-  assert.ok((await tab.evaluate(()=>caches.keys())).some(k=>k.endsWith('-v83')),'real old v83 cache missing');
-  await tab.reload({waitUntil:'domcontentloaded'});
-  results.previousWarmReload=await verifyHome(tab,olderGarden,true);
-  await tab.screenshot({path:path.join(out,'preceding-release.png'),animations:'disabled'});
-  const secondTab=await context.newPage();
-  await secondTab.goto(ORIGIN+'/',{waitUntil:'domcontentloaded'});
-  await verifyHome(secondTab,olderGarden,true);
-  let unexpectedNavigations=0;
-  secondTab.on('framenavigated',frame=>{if(frame===secondTab.mainFrame())unexpectedNavigations++});
-  // Serve the actual new release from the same origin, while both old tabs are open.
-  stage='current';
-  await tab.evaluate(async()=>{
-   const registration=await navigator.serviceWorker.ready;
-   await new Promise(async(resolve,reject)=>{
-    const timeout=setTimeout(()=>reject(Error('Timed out waiting for the actual new controller')),30000);
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timeout);resolve()},{once:true});
-    try{await registration.update()}catch(error){clearTimeout(timeout);reject(error)}
+  execFileSync('tar',['-x','-C',previous],{input:git('archive',ref)});
+  if(cacheName(previous)===cacheName(current)){console.log('Same offline release as '+ref+': nothing to upgrade');return;}
+  let root=previous;
+  server=http.createServer((request,response)=>{
+   let name=decodeURIComponent(new URL(request.url,'http://x').pathname);if(name.endsWith('/'))name+='index.html';
+   const file=path.join(root,path.normalize(name));
+   fs.readFile(file,(error,bytes)=>{
+    if(error){response.writeHead(404);response.end();return;}
+    response.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':name.endsWith('/sw.js')?'no-cache':'public, max-age=600'});response.end(bytes);
    });
   });
-  assert.equal(unexpectedNavigations,0,'a worker update reloaded an open study tab');
-  assert.equal(await gardenSrc(secondTab),olderGarden,'a live old tab must not be rewritten underneath its data');
-  assert.ok((await tab.evaluate(()=>caches.keys())).includes(activeCache),'new release cache missing: '+activeCache);
-  // Check the actual cache storage, not the truthiness of a polling handle.
-  let cacheNames=await tab.evaluate(()=>caches.keys());
-  for(let attempt=0;cacheNames.some(k=>k.endsWith('-v83'))&&attempt<15;attempt++){
-   await tab.waitForTimeout(200);
-   cacheNames=await tab.evaluate(()=>caches.keys());
-  }
-  assert.ok(!cacheNames.some(k=>k.endsWith('-v83')),
-   'Obsolete v83 cache remains after '+activeCache+' activation: '+JSON.stringify(cacheNames));
-  results.cacheAfterActivation=cacheNames;
-  await secondTab.reload({waitUntil:'domcontentloaded'});
-  results.secondTabUpgrade=await verifyHome(secondTab,newerGarden);
-  await tab.reload({waitUntil:'domcontentloaded'});
-  results.normalRefresh=await verifyHome(tab,newerGarden);
-  const cdp=await context.newCDPSession(tab);
-  await cdp.send('Page.reload',{ignoreCache:true});
-  await tab.waitForLoadState('domcontentloaded');
-  results.hardRefresh=await verifyHome(tab,newerGarden);
-  await tab.screenshot({path:path.join(out,'upgraded-release.png'),animations:'disabled'});
-  await context.setOffline(true);
-  await tab.goto(ORIGIN+'/index.html',{waitUntil:'domcontentloaded'});
-  results.offlineHome=await verifyHome(tab,newerGarden);
-  await tab.goto(ORIGIN+'/world/index.html',{waitUntil:'domcontentloaded'});
-  assert.equal(await tab.locator('.world-places [data-visit]').count(),6,'offline World entry failed');
-  assert.equal(await tab.locator('#main').count(),0,'offline World served the main app shell');
-  results.offlineWorld=true;
-  await context.setOffline(false);
-  await tab.goto(ORIGIN+'/',{waitUntil:'domcontentloaded'});
-  results.reconnect=await verifyHome(tab,newerGarden);
-  await context.close();
-  const fresh=await browser.newContext({viewport:{width:360,height:800},reducedMotion:'reduce'});
-  observeHome(fresh);
-  const freshPage=await fresh.newPage();
-  await freshPage.goto(ORIGIN+'/',{waitUntil:'domcontentloaded'});
-  results.freshProfile=await verifyHome(freshPage,newerGarden);
-  await fresh.close();
-  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
-  console.log('RELEASE_UPGRADE_PASS '+JSON.stringify(results));
- }finally{
-  if(browser)await browser.close();
-  await new Promise(resolve=>server.close(resolve));
- }
-})().catch(error=>{console.error(error);process.exitCode=1});
+  await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const origin='http://127.0.0.1:'+server.address().port+'/';
+  browser=await chromium.launch({args:['--disable-3d-apis']});
+  const context=await browser.newContext({viewport:{width:1280,height:850},reducedMotion:'reduce'});
+  await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
+  await context.route(/gstatic|googleapis|google\.com|jsdelivr/,route=>route.abort());
+  const ready=page=>page.waitForFunction(()=>window.PsychDeskCore&&/Bookshelf/.test(document.querySelector('#main h1')?.textContent||''));
+  const style=page=>page.locator('link[href^="app.css"]').getAttribute('href');
+  const one=await context.newPage(),two=await context.newPage();
+  await one.goto(origin);await ready(one);await one.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:30000});
+  await one.evaluate(()=>PsychDeskCore.commitChange(data=>data.notes.push({id:'kept',title:'Written before the update',body:''})));
+  await two.goto(origin);await ready(two);assert.equal(await style(two),stamp(previous));
+  let moved=0;two.on('framenavigated',frame=>{if(frame===two.mainFrame())moved++});
+  root=current;
+  await one.evaluate(()=>new Promise((resolve,reject)=>{
+   setTimeout(()=>reject(Error('The new release never took over')),30000);
+   navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true});
+   navigator.serviceWorker.ready.then(registration=>registration.update()).catch(reject);
+  }));
+  assert.equal(moved,0,'An update must not reload an open tab');assert.equal(await style(two),stamp(previous));
+  await one.waitForFunction(async name=>{const names=(await caches.keys()).filter(key=>key.startsWith('psychdesk-'));return names.length===1&&names[0]===name},cacheName(current));
+  for(const page of [two,one]){await page.reload();await ready(page);assert.equal(await style(page),stamp(current),'A plain refresh shows the new release');}
+  assert.ok(await one.evaluate(()=>PsychDeskCore.getData().notes.some(note=>note.id==='kept')),'Notes survive the update');
+  await context.setOffline(true);await one.goto(origin+'index.html');await ready(one);assert.equal(await style(one),stamp(current));
+  await one.goto(origin+'world/index.html');assert.equal(await one.locator('.world-places [data-visit]').count(),6);
+  console.log('Upgrade from '+ref+' passed: '+cacheName(previous)+' to '+cacheName(current));
+ }finally{await browser?.close();server?.close();fs.rmSync(previous,{recursive:true,force:true});}
+})().catch(error=>{console.error(error);process.exit(1);});

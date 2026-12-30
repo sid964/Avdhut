@@ -48,8 +48,10 @@ function validateSnapshot(value){
  return value;
 }
 let data;
+// The study record as this tab last read or wrote it. Another open tab may have saved since.
+let lastRaw=null;
 try{
- const raw=localStorage.getItem(storageKey);
+ const raw=localStorage.getItem(storageKey);lastRaw=raw;
  data=raw?JSON.parse(raw):initial();
  if(!data||![1,2].includes(data.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(data[k]))||
    ['notes','stickies','inkNotes','research','boardItems','mindMaps','pdfHighlights'].some(k=>data[k]!=null&&!Array.isArray(data[k])))
@@ -93,13 +95,66 @@ const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padS
 const addDays=(date,n)=>{let [y,m,d]=date.split('-').map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return localDay(x)};
 const niceDay=s=>{if(!s)return 'No due date';let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const today=()=>localDay();
-const save=(silent=false)=>{
+const same=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
+const plain=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
+const rowKey=row=>typeof row==='string'?row:plain(row)?row.id??row.bookId??row.materialId??null:null;
+// Rows by their own id, or null when the list has none (pen strokes, for example).
+function keyed(rows){
+ const map=new Map();
+ for(const row of rows){const key=rowKey(row);if(typeof key!=='string'||map.has(key))return null;map.set(key,row);}
+ return map;
+}
+/* Three-way merge of what two tabs did to the same starting record. A change made in only
+   one of them is kept; an edit beats a deletion; for one field edited in both, this tab wins. */
+function mergeStudy(base,mine,theirs){
+ if(same(mine,theirs))return mine;
+ if(same(mine,base))return theirs;
+ if(same(theirs,base)||theirs===undefined)return mine;
+ if(mine===undefined)return theirs;
+ if(plain(mine)&&plain(theirs)){
+  const out={},from=plain(base)?base:{};
+  for(const key of new Set([...Object.keys(mine),...Object.keys(theirs)])){
+   const value=mergeStudy(from[key],mine[key],theirs[key]);if(value!==undefined)out[key]=value;
+  }
+  return out;
+ }
+ if(Array.isArray(mine)&&Array.isArray(theirs)){
+  const b=keyed(Array.isArray(base)?base:[]),m=keyed(mine),t=keyed(theirs);
+  if(b&&m&&t){
+   const out=[];
+   for(const key of new Set([...m.keys(),...t.keys()])){
+    const row=m.get(key),value=mergeStudy(b.get(key),row,t.get(key));if(value===undefined)continue;
+    // Editors hold on to the record they opened, so change it rather than swap it.
+    if(plain(row)&&plain(value)&&value!==row){const next={...value};for(const field of Object.keys(row))delete row[field];out.push(Object.assign(row,next));}
+    else out.push(value);
+   }
+   return out;
+  }
+ }
+ return mine;
+}
+// Take in what another tab saved. True when this tab's copy changed.
+function takeOtherTab(){
+ let raw;try{raw=localStorage.getItem(storageKey)}catch{return false}
+ if(!raw||raw===lastRaw||!lastRaw||blockedKey===storageKey)return false;
+ let merged;
+ try{merged=mergeStudy(JSON.parse(lastRaw),data,validateSnapshot(JSON.parse(raw)));validateSnapshot(merged);}catch{return false}
+ lastRaw=raw;
+ if(same(merged,data))return false;
+ for(const key of Object.keys(data))if(!(key in merged))delete data[key];
+ Object.assign(data,merged);
+ return true;
+}
+const save=(silent=false,replace=false)=>{
  if(blockedKey===storageKey){toast('Local data needs recovery. Download the original before saving.');return false;}
+ const before=lastRaw;
+ if(!replace)takeOtherTab();
  try{
-  localStorage.setItem(storageKey,JSON.stringify(data));
+  const raw=JSON.stringify(data);
+  localStorage.setItem(storageKey,raw);lastRaw=raw;
   if(!silent)window.dispatchEvent(new Event('psychdesk:changed'));
   return true;
- }catch(e){toast('Storage is unavailable. Export your data to avoid losing it.');return false;}
+ }catch(e){lastRaw=before;toast('Storage is unavailable. Export your data to avoid losing it.');return false;}
 };
 // A failed disk write must not change the visible workspace or dismiss an editor.
 function commitChange(change){
@@ -373,7 +428,7 @@ function replaceData(imported){
  (imported.notes&&!Array.isArray(imported.notes))|| (imported.stickies&&!Array.isArray(imported.stickies))|| ['inkNotes','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].some(key=>imported[key]&&!Array.isArray(imported[key]))|| (imported.reviews&&!Array.isArray(imported.reviews))) throw Error('Invalid PsychDesk snapshot');
  const previous=data;data={...imported,materials:Array.isArray(imported.materials)?imported.materials:[],stickies:Array.isArray(imported.stickies)?imported.stickies:[],inkNotes:Array.isArray(imported.inkNotes)?imported.inkNotes:[],research:Array.isArray(imported.research)?imported.research:[],boardItems:Array.isArray(imported.boardItems)?imported.boardItems:[],mindMaps:Array.isArray(imported.mindMaps)?imported.mindMaps:[],pdfHighlights:Array.isArray(imported.pdfHighlights)?imported.pdfHighlights:[],pdfReading:Array.isArray(imported.pdfReading)?imported.pdfReading:[],dictionaryEntries:Array.isArray(imported.dictionaryEntries)?imported.dictionaryEntries:[],dictionaryBookmarks:Array.isArray(imported.dictionaryBookmarks)?imported.dictionaryBookmarks:[],timelineEvents:Array.isArray(imported.timelineEvents)?imported.timelineEvents:[],timelineBookmarks:Array.isArray(imported.timelineBookmarks)?imported.timelineBookmarks:[],timelineAnnotations:Array.isArray(imported.timelineAnnotations)?imported.timelineAnnotations:[],version:2,notes:imported.notes||[],reviews:imported.reviews||[],preferences:normalizePreferences(imported.preferences)};
  delete data.exportedAt;
- if(!save(true)){data=previous;throw Error('Could not safely save the replacement. Your original study data is unchanged.');}
+ if(!save(true,true)){data=previous;throw Error('Could not safely save the replacement. Your original study data is unchanged.');}
  window.dispatchEvent(new Event('psychdesk:data-replaced'));render();
 }
 function ensureSubjectDepartments(){
@@ -394,7 +449,7 @@ function useStorageKey(key){
  if(accountSwitch){timer=loadTimer();subjectFilter='all';recallSubjectFilter='all';selectedReviewId=null;focusTopicId='';}
  let raw;
  try{
-  raw=localStorage.getItem(key);
+  raw=localStorage.getItem(key);lastRaw=raw;
   if(raw){
    const d=JSON.parse(raw);
    // Treat this as a local read, not a replacement that immediately rewrites the file.
@@ -422,7 +477,16 @@ function useStorageKey(key){
  // Account initialization does not reset a running or completed focus session.
  saveTimer();
 }
-window.PsychDeskCore={getData:()=>data,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,useStorageKey,ensureSubjectDepartments,resourceDialog};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});if(ensureSubjectDepartments())save(true);
+// Another tab saved or changed the timer: follow it, but never redraw over something being written.
+window.addEventListener('storage',event=>{
+ if(event.key===timerKey()){timer=loadTimer();if(tab==='focus')render();return;}
+ if(event.key!==storageKey||!takeOtherTab())return;
+ window.dispatchEvent(new Event('psychdesk:other-tab'));
+ if(document.querySelector('#modalRoot .modal')||['reader-fast','ink'].includes(tab))return;
+ if([...main.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(field=>field.value!==field.defaultValue))return;
+ render();
+});
+window.PsychDeskCore={getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,useStorageKey,ensureSubjectDepartments,resourceDialog};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});if(ensureSubjectDepartments())save(true);
 // The studio home initializes at the end of the deferred scripts. Avoid
 // drawing the legacy homepage first (it visibly flashes before the new UI).
 const expectsStudio=Array.from(document.scripts||[]).some(s=>s.getAttribute?.('src')?.startsWith('autopilot/studio.js'));

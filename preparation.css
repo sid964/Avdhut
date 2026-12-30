@@ -29,7 +29,6 @@
 .tool-group{margin-bottom:30px}
 .tool-group>h2{margin-bottom:8px}
 .tool-group .study-tools-grid{margin-top:16px}
-.rail-nav .rail-section-label{margin:14px 12px 4px;font-size:12px;letter-spacing:.12em}
 .tool-group .study-tool-launcher{min-height:112px;padding:18px;gap:7px}
 .tool-group .study-tool-launcher>span{font-size:20px}
 .tool-group .study-tool-launcher strong{font-size:18px}
@@ -72,9 +71,6 @@ html[data-theme="dark"] .study-desk-sheet{background:#111;border-color:#333}
 @media(max-width:500px){.desk-path-grid{grid-template-columns:1fr}.desk-path{padding:22px}.desk-instruction{font-size:14px}}
 html[data-theme="light"] .study-desk-sheet :is(.eyebrow,.note){color:#465e51!important}
 #main .study-home .hero .lidar-scan{display:none!important}
-.focus-study-context{margin-bottom:20px}
-.focus-study-context h2{font:500 24px/1.4 var(--font-ui);overflow-wrap:anywhere}
-html[data-theme="light"] .focus-study-context .note{color:#465e51!important}
 /* Open a page, write first, organize later. */
 .notebook-start{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
 .notebook-find{display:grid;grid-template-columns:2fr 1fr;gap:14px}
@@ -137,11 +133,9 @@ html[data-theme=dark] .studio-spark{background:#111;border-color:#333}
 #main[data-study-layout=research] .ref-controls{display:flex;flex-wrap:wrap;align-items:flex-start}
 #main[data-study-layout=research] .ref-controls>label{flex:1 1 220px}
 #main[data-study-layout=research] .ref-controls>.studio-disclosure{flex:1 1 280px;margin:0}
-.studio-reference-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #main[data-study-layout=insights] .studio-disclosure .summary-grid{margin:10px 0}
 #main[data-study-layout=notes] .note-card{transition:border-color .15s ease}
 #main[data-study-layout=notes] .note-card:hover{border-color:currentColor}
-@media(max-width:600px){.studio-reference-filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.check-btn:active{transform:scale(.92)}.study-tool-launcher:active,.desk-path:active{transform:translateY(1px)}}
 html[data-theme=light] .sticky-compose .studio-disclosure{background:#fff;color:#23372b;border-color:#c5cfc8}
 .sticky-compose .studio-disclosure>label{display:block;font-size:12px;margin:14px 0 7px}

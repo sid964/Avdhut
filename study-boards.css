@@ -11,7 +11,7 @@
 .board-grip{display:flex;align-items:center;gap:5px;font-size:18px;color:#aaa;cursor:grab;user-select:none;touch-action:none;padding:5px 0}
 .board-attached .board-grip{color:#686056}
 .board-grip span{font:700 12px var(--font-ui);letter-spacing:.8px}
-.board-card p{font:500 18px/1.24 var(--font-hand);white-space:pre-wrap;overflow-wrap:anywhere;flex:1;margin:8px 0 15px;max-height:175px;overflow:hidden}
+.board-card p{font:500 18px/1.24 var(--font-hand);white-space:pre-wrap;overflow-wrap:anywhere;flex:1;margin:8px 0 15px;max-height:175px}
 .board-item-footer{display:flex;gap:9px;justify-content:flex-end}
 .board-item-footer button{font-size:12px;padding:6px 8px;border-radius:7px;border:1px solid #7775;color:inherit;background:#ffffff1c}
 .board-attached .board-item-footer button{background:#fff7}

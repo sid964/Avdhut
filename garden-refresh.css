@@ -1,24 +1,14 @@
 /* Midnight Sage • Living Garden — final, scoped responsive layer.
    Preserves the original SVG artwork, existing study actions and all stored data. */
-html[data-theme="dark"]{
-  --bg:#000;--paper:#111;--nav:#000;--ink:#f6f3eb;--muted:#9ca8a0;
-  --line:#292d28;--green:#a8c9a3;--greenlight:#182d22;
-  color-scheme:dark;
-}
 html[data-theme="dark"] body,
 html[data-theme="dark"] .app-shell{background:#000!important;color:var(--ink)}
 html[data-theme="dark"] :is(.topbar,.bottom-nav,.desktop-rail,.modal){background:#000!important;border-color:#292d28!important}
-html[data-theme="dark"] :is(.card,.stat,.subject-card,.note-card,.task-row,.material-card,.icon-btn,.mini-btn,.secondary,.filter,.select-strip button,.review-btns button){background:#111!important;border-color:#292d28!important}
 html[data-theme="dark"] .primary{background:#a8c9a3;color:#152118;border-color:#a8c9a3}
 html[data-theme="dark"] .secondary{color:#d7e3d4}
 html[data-theme="dark"] .brand-mark{background:#152118;color:#dbead6}
 html[data-theme="dark"] .nav-item.active .nav-ico{background:#192925}
 html[data-theme="dark"] .rail-link.active{color:#c6e0c0!important}
-html[data-theme="dark"] .desktop-rail .rail-link.active{background:#152118!important;color:#c6e0c0!important}
-html[data-theme="light"]{--bg:#f6f3eb;--paper:#fffcf6;--nav:#f6f3eb;--ink:#292d28;--muted:#637366;--line:#dcded4;--green:#496c52;--greenlight:#e1e9dd}
 html[data-theme="light"] body,html[data-theme="light"] .app-shell{background:#f6f3eb!important}
-html[data-theme="light"] :is(.topbar,.bottom-nav){background:#f6f3eb!important}
-html[data-theme="light"] .desktop-rail{background:#f6f3eb!important;border-color:#dcded4!important}
 html[data-theme="light"] .garden-landing{background:radial-gradient(ellipse 58% 72% at 83% 62%,#dbead6,transparent 76%),linear-gradient(120deg,#f6f3eb,#e1e9dd);border-color:#d0d9cd}
 html[data-theme="light"] .garden-heading h1{color:#23372b}
 html[data-theme="light"] .garden-heading h1 em{color:#6c9470}
@@ -29,32 +19,21 @@ html[data-theme="dark"] .garden-landing{
   background:radial-gradient(ellipse 58% 74% at 78% 63%,rgba(79,111,80,.19),transparent 76%),linear-gradient(125deg,#000,#111);
   border-color:#29362d;box-shadow:none;
 }
-html[data-theme="dark"] .garden-ambient{background:radial-gradient(circle at 79% 56%,rgba(128,168,121,.08),transparent 52%)}
 html[data-theme="dark"] .garden-heading h1{color:#f6f3eb}
 html[data-theme="dark"] .garden-heading h1 em{color:#a8c9a3}
 html[data-theme="dark"] .garden-heading p{color:#b0bab1}
 html[data-theme="dark"] .garden-heading .studio-kicker{color:#a8c9a3}
 html[data-theme="dark"] .garden-main-btn{background:#a8c9a3;border-color:#a8c9a3;color:#152118;box-shadow:none}
-html[data-theme="dark"] .garden-soft-btn{background:#101911;border-color:#404d43;color:#d0d9cd}
 html[data-theme="dark"] .garden-art{filter:brightness(.89) saturate(.92)}
-html[data-theme="dark"] .garden-home .garden-notebook,
-html[data-theme="dark"] .garden-home .garden-seed{background:#07120d!important;border-color:#29362d!important;color:#f6f3eb!important}
-html[data-theme="dark"] .garden-home .garden-seed h2,
+html[data-theme="dark"] .garden-home .garden-notebook{border-color:#29362d!important;color:#f6f3eb!important}
 html[data-theme="dark"] .garden-notebook h3{color:#f6f3eb!important}
-html[data-theme="dark"] .garden-notebook-copy p,
-html[data-theme="dark"] .garden-home .garden-seed .studio-feature-definition{color:#b0bab1!important}
-html[data-theme="dark"] .garden-home .garden-seed .studio-explore{background:#a8c9a3;color:#152118;border-color:#a8c9a3!important}
-html[data-theme="dark"] .garden-home .garden-seed .studio-save{color:#c9dbc6;border-color:#536c5c!important}
+html[data-theme="dark"] .garden-notebook-copy p{color:#b0bab1!important}
 html[data-theme="dark"] .garden-bloom-line button{background:#152118;color:#cee3d2;border-color:#38533e}
 html[data-theme="dark"] .study-flow-entry{background:#07120d;border-color:#29362d}
 html[data-theme="dark"] .study-flow-entry-primary{background:#a8c9a3;color:#152118;border-color:#a8c9a3}
 html[data-theme="dark"] .study-flow-entry-secondary{color:#d0d9cd;border-color:#465a49}
-html[data-theme="dark"] .garden-home .garden-seed .studio-kicker,
 html[data-theme="dark"] .garden-notebook .studio-kicker{color:#a8c9a3}
-html[data-theme="dark"] .garden-path-marker{color:#9cab9d}
 html[data-theme="dark"] .garden-scene-footer{color:#a7bba8}
-html[data-theme="dark"] .garden-home .garden-seed .studio-concept{color:#a8c9a3}
-html[data-theme="dark"] .garden-home .garden-seed .studio-feature-credit{color:#9cab9d}
 
 /* A garden that has its own reserved space never collides with study actions. */
 @media (min-width:900px){
@@ -75,67 +54,31 @@ html[data-theme="dark"] .garden-home .garden-seed .studio-feature-credit{color:#
   }
 }
 @media (min-width:571px) and (max-width:899px){
-  .garden-home .garden-landing{display:grid;grid-template-rows:auto auto auto;min-height:0!important;padding:30px;gap:8px}
+  .garden-home .garden-landing{display:grid;grid-template-rows:auto auto auto;min-height:0!important;gap:8px}
   .garden-home .garden-heading{grid-row:1;width:100%;padding:0!important}
-  .garden-home .garden-heading h1{font-size:clamp(40px,5vw,48px)}
   .garden-home .garden-art-wrap{grid-row:2;position:relative;inset:auto;width:min(78%,470px)!important;margin:auto}
   .garden-home .garden-scene-footer{grid-row:3;position:relative;inset:auto}
 }
 /* On phones, the art is an independent flow item, not an oversized background. */
 @media (max-width:570px){
   .garden-home{padding-top:0}
-  .garden-home .garden-landing{
-    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
-    min-height:0!important;padding:21px 18px 14px;gap:0;border-radius:19px;
-  }
-  .garden-home .garden-heading{grid-column:1;grid-row:1;width:100%;padding:0!important;max-width:none}
-  .garden-home .garden-heading .studio-kicker{font-size:12px;letter-spacing:1.25px}
-  .garden-home .garden-heading h1{
-    font-size:clamp(32px,7.8vw,40px);line-height:1.08;
-    letter-spacing:-1.1px;max-width:19ch;margin:9px 0 8px;
-  }
-  .garden-home .garden-heading p{font-size:12px;line-height:1.5;max-width:35ch}
-  .garden-home .garden-entry{margin-top:13px;gap:9px;flex-direction:row;align-items:center}
-  .garden-home .garden-entry button{font-size:12px;min-height:43px;min-width:0;padding:10px 15px;white-space:nowrap}
-  .garden-home .garden-art-wrap{
-    grid-column:1;grid-row:2;position:relative!important;inset:auto!important;
-    width:min(85%,330px)!important;max-width:100%;margin:4px auto -2px;
-    justify-self:center;align-self:center;
-  }
   .garden-home .garden-scene-footer{
-    grid-column:1;grid-row:3;position:relative!important;inset:auto!important;
-    display:flex;justify-content:space-between;align-items:center;
-    font-size:12px;gap:8px;margin:0;min-width:0;
+    grid-column:1;grid-row:3;position:relative!important;inset:auto!important;justify-content:space-between;align-items:center;margin:0;min-width:0;
   }
   .garden-home .garden-scene-footer span:last-child{font-size:12px}
   .garden-home .garden-world-caption{right:15%;bottom:0;font-size:12px}
-  .garden-home .garden-path-marker{margin:18px 0 13px}
-  .garden-home .garden-stories{gap:11px}
-  .garden-home .garden-notebook{min-height:0;padding:20px 19px}
-  .garden-home .garden-notebook h3{font-size:28px;margin:19px 0 11px}
-  .garden-home .garden-notebook-copy{padding-top:4px}
-  .garden-home .garden-book-actions{margin-top:21px;padding-top:12px}
-  .garden-home .garden-seed{min-height:0;padding:20px 19px}
-  .garden-home .garden-seed .studio-feature-body{padding:23px 0 16px}
-  .garden-home .garden-seed h2{font-size:clamp(24px,6.5vw,32px)}
   .study-flow-entry{padding:18px 19px;gap:13px;margin:13px 0 0;border-radius:17px}
   .study-flow-entry h2{font-size:clamp(24px,5.8vw,28px);margin-bottom:6px}
   .study-flow-entry-actions{display:flex;gap:8px}
   .study-flow-entry-secondary{display:none}
   .study-flow-entry-actions button{min-height:43px}
-  .topbar{gap:5px}
-  .topbar .brand{min-width:0;margin-right:auto}
-  .topbar .brand strong{white-space:nowrap;font-size:14px}
-  .topbar .quick-note-launch,.topbar .icon-btn,.topbar .drive-status-chip{flex-shrink:0}
+  .topbar .icon-btn,.topbar .drive-status-chip{flex-shrink:0}
 }
 @media (max-width:390px){
-  .topbar .brand strong{display:none}
   .topbar .brand-mark{width:35px;min-width:35px}
-  .topbar .account-chip{max-width:78px;overflow:hidden;text-overflow:ellipsis}
+  .topbar .account-chip{overflow:hidden;text-overflow:ellipsis}
   .garden-home .garden-landing{padding:19px 15px 13px}
   .garden-home .garden-heading h1{font-size:32px}
-  .garden-home .garden-entry button{padding-inline:12px}
-  .garden-home .garden-scene-footer span:last-child{display:none}
 }
 /* Light changes across the world without recoloring the application. */
 html[data-garden-time="morning"] .garden-sun{fill:#f8e8b5}

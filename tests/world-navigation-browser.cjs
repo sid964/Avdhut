@@ -7,9 +7,11 @@ const path=require('node:path');
  const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader-webgl']});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+  await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
   const errors=[];page.on('pageerror',err=>errors.push(String(err)));
   await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-  await page.locator('#psychWorldLaunch').waitFor({timeout:18000});
+  await page.waitForFunction(()=>window.PsychDeskWorldNavigation);
+  await page.locator('.rail-link[data-tab="focus"]').click(); // The World opens from the Focus screen.
   await page.locator('#psychWorldLaunch').click();
   await page.locator('#psychWorldOverlay iframe').waitFor();
   assert.equal(new URL(page.url()).hash,'#pd-world');
@@ -34,20 +36,20 @@ const path=require('node:path');
   const subtitle=await world.locator('#worldStatus').textContent();
   console.log('World status:',subtitle);
   await world.locator('.world-places [data-visit="recall"]').click();
-  await page.waitForFunction(()=>location.hash==='#pd-recall'&&
-   document.querySelector('#main h1')?.textContent?.includes('Recall'),{timeout:10000});
+  await page.waitForFunction(()=>location.hash==='#pd-concepts'&&
+   document.querySelector('#main h1')?.textContent?.includes('mind works'),{timeout:10000});
   assert.equal(await page.locator('#psychWorldOverlay').count(),0);
   await page.goBack({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>location.hash==='#pd-world'&&document.querySelector('#psychWorldOverlay iframe'),{timeout:10000});
-  console.log('Back from Recall restores the World');
+  console.log('Back from Concept Lab restores the World');
   await page.goForward({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>location.hash==='#pd-recall'&&document.querySelector('#main h1')?.textContent?.includes('Recall'),{timeout:10000});
-  console.log('Forward restores Recall');
-  await page.locator('[data-tab="today"]:visible').first().click();
+  await page.waitForFunction(()=>location.hash==='#pd-concepts'&&document.querySelector('#main h1')?.textContent?.includes('mind works'),{timeout:10000});
+  console.log('Forward restores Concept Lab');
+  await page.locator('.rail-link[data-tab="focus"]').click();
   await page.locator('#psychWorldLaunch').click();
   assert.equal(new URL(page.url()).hash,'#pd-world');
   await page.goBack({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>location.hash==='#pd-today'&&!document.querySelector('#psychWorldOverlay'),{timeout:10000});
+  await page.waitForFunction(()=>location.hash==='#pd-focus'&&!document.querySelector('#psychWorldOverlay'),{timeout:10000});
   console.log('Back directly from open World closes World without leaving PsychDesk');
   await page.goto('http://127.0.0.1:8765/#pd-dictionary',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent?.includes('Dictionary'),{timeout:12000});
@@ -57,11 +59,12 @@ const path=require('node:path');
   // software-GPU scene rebuilds in a lightweight CI smoke run.
   await page.route('**/world/world.js?*',route=>route.abort());
 
+  const moved={notes:'files'}; // Notes are kept in Library now.
   // Every World destination retains the World as its actual predecessor.
   for(const destination of ['notes','materials','garden','dictionary','focus']){
    await page.evaluate(()=>window.PsychDeskWorldNavigation.openWorld());
    await page.frameLocator('#psychWorldOverlay iframe').locator('.world-places [data-visit="'+destination+'"]').click();
-   await page.waitForFunction(tab=>location.hash==='#pd-'+tab,destination);
+   await page.waitForFunction(tab=>location.hash==='#pd-'+tab,moved[destination]||destination);
    await page.goBack();
    await page.locator('#psychWorldOverlay iframe').waitFor();
    assert.equal(new URL(page.url()).hash,'#pd-world');
@@ -70,7 +73,7 @@ const path=require('node:path');
     await page.locator('#psychWorldOverlay iframe').waitFor();
    }
    await page.goForward();
-   await page.waitForFunction(tab=>location.hash==='#pd-'+tab,destination);
+   await page.waitForFunction(tab=>location.hash==='#pd-'+tab,moved[destination]||destination);
    assert.equal(await page.locator('#psychWorldOverlay').count(),0);
    await page.evaluate(()=>{window.PsychDeskCore.closeModal();window.PsychDeskCore.setTab('today');});
   }

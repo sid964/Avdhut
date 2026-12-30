@@ -374,7 +374,7 @@ body:not(.sidebar-collapsed) #studySidebarToggle{display:none!important}#coreyMo
 <dialog id="figureDialog" class="figure-dialog" aria-labelledby="figureDialogTitle"><div class="figure-dialog-head"><strong id="figureDialogTitle"></strong><button type="button" id="figureClose" aria-label="Close image preview">Close</button></div><img id="figureDialogImage" alt="" /><p class="figure-dialog-foot" id="figureDialogSource"></p></dialog>
 <div id="selectionMenu" class="selection-menu" hidden><button type="button" id="highlightAction">Highlight</button><button type="button" id="quoteToNotes">Quote to notes</button></div>
 <div id="toast" class="toast" aria-live="polite" hidden></div>
-<label class="sr-only" for="pdfInput">Choose local textbook PDF</label><input type="file" id="pdfInput" class="file-picker" accept="application/pdf,.pdf" />
+<input type="file" id="pdfInput" hidden aria-label="Choose local textbook PDF" class="file-picker" accept="application/pdf,.pdf" />
 <script>
 "use strict";
 const psychdeskBookData = /*BOOK*/;
