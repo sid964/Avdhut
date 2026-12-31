@@ -180,8 +180,24 @@
  }
  // Flat covers stand on the stage until the 3D books are ready. index.html paints the same five first.
  const still='<div class="shelf3d-still" aria-hidden="true">'+[10,11,0,1,2].map(i=>'<img src="./book-covers/'+SHELF[i].id+'.webp" alt="" width="506" height="648">').join('')+'</div>';
+ function todayStrip(){
+  const last=lastRead(),d=core.getData(),due=core.dueCards?.().length||0;
+  const minutes=(d.sessions||[]).filter(s=>s.day===core.today()).reduce((n,s)=>n+Number(s.minutes||0),0);
+  const goal=d.preferences?.dailyGoal||60;
+  const rows=[
+   (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':''),
+   due?'<button type="button" class="desk-today-stat" data-action="reviewCards"><strong>'+due+'</strong><span>Cards due</span></button>':'',
+   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>Daily study goal</span></button>':''
+  ].filter(Boolean);
+  return rows.length?'<section class="desk-today" aria-label="Today"><h2>Today</h2><div>'+rows.join('')+'</div></section>':'';
+ }
+ function refreshToday(){const el=document.getElementById('deskToday');if(el)el.innerHTML=todayStrip();}
+ window.addEventListener('psychdesk:changed',refreshToday);
+ window.addEventListener('psychdesk:data-replaced',refreshToday);
+ window.addEventListener('psychdesk:reader-returned',refreshToday);
+ window.addEventListener('storage',refreshToday);
  function renderHome(){
-  const last=lastRead(),solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
+  const solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
   const notes='<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">Notes</h2><p class="desk-section-lead">Every topic explained in short, with key points and questions.</p>'+
    '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
     '<a class="desk-book-cover desk-original-cover" style="'+boards(b)+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+printed(b,solid)+'</a>'+
@@ -190,9 +206,7 @@
    '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
    (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
-   (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
-   // Without the 3D shelf the covers themselves are the shelf, so they come first.
-   (solid?renderBooks()+notes:notes+renderBooks())+
+   '<div id="deskToday">'+todayStrip()+'</div>'+notes+renderBooks()+
    renderExplore()+
    '<p class="desk-suggest">Is there a book you need? <button type="button" class="link-btn" data-book-suggest="open">Suggest a book</button></p></section>';
  }

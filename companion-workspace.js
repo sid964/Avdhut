@@ -348,6 +348,7 @@
   function hide() {
     if (host.hidden) return;
     clearInterval(routePoll);
+    syncFrameRoute();
     tellFrame('psychdesk:reader-leaving');
     const page = host.getBoundingClientRect(), returning = active?.id;
     // Leaving before the book has opened sends the closed book straight back.
@@ -358,6 +359,7 @@
     setFocus(false);
     host.hidden = true;
     main.hidden = false;
+    window.dispatchEvent(new Event('psychdesk:reader-returned'));
     shell?.classList.remove('companion-open');
     setReading(false);
     lendRail(false);
