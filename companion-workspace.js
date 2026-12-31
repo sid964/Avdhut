@@ -211,7 +211,7 @@
       active.anchor = url.hash.slice(1);
       if (active.anchor.startsWith('read=')) {
         const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
-        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor, title: heading })); }
+        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor.split('~')[0], title: heading })); }
       }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
@@ -369,6 +369,16 @@
     if (target) show(target);
     else hide();
   }
+  window.PsychDeskTopics=Object.freeze({
+    href(id,part,topic=''){
+      if(!own(id)||![part,topic].every(v=>/^[\w.-]*$/.test(v)))return '';
+      return '#companion/'+id+'/'+encodeURIComponent('read='+part+(topic?'~'+topic:''));
+    },
+    open(id,part,topic){
+      const href=this.href(id,part,topic);
+      if(href)navigate(id,decodeURIComponent(href.split('/').pop()));
+    }
+  });
   function navigate(id, anchor) {
     const next = '#companion/' + id + (anchor ? '/' + encodeURIComponent(anchor) : '');
     if (location.hash !== next) history.pushState(history.state, '', next);

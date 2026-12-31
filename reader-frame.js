@@ -16,7 +16,7 @@
   const id=part()?.id,max=document.documentElement.scrollHeight-innerHeight;
   if(!armed||!id||!visible()||max<=0||lastY===scrollY)return;
   lastY=scrollY;
-  const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1);
+  const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1)?.closest('.classroom-topic,.deep-topic,p[data-para]');
   const percent=Math.round(100*scrollY/max);
   state.positions[id]=dsm?scrollY:percent;
   state.resume={partId:id,percent};
@@ -35,6 +35,14 @@
    const h=document.documentElement.scrollHeight;
    stable=h===height?stable+1:0;height=h;
    if(!visible()||stable<5)return requestAnimationFrame(settle);
+   const topic=location.hash.split('~')[1];
+   const target=topic&&(document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&document.getElementById('guide-copy')));
+   if(target){
+    target.open=true;
+    scrollTo({top:topOf(target)-95,behavior:'instant'});
+    lastY=scrollY;
+    return;
+   }
    const a=state.anchors?.[id],t=a?.topic&&topics().find(n=>key(n)===a.topic);
    const legacy=state.positions[id]??(state.resume?.partId===id?state.resume.percent:0);
    const y=t?topOf(t)+a.offset-100:a?.y??(dsm?legacy:(h-innerHeight)*legacy/100);
