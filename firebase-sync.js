@@ -172,6 +172,13 @@ async function accountChanged(next){
  try { await initializeAccount(); }
  catch(e){if(user!==next)return;lastError='Could not load cloud: '+messageError(e); signedInReady=false;updateBadge();console.error(e);}
 }
+// A cloud load can add local-only annotations. Send that union back after
+// adopting the remote revision, with the normal conflict and byte checks.
+function publishMergedReading(remote){
+ if(JSON.stringify(remote.readers||{})!==JSON.stringify(core.getData().readers||{})){
+  notePending(true);scheduleSync();
+ }
+}
 async function initializeAccount(){
  if(!user||!navigator.onLine)return;
  const epoch=accountEpoch, changesAtStart=changes;
@@ -193,7 +200,7 @@ async function initializeAccount(){
    signedInReady=true;await syncNow();
   }else{
    core.replaceData(remoteData);
-   rememberRevision(remoteRev);notePending(false);signedInReady=true;updateBadge();
+   rememberRevision(remoteRev);notePending(false);signedInReady=true;publishMergedReading(remoteData);updateBadge();
   }
  }else{
   // First sign-in on an empty account: offer migration of old offline study data.
@@ -224,7 +231,7 @@ async function initializeAccount(){
   let incoming;
   try{incoming=decodeCloudData(record);}
   catch(e){conflict=true;lastError=messageError(e);updateBadge();return;}
-  try{core.replaceData(incoming);rememberRevision(nextRev);updateBadge();}
+  try{core.replaceData(incoming);rememberRevision(nextRev);publishMergedReading(incoming);updateBadge();}
   catch(e){conflict=true;lastError='Could not preserve this cloud update on device: '+messageError(e);updateBadge();}
  }, e=>{if(epoch!==accountEpoch)return;lastError='Realtime sync stopped: '+messageError(e);updateBadge();});
 }
@@ -252,6 +259,12 @@ async function syncNow(force=false,button){
    return nr;
   });
   if(epoch!==accountEpoch||!user||user.uid!==startUid)return;
+  if(force&&encoded.dataJson){
+   const sentReaders=JSON.parse(encoded.dataJson).readers;
+   if(sentReaders&&JSON.stringify(sentReaders)!==JSON.stringify(core.getData().readers)){
+    core.commitChange(d=>{d.readers=core.combineReaders(sentReaders,d.readers);});
+   }
+  }
   rememberRevision(newRev);
   if(seq!==changes)notePending(true);
   else if(storedText()===sent)notePending(false);
@@ -277,7 +290,7 @@ async function reloadCloud(button){
   if(changes!==changesAtStart)throw Error('You made new edits while the cloud copy was loading. Nothing was replaced. Retry when you are ready.');
   const restored=decodeCloudData(snap.data());
   core.replaceData(restored);rememberRevision(Number(snap.data().revision)||0);
-  notePending(false);conflict=false;lastError='';signedInReady=true;core.closeModal();notify('Latest cloud progress loaded');
+  notePending(false);conflict=false;lastError='';signedInReady=true;publishMergedReading(restored);core.closeModal();notify('Latest cloud progress loaded');
   finish?.('success');
  }catch(e){if(epoch===accountEpoch){finish?.('error');alert('Could not reload: '+messageError(e));}}
  finally{finish?.();}

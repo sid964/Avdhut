@@ -104,6 +104,7 @@ try{
 function normalizePreferences(raw={}){
  const prefs={dailyGoal:Math.max(5,Math.min(600,Number(raw?.dailyGoal)||60))};
  if(typeof raw?.driveClientId==='string' && (!raw.driveClientId || /^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(raw.driveClientId))) prefs.driveClientId=raw.driveClientId;
+ for(const key of ["silentFocus","focusNotify"])if(typeof raw?.[key]==="boolean")prefs[key]=raw[key];
  if(raw?.subjectPackVersion===1)prefs.subjectPackVersion=1;
  return prefs;
 }
@@ -153,7 +154,8 @@ function mergeStudy(base,mine,theirs){
  if(plain(mine)&&plain(theirs)){
   const out={},from=plain(base)?base:{};
   for(const key of new Set([...Object.keys(mine),...Object.keys(theirs)])){
-   const value=mergeStudy(from[key],mine[key],theirs[key]);if(value!==undefined)out[key]=value;
+   const value=key==='readers'&&mine[key]&&theirs[key]&&!same(mine[key],from[key])&&!same(theirs[key],from[key])?
+    combineReaders(mine[key],theirs[key]):mergeStudy(from[key],mine[key],theirs[key]);if(value!==undefined)out[key]=value;
   }
   return out;
  }
@@ -524,7 +526,7 @@ function updateReview(card,rating){
  if(!commitChange(()=>{card.interval=reviewDays(card,rating);card.reps=(card.reps||0)+1;card.due=addDays(today(),card.interval);data.reviews.push({id:review,day:today(),cardId:card.id,rating})}))return;
  if(reviewSession){reviewSession.count++;reviewSession.last={before,review,after:structuredClone(card)};}
  selectedReviewId=nextDue?.id||null;flip=false;render();const next=document.querySelector('[data-action="flip"]')||main.querySelector('h1');if(next){next.setAttribute('tabindex','-1');next.focus({preventScroll:true});}toast(!card.interval?"Again this session":`Next review in ${card.interval} day${card.interval===1?'':'s'}`);}
-function settings(){openModal('Your study settings',`<div class="settings-section settings-rail"><h3>Sidebar</h3><div class="rail-choice" role="group" aria-label="Sidebar">${[['open','Full'],['closed','Icons only'],['hidden','Hidden']].map(([v,l])=>`<button type="button" data-rail="${v}" aria-pressed="${v===(document.querySelector('.rail-hidden')?'hidden':document.querySelector('.academic-rail-collapsed')?'closed':'open')}">${l}</button>`).join('')}</div></div><div class="settings-section"><h3>First-visit introduction</h3><p class="note">A quick look at the Bookshelf, Focus room, study tools and account sync.</p><button type="button" class="secondary" data-action="replayTour">Replay introduction</button></div><div class="settings-section"><h3>Daily goal</h3><form id="goalForm"><div class="field"><label>Minutes to study per day</label><input name="goal" data-quiet type="number" min="5" max="600" value="${data.preferences.dailyGoal||60}"></div><button class="primary" type="submit" style="width:100%">Save goal</button></form></div><div class="settings-section"><h3>Your Google account</h3><p class="note">Google sign-in synchronizes notes, topics, flashcards and progress across devices using Firestore.</p><button class="secondary" data-action="accountSettings" style="width:100%">Manage Google login & sync →</button></div><div class="settings-section"><h3>Google Drive & files</h3><p class="note">Store your books and PDFs in Drive and back up your study workspace.</p><button class="secondary" data-action="cloudSettings" style="width:100%">Manage Drive & backups →</button></div><div class="settings-section"><h3>Backup your learning</h3><p class="note">Your topics, notes, flashcards and study logs are kept locally, and synced when signed in. Export a JSON backup periodically. Import will replace your current data.</p><div class="button-row"><button class="secondary" data-action="export">Export backup</button><button class="secondary" data-action="import">Import backup</button></div><input id="backupFile" type="file" accept="application/json,.json" hidden></div><div class="settings-section"><h3>Privacy and limitations</h3><ul class="mini-list"><li>No advertising or tracking. Google Drive communicates with Google when you connect or use file and backup actions.</li><li>Cloud Firestore sync is automatic after Google login; Google Drive backup is optional and manual.</li><li>Clearing app/browser storage can erase progress unless you have a backup.</li><li>Study notifications and automatic calendar synchronization are not enabled.</li></ul></div><p class="tiny">PsychDesk v3.0 · Google login + cloud sync</p>`);$('#goalForm').addEventListener('submit',e=>{e.preventDefault();if(!commitChange(()=>{data.preferences.dailyGoal=Math.max(5,Math.min(600,Number(new FormData(e.target).get('goal'))||60))}))return;closeModal();render();toast('Daily goal updated')});$('#backupFile').addEventListener('change',e=>{let file=e.target.files?.[0];if(file)file.text().then(importBackup).catch(()=>toast('Could not read file'))});}
+function settings(){openModal('Your study settings',`<div class="settings-section settings-rail"><h3>Sidebar</h3><div class="rail-choice" role="group" aria-label="Sidebar">${[['open','Full'],['closed','Icons only'],['hidden','Hidden']].map(([v,l])=>`<button type="button" data-rail="${v}" aria-pressed="${v===(document.querySelector('.rail-hidden')?'hidden':document.querySelector('.academic-rail-collapsed')?'closed':'open')}">${l}</button>`).join('')}</div></div><div class="settings-section"><h3>First-visit introduction</h3><p class="note">A quick look at the Bookshelf, Focus room, study tools and account sync.</p><button type="button" class="secondary" data-action="replayTour">Replay introduction</button></div><div class="settings-section"><h3>Daily goal</h3><form id="goalForm"><div class="field"><label>Minutes to study per day</label><input name="goal" data-quiet type="number" min="5" max="600" value="${data.preferences.dailyGoal||60}"></div><button class="primary" type="submit" style="width:100%">Save goal</button></form></div><div class="settings-section"><h3>Your Google account</h3><p class="note">Google sign-in synchronizes notes, topics, flashcards and progress across devices using Firestore.</p><button class="secondary" data-action="accountSettings" style="width:100%">Manage Google login & sync →</button></div><div class="settings-section"><h3>Google Drive & files</h3><p class="note">Store your books and PDFs in Drive and back up your study workspace.</p><button class="secondary" data-action="cloudSettings" style="width:100%">Manage Drive & backups →</button></div><div class="settings-section"><h3>Backup your learning</h3><p class="note">Your topics, notes, flashcards and study logs are kept locally, and synced when signed in. Export a JSON backup periodically. Import will replace your current data.</p><div class="button-row"><button class="secondary" data-action="export">Export backup</button><button class="secondary" data-action="import">Import backup</button></div><input id="backupFile" type="file" accept="application/json,.json" hidden></div><div class="settings-section"><h3>Privacy and limitations</h3><ul class="mini-list"><li>No advertising or tracking. Google Drive communicates with Google when you connect or use file and backup actions.</li><li>Cloud Firestore sync is automatic after Google login; Google Drive backup is optional and manual.</li><li>Clearing app/browser storage can erase progress unless you have a backup.</li><li>Focus notifications are optional. Turn them on in Focus.</li></ul></div><p class="tiny">PsychDesk v3.0 · Google login + cloud sync</p>`);$('#goalForm').addEventListener('submit',e=>{e.preventDefault();if(!commitChange(()=>{data.preferences.dailyGoal=Math.max(5,Math.min(600,Number(new FormData(e.target).get('goal'))||60))}))return;closeModal();render();toast('Daily goal updated')});$('#backupFile').addEventListener('change',e=>{let file=e.target.files?.[0];if(file)file.text().then(importBackup).catch(()=>toast('Could not read file'))});}
 function exportBackup(){let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);return}let blob=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='psychdesk-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Backup file prepared')}
 function importBackup(raw){
  try{
@@ -546,6 +548,9 @@ function prepareBell(){
  if(data.preferences?.silentFocus||!window.AudioContext)return;
  try{focusAudio??=new AudioContext();focusAudio.resume().catch(()=>{});}catch{}
 }
+for(const event of ['keydown','pointerdown'])document.addEventListener(event,()=>{
+ if(timer.running&&!focusAudio)prepareBell();
+},{capture:true});
 function focusNotice(session){
  const undo=document.createElement('button'),owner=storageKey;
  undo.className='focus-badge';undo.textContent='Logged '+session.minutes+' min · Undo';
@@ -589,6 +594,8 @@ function showCountdown(){
  if(!badge&&timer.running){
   badge=document.createElement('span');badge.id='focusCountdown';badge.className='focus-badge';document.body.append(badge);
  }
+ const room=$('#reviewRoom');
+ if(badge&&badge.parentNode!==(room||document.body))(room||document.body).append(badge);
  if(badge){badge.hidden=!timer.running;badge.textContent=clock(timer.remaining);}
  const base=(window.pdBookName||window.pdScreenName||'Bookshelf')+' · PsychDesk';
  const title=(timer.running?clock(timer.remaining)+' · ':'')+base;
@@ -734,6 +741,7 @@ window.PsychDeskReading={
    let next=structuredClone(value);
    if(current&&!same(current,base))next=combineReaders({[key]:current},{[key]:next})[key];
    if(!commitChange(()=>{(data.readers??={})[key]=next;}))return false;
+   Object.assign(value,structuredClone(next));
    base=structuredClone(next);
    if(new TextEncoder().encode(JSON.stringify(data)).length>750000)toast('Saved on this device. Cloud sync exceeds 750,000 bytes. Export a backup.');
    return true;
