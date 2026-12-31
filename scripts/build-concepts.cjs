@@ -2,6 +2,7 @@
 // Rebuild concepts/*.json from the study companions, so Concept Lab only ever
 // teaches what the books' own notes say. Serve the repo on 127.0.0.1:8765 first:
 //   node scripts/build-concepts.cjs
+if(process.argv[2]==='--notes-book'){require('./build-concepts-notes.cjs').add(process.argv[3]);process.exit(0);}
 const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
 const {draw}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
 const ASSETS={'biological-psychology-14e':'biological-psychology-assets/comprehensive-20261122'};
@@ -66,7 +67,9 @@ function redraw(d){
   index.push({id,chapters:book.chapters,concepts:book.concepts.map(c=>[c.t,c.c])});
   console.log(id,book.chapters.length,'chapters',book.concepts.length,'concepts',drawn,'diagrams,',again,'drawn again');
  }
+ const previous=JSON.parse(fs.readFileSync(path.join(out,'index.json'),'utf8')).filter(b=>!BOOKS.includes(b.id));
  fs.writeFileSync(path.join(out,'index.json'),JSON.stringify(index));
+ for(const b of previous)require('./build-concepts-notes.cjs').add(b.id);
  if(chosen.size)throw Error('No such concept: '+[...chosen.keys()].join(', '));
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -1,4 +1,4 @@
-/* Concept Lab: every concept in five of the study books. Ten can be tried out as experiments. A picture
+/* Concept Lab: concepts in all indexed study books. Ten can be tried out as experiments. A picture
    belongs to one concept: a scene of 3D models, and its drawing or its figure from the book. All teaching text is the notes' own (concepts/*.json). */
 (()=>{
  'use strict';
@@ -9,8 +9,8 @@
   {id:'singh-research-methods',name:'Research Methods',by:'A. K. Singh'},{id:'dsm5-2013',name:'DSM-5',by:'American Psychiatric Association'},{id:'counseling-psychotherapy-corey-9e',name:'Counseling and Psychotherapy',by:'Gerald Corey'}];
  const state={view:'home',book:0,query:'',shown:60,quiz:0,open:new Set(['0:0']),lesson:null};let index=null,homeAt=0,resumed=false;const files=new Map();
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Concept notes unavailable ('+r.status+')');return r.json();};
- const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=5').then(v=>index=v);
- const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=5').catch(e=>{files.delete(b);throw e;}));return files.get(b);};
+ const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=6').then(v=>{index=v;for(const b of v.slice(BOOKS.length))BOOKS.push({id:b.id,name:b.name,by:b.by});return index;});
+ const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=6').then(async data=>{if(data.notesBook){const source=await get('study-notes/'+data.notesBook+'.json');for(const c of data.concepts){const p=c.notesPicture;c.originalDrawings=source.chapters[p.chapter].topics[p.topic].pictures||[];}}return data;}).catch(e=>{files.delete(b);throw e;}));return files.get(b);};
  const calm=()=>!engine?.isEnabled()||engine.getMode()!=='gentle';
  const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
  const icon=name=>'<span class="clab-icon" data-figure="'+name+'" aria-hidden="true"><img src="concepts/icons/'+name+'.webp?v=2" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
@@ -32,7 +32,7 @@
    '<label class="clab-ask"><span>Search the concepts</span><input type="search" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><ul class="clab-found"></ul></div><p class="clab-tip" aria-hidden="true"></p></section>'+
    '<section class="clab-labs" data-part="labs"><h2>Experiments</h2><div class="clab-bench"><canvas class="clab-stage" aria-hidden="true"></canvas><ul>'+lab.list.map((e,i)=>'<li><button type="button" data-lab="'+i+'">'+icon(icons.labs[i])+'<strong>'+esc(e.name)+'</strong><span>'+esc(e.invite)+'</span></button></li>').join('')+'</ul></div></section>'+
    '<section class="clab-catalogue" data-part="catalogue"><h2>All concepts</h2>'+
-   '<div class="clab-find"><label class="clab-ask"><span>Search all five books</span><input type="search" id="clabSearch" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><div role="group" aria-label="Choose a book">'+BOOKS.map((b,i)=>'<button type="button" data-book="'+i+'">'+esc(b.name)+'</button>').join('')+'</div></div><p class="clab-count" role="status"></p><div class="clab-shelf"></div><button type="button" class="clab-more" data-more hidden>Show more concepts</button></section>'+
+   '<div class="clab-find"><label class="clab-ask"><span>Search all indexed books</span><input type="search" id="clabSearch" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><div role="group" aria-label="Choose a book">'+BOOKS.map((b,i)=>'<button type="button" data-book="'+i+'">'+esc(b.name)+'</button>').join('')+'</div></div><p class="clab-count" role="status"></p><div class="clab-shelf"></div><button type="button" class="clab-more" data-more hidden>Show more concepts</button></section>'+
    '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div>'+mine()+'<p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
  }
  const PARTS={frontal:'frontal lobe',parietal:'parietal lobe',temporal:'temporal lobe',occipital:'occipital lobe',prefrontal:'prefrontal cortex',right:'right hemisphere',hypothalamus:'hypothalamus and pituitary gland'};
@@ -43,6 +43,7 @@
  }
  const pictures=(c,e)=>(e||!c.m?'':scene(c))+
   (c.d||[]).map(d=>'<figure class="is-drawn"><img src="concepts/diagrams/'+d.f+'?v=4" alt="'+esc(d.a||d.t)+'" width="'+d.w+'" height="'+d.h+'"><figcaption><b>'+esc(d.t)+'</b> '+esc(d.c)+'</figcaption></figure>').join('')+
+  (c.originalDrawings||[]).map(d=>'<figure class="is-drawn"><img src="data:image/svg+xml,'+esc(encodeURIComponent(d.svg))+'" alt="'+esc(d.says||d.title)+'" width="'+d.width+'" height="'+d.height+'"><figcaption>'+esc(d.title)+'</figcaption></figure>').join('')+
   (c.g||[]).map((g,n)=>'<figure class="is-print"><img data-print="'+n+'" alt="'+esc(g[1])+'" width="'+g[4]+'" height="'+g[5]+'"><figcaption><b>Figure '+esc(g[0])+'</b> '+esc(g[1])+'</figcaption></figure>').join('');
  // Some notes say the same sentence as their opening and as a key point. It is shown once.
  function teach(c){
@@ -82,16 +83,16 @@
  function fill(){
   const root=main.querySelector('.clab[data-page=home]');if(!root||!index)return;const shelf=root.querySelector('.clab-shelf'),count=root.querySelector('.clab-count'),more=root.querySelector('.clab-catalogue [data-more]'),asked=!!state.query.trim();
   root.querySelectorAll('[data-book]').forEach(b=>b.setAttribute('aria-pressed',String(!asked&&+b.dataset.book===state.book)));
-  if(asked){const all=results(),part=all.slice(0,state.shown);count.textContent=all.length?plural(all.length,'concept')+' in five books':'No concept has that name yet. Try a shorter word.';shelf.innerHTML='<ul class="clab-grid">'+part.map(r=>card(r[0],r[1],r[2],BOOKS[r[0]].name+' · '+r[3])).join('')+'</ul>';more.hidden=all.length<=state.shown;return;}
+  if(asked){const all=results(),part=all.slice(0,state.shown);count.textContent=all.length?plural(all.length,'concept')+' in '+index.length+' books':'No concept has that name yet. Try a shorter word.';shelf.innerHTML='<ul class="clab-grid">'+part.map(r=>card(r[0],r[1],r[2],BOOKS[r[0]].name+' · '+r[3])).join('')+'</ul>';more.hidden=all.length<=state.shown;return;}
   const b=index[state.book],sizes=b.chapters.map((_,c)=>b.concepts.filter(x=>x[1]===c).length);more.hidden=true;count.textContent=plural(b.concepts.length,'concept')+' in '+plural(sizes.filter(Boolean).length,'chapter');
-  shelf.innerHTML=b.chapters.map((title,c)=>{if(!sizes[c])return '';const key=state.book+':'+c,open=state.open.has(key),name=icons.chapters[state.book][c];return '<details data-chapter="'+key+'"'+(open?' open':'')+'><summary>'+(name?icon(name):'<span class="clab-icon"></span>')+'<strong>'+esc(title)+'</strong><span>'+sizes[c]+'</span></summary><ul class="clab-grid">'+(open?chapterRows(state.book,c):'')+'</ul></details>';}).join('');
+  shelf.innerHTML=b.chapters.map((title,c)=>{if(!sizes[c])return '';const key=state.book+':'+c,open=state.open.has(key),name=icons.chapters[state.book]?.[c];return '<details data-chapter="'+key+'"'+(open?' open':'')+'><summary>'+(name?icon(name):'<span class="clab-icon"></span>')+'<strong>'+esc(title)+'</strong><span>'+sizes[c]+'</span></summary><ul class="clab-grid">'+(open?chapterRows(state.book,c):'')+'</ul></details>';}).join('');
  }
  main.addEventListener('toggle',ev=>{const d=ev.target;if(!d.dataset?.chapter||!index)return;const [b,c]=d.dataset.chapter.split(':').map(Number),list=d.querySelector('ul');if(d.open){state.open.add(d.dataset.chapter);if(!list.firstChild)list.innerHTML=chapterRows(b,c);}else state.open.delete(d.dataset.chapter);},true);
  function quiz(root){window.PsychDeskPractice?.mount(root.querySelector('#clabQuiz'));}
  const lesson=(b,n,data,e)=>({b,i:n,data,e:e||lab.list.find(x=>x.book===BOOKS[b].id&&x.key===data.concepts[n].k)||null});
  async function openConcept(b,n,e=null){
   try{
-   const data=await loadBook(b);if(state.view==='home')homeAt=scrollY;
+   await loadIndex();const data=await loadBook(b);if(!data.concepts[n])throw Error('Concept not found');if(state.view==='home')homeAt=scrollY;
    state.view='lesson';state.lesson=lesson(b,n,data,e);
    history.pushState({...history.state,psychdeskConcept:[b,n]},'',location.href);
    draw();
