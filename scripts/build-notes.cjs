@@ -93,7 +93,6 @@ function shell(){
  swap("'Corey, Counseling and Psychotherapy, 9th ed. · Printed page '","'{{short}} · Printed page '");
  swap('<strong>${overall} / ${PARTS.length}</strong><span>Modules marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
  swap('study modules marked studied','chapters marked studied');
- swap(' · Module ${escapeHTML(part.moduleNumber)}</span>','</span>');
  swap('id="pdfBtn"','id="pdfBtn" data-says="Book"');
  swap('<b>Figure ${escapeHTML(f.number)}</b>','<b>Diagram ${escapeHTML(f.number)}</b>');
  swap("'Figure '+figure.number","'Diagram '+figure.number");

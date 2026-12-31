@@ -52,6 +52,7 @@
   }
   requestAnimationFrame(settle);
  };
+ if(part())window.restoreReading(part().id);
 })();
 /* Joins an open study book to the PsychDesk window around it: one header instead of two,
    and the book follows PsychDesk's light or dark theme until the reader picks a paper. */
