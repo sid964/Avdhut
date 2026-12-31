@@ -133,6 +133,12 @@
  }
  function dress(){
   join();words();
+  const start=$("#continueBtn");
+  if(start){
+   const begun=!!(state.readAt||state.done.length||state.resume?.percent||Object.values(state.positions).some(v=>v>0));
+   start.textContent=begun?"Continue":"Start";
+   const hint=$(".featured .note-hint");if(hint)hint.hidden=!begun;
+  }
   const on=reading(),key=location.hash,has=on&&(native().length>0||filtered());
   desk.reading?.(on&&wide.matches);
   if(key!==part){part=key;own='learn';spots={};shelf(false);}
