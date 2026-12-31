@@ -4,14 +4,15 @@
  const core=window.PsychDeskCore,h=core.esc;
  let pool=null,loading=null,box=null,session=null,ticker=0;
  const label=id=>id.replace(/-\d+e$|-2013$/,'').replaceAll('-',' ').replace(/^./,x=>x.toUpperCase());
+ const groupBy=(rows,key)=>rows.reduce((groups,row)=>{const id=key(row);(groups[id]||=[]).push(row);return groups;},Object.create(null));
  const normalize=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
  const source=x=>'./'+x.book+'.html#read='+encodeURIComponent(x.part)+'&topic='+encodeURIComponent(x.key);
  const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  const stop=()=>clearInterval(ticker);
  function setup(){
   session=null;stop();
-  const groups=Object.groupBy(pool,x=>x.book);
-  box.innerHTML='<form data-practice-setup><p>Choose individual chapters, or select a whole book.</p>'+Object.entries(groups).map(([book,rows])=>'<details><summary>'+h(label(book))+' · '+rows.length+' questions</summary><label><input type="checkbox" data-practice-book> All chapters</label>'+Object.entries(Object.groupBy(rows,x=>x.chapter)).map(([chapter,items])=>'<label class="practice-chapter"><input type="checkbox" name="chapter" value="'+h(book+'|'+chapter)+'"> '+h(chapter)+' ('+items.length+')</label>').join('')+'</details>').join('')+'<label>Questions <input type="number" name="count" min="1" max="1000" value="10" required></label><label>Timer (minutes, 0 for no timer) <input type="number" name="timer" min="0" max="180" value="0" required></label><p data-practice-status role="status"></p><button class="primary" type="submit">Start practice</button></form>';
+  const groups=groupBy(pool,x=>x.book);
+  box.innerHTML='<form data-practice-setup><p>Choose individual chapters, or select a whole book.</p>'+Object.entries(groups).map(([book,rows])=>'<details><summary>'+h(label(book))+' · '+rows.length+' questions</summary><label><input type="checkbox" data-practice-book> All chapters</label>'+Object.entries(groupBy(rows,x=>x.chapter)).map(([chapter,items])=>'<label class="practice-chapter"><input type="checkbox" name="chapter" value="'+h(book+'|'+chapter)+'"> '+h(chapter)+' ('+items.length+')</label>').join('')+'</details>').join('')+'<label>Questions <input type="number" name="count" min="1" max="1000" value="10" required></label><label>Timer (minutes, 0 for no timer) <input type="number" name="timer" min="0" max="180" value="0" required></label><p data-practice-status role="status"></p><button class="primary" type="submit">Start practice</button></form>';
   const form=box.querySelector('form');form.addEventListener('change',e=>{if(e.target.matches('[data-practice-book]'))e.target.closest('details').querySelectorAll('[name=chapter]').forEach(c=>c.checked=e.target.checked)});
   form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form),selected=new Set(f.getAll('chapter')),seen=new Set(),available=pool.filter(x=>{let key=normalize(x.q)+'|'+normalize(x.a);if(!selected.has(x.book+'|'+x.chapter)||seen.has(key))return false;seen.add(key);return true});
    if(!available.length){form.querySelector('[data-practice-status]').textContent='Select at least one chapter.';return;}
@@ -45,7 +46,7 @@
   box.querySelector('h3').focus();
  }
  async function mount(target){
-  box=target;box.innerHTML='<button type="button" class="primary" data-start-practice>Set up practice test</button>';
+  box=target;if(session){if(session.finished)finish();else{question();stop();ticker=setInterval(tick,250);}return;}box.innerHTML='<button type="button" class="primary" data-start-practice>Set up practice test</button>';
   box.querySelector('button').onclick=async()=>{const current=box;current.textContent='Loading existing questions…';try{if(!pool){loading ||= fetch('study-notes/practice-index.json').then(r=>{if(!r.ok)throw Error('Could not load questions');return r.json()});pool=await loading}if(current.isConnected){box=current;setup()}}catch(e){loading=null;if(current.isConnected){mount(current);current.append(document.createTextNode(' Could not load questions. Try again.'))}}};
  }
  window.addEventListener('psychdesk:tab-changed',()=>{stop();session=null});

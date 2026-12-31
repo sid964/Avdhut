@@ -3,7 +3,7 @@
 (()=>{'use strict';
 const main=document.getElementById('main');
 if(!main)return;
-const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts','files','cards']);
+const allowed=new Set(['today','materials','books','dictionary','focus','tools','reader','reader-fast','research','timeline','stickies','concepts','files','cards','search','syllabus']);
 // Pages that have moved: notes are kept in Library, and recall is practised in Concept Lab.
 const moved={notes:'files',recall:'concepts'};
 const KEY='psychdeskViewV1';
@@ -133,8 +133,8 @@ function restore(view){
  try{
   if(view.kind==='world'){
    window.PsychDeskCore?.closeModal?.();
-   if(tab!==view.from)window.PsychDeskCore?.setTab?.(view.from);
-   openWorld(true);
+   const load=tab!==view.from?window.PsychDeskCore?.setTab?.(view.from):null;
+   if(load?.then)load.then(()=>{if(validView(history.state?.[KEY])?.kind==='world')openWorld(true);});else openWorld(true);
   }else if(view.kind==='garden'){
    destroyWorld();
    if(tab!=='today')window.PsychDeskCore?.setTab?.('today');

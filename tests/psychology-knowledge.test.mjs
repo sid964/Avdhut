@@ -12,9 +12,9 @@ function env(){
  const core={esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),
   getData:()=>state,id:()=>String(++next),save:()=>{saves++;},render:()=>{},setTab:value=>{tab=value;},
   openModal:()=>{},closeModal:()=>{},toast:()=>{},today:()=>'2026-11-01'};
- const doc={addEventListener:(event,cb)=>{(listeners[event] ||= []).push(cb)},querySelector:()=>null};
+ const doc={addEventListener:(event,cb)=>{(listeners[event] ||= []).push(cb)},querySelector:()=>null,querySelectorAll:()=>[]};
  const window={PsychDeskCore:core,addEventListener(){}};
- const context=vm.createContext({window,document:doc,URL,Date,console,confirm:()=>true,setTimeout:()=>1,clearTimeout:()=>{},
+ const context=vm.createContext({window,document:doc,URL,Date,console,CSS:{escape:String},requestAnimationFrame:fn=>fn(),confirm:()=>true,setTimeout:()=>1,clearTimeout:()=>{},
   navigator:{clipboard:{writeText:async()=>{}}}});
  vm.runInContext(source('psychology-data.js'),context);
  vm.runInContext(source('psychology-knowledge.js'),context);

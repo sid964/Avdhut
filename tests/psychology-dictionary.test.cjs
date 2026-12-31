@@ -34,7 +34,7 @@ test('import module can initialize without changing account data',()=>{
  assert.equal(typeof context.window.PsychDeskDictionaryPacks.mount,'function');
 });
 test('HTML load order and service-worker cache include the new modules',()=>{
- const html=read('index.html'),sw=read('sw.js');
+ const html=read('index.html')+read('feature-loader.js'),sw=read('sw.js');
  for(const name of ['psychology-expanded-data.js','psychology-imports.js','app.css']){
   assert.ok(html.includes(name),'Not linked: '+name);
   assert.ok(sw.includes(name),'Not precached: '+name);

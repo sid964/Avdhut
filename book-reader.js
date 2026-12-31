@@ -109,6 +109,8 @@
   navigate(book, savedSection(book), record(book).blockId || '');
  }
  function sourceLink(source) {
+  if(source?.kind==='study-notes'&&SHELF.some(b=>b.id===source.bookId)&&typeof source.partId==='string'&&typeof source.topicId==='string')return '<a class="bk-source-link" href="./'+esc(source.bookId)+'.html#read='+encodeURIComponent(source.partId)+'&topic='+encodeURIComponent(source.topicId)+'">Open study notes source</a>';
+
   const book = lookup(source?.bookId);
   const section = source?.kind === 'library-book' && book?.sections.find(item => item.id === source.sectionId);
   if (!section) return '';

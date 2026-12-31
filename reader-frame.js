@@ -15,7 +15,11 @@
  document.addEventListener('change',picked,true);
  // --- Header --------------------------------------------------------------
  let desk=null;try{desk=parent!==window&&parent.PsychDeskCompanion||null;}catch{}
- if(!desk)return;
+ if(!desk){
+  const top=document.getElementById('topbar')||document.querySelector('body>header');
+  if(top){const a=document.createElement('a');a.href='./index.html#pd-search';a.textContent='Search all books';a.className='pd-search-all';top.append(a);}
+  return;
+ }
  root.classList.add('is-embedded');
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
  const ICON={search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',rail:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',tools:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',focus:'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',leave:'<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>'};

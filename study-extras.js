@@ -17,7 +17,7 @@ function loadSearchIndex(){
  if(indexPending)return indexPending;
  indexStatus='Loading book and concept titles…';
  const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
- indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json')]).then(([topics,books])=>{
+ indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=6')]).then(([topics,books])=>{
   bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter}));
   conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c]})));
   indexStatus='';
@@ -306,7 +306,7 @@ document.addEventListener('click',e=>{
  case 'filterSearch':searchType=b.dataset.value;core.render();$('#studySearchInput')?.focus();break;
  case 'openSearch':{
   const kind=b.dataset.kind,id=b.dataset.id;
-  if(kind==='concepts'){core.setTab('concepts');window.PsychDeskConcepts?.open(...id.split(':').map(Number));break;}
+  if(kind==='concepts'){Promise.resolve(core.setTab('concepts')).then(()=>window.PsychDeskConcepts?.open(...id.split(':').map(Number)));break;}
   if(kind==='cards'){core.setTab('cards');document.querySelector('[data-action=editCard][data-id='+CSS.escape(id)+']')?.click();break;}
   if(kind==='notes'){const n=items('notes').find(v=>v.id===id);if(n){core.setTab('notes');window.PsychDeskCloud?.noteEditor?.(n);break;}}
   if(kind==='stickies'){const n=items('stickies').find(v=>v.id===id);if(n){window.PsychDeskStickies?.edit?.(n.groupId||n.id);break;}}
@@ -333,7 +333,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;
- if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();core.setTab('search');$('#studySearchInput')?.focus();}
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();Promise.resolve(core.setTab('search')).then(()=>$('#studySearchInput')?.focus());}
  if((e.ctrlKey||e.metaKey)&&e.altKey&&e.key.toLowerCase()==='n'){e.preventDefault();window.PsychDeskCloud?.noteEditor?.();}
  if(!typing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-9]$/.test(e.key)){
   const tabs=['today','concepts','dictionary','timeline','files','reader-fast','research','stickies','focus'];e.preventDefault();core.setTab(tabs[Number(e.key)-1]);
@@ -346,5 +346,5 @@ window.addEventListener('psychdesk:session-reset',()=>{stopVoice();stopAmbient()
 window.addEventListener('psychdesk:account-ready',()=>showQuickCapture());
 setTimeout(()=>showQuickCapture(),3500);
 document.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key)||!e.target.closest('#studySearchInput,#searchResults'))return;const list=[...document.querySelectorAll('#searchResults .study-search-hit')];if(!list.length)return;e.preventDefault();const i=list.indexOf(document.activeElement);list[Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()});
-window.PsychDeskExtras={openSearch:()=>{core.setTab('search');$('#studySearchInput')?.focus()},renderSearch,renderResearch,renderVoice,recallPanel,insightsPanel,focusPanel,generateCards,searchItems,lookupDOI,validDOI,fromPdf,showQuickCapture};
+window.PsychDeskExtras={openSearch:()=>{Promise.resolve(core.setTab('search')).then(()=>$('#studySearchInput')?.focus())},renderSearch,renderResearch,renderVoice,recallPanel,insightsPanel,focusPanel,generateCards,searchItems,lookupDOI,validDOI,fromPdf,showQuickCapture};
 })();

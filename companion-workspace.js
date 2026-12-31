@@ -123,7 +123,7 @@
       tools.inert = false;
     }
     toolsToggle.setAttribute('aria-expanded', String(value && !focused));
-    if (value && !focused) { renderLookup(); renderNotes(); }
+    if (value && !focused) { renderLookup(); renderNotes(); window.PsychDeskFeatures?.load('dictionary').then(()=>{if(toolsOpen)renderLookup()}).catch(()=>{}); }
   }
   function renderLookup() {
     results.replaceChildren();

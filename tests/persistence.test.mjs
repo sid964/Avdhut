@@ -99,7 +99,7 @@ test('offline loading uses the current cache without deleting unrelated caches',
  const self={location:{origin:'https://sid964.github.io'},clients:{claim(){}},skipWaiting(){},addEventListener:(type,fn)=>handlers[type]=fn};
  const cache={match:async url=>{matched=url;return 'cached-script'}};
  const caches={keys:async()=>['other-app-cache','psychdesk-old','psychdesk-library-v1'],delete:async key=>removed.push(key),open:async()=>cache};
- vm.runInNewContext(source('sw.js'),{self,caches,URL,fetch:async()=>{throw Error('offline')}});
+ vm.runInNewContext(source('sw.js'),{self,caches,URL,importScripts:()=>vm.runInNewContext(source('offline-assets.js'),{self}),fetch:async()=>{throw Error('offline')}});
  handlers.fetch({request:{method:'GET',url:'https://sid964.github.io/psychdesk/cloud.js?v=settings-1'},respondWith:value=>response=value});
  assert.equal(await response,'cached-script');
  assert.equal(matched,'https://sid964.github.io/psychdesk/cloud.js','only the current version cache may serve an asset fallback');

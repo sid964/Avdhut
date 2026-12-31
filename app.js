@@ -260,7 +260,13 @@ function toast(msg){let el=$('#toast');el.textContent=msg;el.classList.add('show
 const retiredTabs=new Set(['psychology','notes','recall','planner','ink','voice','mindmap','board','connections','university','insights','psychopathology']);
 // Notes are kept in Library, and saved flashcards in My cards.
 const movedTabs={notes:'files',recall:'cards'};
-function setTab(t){if(t==='syllabus'&&!data.preferences.syllabusEnabled)t='today';if(retiredTabs.has(t))t=movedTabs[t]||'tools';window.PsychDeskMotion?.navigate(tab,t);tab=t;flip=false;selectedReviewId=null;if(!window.PsychDeskMotion)window.scrollTo(0,0);render();const heading=main.querySelector?.('h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}const event=new Event('psychdesk:tab-changed');event.tab=t;window.dispatchEvent(event)}
+let navSerial=0;
+function setTab(t){const request=++navSerial;if(t==='syllabus'&&!data.preferences.syllabusEnabled)t='today';if(retiredTabs.has(t))t=movedTabs[t]||'tools';
+ const lazy=window.PsychDeskFeatures;
+ if(lazy?.needed(t)){
+  return lazy.load(t).then(()=>{if(request===navSerial)setTab(t)}).catch(()=>{if(request===navSerial)toast('Study tools could not load. Try again when connected.')});
+ }
+ window.PsychDeskMotion?.navigate(tab,t);tab=t;flip=false;selectedReviewId=null;if(!window.PsychDeskMotion)window.scrollTo(0,0);render();const heading=main.querySelector?.('h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}const event=new Event('psychdesk:tab-changed');event.tab=t;window.dispatchEvent(event)}
 function navActive(b,view){
  const parent=b.classList.contains('nav-item')?{reader:'tools','reader-fast':'tools',research:'tools',timeline:'tools',stickies:'tools',files:'tools',materials:'tools',books:'today',cards:'concepts'}:{reader:'reader-fast',materials:'files',books:'today',cards:'concepts'};
  if(b.dataset.tab===view)return true;
@@ -587,8 +593,11 @@ function account(){
 }
 $('#accountBtn')?.addEventListener('click',()=>{if(!window.PsychDeskFirebase)account();});
 // The offline copy is a large download, so it waits until the first page has settled.
-const keepOffline=()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+const keepOffline=()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+ await reg.update().catch(()=>{});const ready=await navigator.serviceWorker.ready;ready.active?.postMessage({type:'psychdesk:cache-secondary'});
+}).catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ navigator.serviceWorker.addEventListener?.('controllerchange',()=>navigator.serviceWorker.controller?.postMessage({type:'psychdesk:cache-secondary'}));
  const later=()=>window.requestIdleCallback?requestIdleCallback(keepOffline,{timeout:4000}):setTimeout(keepOffline,1500);
  if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
 }

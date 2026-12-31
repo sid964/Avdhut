@@ -68,7 +68,7 @@ test('remote provider errors are reported, never mistaken for definitions',async
  await assert.rejects(api.searchWikipedia('attention',{fetchImpl:async()=>({ok:true,json:async()=>({error:{code:'maxlag'}})})}),/could not complete/);
 });
 test('online code is delivered after existing curated and imported vocabulary',()=>{
- const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')+fs.readFileSync(path.join(__dirname,'..','feature-loader.js'),'utf8');
  const worker=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
  for(const name of ['psychology-online.js','app.css']){
   assert.ok(html.includes(name));

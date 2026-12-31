@@ -6,7 +6,7 @@ const fs=require('node:fs');
 function setup(){
  const handlers={},matched=[],cached=[];
  const self={location:{origin:'https://example.test',href:'https://example.test/psychdesk/sw.js'},clients:{claim(){}},skipWaiting(){},addEventListener:(name,fn)=>handlers[name]=fn};
- vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request,Response,
+ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request,Response,importScripts:()=>vm.runInNewContext(fs.readFileSync('offline-assets.js','utf8'),{self}),
   fetch:async()=>{throw Error('Offline')},caches:{open:async()=>({match:async url=>{matched.push(url);return 'cached:'+url},addAll:async files=>cached.push(...files)}),keys:async()=>[]}});
  return {matched,cached,async fetch(path,mode='navigate'){let response;handlers.fetch({request:{method:'GET',url:'https://example.test'+path,mode},respondWith:value=>response=value});return response},async install(){let completion;handlers.install({waitUntil:value=>completion=value});await completion}};
 }
@@ -36,7 +36,7 @@ test('repaired entrypoint scripts do not reuse their obsolete HTTP-cache URLs',(
  const html=fs.readFileSync('index.html','utf8');
  const previous={'autopilot/garden.js':'neutral-desk-4','sticky-notes.js':'copy-sober-1','setup-status.js':'calm-20261102-1','tour.js':'copy-sober-1','firebase-sync.js':'calm-20261102-1','motion-runtime.js':'human-motion-1','reference-manager.js':'calm-20261102-1','autopilot/studio.js':'desk-startup-20261110','world/world-bridge.js':'natural-2','study-studio.js':'copy-sober-1'};
  for(const [file,version] of Object.entries(previous)){
-  const url=Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g),match=>match[1]).find(url=>url.startsWith(file+'?'));
+  const url=Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g),match=>match[1]).concat(Array.from(fs.readFileSync('feature-loader.js','utf8').matchAll(/'([^']+\.js\?v=[^']+)'/g),m=>m[1])).find(url=>url.startsWith(file+'?'));
   assert.ok(url,'missing script '+file);assert.notEqual(url,file+'?v='+version,'stale URL for '+file);
  }
 });
