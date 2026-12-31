@@ -91,6 +91,20 @@
   if(!head.querySelector('[data-open=search]')&&$('#searchInput'))end.prepend(make('pd-search','Search this book (Ctrl+K)',icon(ICON.search),()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))));
   const split=document.createElement('span');split.className='pd-split';
   end.append(split,make('pd-tools','Dictionary and sticky notes',icon(ICON.tools),()=>{desk.tools();sync();}),make('pd-focus','Focus mode',icon(ICON.focus),()=>{desk.focus();sync();}));
+  const more=make('pd-more','Reader menu','Menu',()=>{
+   const modal=document.createElement('dialog');modal.className='pd-options';modal.setAttribute('aria-label','Reader menu');
+   function option(text,go){
+    const b=document.createElement('button');b.textContent=text;
+    b.onclick=()=>{modal.close();go();};modal.append(b);
+   }
+   for(const [selector,label] of WORDS.slice(2)){
+    const b=head.querySelector(selector);
+    if(b&&!b.disabled)option(label==='Save'?'Bookmark':label,()=>b.click());
+   }
+   option('Close',()=>more.focus());
+   document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal();
+  });
+  end.append(more);
   for(const b of head.querySelectorAll('button:not([title])'))if(b.id!=='bookmarkBtn'&&b.id!=='toggleContents')b.title=b.textContent.trim();
   if(caption&&home){caption.title='Book overview';caption.addEventListener('click',()=>document.getElementById('homeBtn')?.click());}
   sync();
