@@ -34,12 +34,12 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 
 ## Your data
 
-- As a guest, everything stays in this browser. With Google sign-in, study data syncs to a Firestore document only your account can read. The synced copy is limited to 750,000 bytes; books are not part of it.
+- As a guest, everything stays in this browser. With Google sign-in, study data syncs to a Firestore document only your account can read. The synced copy is limited to 750,000 bytes; reader notes, places, studied chapters, highlights and bookmarks count toward that limit. Book files stay outside the snapshot.
 - Notes save as you type. A recovery draft and up to eight earlier versions of each note are kept on the device. If the browser's storage is full, the editor stays open and offers **Retry saving**, **Copy text** and **Download .txt**.
 - **Dictionary searches stay on the device.** Only the **Search Wikipedia** button sends the words you typed to wikipedia.org. **Find research** sends them to Europe PMC and OpenAlex, also only when pressed.
 - Imported glossaries (`.csv`, `.jsonl` or `.ndjson`, with `term` and `definition`; `category`, `example` and `source` are optional) are kept in this browser and are not synced.
 - Backups contain notes and settings, not book files.
-- The app works offline after the first visit. The largest note pages are kept once you have opened them.
+- The app works offline after the first visit. The service worker downloads the larger readers in the background on first activation. Allow that download to finish before disconnecting.
 
 ## Working on the site
 
@@ -53,6 +53,12 @@ python3 -m http.server 8765      # then open http://127.0.0.1:8765
 - **Study notes:** see [BOOKS.md](BOOKS.md).
 - **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, and change the `?v=` of each changed file in `index.html`.
 - **Deployment:** GitHub Pages publishes the root of `main`. `verify-live-release.yml` then compares the live files with the repository.
+
+### Reader links and saved data
+
+Use `PsychDeskTopics.href(bookId, partId, headingId)` for a link or `PsychDeskTopics.open(bookId, partId, headingId)` for navigation. Omitting the heading keeps the chapter route. Run `node scripts/build-topics.cjs` after rebuilding notes to refresh the heading index. Questions without a one-to-one heading use a question anchor within the reading part.
+
+The embedded readers use the active workspace snapshot. Original shared reader keys are retained and copied to the guest workspace. Sign-in on an empty account can import guest work. Cloud conflicts still use the account controls. Export a safety backup before resolving a conflict.
 
 ### Tests
 

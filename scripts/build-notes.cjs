@@ -91,8 +91,7 @@ function shell(){
  swap('Search ${BOOK.coverage.indexedTopicHeadings} indexed headings and ${BOOK.coverage.detailedFactPoints} detailed source points.','Search ${BOOK.coverage.indexedTopicHeadings} topics and ${BOOK.coverage.detailedFactPoints} key points.');
  swap('<strong>Counseling and Psychotherapy</strong><span>Gerald Corey · 9th edition</span>','<strong>{{short}}</strong><span>{{by}}{{editionDot}}</span>');
  swap("'Corey, Counseling and Psychotherapy, 9th ed. · Printed page '","'{{short}} · Printed page '");
- swap('<strong>${overall} / ${PARTS.length}</strong><span>Modules marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
- swap('study modules marked studied','chapters marked studied');
+ swap('<strong>${overall} / ${PARTS.length}</strong><span>Chapters marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
  swap('id="pdfBtn"','id="pdfBtn" data-says="Book"');
  swap('<b>Figure ${escapeHTML(f.number)}</b>','<b>Diagram ${escapeHTML(f.number)}</b>');
  swap("'Figure '+figure.number","'Diagram '+figure.number");
