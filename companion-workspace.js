@@ -224,7 +224,7 @@
     try { frame.contentWindow.addEventListener('hashchange', syncFrameRoute); } catch {}
     syncFrameRoute();
   }
-  function syncReader() { try { frame?.contentWindow.dispatchEvent(new Event('psychdesk:reader-sync')); } catch {} }
+  function syncReader() { tellFrame('psychdesk:reader-sync'); }
   // --- Opening ------------------------------------------------------------
   // The closed book waits on the desk until its pages are ready, then opens onto them.
   let opening = null, isLoaded = false, hasBar = false;
@@ -305,6 +305,13 @@
       status.textContent = 'Still opening the book. You can also open it separately using the link above.';
     }, 15000);
   }
+  // Another chapter or topic of the book that is already open: the book turns to it and is not loaded again.
+  function turnTo(anchor) {
+    if (!isLoaded || active.id === 'textbooks') return false;
+    try { frame.contentWindow.location.replace(bookURL(active.id, anchor).href); active.anchor = anchor; return true; }
+    catch { return false; }
+  }
+  const tellFrame = name => { try { frame?.contentWindow.dispatchEvent(new Event(name)); } catch {} };
   function show(target) {
     const wasHidden = host.hidden;
     const departing = wasHidden ? motion()?.capture(target.id) : null;
@@ -320,9 +327,10 @@
     title.textContent = books[target.id];
     if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     standalone.href = bookURL(target.id, target.anchor).href;
-    const fresh = !frame || active.id !== target.id || (target.anchor && active.anchor !== target.anchor);
+    const turned = frame && active.id === target.id && target.anchor && active.anchor !== target.anchor;
+    const fresh = !frame || active.id !== target.id || (turned && !turnTo(target.anchor));
     if (fresh) createFrame(target);
-    else syncFrameRoute();
+    else { tellFrame('psychdesk:reader-shown'); syncFrameRoute(); }
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
       // Reconcile its URL even when document.open() removes the hash listener.
@@ -340,6 +348,7 @@
   function hide() {
     if (host.hidden) return;
     clearInterval(routePoll);
+    tellFrame('psychdesk:reader-leaving');
     const page = host.getBoundingClientRect(), returning = active?.id;
     // Leaving before the book has opened sends the closed book straight back.
     const closed = opening && !host.classList.contains('is-unfolding') ? motion()?.whereabouts(desk) : null;

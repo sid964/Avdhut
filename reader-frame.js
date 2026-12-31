@@ -61,6 +61,8 @@
   if(filtered()){own=next;const recap=$('.pd-revision');if(recap)recap.open=next==='revise';}else native().find(b=>nameOf(b)===next)?.click();
   dress();scrollTo({top:spots[next]||0,behavior:'instant'});
  }
+ // reader-place.js reopens a chapter in the mode it was left in. Two books have their modes here.
+ window.PsychDeskReaderFrame={mode:next=>{if(!reading()||!filtered()||!MODES.some(m=>m.toLowerCase()===next))return false;setMode(next);return true;}};
  function dress(){
   join();words();
   const on=reading(),key=location.hash,has=on&&(native().length>0||filtered());
