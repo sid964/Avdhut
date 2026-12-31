@@ -37,7 +37,7 @@
    stable=h===height?stable+1:0;height=h;
    if(!visible()||stable<5)return requestAnimationFrame(settle);
    const topic=location.hash.split('~')[1];
-   const target=topic&&(document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&document.getElementById('guide-copy')));
+   const target=topic&&(/^question-\d+$/.test(topic)&&document.getElementById(topic)||document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&document.getElementById('guide-copy')));
    if(target){
     target.open=true;
     scrollTo({top:topOf(target)-95,behavior:'instant'});
@@ -131,6 +131,49 @@
   if(filtered()){own=next;const recap=$('.pd-revision');if(recap)recap.open=next==='revise';}else native().find(b=>nameOf(b)===next)?.click();
   dress();scrollTo({top:spots[next]||0,behavior:'instant'});
  }
+ function cardActions(){
+  const items=$$('#viewport .self-check-item,#viewport details.q');
+  if(!items.length||items[0].querySelector('.pd-add'))return;
+  const part=typeof currentPart==='undefined'?current:currentPart;
+  if(!part)return;
+  const book=root.dataset.book;
+  function cards(p){
+   const checks=p.selfCheck||p.recall||[],notes=p.classroomNotes||[];
+   return checks.map((q,i)=>{
+    const linked=notes.find(t=>t.headingId===q.topicId||t.recall?.question===q.question);
+    const note=linked||(notes.length===checks.length?notes[i]:notes.length===1?notes[0]:null);
+    // A module-wide question has no single heading. Link to that exact question.
+    const topic=note?.headingId||'question-'+i;
+    const source=parent.PsychDeskTopics.href(book,p.id,topic);
+    return {question:q.question,answer:q.answer,source,questionKey:book+'/'+p.id+'/'+i};
+   });
+  }
+  const rows=cards(part);
+  function add(button,records){
+   const core=parent.PsychDeskCore;
+   let count=0;
+   if(!core.commitChange(data=>{
+    const known=new Set(data.cards.map(c=>c.questionKey));
+    const pairs=new Set(data.cards.map(c=>JSON.stringify([c.question,c.answer])));
+    for(const row of records){
+     const pair=JSON.stringify([row.question,row.answer]);
+     if(!row.question||!row.answer||known.has(row.questionKey)||pairs.has(pair))continue;
+     data.cards.push({...row,id:core.id(),subjectId:'',due:core.today(),interval:0,reps:0});
+     known.add(row.questionKey);pairs.add(pair);count++;
+    }
+   }))return;
+   button.textContent=count?'Added '+count+' to My cards':'Already in My cards';
+  }
+  function control(label,records){
+   const b=document.createElement('button');b.type='button';b.className='pd-add';b.textContent=label;
+   b.onclick=()=>add(b,records);return b;
+  }
+  items.forEach((item,i)=>{
+   item.id='question-'+i;
+   if(rows[i])item.append(control('Add to My cards',[rows[i]]));
+  });
+  items.at(-1).after(control("Add this chapter’s questions",PARTS.filter(p=>p.chapterId===part.chapterId).flatMap(cards)));
+ }
  function dress(){
   join();words();
   const start=$("#continueBtn");
@@ -146,7 +189,7 @@
   if(on&&filtered())root.dataset.pdMode=own;else delete root.dataset.pdMode;
   for(const b of $$('.pd-modes button')){b.disabled=!has;b.setAttribute('aria-pressed',String(has&&b.dataset.pdMode===mode()));}
   const bar=$('.pd-modes');if(bar)bar.hidden=!has;
-  if(on)page();
+  if(on){page();cardActions();}
   contents();footer();passed=null;spied=null;track();
   dispatchEvent(new Event('psychdesk:page'));
  }

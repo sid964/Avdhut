@@ -263,13 +263,13 @@ body[data-theme=dark] ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 
 /* Keep practice material in the first viewport. */
 html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:78px!important}
 html.pd-reading:not(.pd-learn) body #viewport :is(.reader-title,.reader>h1){font-size:clamp(20px,2.2vw,30px)!important;line-height:1.12!important;margin:6px 0!important;max-width:none!important;letter-spacing:-.02em!important}
-html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta,.reader-copy,article,.self-check,.pd-revision ol,#coreyRevision,.revision-panel,.revision-panel>h3,#coreyRevision>h3){margin:0!important;padding-top:4px!important;padding-bottom:4px!important}
+html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta,.reader-copy,article:not(.reader-shell),.self-check,.pd-revision ol,#coreyRevision,.revision-panel,.revision-panel>h3,#coreyRevision>h3){margin:0!important;padding-top:4px!important;padding-bottom:4px!important}
 html.pd-reading:not(.pd-learn) #viewport :is(.self-check>p,.self-check>h2,.self-check>.study-eyebrow,.reader-subtitle,.reader article>p.subtle){display:none!important}
 @media(max-width:899px){
  html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:6px!important}
  html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta) :is(.source-pill,.kicker,.pill){display:none!important}
 }
-html.is-embedded body button.pd-more{display:none!important}
+html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
 .pd-options{width:min(88vw,310px);background:var(--canvas,#222);color:var(--ink,#fff);padding:14px;border-radius:16px}
 .pd-options button{display:block;width:100%;min-height:46px;text-align:left;color:inherit}
 @media(max-width:899px){
@@ -281,3 +281,5 @@ html.is-embedded body button.pd-more{display:none!important}
 @media(min-width:900px){
  html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding:82px 0 0!important}
 }
+html.is-embedded body #viewport button.pd-add{display:inline-flex;padding:10px 14px;min-height:44px;border:1px solid currentColor;border-radius:10px;color:inherit;background:transparent;margin:12px 0;font:500 14px/1.4 system-ui}
+@media(min-width:900px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-bar.pd-more{display:none!important}}

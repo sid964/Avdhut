@@ -365,6 +365,10 @@ function undoRating(){
  if(!commitChange(()=>{data.cards[data.cards.indexOf(card)]=last.before;data.reviews.splice(i,1);}))return;
  reviewSession.last=null;reviewSession.count--;selectedReviewId=card.id;flip=true;render();
 }
+function cardOrigin(c){
+ return typeof c.source==='string'&&/^#companion\/[a-z0-9-]+\/read%3D[\w.~-]+$/.test(c.source)?
+  '<a href="'+esc(c.source)+'">Open in book</a>':window.PsychDeskBooks?.sourceLink(c.sourceInfo)||'';
+}
 function reviewDialog(c,remaining){
  queueMicrotask(()=>{
   const d=$('#reviewRoom');if(!d||d.open)return;
@@ -388,7 +392,7 @@ function reviewDialog(c,remaining){
  });
  return `<dialog id="reviewRoom" aria-label="Card review"><div>
  <header><button data-tab="cards">Exit review</button><span>${remaining} due</span><button data-action="undoRating" ${reviewSession.last?'':'disabled'}>Undo</button></header>
- ${c?`<h1>${esc(c.question)}</h1>${flip?`<p class="review-text">${esc(c.answer)}</p>
+ ${c?`<h1>${esc(c.question)}</h1>${cardOrigin(c)}${flip?`<p class="review-text">${esc(c.answer)}</p>
  <div class="review-btns">${ratings.map((r,i)=>`<button data-action="rate" data-id="${esc(c.id)}" data-rating="${r}">${i+1} · ${r[0].toUpperCase()+r.slice(1)}<small>${whenDue(c,r)}</small></button>`).join('')}</div>
  <p>Swipe left for Again or right for Good.</p>`:'<button class="primary" data-action="flip">Reveal answer · Space</button>'}`:
  `<h1>Session complete</h1><p>${reviewSession.count} ratings · No cards due in this selection.</p><button data-tab="cards">Back to My cards</button>`}
@@ -401,7 +405,7 @@ return `<section class="hero page-head"><h1>My cards</h1>${c?'<button class="pri
 <div class="field"><label for="recallSubjectFilter">Review subject</label><select id="recallSubjectFilter"><option value="all">All subjects</option>${data.subjects.map(s=>`<option value="${esc(s.id)}" ${recallSubjectFilter===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="section-row"><h2>Review queue</h2><button class="link-btn" data-action="newCard">+ New card</button></div>
 ${c?`<div class="card"><div class="kpi-header"><span class="tag">${esc(subjName(c.subjectId))}</span><span class="tiny">${revs.length} due</span></div><div style="padding:22px 2px 10px"><div class="eyebrow">QUESTION</div><div class="review-q">${esc(c.question)}</div></div>${flip?`<div class="answer"><div class="eyebrow">ANSWER</div>${esc(c.answer)}</div><div class="review-btns"><button data-action="rate" data-id="${esc(c.id)}" data-rating="again">Again<small>${whenDue(c,"again")}</small></button><button data-action="rate" data-id="${esc(c.id)}" data-rating="hard">Hard<small>${whenDue(c,"hard")}</small></button><button data-action="rate" data-id="${esc(c.id)}" data-rating="good">Good<small>${whenDue(c,"good")}</small></button><button data-action="rate" data-id="${esc(c.id)}" data-rating="easy">Easy<small>${whenDue(c,"easy")}</small></button></div>`:`<button class="primary" style="margin-top:18px;width:100%" data-action="flip">Reveal answer</button>`}</div>`:`<div class="empty"><div class="empty-symbol">◇</div>${deck.length?'All caught up! No flashcards due for this selection.':'No flashcards in this selection. Add a question and answer or choose another subject.'}</div>`}
 <div class="section-row"><h2>Your deck</h2><span class="tiny">${deck.length} cards in this selection</span></div>
-${deck.length?deck.slice().sort((a,b)=>String(a.due||today()).localeCompare(String(b.due||today()))).map(c=>`<div class="task-row"><div class="task-main"><div class="task-name">${esc(c.question)}</div><div class="task-sub">${esc(subjName(c.subjectId))} · Next ${niceDay(c.due)}</div>${window.PsychDeskBooks?.sourceLink(c.sourceInfo)||''}</div><button class="mini-btn" data-action="editCard" data-id="${esc(c.id)}" aria-label="Edit flashcard: ${esc(c.question)}">✎</button></div>`).join(''):`<div class="note">Create cards from your lecture notes using your own words.</div>`}
+${deck.length?deck.slice().sort((a,b)=>String(a.due||today()).localeCompare(String(b.due||today()))).map(c=>`<div class="task-row"><div class="task-main"><div class="task-name">${esc(c.question)}</div><div class="task-sub">${esc(subjName(c.subjectId))} · Next ${niceDay(c.due)}</div>${cardOrigin(c)}</div><button class="mini-btn" data-action="editCard" data-id="${esc(c.id)}" aria-label="Edit flashcard: ${esc(c.question)}">✎</button></div>`).join(''):`<div class="note">Create cards from your lecture notes using your own words.</div>`}
 <div class="spacer"></div><p class="note">Review intervals are simple estimates based on your self-rating, not a guarantee of long-term retention.</p>`}
 function renderFocus(extrasMarkup=''){
  const subjects=data.subjects;
