@@ -211,6 +211,9 @@
       const url = new URL(frame.contentWindow.location.href);
       if (url.origin !== root.origin || url.pathname !== bookURL(active.id).pathname) return;
       standalone.href = url.href;
+      const chapter=frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
+      window.pdBookName=chapter?chapter+' · '+books[active.id]:books[active.id];
+      core()?.showCountdown();
       const next = '#companion/' + active.id + (url.hash ? '/' + encodeURIComponent(url.hash.slice(1)) : '');
       if (location.hash !== next) history.replaceState(history.state, '', next);
       active.anchor = url.hash.slice(1);
@@ -354,6 +357,7 @@
     motion()?.still(frame);
     setFocus(false);
     host.hidden = true;
+    window.pdBookName='';core()?.showCountdown();
     main.hidden = false;
     shell?.classList.remove('companion-open');
     setReading(false);
