@@ -426,3 +426,4 @@ html:has(#main .clab) {background-color:var(--bg)}
 #main .studio-disclosure>summary {padding-inline:0!important}
 }
 @media(max-width:899px){#main .shelf3d-info .shelf3d-go{display:flex!important;margin-top:8px}#main .shelf3d .shelf3d-info{bottom:78px}}
+body.companion-open #modalRoot .modal-overlay{z-index:2147483640!important}

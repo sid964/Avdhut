@@ -216,6 +216,43 @@
  // DSM-5 highlights from a button; it appears when there is something to highlight.
  if($('#footer'))document.addEventListener('selectionchange',()=>{const s=getSelection(),node=s.rangeCount&&!s.isCollapsed&&s.toString().trim()?s.anchorNode?.parentElement:null;root.classList.toggle('pd-selecting',!!node?.closest('p[data-para]'));});
  dress();
+ function selectionActions(){
+  let menu=$('#selectionMenu'),draft='';
+  const dsm=!menu;
+  if(dsm){
+   menu=document.createElement('div');menu.className='selection-menu';menu.id='selectionMenu';menu.hidden=true;document.body.append(menu);
+  }
+  function action(label,run){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onmousedown=e=>e.preventDefault();
+   b.onclick=()=>{
+    const quote=dsm?draft:selectionDraft?.quote;
+    if(!quote)return;
+    run(quote);menu.hidden=true;getSelection().removeAllRanges();
+   };
+   menu.append(b);
+  }
+  if(dsm){
+   action('Highlight',()=>highlight());
+   action('Quote to notes',quote=>{
+    const id=current.id;
+    state.notes[id]=[state.notes[id],'“'+quote+'”'].filter(Boolean).join('\n\n');
+    save();notes();
+   });
+  }
+  action('Look up',quote=>desk.lookup(quote));
+  action('Make a card',quote=>parent.PsychDeskCore.cardForm({id:'',question:'',answer:quote,subjectId:''}));
+  document.addEventListener('selectionchange',()=>{
+   const s=getSelection();
+   if(menu.contains(document.activeElement)&&s.isCollapsed)return;
+   if(!dsm){inspectSelection();return;}
+   const para=s.anchorNode?.parentElement?.closest('p[data-para]');
+   draft=para&&para.contains(s.focusNode)?s.toString().trim():'';
+   menu.hidden=!draft;
+  });
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+ }
+ selectionActions();
  const watch=new MutationObserver(dress);for(const node of [bar(),view,$('#footerbar'),$('#studySidebar'),$('#toc')])if(node)watch.observe(node,{childList:true});
  addEventListener('psychdesk:reader-sync',sync);
  addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&!event.altKey&&!event.shiftKey&&event.key==='\\'){event.preventDefault();desk.rail();}});

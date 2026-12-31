@@ -257,3 +257,6 @@ body[data-theme=dark] ::highlight(pd-blur-4) {color:transparent;text-shadow:0 0 
 body[data-theme=dark] ::highlight(pd-blur-5) {color:transparent;text-shadow:0 0 3.5px rgb(227 226 220/0.78)}
 body[data-theme=dark] ::highlight(pd-blur-6) {color:transparent;text-shadow:0 0 2px rgb(227 226 220/0.88)}
 body[data-theme=dark] ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 1px rgb(227 226 220/0.95)}
+.is-embedded #highlightBtn{display:none!important}
+.is-embedded body #selectionMenu:not([hidden]){display:flex!important;flex-wrap:wrap;justify-content:center;max-width:94vw;width:max-content;height:auto;z-index:150}
+.is-embedded body #selectionMenu button{min-height:42px;padding:6px 9px}

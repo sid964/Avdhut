@@ -283,6 +283,7 @@
   }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({
+    lookup: text=>{setFocus(false);lookup.value=text;setTools(true);lookup.focus();},
     exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
     rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), progress: setProgress,
     reading: on => setReading(on && !host.hidden),
