@@ -129,22 +129,27 @@
     results.replaceChildren();
     const q = lookup.value.trim().toLocaleLowerCase();
     if (q.length < 2) { results.append(textNode('p', 'Search indexed textbook headings or existing glossary terms.')); return; }
+    const rows=(window.PsychDeskTopicIndex||[]).filter(row=>row[3]?.toLocaleLowerCase().includes(q));
+    function showMatches(current){
+      for(const [id,part,topic,title] of rows.filter(r=>(r[0]===active?.id)===current).slice(0,12)){
+        const link=document.createElement('a');
+        link.href=window.PsychDeskTopics.href(id,part,topic);
+        link.append(textNode('strong',title),textNode('small',books[id]));
+        link.onclick=e=>{
+          if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+          e.preventDefault();setTools(false);window.PsychDeskTopics.open(id,part,topic);
+        };
+        results.append(link);
+      }
+    }
+    showMatches(true);
     const entries = (window.PsychDeskKnowledge?.findTerms(q, 'All', false) || []).slice(0, 4);
     for (const item of entries) {
       const section = document.createElement('article');
       section.append(textNode('h3', item.term), textNode('p', item.definition), textNode('small', 'Psychology Dictionary · ' + (item.category || 'General')));
       results.append(section);
     }
-    const rows = (window.PsychDeskBiologicalIndex || []).filter(item => [item.term,item.chapter,item.module,item.summary].join(' ').toLocaleLowerCase().includes(q)).slice(0, 6);
-    if (rows.length) results.append(textNode('h3', 'From Biological Psychology'));
-    for (const item of rows) {
-      const link = document.createElement('a');
-      link.href = bookURL('biological-psychology-14e').href;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.append(textNode('strong', item.term), textNode('small', [item.chapter, item.module, item.page ? 'p. ' + item.page : ''].filter(Boolean).join(' · ')));
-      results.append(link);
-    }
+    showMatches(false);
     if (!entries.length && !rows.length) results.append(textNode('p', 'No matching entries.'));
   }
   function renderNotes() {
