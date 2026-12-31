@@ -32,3 +32,12 @@ test('all generated offline manifest paths exist',()=>{
  const context={self:{}};vm.runInNewContext(fs.readFileSync('offline-assets.js','utf8'),context);
  for(const p of context.self.PsychDeskOfflineAssets)assert(fs.existsSync(p),p);
 });
+
+test('the remaining three books reuse existing recall arrays by reference, not copied questions',()=>{
+ const refs=require('../study-notes/practice-sources.json');
+ assert.equal(new Set([...questions.map(q=>q.book),...refs.map(b=>b.book)]).size,12);
+ let count=0;for(const b of refs){const parts=b.parts.map(f=>fs.readFileSync(b.dir+'/'+f,'utf8'));assert.deepEqual(parts.map(p=>p.length),b.sizes);const text=parts.join('');
+  for(const g of b.groups){assert(!('q' in g)&&!('a' in g));const list=JSON.parse(text.slice(g.at,g.at+g.length));assert.equal(list.filter(x=>x.question&&x.answer).length,g.count);count+=g.count;}
+ }
+ assert.equal(count,1655);
+});
