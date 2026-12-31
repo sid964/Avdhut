@@ -34,6 +34,7 @@
   for(const name of MODES){const b=document.createElement('button');b.type='button';b.dataset.pdMode=name.toLowerCase();b.textContent=name;b.addEventListener('click',()=>setMode(b.dataset.pdMode));modes.append(b);}
   start.after(modes);
   if(!head.querySelector('[data-open=search]')&&$('#searchInput'))end.prepend(make('pd-search','Search this book (Ctrl+K)',icon(ICON.search),()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))));
+  end.append(make('pd-search-all','Search all books',icon(ICON.search)+'<span>All books</span>',()=>desk.searchAll()));
   const split=document.createElement('span');split.className='pd-split';
   end.append(split,make('pd-tools','Dictionary and sticky notes',icon(ICON.tools),()=>{desk.tools();sync();}),make('pd-focus','Focus mode',icon(ICON.focus),()=>{desk.focus();sync();}));
   for(const b of head.querySelectorAll('button:not([title])'))if(b.id!=='bookmarkBtn'&&b.id!=='toggleContents')b.title=b.textContent.trim();

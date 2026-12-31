@@ -278,7 +278,7 @@
   }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({
-    exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
+    searchAll: () => window.PsychDeskExtras?.openSearch(), exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
     rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), progress: setProgress,
     reading: on => setReading(on && !host.hidden),
     // A book that cannot load shows its own message, under this window's header.

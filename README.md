@@ -26,7 +26,7 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 
 | Keys | Action |
 | --- | --- |
-| Ctrl/Cmd + K | Search the dictionary |
+| Ctrl/Cmd + K | Search across PsychDesk (inside a book, search that book) |
 | Ctrl/Cmd + Alt + N | New note |
 | Ctrl/Cmd + `\` | Fold or open the sidebar |
 | Alt + 1 to 9 | Bookshelf, Concept Lab, Dictionary, Timeline, Library, PDF reader, References, Sticky notes, Focus |

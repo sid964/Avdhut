@@ -255,7 +255,7 @@ const completedToday=()=>data.tasks.filter(t=>t.completedAt===today()).length;
 const totalWeek=()=>weekDays().reduce((v,d)=>v+minutesDay(d),0);
 function streak(){let day=today(),count=0;if(minutesDay(day)===0)day=addDays(day,-1);while(minutesDay(day)>0&&count<500){count++;day=addDays(day,-1)}return count;}
 function toast(msg){let el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),3000)}
-const retiredTabs=new Set(['psychology','notes','recall','planner','ink','voice','search','mindmap','board','connections','university','insights','psychopathology']);
+const retiredTabs=new Set(['psychology','notes','recall','planner','ink','voice','mindmap','board','connections','university','insights','psychopathology']);
 // Notes are kept in Library, and saved flashcards in My cards.
 const movedTabs={notes:'files',recall:'cards'};
 function setTab(t){if(retiredTabs.has(t))t=movedTabs[t]||'tools';window.PsychDeskMotion?.navigate(tab,t);tab=t;flip=false;selectedReviewId=null;if(!window.PsychDeskMotion)window.scrollTo(0,0);render();const heading=main.querySelector?.('h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}const event=new Event('psychdesk:tab-changed');event.tab=t;window.dispatchEvent(event)}
@@ -310,7 +310,7 @@ function pdIcon(name){return '<svg class="pd-icon" aria-hidden="true" focusable=
 function renderTools(){
  const due=dueCards().length;
  const groups=[
-  ['Study',[['today','shelf','Bookshelf','Twelve textbooks as study notes, and the books by chapter.'],['concepts','lab','Concept Lab','See and work through every concept.'],['cards','bulb','My cards',due?due+(due===1?' card is':' cards are')+' ready to review.':'Review the flashcards you saved.'],['dictionary','dictionary','Dictionary','Look up a term.'],['timeline','timeline','Timeline','How psychology developed.']]],
+  ['Study',[['today','shelf','Bookshelf','Twelve textbooks as study notes, and the books by chapter.'],['concepts','lab','Concept Lab','See and work through every concept.'],['cards','bulb','My cards',due?due+(due===1?' card is':' cards are')+' ready to review.':'Review the flashcards you saved.'],['dictionary','dictionary','Dictionary','Look up a term.'],['search','dictionary','Search','Search every book and your study desk.'],['timeline','timeline','Timeline','How psychology developed.']]],
   ['Your desk',[['files','library','Library','Your own PDFs, documents and links.'],['reader-fast','pdf','PDF reader','Open a PDF from this device or Drive.'],['research','references','References','Save sources and copy citations.'],['stickies','sticky','Sticky notes','Keep short thoughts.'],['focus','focus','Focus','A quiet study timer.']]]
  ];
  return '<section class="desktop-tool-home"><header class="page-head"><h1>All tools</h1><p>Everything in PsychDesk, in one place.</p></header>'+groups.map(([title,tools])=>'<section class="tool-group"><h2>'+title+'</h2><div class="study-tools-grid">'+tools.map(t=>'<button type="button" data-tab="'+t[0]+'" class="study-tool-launcher">'+pdIcon(t[1])+'<span><strong>'+t[2]+'</strong><small>'+t[3]+'</small></span></button>').join('')+'</div></section>').join('')+'</section>';

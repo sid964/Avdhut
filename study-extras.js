@@ -11,10 +11,24 @@ const dateToday=()=>core.today();
 const timestamp=()=>new Date().toISOString();
 const clip=(s,n)=>String(s||'').slice(0,n);
 let query='',searchType='all',researchFilter='all',voiceMode='idle',recognition=null,voiceText='',voiceInterim='',voiceTitle='',voiceSubject='',lastCards=[],ambient=null,ambientMode='off';
-const categories=[['notes','Notes'],['stickies','Stickies'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','Research'],['dictionary','Dictionary'],['timeline','Timeline']];
+const categories=[['bookTopics','Book topics'],['concepts','Concept Lab'],['notes','Notes'],['stickies','Stickies'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','Research'],['dictionary','Dictionary'],['timeline','Timeline']];
+let bookTopics=[],conceptRows=[],indexPending=null,indexStatus='';
+function loadSearchIndex(){
+ if(indexPending)return indexPending;
+ indexStatus='Loading book and concept titles…';
+ const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
+ indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json')]).then(([topics,books])=>{
+  bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter}));
+  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c]})));
+  indexStatus='';
+ }).catch(()=>{indexPending=null;indexStatus='Book and concept titles could not load. Open search again to retry.'}).finally(()=>{const el=$('#searchResults');if(el)el.innerHTML=searchResults()});
+ return indexPending;
+}
 function searchItems(q=query,type=searchType){
  const term=String(q).toLocaleLowerCase().trim();
  const sources=[
+  ['bookTopics',bookTopics,v=>v.title+' '+v.chapter+' '+v.book.replaceAll('-',' '),v=>v.title,v=>'bookTopics'],
+  ['concepts',conceptRows,v=>v.title+' '+v.chapter,v=>v.title,v=>'concepts'],
   ['notes',items('notes'),v=>v.title+' '+v.body+' '+(v.tags||''),v=>v.title||'Untitled note',v=>'notes'],
   ['stickies',items('stickies'),v=>v.title+' '+(v.lines||[]).join(' '),v=>v.title,v=>'stickies'],
   ['cards',items('cards'),v=>v.question+' '+v.answer,v=>v.question,v=>'recall'],
@@ -26,9 +40,10 @@ function searchItems(q=query,type=searchType){
   ['timeline',window.PsychDeskKnowledge?.history?.()||[],v=>v.year+' '+v.title+' '+v.description+' '+(v.people||''),v=>v.year+' · '+v.title,v=>'timeline']
  ];
  return sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
-  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).map(x=>({kind,title:label(x),excerpt:clip(String(content(x)),185),id:x.id||'',tab:tab(x)}))).slice(0,100);
+  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).map(x=>({kind,title:label(x),excerpt:clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
 }
 function renderSearch(){
+ loadSearchIndex();
  const list=searchItems();
  return '<section class="hero"><div class="eyebrow">FIND ANY IDEA</div><h1>Search your desk.</h1><p>One place for your notebook, stickies, books, research and study cards.</p></section>'+
  '<div class="study-search-bar"><span aria-hidden="true">⌕</span><input id="studySearchInput" type="search" autocomplete="off" placeholder="Search theories, researchers, concepts…" value="'+h(query)+'" aria-label="Search PsychDesk" autofocus><span class="study-key-hint">Ctrl K</span></div>'+
@@ -37,9 +52,11 @@ function renderSearch(){
 }
 function searchResults(list=searchItems()){
  if(!query.trim())return '<div class="study-empty">Start typing to search your entire PsychDesk workspace.</div>';
- if(!list.length)return '<div class="study-empty">No matching study content. Try a different keyword or filter.</div>';
- return '<div class="study-result-count">'+list.length+' results found (up to 100)</div>'+list.map(x=>
-  '<button class="study-search-hit" data-extras="openSearch" data-tab="'+h(x.tab)+'" data-kind="'+h(x.kind)+'" data-id="'+h(x.id)+'"><span class="study-kind">'+h(categories.find(c=>c[0]===x.kind)?.[1]||x.kind)+'</span><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></button>').join('');
+ return (indexStatus?'<p role="status">'+h(indexStatus)+'</p>':'')+(!list.length?'<div class="study-empty">No matching study content. Try a different keyword or filter.</div>':
+ categories.map(([kind,label])=>{const rows=list.filter(x=>x.kind===kind);return rows.length?'<section><h2>'+h(label)+'</h2>'+rows.map(x=>
+ x.kind==='bookTopics'?'<a class="study-search-hit" href="./'+h(x.book)+'.html#read='+encodeURIComponent(x.part)+'&topic='+encodeURIComponent(x.key)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></a>':
+ '<button class="study-search-hit" data-extras="openSearch" data-tab="'+h(x.tab)+'" data-kind="'+h(x.kind)+'" data-id="'+h(x.id)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></button>').join('')+'</section>':''}).join(''));
+
 }
 function lookupDOI(raw){
  return String(raw||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');
@@ -289,6 +306,8 @@ document.addEventListener('click',e=>{
  case 'filterSearch':searchType=b.dataset.value;core.render();$('#studySearchInput')?.focus();break;
  case 'openSearch':{
   const kind=b.dataset.kind,id=b.dataset.id;
+  if(kind==='concepts'){core.setTab('concepts');window.PsychDeskConcepts?.open(...id.split(':').map(Number));break;}
+  if(kind==='cards'){core.setTab('cards');document.querySelector('[data-action=editCard][data-id='+CSS.escape(id)+']')?.click();break;}
   if(kind==='notes'){const n=items('notes').find(v=>v.id===id);if(n){core.setTab('notes');window.PsychDeskCloud?.noteEditor?.(n);break;}}
   if(kind==='stickies'){const n=items('stickies').find(v=>v.id===id);if(n){window.PsychDeskStickies?.edit?.(n.groupId||n.id);break;}}
   if(kind==='materials'){const n=items('materials').find(v=>v.id===id);if(n&&n.kind!=='link'){window.PsychDeskReader?.open?.(n.id);break;}}
@@ -314,7 +333,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;
- if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();core.setTab('dictionary');$('#psyDictionaryQuery')?.focus();}
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();core.setTab('search');$('#studySearchInput')?.focus();}
  if((e.ctrlKey||e.metaKey)&&e.altKey&&e.key.toLowerCase()==='n'){e.preventDefault();window.PsychDeskCloud?.noteEditor?.();}
  if(!typing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-9]$/.test(e.key)){
   const tabs=['today','concepts','dictionary','timeline','files','reader-fast','research','stickies','focus'];e.preventDefault();core.setTab(tabs[Number(e.key)-1]);
@@ -326,5 +345,6 @@ window.addEventListener('psychdesk:tab-changed',e=>{if(e.tab!=='focus'&&ambient)
 window.addEventListener('psychdesk:session-reset',()=>{stopVoice();stopAmbient();voiceText='';voiceTitle='';voiceSubject='';});
 window.addEventListener('psychdesk:account-ready',()=>showQuickCapture());
 setTimeout(()=>showQuickCapture(),3500);
-window.PsychDeskExtras={renderSearch,renderResearch,renderVoice,recallPanel,insightsPanel,focusPanel,generateCards,searchItems,lookupDOI,validDOI,fromPdf,showQuickCapture};
+document.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key)||!e.target.closest('#studySearchInput,#searchResults'))return;const list=[...document.querySelectorAll('#searchResults .study-search-hit')];if(!list.length)return;e.preventDefault();const i=list.indexOf(document.activeElement);list[Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()});
+window.PsychDeskExtras={openSearch:()=>{core.setTab('search');$('#studySearchInput')?.focus()},renderSearch,renderResearch,renderVoice,recallPanel,insightsPanel,focusPanel,generateCards,searchItems,lookupDOI,validDOI,fromPdf,showQuickCapture};
 })();
