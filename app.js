@@ -120,7 +120,7 @@ function loadTimer(migrateLegacy=false){
    previous.startedTotal!==previous.duration*60||previous.remaining>previous.startedTotal||typeof previous.running!=='boolean'||
    !Number.isFinite(previous.endsAt)||typeof previous.subjectId!=='string')return fallback;
   if(previous.running)previous.remaining=Math.max(0,Math.min(previous.startedTotal,Math.ceil((previous.endsAt-Date.now())/1000)));
-  if(!previous.remaining)previous.running=false;
+  
   if(!current&&migrateLegacy){localStorage.setItem(timerKey(),JSON.stringify(previous));localStorage.removeItem('psychdesk-timer-v1');}
   return {...fallback,...previous};
  }catch{return fallback;}
@@ -394,7 +394,9 @@ function renderFocus(extrasMarkup=''){
  ${window.PsychDeskPhase4?.render?.()||''}
  ${topic?`<section class="focus-room-topic"><div><span class="focus-room-field-label">Current topic</span><h2>${esc(topic.title)}</h2></div><button type="button" data-tab="today">Open bookshelf</button></section>`:''}
  ${extrasMarkup?`<details class="focus-room-optional"><summary>Session options <span>Intention &amp; ambient audio</span></summary>${extrasMarkup}</details>`:''}
- <section class="focus-room-summary" aria-label="Today's logged study sessions">
+ <div><label><input type="checkbox" id="focusSound" ${data.preferences?.silentFocus?'':'checked'}> End sound</label>
+ <label><input type="checkbox" id="focusNotify" ${data.preferences?.focusNotify?'checked':''} ${window.Notification?'':'disabled'}> Browser notifications</label></div>
+ <section class="focus-room-summary"  aria-label="Today's logged study sessions">
  <div class="focus-room-summary-title"><div><h2>Today</h2></div><div class="focus-room-tally"><strong>${loggedMinutes}</strong><span>minutes logged</span></div></div>
  ${todaysSessions.length?`<div class="focus-room-session-list">${todaysSessions.slice(-4).reverse().map(v=>`<div class="focus-room-session"><span>${esc(subjName(v.subjectId))}</span><strong>${Math.round(v.minutes)} min</strong></div>`).join('')}</div>`:`<p class="focus-room-empty">No focus sessions logged today.</p>`}
  </section>
@@ -477,9 +479,69 @@ function importBackup(raw){
 window.receiveBackup=importBackup;
 function importAction(){if(window.PsychDeskAndroid?.importBackup)window.PsychDeskAndroid.importBackup();else $('#backupFile')?.click()}
 function calendar(t){if(!t?.due){toast('Set a date on the study topic first');return}if(window.PsychDeskAndroid?.addToCalendar){window.PsychDeskAndroid.addToCalendar(t.title,t.due);return}let start=t.due.replace(/-/g,''),end=addDays(t.due,1).replace(/-/g,'');let ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PsychDesk//Study Planner//EN','BEGIN:VEVENT','UID:'+id()+'@psychdesk.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\..*/,'Z'),'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+t.title.replace(/[,;\\\n]/g,' '),'DESCRIPTION:Study topic from PsychDesk','END:VEVENT','END:VCALENDAR'].join('\r\n');let blob=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='study-'+start+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500);toast('Calendar event file prepared')}
-function tick(){if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));if(timer.remaining===0){timer.running=false;saveTimer();toast('Session time is up — finish and log your study time.');if(tab==='focus')render()}let el=$('#clock');if(el)el.textContent=clock(timer.remaining);const ring=document.querySelector('.focus-room-ring');if(ring){const total=Math.max(1,timer.startedTotal||timer.duration*60);if(typeof ring.style?.setProperty==='function')ring.style.setProperty('--focus-progress',Math.max(0,Math.min(100,(total-timer.remaining)/total*100)).toFixed(2)+'%');if(typeof ring.setAttribute==='function')ring.setAttribute('aria-label','Remaining focus time '+clock(timer.remaining));}const finish=$('[data-action="completeTimer"]');if(finish)finish.disabled=timer.startedTotal-timer.remaining<60}}
-setInterval(()=>{if(timer.running)tick();},700);
-function completeTimer(){tick();let seconds=Math.max(0,timer.startedTotal-timer.remaining);let min=Math.round(seconds/60);if(seconds<60){toast('Study for at least one minute to log a session.');return}if(!commitChange(()=>data.sessions.push({id:id(),day:today(),minutes:min,subjectId:timer.subjectId,completedAt:new Date().toISOString()})))return;let v=timer.duration;timer={duration:v,remaining:v*60,startedTotal:v*60,endsAt:0,running:false,subjectId:timer.subjectId};saveTimer();render();toast(`Logged ${min} focused minutes`);}
+let focusAudio,finishing=false;
+function prepareBell(){
+ if(data.preferences?.silentFocus||!window.AudioContext)return;
+ try{focusAudio??=new AudioContext();focusAudio.resume().catch(()=>{});}catch{}
+}
+function focusNotice(session){
+ const undo=document.createElement('button'),owner=storageKey;
+ undo.className='focus-badge';undo.textContent='Logged '+session.minutes+' min · Undo';
+ undo.onclick=()=>{
+  if(owner===storageKey&&commitChange(()=>{data.sessions=data.sessions.filter(s=>s.id!==session.id)})){
+   undo.remove();if(tab==='focus')render();
+  }
+ };
+ document.body.append(undo);setTimeout(()=>undo.remove(),30000);
+ if(!data.preferences?.silentFocus&&focusAudio){
+  const ctx=focusAudio,o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+  o.frequency.value=660;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+  o.connect(g).connect(ctx.destination);o.start();o.stop(t+1.25);
+ }
+ if(data.preferences?.focusNotify&&window.Notification?.permission==='granted'){
+  const title='Focus complete · '+session.minutes+' minutes logged';
+  try{new Notification(title)}catch{navigator.serviceWorker?.ready.then(r=>r.showNotification(title)).catch(()=>{});}
+ }
+}
+function autoFinish(){
+ if(finishing)return;
+ finishing=true;
+ const owner=storageKey,end=timer.endsAt;
+ function finish(){
+  if(storageKey!==owner)return;
+  const latest=loadTimer();
+  if(latest.endsAt!==end||!latest.running){timer=latest;return;}
+  takeOtherTab();
+  const session={id:'focus-'+end,day:today(),minutes:latest.duration,subjectId:latest.subjectId,completedAt:new Date(end).toISOString()};
+  if(!data.sessions.some(s=>s.id===session.id)){
+   if(!commitChange(()=>data.sessions.push(session)))return;
+   focusNotice(session);
+  }
+  timer={...latest,running:false,remaining:latest.startedTotal,endsAt:0};
+  saveTimer();if(tab==='focus')render();
+ }
+ (navigator.locks?navigator.locks.request(timerKey(),finish):Promise.resolve().then(finish)).finally(()=>finishing=false);
+}
+function showCountdown(){
+ let badge=$('#focusCountdown');
+ if(!badge&&timer.running){
+  badge=document.createElement('span');badge.id='focusCountdown';badge.className='focus-badge';document.body.append(badge);
+ }
+ if(badge){badge.hidden=!timer.running;badge.textContent=clock(timer.remaining);}
+ const base=document.title.replace(/^\d+:\d+ · /,'');
+ const title=(timer.running?clock(timer.remaining)+' · ':'')+base;
+ if(document.title!==title)document.title=title;
+}
+document.addEventListener('change',async event=>{
+ const el=event.target;
+ if(!['focusSound','focusNotify'].includes(el.id))return;
+ const owner=storageKey;
+ if(el.id==='focusNotify'&&el.checked)el.checked=await Notification.requestPermission()==='granted';
+ if(owner===storageKey)commitChange(()=>{(data.preferences??={})[el.id==='focusSound'?'silentFocus':'focusNotify']=el.id==='focusSound'?!el.checked:el.checked;});
+});
+function tick(){if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));if(timer.remaining===0){autoFinish()}let el=$('#clock');if(el)el.textContent=clock(timer.remaining);const ring=document.querySelector('.focus-room-ring');if(ring){const total=Math.max(1,timer.startedTotal||timer.duration*60);if(typeof ring.style?.setProperty==='function')ring.style.setProperty('--focus-progress',Math.max(0,Math.min(100,(total-timer.remaining)/total*100)).toFixed(2)+'%');if(typeof ring.setAttribute==='function')ring.setAttribute('aria-label','Remaining focus time '+clock(timer.remaining));}const finish=$('[data-action="completeTimer"]');if(finish)finish.disabled=timer.startedTotal-timer.remaining<60}}
+setInterval(()=>{if(timer.running)tick();showCountdown();},700);
+function completeTimer(){tick();if(finishing)return;let seconds=Math.max(0,timer.startedTotal-timer.remaining);let min=Math.round(seconds/60);if(seconds<60){toast('Study for at least one minute to log a session.');return}if(!commitChange(()=>data.sessions.push({id:id(),day:today(),minutes:min,subjectId:timer.subjectId,completedAt:new Date().toISOString()})))return;let v=timer.duration;timer={duration:v,remaining:v*60,startedTotal:v*60,endsAt:0,running:false,subjectId:timer.subjectId};saveTimer();render();toast(`Logged ${min} focused minutes`);}
 function openStudyTopic(taskId){const topic=data.tasks.find(t=>t.id===taskId&&!t.done);if(!topic)return false;if(!timer.running){focusTopicId=topic.id;timer.subjectId=topic.subjectId||'';saveTimer();}else toast('Your current focus timer is still running.');setTab('focus');return true;}
 function invoke(a,el){let i=el.dataset.id;switch(a){case 'studyTopic':openStudyTopic(i);break;case 'addSyllabusTopic':addSyllabusTopic(el);break;case 'accountSettings':account();break;case 'cloudSettings':window.PsychDeskCloud?.openSettings();break;case 'goNotes':setTab('notes');break;case 'goInsights':setTab('insights');break;case 'goFocus':setTab('focus');break;case 'goRecall':setTab('recall');break;case 'newTask':taskForm();break;case 'editTask':taskForm(data.tasks.find(t=>t.id===i));break;case 'newSubject':subjectForm();break;case 'editSubject':subjectForm(subj(i));break;case 'subjectResources':resourceDialog(subj(i));break;case 'subjectMaterials':window.PsychDeskMaterials?.open(i);break;case 'reviewCards':setTab('cards');main.querySelector('[data-action="flip"]')?.focus();break;case 'newCard':cardForm(tab==='cards'&&recallSubjectFilter!=='all'?{id:'',question:'',answer:'',subjectId:recallSubjectFilter}:null);break;case 'editCard':cardForm(data.cards.find(t=>t.id===i));break;case 'toggleTask':{let t=data.tasks.find(x=>x.id===i);if(t){if(commitChange(()=>{t.done=!t.done;t.completedAt=t.done?today():''})){render();}}break}case 'deleteTask':if(confirm('Delete this study topic?')){if(!commitChange(()=>{data.tasks=data.tasks.filter(t=>t.id!==i)}))break;closeModal();render();toast('Topic deleted')}break;
 case 'deleteSubject':{let used=data.tasks.some(t=>t.subjectId===i)||data.cards.some(c=>c.subjectId===i)||data.sessions.some(v=>v.subjectId===i)||data.notes.some(n=>n.subjectId===i)||data.inkNotes.some(n=>n.subjectId===i)||data.materials.some(m=>m.subjectId===i)||data.stickies.some(n=>n.subjectId===i)||data.research.some(n=>n.subjectId===i);if(used){toast('Move or delete associated materials, notes, topics, flashcards, and sessions first.');break}if(confirm('Delete this subject?')){if(!commitChange(()=>{data.subjects=data.subjects.filter(t=>t.id!==i)}))break;if(timer.subjectId===i){timer.subjectId='';saveTimer()}if(subjectFilter===i)subjectFilter='all';closeModal();render()};break}
@@ -487,8 +549,8 @@ case 'deleteCard':if(confirm('Delete this flashcard?')){if(!commitChange(()=>{da
 case 'filterTask':taskFilter=el.dataset.value;render();document.querySelector('[data-action="filterTask"][data-value="'+taskFilter+'"]')?.focus();break;case 'flip':flip=true;render();document.querySelector('[data-action="rate"]')?.focus();break;
 case 'rate':{let c=data.cards.find(c=>c.id===i);if(c)updateReview(c,el.dataset.rating);break}
 case 'closeModal':closeModal();break;case 'timerLength':{let n=Number(el.dataset.min);if(!timer.running&&[15,25,40,50].includes(n)){timer.duration=n;timer.remaining=n*60;timer.startedTotal=n*60;saveTimer();render()}break}
-case 'startTimer':{if(timer.remaining<=0){timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining}timer.running=true;timer.endsAt=Date.now()+timer.remaining*1000;saveTimer();render();break}
-case 'pause':tick();timer.running=false;saveTimer();render();break;case 'resetTimer':if(confirm('Reset the timer without logging?')){timer.running=false;timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining;saveTimer();render()}break;case 'completeTimer':completeTimer();break;case 'calendar':calendar(data.tasks.find(t=>t.id===i));break;case 'export':exportBackup();break;case 'import':importAction();break;case 'downloadRecovery':downloadRecovery();break;case 'startRecovery':startRecovery();break;
+case 'startTimer':{prepareBell();if(timer.remaining<=0){timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining}timer.running=true;timer.endsAt=Date.now()+timer.remaining*1000;saveTimer();render();break}
+case 'pause':tick();if(finishing)break;timer.running=false;saveTimer();render();break;case 'resetTimer':if(confirm('Reset the timer without logging?')){timer.running=false;timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining;saveTimer();render()}break;case 'completeTimer':completeTimer();break;case 'calendar':calendar(data.tasks.find(t=>t.id===i));break;case 'export':exportBackup();break;case 'import':importAction();break;case 'downloadRecovery':downloadRecovery();break;case 'startRecovery':startRecovery();break;
 }}
 document.addEventListener('click',e=>{let nav=e.target.closest('[data-tab]');if(nav){setTab(nav.dataset.tab);return}let btn=e.target.closest('[data-action]');if(btn){invoke(btn.dataset.action,btn);return}if(e.target.classList.contains('modal-overlay'))closeModal()});
 document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject'){timer.subjectId=e.target.value;saveTimer()}});
