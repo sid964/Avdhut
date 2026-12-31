@@ -1,3 +1,49 @@
+// The page can change height after the reader script has rendered the chapter.
+(()=>{
+ history.scrollRestoration='manual';
+ const dsm=typeof currentPart==='undefined';
+ const part=()=>dsm?current:currentPart;
+ const visible=()=>!document.hidden&&innerHeight&&(!frameElement||frameElement.getClientRects().length);
+ const topics=()=>Array.from(document.querySelectorAll('.classroom-topic,p[data-para],.deep-topic')).filter(t=>t.getClientRects().length);
+ const key=t=>t.id||'para-'+t.dataset.para;
+ const topOf=t=>t.getBoundingClientRect().top+scrollY;
+ let generation=0,armed=false,lastY=0;
+ for(const type of ['wheel','touchmove','pointerdown','keydown'])addEventListener(type,event=>{
+  if(!event.isTrusted||!visible())return;
+  generation++;armed=true;
+ },{passive:true,capture:true});
+ window.saveReading=()=>{
+  const id=part()?.id,max=document.documentElement.scrollHeight-innerHeight;
+  if(!armed||!id||!visible()||max<=0||lastY===scrollY)return;
+  lastY=scrollY;
+  const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1);
+  const percent=Math.round(100*scrollY/max);
+  state.positions[id]=dsm?scrollY:percent;
+  state.resume={partId:id,percent};
+  (state.anchors??={})[id]={topic:t&&key(t),offset:t?scrollY+100-topOf(t):0,y:scrollY,at:Date.now()};
+  state.readAt=Date.now();
+  save();
+ };
+ addEventListener('scroll',window.saveReading,{passive:true});
+ window.restoreReading=async id=>{
+  const token=++generation;
+  armed=false;
+  await document.fonts.ready;
+  let height=-1,stable=0;
+  function settle(){
+   if(token!==generation||part()?.id!==id)return;
+   const h=document.documentElement.scrollHeight;
+   stable=h===height?stable+1:0;height=h;
+   if(!visible()||stable<5)return requestAnimationFrame(settle);
+   const a=state.anchors?.[id],t=a?.topic&&topics().find(n=>key(n)===a.topic);
+   const legacy=state.positions[id]??(state.resume?.partId===id?state.resume.percent:0);
+   const y=t?topOf(t)+a.offset-100:a?.y??(dsm?legacy:(h-innerHeight)*legacy/100);
+   window.scrollTo({top:y,behavior:'instant'});
+   lastY=scrollY;
+  }
+  requestAnimationFrame(settle);
+ };
+})();
 /* Joins an open study book to the PsychDesk window around it: one header instead of two,
    and the book follows PsychDesk's light or dark theme until the reader picks a paper. */
 (()=>{
