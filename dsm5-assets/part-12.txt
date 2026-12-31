@@ -5,6 +5,7 @@ const BOOK=JSON.parse(document.getElementById('book-data').textContent),CHAPTERS
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map=new Map(PARTS.map(p=>[p.id,p])),drafts=PARTS.filter(p=>p.classroomNotes.length);
 const defaults={version:1,done:[],bookmarks:[],notes:{},highlights:[],resume:{partId:drafts[0].id,percent:0},positions:{},settings:{theme:'sepia',font:'Georgia',size:19,leading:1.78,width:720},focus:false,sidebarCollapsed:false};
-let state=structuredClone(defaults),stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')||{};state={...state,...stored,settings:{...state.settings,...(stored.settings||{})}}}catch(e){}
+const readerStore=parent===window?null:parent.PsychDeskReading?.open(KEY);
+let state=structuredClone(defaults),stored={};try{stored=JSON.parse((readerStore?readerStore.raw:localStorage.getItem(KEY))||'{}')||{};state={...state,...stored,settings:{...state.settings,...(stored.settings||{})}}}catch(e){}
 for(const k of ['done','bookmarks','highlights'])if(!Array.isArray(state[k]))state[k]=[];
 for(const k of ['notes','positi

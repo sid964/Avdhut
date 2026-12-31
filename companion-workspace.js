@@ -211,7 +211,7 @@
       active.anchor = url.hash.slice(1);
       if (active.anchor.startsWith('read=')) {
         const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
-        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read', JSON.stringify({ id: active.id, anchor: active.anchor, title: heading })); }
+        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor, title: heading })); }
       }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
@@ -428,12 +428,14 @@
     const next = core()?.getStorageKey();
     if (noteScope !== next) {
       noteScope = next;
+      if(active&&frame)createFrame(active);
       note.value = '';
       noteStatus.textContent = '';
       lookup.value = '';
     }
     if (toolsOpen) { renderLookup(); renderNotes(); }
   }
+  window.addEventListener('psychdesk:reader-account', refreshAccount);
   window.addEventListener('psychdesk:data-replaced', refreshAccount);
   window.addEventListener('psychdesk:account-ready', refreshAccount);
   window.addEventListener('psychdesk:changed', () => { if (toolsOpen) renderNotes(); });

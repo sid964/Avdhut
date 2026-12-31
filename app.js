@@ -16,6 +16,7 @@ function markCorrupt(key,raw,reason){
  recoveryDownloaded=false;
 }
 function validateSnapshot(value){
+ checkReaders(value?.readers);
  const bookRecords=value?.bookReading;
  if(bookRecords!=null&&(!Array.isArray(bookRecords)||bookRecords.some(row=>
   !row||typeof row.bookId!=='string'||(row.visitedAt!=null&&typeof row.visitedAt!=='string')||
@@ -554,8 +555,9 @@ case 'pause':tick();if(finishing)break;timer.running=false;saveTimer();render();
 }}
 document.addEventListener('click',e=>{let nav=e.target.closest('[data-tab]');if(nav){setTab(nav.dataset.tab);return}let btn=e.target.closest('[data-action]');if(btn){invoke(btn.dataset.action,btn);return}if(e.target.classList.contains('modal-overlay'))closeModal()});
 document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject'){timer.subjectId=e.target.value;saveTimer()}});
-function replaceData(imported){
+function replaceData(imported,local=false){
  validateSnapshot(imported);
+ if(!local&&data.readers)imported={...imported,readers:combineReaders(data.readers,imported.readers),readersMigrated:data.readersMigrated};
  if(!imported||![1,2].includes(imported.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(imported[k]))||
  (imported.notes&&!Array.isArray(imported.notes))|| (imported.stickies&&!Array.isArray(imported.stickies))|| ['inkNotes','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].some(key=>imported[key]&&!Array.isArray(imported[key]))|| (imported.reviews&&!Array.isArray(imported.reviews))) throw Error('Invalid PsychDesk snapshot');
  const previous=data;data={...imported,materials:Array.isArray(imported.materials)?imported.materials:[],stickies:Array.isArray(imported.stickies)?imported.stickies:[],inkNotes:Array.isArray(imported.inkNotes)?imported.inkNotes:[],research:Array.isArray(imported.research)?imported.research:[],boardItems:Array.isArray(imported.boardItems)?imported.boardItems:[],mindMaps:Array.isArray(imported.mindMaps)?imported.mindMaps:[],pdfHighlights:Array.isArray(imported.pdfHighlights)?imported.pdfHighlights:[],pdfReading:Array.isArray(imported.pdfReading)?imported.pdfReading:[],dictionaryEntries:Array.isArray(imported.dictionaryEntries)?imported.dictionaryEntries:[],dictionaryBookmarks:Array.isArray(imported.dictionaryBookmarks)?imported.dictionaryBookmarks:[],timelineEvents:Array.isArray(imported.timelineEvents)?imported.timelineEvents:[],timelineBookmarks:Array.isArray(imported.timelineBookmarks)?imported.timelineBookmarks:[],timelineAnnotations:Array.isArray(imported.timelineAnnotations)?imported.timelineAnnotations:[],version:2,notes:imported.notes||[],reviews:imported.reviews||[],preferences:normalizePreferences(imported.preferences)};
@@ -589,7 +591,7 @@ function useStorageKey(key){
        ['notes','stickies','inkNotes','research','mindMaps'].some(k=>d[k]!=null&&!Array.isArray(d[k])))
     throw Error('Saved study data has an incompatible structure');
    if(blockedKey===key){blockedKey='';blockedRaw='';blockedReason='';}
-   replaceData(d);
+   replaceData(d,true);
   }else{
    if(blockedKey===key){blockedKey='';blockedRaw='';blockedReason='';}
    data=initial();data.version=2;data.notes=[];data.materials=[];data.stickies=[];data.inkNotes=[];save(true);render();
@@ -599,6 +601,8 @@ function useStorageKey(key){
   data=initial();data.version=2;data.notes=[];data.materials=[];data.stickies=[];data.inkNotes=[];
   markCorrupt(key,raw,e);render();
  }
+ migrateReaders();
+ window.dispatchEvent(new Event("psychdesk:reader-account"));
  // A fresh account timer can be created before that account's subjects load.
  // Never retain a selected subject that belongs only to the previous account.
  // The empty subject is an intentional General study selection.
@@ -621,7 +625,62 @@ window.addEventListener('storage',event=>{
  if([...main.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(field=>field.value!==field.defaultValue))return;
  render();
 });
-window.PsychDeskCore={getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});if(ensureSubjectDepartments())save(true);
+function checkReaders(records={}){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(records)||Object.entries(records).some(([key,r])=>!/^psychdesk-reader:[\w.:-]+$/.test(key)||!object(r)||
+  ['bookmarks','done','highlights'].some(k=>r[k]!=null&&!Array.isArray(r[k]))||
+  ['positions','anchors','notes','resume'].some(k=>r[k]!=null&&!object(r[k]))||
+  Object.values(r.notes||{}).some(v=>typeof v!=='string')))throw Error('Invalid book records. The original data is unchanged.');
+}
+function combineReaders(local={},incoming={}){
+ const out=structuredClone(local);
+ for(const [key,next] of Object.entries(incoming)){
+  const old=out[key];
+  if(!old){out[key]=structuredClone(next);continue;}
+  const [a,b]=(old.readAt||0)>(next.readAt||0)?[next,old]:[old,next];
+  const r=out[key]={...a,...b,notes:{...a.notes,...b.notes},positions:{...a.positions,...b.positions},anchors:{...a.anchors}};
+  for(const [id,anchor] of Object.entries(b.anchors||{}))if(!(r.anchors[id]?.at>anchor.at))r.anchors[id]=anchor;
+  for(const field of ['done','bookmarks','highlights']){
+   const items=[...(a[field]||[]),...(b[field]||[])];
+   r[field]=[...new Map(items.map(x=>[JSON.stringify(x),x])).values()];
+  }
+  for(const [id,text] of Object.entries(a.notes||{})){
+   const other=b.notes?.[id]||'';
+   r.notes[id]=other.includes(text)?other:text.includes(other)?text:[text,other].sort().join('\n\n');
+  }
+ }
+ return out;
+}
+function migrateReaders(){
+ if(storageKey!=='psychdesk-v1'||data.readersMigrated)return;
+ const records={};
+ try{
+  for(const k of Object.keys(localStorage).filter(k=>k.startsWith('psychdesk-reader:'))){
+   const value=JSON.parse(localStorage.getItem(k));
+   checkReaders({[k]:value});records[k]=value;
+  }
+  if(Object.keys(records).length)commitChange(()=>{data.readers=combineReaders(records,data.readers);data.readersMigrated=true;});
+ }catch{toast('Could not import all book records. Original browser copies are still available.');}
+}
+window.PsychDeskReading={
+ open(key){
+  const owner=storageKey;
+  let base=structuredClone(data.readers?.[key]);
+  return {raw:JSON.stringify(base||{}),write(value){
+   if(storageKey!==owner)return false;
+   takeOtherTab();
+   const current=data.readers?.[key];
+   let next=structuredClone(value);
+   if(current&&!same(current,base))next=combineReaders({[key]:current},{[key]:next})[key];
+   if(!commitChange(()=>{(data.readers??={})[key]=next;}))return false;
+   base=structuredClone(next);
+   if(new TextEncoder().encode(JSON.stringify(data)).length>750000)toast('Saved on this device. Cloud sync exceeds 750,000 bytes. Export a backup.');
+   return true;
+  }};
+ }
+};
+migrateReaders();
+window.PsychDeskCore={combineReaders,getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});if(ensureSubjectDepartments())save(true);
 // The studio home initializes at the end of the deferred scripts. Avoid
 // drawing the legacy homepage first (it visibly flashes before the new UI).
 const expectsStudio=Array.from(document.scripts||[]).some(s=>s.getAttribute?.('src')?.startsWith('autopilot/studio.js'));

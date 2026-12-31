@@ -19,8 +19,8 @@ let revision = 0, signedInReady = false, busy = false, dirty = false, conflict =
 let syncTimer = null, changes = 0, localGuest = null, lastError = '', accountEpoch = 0;
 const status = (text, state='idle') => { if (accountBtn) { accountBtn.textContent = text; accountBtn.dataset.state=state; accountBtn.title=text; accountBtn.setAttribute('aria-label',text+': Google account and sync status'); }};
 const uidKey = (part) => `psychdesk-${part}-${user?.uid || 'guest'}`;
-const valid = (d) => Boolean(d && [1,2].includes(d.version) && ['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k])) && (!d.notes || Array.isArray(d.notes)) && (!d.stickies || Array.isArray(d.stickies)) && ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].every(k=>!d[k]||Array.isArray(d[k])));
-const isCustomized = (d) => Boolean(d.bookReading?.length || d.pdfReading?.length || d.tasks?.length || d.cards?.length || d.notes?.length || d.stickies?.length || d.inkNotes?.length || d.research?.length || d.boardItems?.length || d.mindMaps?.length || d.pdfHighlights?.length || d.dictionaryEntries?.length || d.dictionaryBookmarks?.length || d.timelineEvents?.length || d.timelineBookmarks?.length || d.timelineAnnotations?.length || d.sessions?.length || d.reviews?.length || Number(d.preferences?.dailyGoal||60)!==60 || d.subjects?.length!==5 || d.subjects?.some((s,i)=>s.name!==['Cognitive Psychology','Biological Psychology','Developmental Psychology','Social Psychology','Research Methods'][i]));
+const valid = (d) => Boolean(d && (d.readers==null||typeof d.readers==='object'&&!Array.isArray(d.readers)) && [1,2].includes(d.version) && ['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k])) && (!d.notes || Array.isArray(d.notes)) && (!d.stickies || Array.isArray(d.stickies)) && ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].every(k=>!d[k]||Array.isArray(d[k])));
+const isCustomized = (d) => Boolean(Object.keys(d.readers||{}).length || d.bookReading?.length || d.pdfReading?.length || d.tasks?.length || d.cards?.length || d.notes?.length || d.stickies?.length || d.inkNotes?.length || d.research?.length || d.boardItems?.length || d.mindMaps?.length || d.pdfHighlights?.length || d.dictionaryEntries?.length || d.dictionaryBookmarks?.length || d.timelineEvents?.length || d.timelineBookmarks?.length || d.timelineAnnotations?.length || d.sessions?.length || d.reviews?.length || Number(d.preferences?.dailyGoal||60)!==60 || d.subjects?.length!==5 || d.subjects?.some((s,i)=>s.name!==['Cognitive Psychology','Biological Psychology','Developmental Psychology','Social Psychology','Research Methods'][i]));
 const sanitize = (raw) => {if(!valid(raw))throw Error('Cloud data is not a valid PsychDesk backup'); core.validateSnapshot(raw);return JSON.parse(JSON.stringify(raw));};
 // Firestore rejects arrays directly containing arrays, e.g. ink strokes.p =
 // [[x, y, pressure], ...]. Store the complete account snapshot as JSON text so
@@ -235,13 +235,18 @@ async function syncNow(force=false,button){
  const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes, sent=storedText();
  let encoded;
  try{encoded=encodeCloudData(core.getData());}
- catch(e){lastError=messageError(e);updateBadge();return;}
+ catch(e){lastError=messageError(e);notify(lastError);return;}
  const finish=window.PsychDeskFeedback?.(button);
  busy=true;lastError='';updateBadge();
  try {
   const newRev=await runTransaction(db,async tx=>{
    const snap=await tx.get(ref),currentRev=snap.exists()?Number(snap.data().revision)||0:0;
    if(!force && currentRev!==oldRev) throw Error('CHANGED_ELSEWHERE');
+   if(force&&snap.exists()){
+    const remote=decodeCloudData(snap.data());
+    const local=core.getData();
+    encoded=encodeCloudData({...local,readers:core.combineReaders(local.readers,remote.readers)});
+   }
    const nr=currentRev+1;
    tx.set(ref,{revision:nr,...encoded,browser:browserId,updatedAt:serverTimestamp()});
    return nr;

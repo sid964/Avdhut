@@ -1,7 +1,7 @@
 ons'])if(!state[k]||typeof state[k]!=='object')state[k]={};
 if(!map.has(state.resume?.partId))state.resume=structuredClone(defaults.resume);
 let current=null,mode='learn',pdfURL=null,pdfName='',targetPDF=1,screen='library';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Local storage unavailable',e)}}
+function save(){try{if(readerStore){if(!readerStore.write(state))alert('Book changes could not be saved. Copy your notes before leaving.')}else localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Local storage unavailable',e)}}
 function settings(){document.body.dataset.theme=state.settings.theme;document.body.classList.toggle('sidebar-collapsed',state.sidebarCollapsed);document.body.classList.toggle('focus',state.focus);let r=document.documentElement.style;r.setProperty('--size',state.settings.size+'px');r.setProperty('--leading',state.settings.leading);r.setProperty('--measure',state.settings.width+'px');r.setProperty('--body-font',state.settings.font==='system'?'var(--pd-ui)':state.settings.font==='Palatino'?'Palatino,Georgia,serif':"var(--pd-read)");$('#toggleContents').setAttribute('aria-expanded',String(!state.sidebarCollapsed));$('#toggleContents').textContent=state.sidebarCollapsed?'Show contents':'Contents'}
 function source(p){return `${p.printedStart!=null?'p. '+p.printedStart+' · ': ''}${p.pdfStart?'PDF '+p.pdfStart+(p.pdfEnd&&p.pdfEnd!==p.pdfStart?'–'+p.pdfEnd:''):''}`}
 function chapterOf(p){return CHAPTERS.find(c=>c.id===p.chapterId)}
