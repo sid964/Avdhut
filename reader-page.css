@@ -260,3 +260,12 @@ body[data-theme=dark] ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 
 .is-embedded #highlightBtn{display:none!important}
 .is-embedded body #selectionMenu:not([hidden]){display:flex!important;flex-wrap:wrap;justify-content:center;max-width:94vw;width:max-content;height:auto;z-index:150}
 .is-embedded body #selectionMenu button{min-height:42px;padding:6px 9px}
+/* Keep practice material in the first viewport. */
+html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:78px!important}
+html.pd-reading:not(.pd-learn) body #viewport :is(.reader-title,.reader>h1){font-size:clamp(20px,2.2vw,30px)!important;line-height:1.12!important;margin:6px 0!important;max-width:none!important;letter-spacing:-.02em!important}
+html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta,.reader-copy,article,.self-check,.pd-revision ol,#coreyRevision,.revision-panel,.revision-panel>h3,#coreyRevision>h3){margin:0!important;padding-top:4px!important;padding-bottom:4px!important}
+html.pd-reading:not(.pd-learn) #viewport :is(.self-check>p,.self-check>h2,.self-check>.study-eyebrow,.reader-subtitle,.reader article>p.subtle){display:none!important}
+@media(max-width:899px){
+ html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:6px!important}
+ html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta) :is(.source-pill,.kicker,.pill){display:none!important}
+}

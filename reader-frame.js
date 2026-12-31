@@ -14,6 +14,7 @@
  },{passive:true,capture:true});
  window.saveReading=()=>{
   const id=part()?.id,max=document.documentElement.scrollHeight-innerHeight;
+  if(document.documentElement.classList.contains("pd-reading")&&!document.documentElement.classList.contains("pd-learn"))return;
   if(!armed||!id||!visible()||max<=0||lastY===scrollY)return;
   lastY=scrollY;
   const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1)?.closest('.classroom-topic,.deep-topic,p[data-para]');
