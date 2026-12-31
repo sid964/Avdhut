@@ -117,6 +117,8 @@ async function updateResults(sequence){
   imported=result.count||await readCount(db);
  }catch(e){status('Indexed search unavailable: '+e.message,true);return;}
  if(sequence!==searchSequence||!el('psyDictionaryResults'))return;
+ const opened=el('psyDictionaryImportedResults')?.querySelector('.psy-entry.active')?.dataset.packId;
+ if(opened)window.PsychDeskKnowledge?.parkDetail?.();
  el('psyDictionaryImportedResults')?.remove();
  if(!imported)return; // Nothing imported yet: the built-in results say enough.
  const nativeEntries=window.PsychDeskKnowledge?.findTerms?.()||[];
@@ -133,6 +135,8 @@ async function updateResults(sequence){
   '<p class="psy-pack-hint">No imported terms match. Try the beginning of a concept name or import a glossary.</p>')+
  (result.count>PAGE_SIZE?'<p class="psy-pack-hint">Showing the first '+PAGE_SIZE+' results. Keep typing to narrow your search.</p>':'');
  container.appendChild(area);
+ const row=opened&&[...area.querySelectorAll('[data-pack-id]')].find(b=>b.dataset.packId===opened);
+ if(row&&window.PsychDeskKnowledge?.openUnder?.(row)&&selectedImport?.id===opened)selectedDetails(selectedImport);
  const countNode=el('psyDictionaryCount');
  if(countNode)countNode.textContent=nativeEntries.length.toLocaleString()+' curated/personal · '+result.count.toLocaleString()+' imported matches';
 }
@@ -294,6 +298,7 @@ document.addEventListener('click',event=>{
  if(item){
   event.preventDefault();
   const id=item.dataset.packId;
+  if(window.PsychDeskKnowledge?.openUnder&&!window.PsychDeskKnowledge.openUnder(item))return;
   void openDB().then(db=>new Promise((resolve,reject)=>{
    const request=db.transaction(STORE,'readonly').objectStore(STORE).get(id);
    request.onsuccess=()=>resolve(request.result);

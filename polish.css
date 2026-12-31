@@ -126,7 +126,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main :is(.psy-entry,.psy-timeline-card) .pd-icon {width:18px;height:18px;color:var(--muted)}
 #main .psy-chevron {font-size:0!important}
 @media (hover:hover) {#main :is(.psy-entry,.psy-timeline-card):not(.active):hover {background:var(--hover)!important;opacity:1!important}}
-@media (min-width:900px) {
+@media (min-width:1101px) {
  #main :is(.psy-layout,.psy-timeline-layout) {grid-column:1/-1;display:grid!important;grid-template-columns:minmax(300px,5fr) minmax(0,7fr)!important;gap:32px!important;align-items:start!important;margin:0!important}
  #main :is(.psy-entry-list,.psy-timeline-events) {max-height:max(420px,calc(100dvh - 190px))!important;overflow:auto!important;padding:0 8px 0 0!important;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
  #main :is(.psy-layout,.psy-timeline-layout)>* {grid-column:auto!important;min-width:0}

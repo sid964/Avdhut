@@ -145,6 +145,8 @@ function askWikipedia(){
 function openResult(id){
  const row=active?.find(v=>v.id===id);if(!row)return;
  selected=row;
+ const button=[...document.querySelectorAll('[data-online-id]')].find(b=>b.dataset.onlineId===String(id));
+ if(button&&window.PsychDeskKnowledge?.openUnder&&!window.PsychDeskKnowledge.openUnder(button))return;
  const detail=byId('psyDefinitionDetail');if(!detail)return;
  detail.innerHTML='<article class="psy-detail psy-online-detail">'+
   '<div class="psy-detail-overline">ONLINE LOOKUP / WIKIPEDIA</div>'+

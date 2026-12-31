@@ -92,8 +92,15 @@ html[data-theme="light"]{--psy-panel:#fff;--psy-panel-soft:#eee;--psy-ink:#29292
 .ref-import-list small{display:block;font-size:12px;line-height:1.6;color:var(--psy-muted);margin-top:5px}
 .ref-import-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .ref-import-actions button{padding:11px 17px}
-@media(max-width:1100px){.psy-layout,.psy-timeline-layout{grid-template-columns:1fr}.psy-entry-list,.psy-timeline-events{max-height:440px}.psy-detail-slot{position:static}.ref-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-controls label:first-child{grid-column:1/-1}}
-@media(max-width:600px){.psy-top-tools{flex-direction:column;align-items:stretch}.psy-top-tools>.primary{width:100%}.psy-detail{padding:22px 18px}.psy-detail h2{font-size:32px}.psy-layout,.psy-timeline-layout{gap:15px}.psy-entry-list,.psy-timeline-events{max-height:360px}.ref-metrics{gap:8px}.ref-metrics>div{padding:13px 11px}.ref-metrics strong{font-size:28px}.ref-metrics span{font-size:12px}.ref-quick-add{padding:19px}.ref-doi-row button{flex:1}.ref-library{grid-template-columns:1fr}.ref-edit-form{grid-template-columns:1fr}.ref-controls{grid-template-columns:1fr 1fr}.ref-toolbar{align-items:start}.ref-toolbar button{flex:1}.psy-timeline-card{grid-template-columns:45px minmax(0,1fr) 10px;padding:13px 10px}}
+/* One column: a meaning opens under its own word, so the list scrolls with the page. */
+.psy-related-open{margin:14px 0 4px;scroll-margin-top:88px}
+.psy-related button[aria-expanded=true]{border-color:var(--psy-accent)}
+#main .psy-detail-box.is-under>.psy-detail{box-shadow:none;border-radius:14px;margin:2px 0 14px;padding:4px 20px 20px!important}
+#main .psy-detail-box.is-under>.psy-detail>:is(.psy-detail-overline,h2){display:none!important}
+#main .psy-related-open>.psy-detail{box-shadow:none;border-radius:12px;padding:16px!important}
+#main .psy-related-open>.psy-detail h2{font-size:24px!important;margin-bottom:8px!important}
+@media(max-width:1100px){.psy-layout,.psy-timeline-layout{grid-template-columns:minmax(0,1fr)}.psy-entry-list,.psy-timeline-events{max-height:none;overflow:visible;overflow-anchor:none}.psy-entry,.psy-timeline-card{scroll-margin-top:88px}.psy-detail-slot{position:static}.ref-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-controls label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.psy-top-tools{flex-direction:column;align-items:stretch}.psy-top-tools>.primary{width:100%}.psy-detail{padding:22px 18px}.psy-detail h2{font-size:32px}.psy-layout,.psy-timeline-layout{gap:15px}.ref-metrics{gap:8px}.ref-metrics>div{padding:13px 11px}.ref-metrics strong{font-size:28px}.ref-metrics span{font-size:12px}.ref-quick-add{padding:19px}.ref-doi-row button{flex:1}.ref-library{grid-template-columns:1fr}.ref-edit-form{grid-template-columns:1fr}.ref-controls{grid-template-columns:1fr 1fr}.ref-toolbar{align-items:start}.ref-toolbar button{flex:1}.psy-timeline-card{grid-template-columns:45px minmax(0,1fr) 10px;padding:13px 10px}}
 @media(max-width:380px){.ref-controls{grid-template-columns:1fr}.ref-controls label:first-child{grid-column:auto}.psy-timeline-card{grid-template-columns:42px minmax(0,1fr) 10px}}
 @media(prefers-reduced-motion:reduce){.psy-entry,.psy-timeline-card{transition:none!important}}
 
