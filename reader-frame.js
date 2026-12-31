@@ -190,7 +190,7 @@
   const foot=$('#footer');if(!foot)return;
   if(!foot.querySelector('.pd-spot')){const spot=document.createElement('span');spot.className='pd-spot';foot.prepend(spot);const line=document.createElement('div');line.className='progress-track';line.innerHTML='<span></span>';foot.prepend(line);}
   const search=$('#searchInput'),list=$$('#toc .topic');
-  if(search&&!search.value&&list.length){const at=list.findIndex(b=>b.getAttribute('aria-current')==='true');foot.querySelector('.pd-spot').textContent=at<0?'':'Notes '+(at+1)+'/'+list.length;}
+  if(search&&!search.value&&list.length){const at=list.findIndex(b=>b.getAttribute('aria-current')==='true');foot.querySelector('.pd-spot').textContent=at<0?'':'Chapter '+(at+1)+'/'+list.length;}
  }
  // The title moves into the header once it has scrolled away, and the contents follow the reader.
  function track(){
