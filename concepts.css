@@ -197,3 +197,9 @@
  .clab .clab-card strong {transition:color .15s ease}
  .clab :is(.clab-choices,.clab-actions button+button,.clab-keys) button:hover {border-color:var(--pale)}
 }
+
+#clabQuiz form {display:grid;gap:12px}
+#clabQuiz label {display:block;margin:.5rem 0}
+#clabQuiz .practice-chapter {padding-inline-start:1.25rem}
+#clabQuiz textarea {display:block;width:100%;margin-top:.5rem}
+#clabQuiz :is(input,textarea) {font:inherit;color:var(--ink);background:var(--paper)}

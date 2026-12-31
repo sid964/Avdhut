@@ -33,7 +33,7 @@
    '<section class="clab-labs" data-part="labs"><h2>Experiments</h2><div class="clab-bench"><canvas class="clab-stage" aria-hidden="true"></canvas><ul>'+lab.list.map((e,i)=>'<li><button type="button" data-lab="'+i+'">'+icon(icons.labs[i])+'<strong>'+esc(e.name)+'</strong><span>'+esc(e.invite)+'</span></button></li>').join('')+'</ul></div></section>'+
    '<section class="clab-catalogue" data-part="catalogue"><h2>All concepts</h2>'+
    '<div class="clab-find"><label class="clab-ask"><span>Search all five books</span><input type="search" id="clabSearch" data-query autocomplete="off" placeholder="memory, reliability, OCD…" value="'+esc(state.query)+'"></label><div role="group" aria-label="Choose a book">'+BOOKS.map((b,i)=>'<button type="button" data-book="'+i+'">'+esc(b.name)+'</button>').join('')+'</div></div><p class="clab-count" role="status"></p><div class="clab-shelf"></div><button type="button" class="clab-more" data-more hidden>Show more concepts</button></section>'+
-   '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div><button type="button" class="clab-more" data-five hidden>Five other questions</button>'+mine()+'<p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
+   '<section class="clab-check" data-part="check"><h2>Test yourself</h2><div class="clab-list" id="clabQuiz"><p>Loading questions from your notes…</p></div>'+mine()+'<p class="clab-credit">The heart, ear, larynx and inner brain are adapted from <a href="https://lifesciencedb.jp/bp3d/" rel="noopener" target="_blank">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" rel="noopener" target="_blank">CC BY-SA 2.1 Japan</a>. The outer brain is from Niivue.</p></section></div>';
  }
  const PARTS={frontal:'frontal lobe',parietal:'parietal lobe',temporal:'temporal lobe',occipital:'occipital lobe',prefrontal:'prefrontal cortex',right:'right hemisphere',hypothalamus:'hypothalamus and pituitary gland'};
  // Every concept has a scene of its own (scripts/concept-models.txt), then its drawing or its figure in the book.
@@ -51,7 +51,7 @@
   return {lead,rest,points,checks:(c.r&&c.r.length?c.r:points.filter(p=>!VAGUE.test(p[0])).map(([l,t])=>['What does the note say about “'+l+'”?',t]).slice(0,4)).concat(c.r?[]:[['Explain “'+c.t+'” in your own words.',lead]])};
  }
  function lessonPage(){
-  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
+  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p)+'&topic='+encodeURIComponent(c.k),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
   const sibs=data.concepts.map((x,n)=>[x,n]).filter(([x,n])=>x.p===c.p&&n!==i).slice(0,9),controls=e?[...e.controls.map(k=>'<label>'+esc(k.label)+'<output data-out="'+k.id+'"></output><input type="range" data-control="'+k.id+'" min="'+k.min+'" max="'+k.max+'" step="'+(k.step||1)+'"></label>'),
    e.choices?'<div class="clab-choices" role="group" aria-label="Choose one">'+e.choices.map(([id,l])=>'<button type="button" data-act="'+id+'" data-choice>'+esc(l)+'</button>').join('')+'</div>':'',
    e.actions.length?'<div class="clab-actions">'+e.actions.map(([id,l])=>'<button type="button" data-act="'+id+'">'+esc(l)+'</button>').join('')+'</div>':'',
@@ -87,13 +87,7 @@
   shelf.innerHTML=b.chapters.map((title,c)=>{if(!sizes[c])return '';const key=state.book+':'+c,open=state.open.has(key),name=icons.chapters[state.book][c];return '<details data-chapter="'+key+'"'+(open?' open':'')+'><summary>'+(name?icon(name):'<span class="clab-icon"></span>')+'<strong>'+esc(title)+'</strong><span>'+sizes[c]+'</span></summary><ul class="clab-grid">'+(open?chapterRows(state.book,c):'')+'</ul></details>';}).join('');
  }
  main.addEventListener('toggle',ev=>{const d=ev.target;if(!d.dataset?.chapter||!index)return;const [b,c]=d.dataset.chapter.split(':').map(Number),list=d.querySelector('ul');if(d.open){state.open.add(d.dataset.chapter);if(!list.firstChild)list.innerHTML=chapterRows(b,c);}else state.open.delete(d.dataset.chapter);},true);
- async function quiz(root){
-  const box=root.querySelector('#clabQuiz'),more=root.querySelector('[data-five]');
-  try{const [s,c]=await Promise.all([loadBook(2),loadBook(4)]),pool=[...s.concepts.map((x,n)=>[2,n,x]),...c.concepts.map((x,n)=>[4,n,x])].filter(x=>x[2].r&&x[2].r[0][0].length<120);
-   const day=Math.floor(Date.now()/864e5);
-   box.innerHTML=[0,1,2,3,4].map(i=>pool[(day*31+(i+state.quiz*5)*83)%pool.length]).map(([b,n,x])=>'<details><summary><span>'+esc(x.r[0][0])+'<small>'+esc(x.t)+'</small></span></summary><p>'+esc(x.r[0][1])+'</p><button type="button" class="clab-link" data-open="'+b+':'+n+'">Open '+esc(x.t)+'</button></details>').join('');more.hidden=false;
-  }catch{box.innerHTML='<p>The questions could not load. Check your connection and open this page again.</p>';}
- }
+ function quiz(root){window.PsychDeskPractice?.mount(root.querySelector('#clabQuiz'));}
  const lesson=(b,n,data,e)=>({b,i:n,data,e:e||lab.list.find(x=>x.book===BOOKS[b].id&&x.key===data.concepts[n].k)||null});
  async function openConcept(b,n,e=null){
   try{
@@ -211,7 +205,7 @@
   else if(el=hit('[data-jump]'))jump(root,el.dataset.jump);
   else if(el=hit('[data-book]')){state.book=+el.dataset.book;state.open.add(state.book+':'+index[state.book].concepts[0][1]);if(state.query){state.query='';root.querySelectorAll('[data-query]').forEach(x=>{x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));});}fill();}
   else if(hit('[data-more]')){const n=state.shown;state.shown+=60;fill();main.querySelectorAll('.clab-shelf .clab-card')[n]?.focus({preventScroll:true});}
-  else if(hit('[data-five]')){state.quiz++;quiz(root);}
+
  });
  // Choosing the section again returns to its first page.
  document.addEventListener('click',event=>{if(event.target.closest('[data-tab=concepts]')){resumed=true;homeAt=0;state.view='home';state.lesson=null;}},true);
