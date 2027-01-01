@@ -59,11 +59,11 @@ function render(){
  const next=window.PsychDeskPhase6?.render?.()||'<div class="p3-panel"><p class="p3-empty">Start a session in the Focus Room, or choose a topic from your planner.</p><button type="button" data-tab="focus">Open Focus Room</button></div>';
  const chapter=window.PsychDeskPhase5?.render?.()||'<div class="p3-panel"><p class="p3-empty">Your chapters will appear after preparation.</p></div>';
  const weak=window.PsychDeskPhase7?.render?.()||'';
- return '<section class="hero p3-hero p3-studio-header"><div class="eyebrow">YOUR PSYCHOLOGY STUDY FLOW</div><h1>Study, without the clutter.</h1><p>One next step, your own material and a quiet way to revisit ideas.</p></section>'+
+ return '<section class="hero p3-hero p3-studio-header"><div class="eyebrow">Your psychology study flow</div><h1>Study, without the clutter.</h1><p>One next step, your own material and a quiet way to revisit ideas.</p></section>'+
  '<nav class="p3-tabs" aria-label="Study flow sections">'+tabs.map(([id,label])=>'<button type="button" data-p3="tab" data-mode="'+id+'" aria-pressed="'+(selectedTab===id)+'" class="'+(selectedTab===id?'active':'')+'">'+label+'</button>').join('')+'</nav>'+
  (selectedTab==='today'?next:
   selectedTab==='chapters'?chapter:
-  selectedTab==='connect'?links()+'<details id="p3Comparison" class="p3-comparison-drawer"'+(compareOpen?' open':'')+'><summary>Compare two saved theories <span aria-hidden="true">⌄</span></summary>'+compare()+'</details>':
+  selectedTab==='connect'?links()+'<details id="p3Comparison" class="p3-comparison-drawer"'+(compareOpen?' open':'')+'><summary>Compare two saved theories <span class="fold-mark" aria-hidden="true"></span></summary>'+compare()+'</details>':
   weak+recall())+
  '<div class="p3-footer"><button type="button" data-tab="focus">Focus Room →</button><button type="button" data-tab="mindmap">Concept boards →</button><button type="button" data-tab="dictionary">Dictionary →</button><button type="button" data-tab="tools">All study tools →</button></div>';
 }

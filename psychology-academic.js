@@ -57,7 +57,7 @@ function dedupe(rows){
 }
 function html(){
  return '<section class="psy-academic-panel" id="psyAcademicPanel">'+
- '<div class="psy-academic-head"><div><strong>ACADEMIC RESEARCH</strong><p>Find published studies related to a concept. No setup required.</p></div>'+
+ '<div class="psy-academic-head"><div><strong>Academic research</strong><p>Find published studies related to a concept. No setup required.</p></div>'+
  '<button type="button" id="psyAcademicSearch" class="secondary">Find research</button></div>'+
  '<p class="psy-academic-small">Searches Europe PMC and OpenAlex when you tap. Results are papers, not verified definitions. Search phrases go to these public services.</p>'+
  '<div id="psyAcademicResults" aria-live="polite"></div></section>';

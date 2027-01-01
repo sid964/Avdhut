@@ -11,16 +11,17 @@ const dateToday=()=>core.today();
 const timestamp=()=>new Date().toISOString();
 const clip=(s,n)=>String(s||'').slice(0,n);
 let query='',searchType='all',researchFilter='all',voiceMode='idle',recognition=null,voiceText='',voiceInterim='',voiceTitle='',voiceSubject='',lastCards=[],ambient=null,ambientMode='off';
-const categories=[['bookTopics','Book topics'],['concepts','Concept Lab'],['notes','Notes'],['stickies','Stickies'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','Research'],['dictionary','Dictionary'],['timeline','Timeline']];
+const categories=[['bookTopics','Book topics'],['concepts','Concept Lab'],['notes','Notes'],['stickies','Sticky notes'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','References'],['dictionary','Dictionary'],['timeline','Timeline']];
 let bookTopics=[],conceptRows=[],indexPending=null,indexStatus='';
 function loadSearchIndex(){
  if(indexPending)return indexPending;
  indexStatus='Loading book and concept titles…';
  const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
  indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7')]).then(([topics,books])=>{
-  const names=Object.fromEntries(books.map(b=>[b.id,b.name]));
-   bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter,where:chapter+' · '+(names[book]||book)}));
-  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c],where:b.chapters[c]+' · '+b.name})));
+  // The concept index names only the seven newer books; the Bookshelf names all twelve.
+  const names=Object.fromEntries(books.map(b=>[b.id,window.PsychDeskBooks?.cover?.(b.id)?.name||b.name||b.id]));
+  bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter,where:chapter+' · '+(names[book]||book)}));
+  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c],where:b.chapters[c]+' · '+names[b.id]})));
   indexStatus='';
  }).catch(()=>{indexPending=null;indexStatus='Book and concept titles could not load. Open search again to retry.'}).finally(()=>{const el=$('#searchResults');if(el)el.innerHTML=searchResults()});
  return indexPending;
@@ -48,9 +49,9 @@ function closeness(title,term){const t=String(title||'').toLocaleLowerCase();ret
 function renderSearch(){
  loadSearchIndex();
  const list=searchItems();
- return '<section class="hero"><div class="eyebrow">FIND ANY IDEA</div><h1>Search your desk.</h1><p>Your twelve books, Concept Lab, the dictionary, and your own notes and cards. Searches stay on this device.</p></section>'+
- '<div class="study-search-bar"><span aria-hidden="true">⌕</span><input id="studySearchInput" type="search" autocomplete="off" placeholder="Search theories, researchers, concepts…" value="'+h(query)+'" aria-label="Search PsychDesk" autofocus><span class="study-key-hint">Ctrl K</span></div>'+
- '<div class="study-filter-row">'+[['all','Everything'],...categories].map(([id,label])=>'<button type="button" data-extras="filterSearch" data-value="'+id+'" class="'+(searchType===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+
+ return '<section class="hero page-head"><h1>Search your desk</h1><p>Your twelve books, Concept Lab, the dictionary, and your own notes and cards. Searches stay on this device.</p></section>'+
+ '<div class="study-search-bar"><svg class="pd-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="studySearchInput" type="search" autocomplete="off" placeholder="Search theories, researchers, concepts…" value="'+h(query)+'" aria-label="Search PsychDesk" autofocus><span class="study-key-hint">Ctrl K</span></div>'+
+ '<div class="study-filter-row" role="group" aria-label="What to search">'+[['all','Everything'],...categories].map(([id,label])=>'<button type="button" data-extras="filterSearch" data-value="'+id+'" aria-pressed="'+(searchType===id)+'" class="'+(searchType===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+
  '<div id="searchResults" class="study-search-results">'+searchResults(list)+'</div>';
 }
 function searchResults(list=searchItems()){
@@ -67,7 +68,7 @@ function lookupDOI(raw){
 function validDOI(s){return /^10\.\d{4,9}\/[-._;()/:A-Z0-9]+$/i.test(s)&&s.length<190}
 function renderResearch(){
  const rows=items('research').filter(x=>researchFilter==='all'||x.subjectId===researchFilter).slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
- return '<section class="hero"><div class="eyebrow">YOUR RESEARCH SHELF</div><h1>References & reading.</h1><p>Collect papers, DOIs, and notes on the studies that inform your understanding.</p></section>'+
+ return '<section class="hero"><div class="eyebrow">Your research shelf</div><h1>References & reading.</h1><p>Collect papers, DOIs, and notes on the studies that inform your understanding.</p></section>'+
  '<div class="study-panel"><div class="study-panel-heading"><h2>Add a paper</h2><span>Crossref metadata lookup · editable</span></div>'+
  '<form id="researchForm" class="study-form-grid"><label>DOI (optional)<input name="doi" maxlength="190" placeholder="10.1037/…"></label><label>Title<input name="title" maxlength="230" placeholder="Paper or chapter title"></label>'+
  '<label>Authors<input name="authors" maxlength="260" placeholder="Author names"></label><label>Year<input name="year" type="number" min="1800" max="2100" placeholder="2024"></label>'+

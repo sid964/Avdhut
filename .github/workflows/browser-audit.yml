@@ -63,6 +63,8 @@ jobs:
       - name: Concept Lab
         timeout-minutes: 10
         run: node tests/concept-lab-browser.cjs
+      - name: The shared look on a computer
+        run: node tests/interface-browser.cjs
       - name: Every screen at six widths
         run: node tests/site-screens-browser.cjs
       - name: Accessibility of every screen and book page

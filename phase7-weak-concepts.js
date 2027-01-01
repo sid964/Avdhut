@@ -20,7 +20,7 @@ const weak=()=>{
 };
 function render(){
  const items=weak();
- return '<section class="p3-panel p7-panel"><div class="p7-intro"><span class="focus-room-overline">REVISIT WITH CARE</span><h2>Concepts worth another look.</h2><p class="p3-muted">These are flashcards you previously marked Again or Hard. This is a study suggestion, not a judgment about your understanding.</p></div>'+
+ return '<section class="p3-panel p7-panel"><div class="p7-intro"><span class="focus-room-overline">Revisit with care</span><h2>Concepts worth another look.</h2><p class="p3-muted">These are flashcards you previously marked Again or Hard. This is a study suggestion, not a judgment about your understanding.</p></div>'+
  (items.length?'<div class="p7-list">'+items.map(({card,subject,difficulty,due,history})=>
  '<article class="p7-item"><div><small>'+h(subject)+' · '+difficulty+' difficult rating'+(difficulty===1?'':'s')+' in recent reviews</small>'+
  '<h3>'+h(card.question)+'</h3><p>'+h(due?'Ready for scheduled review':'Next scheduled review: '+String(card.due||'Not set'))+' · '+history+' review'+(history===1?'':'s')+' recorded</p></div>'+

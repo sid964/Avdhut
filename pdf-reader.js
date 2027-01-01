@@ -129,7 +129,7 @@ function annotationCard(x){
 function readerHTML(){
  if(!pdf&&!fileText)return shelf();
  const count=pdf?.numPages||1;
- return '<section class="reader-book-shell" data-reader-tone="'+tone+'"><header class="reader-hero"><div class="eyebrow">YOUR PRIVATE READING ROOM</div><h1>'+h(bookTitle())+'</h1><p>Read at your pace. Original PDF typography and page layout remain unchanged.</p></header>'+
+ return '<section class="reader-book-shell" data-reader-tone="'+tone+'"><header class="reader-hero"><div class="eyebrow">Your private reading room</div><h1>'+h(bookTitle())+'</h1><p>Read at your pace. Original PDF typography and page layout remain unchanged.</p></header>'+
  '<div class="reader-toolbar"><button data-reader="back">← PDF files</button><button data-reader="prev">←</button><span>Page <input type="number" id="readerPage" aria-label="PDF page number" min="1" max="'+count+'" value="'+page+'"> / '+count+'</span><button data-reader="next">→</button>'+
  '<button data-reader="zoomOut">−</button><span>'+Math.round(scale*100)+'%</span><button data-reader="zoomIn">+</button>'+
  '<button data-reader="appearance" aria-label="Change reading appearance">Appearance · '+toneNames[tone]+'</button><button data-reader="search">Find in book</button><button data-reader="prepareChapter" class="reader-prep-action">Prepare chapter</button></div>'+

@@ -2,11 +2,11 @@
 (()=>{
  'use strict';
  const groups={
-  dictionary:['psychology-data.js?v=right-1','psychology-expanded-data.js?v=right-1','psychology-knowledge.js?v=student-3','psychology-imports.js?v=087b84a8','psychology-online.js?v=9dca322f'],
+  dictionary:['psychology-data.js?v=right-1','psychology-expanded-data.js?v=right-1','psychology-knowledge.js?v=desk-ui-1','psychology-imports.js?v=desk-ui-1','psychology-online.js?v=desk-ui-1'],
   concepts:['concept-icons.js?v=light-2','concept-experiments.js?v=light-2','practice-test.js?v=student-5','concept-search.js?v=1','concepts.js?v=start-1'],
   syllabus:['syllabus-links.js?v=1','syllabus-data.js?v=semester1-1'],
-  research:['reference-manager.js?v=desk-20261230'],
-  board:['study-boards.js?v=calm-20261102-1'],
+  research:['reference-manager.js?v=desk-ui-1'],
+  board:['study-boards.js?v=desk-ui-1'],
   lookup:['topic-index.js?v=student-1']
  };
  const alias={search:'dictionary',timeline:'dictionary',mindmap:'board'};

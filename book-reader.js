@@ -166,7 +166,7 @@
  const boards=b=>'--board:'+b.board+(b.ink?';--board-ink:'+b.ink:'');
  const printed=(b,lazy)=>hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(lazy?'lazy':'eager')+'" decoding="'+(lazy===undefined?'sync':'async')+'" width="506" height="648">');
  // The same bound book, for the reading workspace to show while it opens.
- function cover(id){const b=SHELF.find(item=>item.id===id);return b?{style:boards(b),html:printed(b),words:b.words}:null;}
+ function cover(id){const b=SHELF.find(item=>item.id===id);return b?{style:boards(b),html:printed(b),words:b.words,name:b.spine}:null;}
  // Where this browser last had a book open. Written by companion-workspace.js.
  function lastRead(){
   try{
@@ -194,8 +194,8 @@
   const goal=d.preferences?.dailyGoal||60;
   const rows=[
    (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':''),
-   due?'<button type="button" class="desk-today-stat" data-action="reviewCards"><strong>'+due+'</strong><span>Cards due</span></button>':'',
-   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>Daily study goal</span></button>':''
+   due?'<button type="button" class="desk-today-stat" data-action="reviewCards"><strong>'+due+'</strong><span>'+(due===1?'Card':'Cards')+' due</span></button>':'',
+   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>Daily study goal</span><i class="desk-today-bar" aria-hidden="true" style="--done:'+Math.min(100,Math.round(minutes/goal*100))+'%"></i></button>':''
   ].filter(Boolean);
   return rows.length?'<section class="desk-today" aria-label="Today"><h2>Today</h2><div>'+rows.join('')+'</div></section>':'';
  }

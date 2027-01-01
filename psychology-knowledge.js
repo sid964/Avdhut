@@ -23,7 +23,7 @@ const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
 const history=()=>[...corpus.timeline,...list('timelineEvents')].sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
 const categories=['All','Learning','Cognition','Biological','Emotion and motivation','Personality','Development','Social','Work','Research','Clinical'];
 const eras=[['all','All eras'],['foundations','Foundations'],['learning','Learning'],['cognition','Cognition'],['social','Social'],['clinical','Clinical'],['research','Research'],['development','Development']];
-let dictQuery='',dictCategory='All',dictSavedOnly=false,dictSelected='',timelineQuery='',timelineEra='all',timelineSelected='',timelineSavedOnly=false;
+let dictQuery='',dictCategory='All',dictSavedOnly=false,dictSelected='',timelineQuery='',timelineEra='all',timelineSelected='',timelineSavedOnly=false,ownOpen=false;
 function isMarked(key,id){return list(key).includes(id);}
 // Up to 1100px wide there is one column: a meaning opens right under the word that was tapped,
 // and that word stays where it is on the screen. Wider, it opens beside the list.
@@ -69,8 +69,8 @@ function renderDictionary(){
  '<button type="button" data-psy="addTerm" class="primary">Add a term</button><button type="button" data-tab="cards" class="secondary">My cards</button></div>'+
  '<div class="psy-online-ask"><p id="psySearchPrivacy">Your search stays on this device. <strong>Search Wikipedia</strong> sends the words you typed to wikipedia.org, and nothing else.</p><button type="button" id="psyOnlineSearch" class="secondary">Search Wikipedia</button></div>'+
  // psychology-imports.js puts the glossary import here.
- '<div id="psyDictionaryTools"></div>'+
- '<div class="psy-tabs" aria-label="Filter dictionary by topic">'+categories.map(cat=>'<button data-psy="category" data-value="'+h(cat)+'" class="'+(cat===dictCategory?'active':'')+'">'+h(cat)+'</button>').join('')+'</div>'+
+ '<details class="psy-own" id="psyOwnGlossary"'+(ownOpen?' open':'')+'><summary>Import your own glossary</summary><div id="psyDictionaryTools"></div></details>'+
+ '<div class="psy-tabs" role="group" aria-label="Filter dictionary by topic">'+categories.map(cat=>'<button type="button" data-psy="category" data-value="'+h(cat)+'" aria-pressed="'+(cat===dictCategory)+'" class="'+(cat===dictCategory?'active':'')+'">'+h(cat)+'</button>').join('')+'</div>'+
  '<div class="psy-layout"><div><div class="psy-list-heading"><span id="psyDictionaryCount">'+entries.length+' definitions</span><button type="button" data-psy="toggleSaved" class="'+(dictSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(dictSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-entry-list" id="psyDictionaryResults">'+dictionaryResults(entries)+'</div></div>'+
  '<div class="psy-detail-slot">'+(narrow()&&dictSelected?'':detailBox('psyDefinitionDetail',narrow()?'':dictionaryDetail(termById(dictSelected))))+'<div id="psyShelfResults">'+textbookResults()+'</div></div></div>'+
@@ -195,7 +195,7 @@ function renderTimeline(){
  return '<section class="hero psy-hero page-head"><h1>Timeline</h1><p>'+(corpus.timeline.length+list('timelineEvents').length)+' milestones in psychology, '+h(first)+' to '+h(last)+'.</p></section>'+
  '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the timeline</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
  '<button type="button" data-psy="addEvent" class="primary">Add a milestone</button></div>'+
- '<div class="psy-tabs">'+eras.map(([id,label])=>'<button data-psy="era" data-value="'+id+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="psy-tabs" role="group" aria-label="Filter timeline by theme">'+eras.map(([id,label])=>'<button type="button" data-psy="era" data-value="'+id+'" aria-pressed="'+(id===timelineEra)+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
  '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+' events</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-timeline-layout"><div id="psyTimelineEvents" class="psy-timeline-events">'+timelineCards(events)+'</div><div class="psy-detail-slot">'+(narrow()&&timelineSelected?'':detailBox('psyEventDetail',narrow()?'':eventDetail(eventById(timelineSelected))))+'</div></div>'+
  '<p class="psy-disclaimer">This is a selected timeline, not an exhaustive account of global psychology. Movements do not have single start dates, and historical interpretations can vary. Follow the linked source for context.</p>';
@@ -288,6 +288,7 @@ document.addEventListener('input',e=>{
   refreshTimeline();
  }
 });
+document.addEventListener('toggle',e=>{if(e.target.id==='psyOwnGlossary'&&e.target.isConnected)ownOpen=e.target.open;},true);
 document.addEventListener('submit',e=>{
  if(e.target?.id==='psyTermForm')saveTerm(e);
  if(e.target?.id==='psyEventForm')saveEvent(e);

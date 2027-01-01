@@ -100,7 +100,7 @@ async function mount(){
 }
 function status(message,isError=false){
  const node=el('psyPackStatus');
- if(node){node.textContent=message;node.classList.toggle('psy-pack-error',isError);}
+ if(node){node.textContent=message;node.classList.toggle('psy-pack-error',isError);const box=node.closest('details');if(isError&&box)box.open=true;}
 }
 function scheduleSearch(delay=130){
  clearTimeout(searchTimer);const sequence=++searchSequence;
@@ -127,7 +127,7 @@ async function updateResults(sequence){
  const area=document.createElement('div');
  area.id='psyDictionaryImportedResults';
  area.className='psy-imported-results';
- area.innerHTML='<div class="psy-pack-results-label">IMPORTED REFERENCES · '+result.count.toLocaleString()+' MATCHING TERMS'+
+ area.innerHTML='<div class="psy-pack-results-label">Your own glossary · '+result.count.toLocaleString()+' matching terms'+
  (query?' · starts with “'+esc(query)+'”':'')+'</div>'+
  (result.entries.length?result.entries.map(entry=>
   '<button type="button" class="psy-entry psy-pack-entry" data-pack-id="'+esc(entry.id)+'"><span><strong>'+

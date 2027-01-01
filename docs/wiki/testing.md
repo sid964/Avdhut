@@ -17,7 +17,7 @@ node tests/startup-browser.cjs                                             # one
 | Saving, sync | `data-safety`, `study-safety`, `persistence`, `audit-regressions` |
 | A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |
 | Cards, timer, look-up, search, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
-| Styles | `site-screens`, `accessibility`, `transitions` |
+| Styles | `interface` (the shared look on a computer; `ONLY=search` for one part), `site-screens`, `accessibility`, `transitions` |
 
 Writing one
 - Make it fail on the old code first. `git worktree add ../base origin/main`, serve that folder on another port and point the test at it.
