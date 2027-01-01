@@ -52,9 +52,9 @@ function subj(id){return core.getData().subjects.find(s=>s.id===id)?.name||'Gene
 function card(n,preview=false){
  const label=(n.part||0)+1,rot=Number(n.angle)||0;
  let out='<article class="sticky-paper'+(preview?' sticky-preview-paper':'')+'" style="--sticky-paper:'+paperColor(n.color)+';--sticky-angle:'+rot+'deg">';
- out+='<div class="sticky-tape" aria-hidden="true"></div><div class="sticky-top"><span>'+esc(subj(n.subjectId))+'</span><span aria-label="Pinned">'+(n.pinned?'✦':'✧')+'</span></div>';
+ out+='<div class="sticky-tape" aria-hidden="true"></div><div class="sticky-top"><span>'+esc(subj(n.subjectId))+'</span>'+(n.pinned?'<span role="img" aria-label="Pinned">✦</span>':'<span aria-hidden="true">✧</span>')+'</div>';
  out+='<h3>'+esc(n.title)+'</h3><div class="sticky-handwriting">'+(n.lines||[]).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';
- if(preview)return out+'<div class="sticky-preview-caption">LIVE PAPER PREVIEW</div></article>';
+ if(preview)return out+'<div class="sticky-preview-caption">Preview</div></article>';
  out+='<div class="sticky-bottom"><span>No. '+String(label).padStart(2,'0')+'</span><span>'+esc(new Date(n.updatedAt||Date.now()).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</span></div>';
  out+='<div class="sticky-actions"><button data-sticky="edit" data-id="'+esc(n.groupId||n.id)+'">Edit</button><button data-sticky="pin" data-id="'+esc(n.id)+'">'+(n.pinned?'Unpin':'Pin')+'</button><button data-sticky="duplicate" data-id="'+esc(n.groupId||n.id)+'">Duplicate</button><button data-sticky="delete" data-id="'+esc(n.groupId||n.id)+'">Delete</button></div>';
  return out+'</article>';

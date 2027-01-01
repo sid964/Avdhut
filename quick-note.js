@@ -27,7 +27,7 @@ function remember(){
 function open(){
  const draft=readDraft();kept=true;discarding=false;
  const subjects=core.getData().subjects.map(s=>'<option value="'+esc(s.id)+'"'+(draft.subjectId===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join('');
- const markup='<div class="quick-capture" data-rescue-form><div class="quick-capture-heading"><span>JUST WRITE</span><p>One thought is enough. No titles, tags or setup required.</p></div>'+
+ const markup='<div class="quick-capture" data-rescue-form><div class="quick-capture-heading"><span>Just write</span><p>One thought is enough. No titles, tags or setup required.</p></div>'+
  '<textarea id="quickNoteText" data-rescue-body maxlength="'+LIMIT+'" rows="9" placeholder="What did you learn today? Type or paste anything here…" aria-label="Your quick note">'+esc(draft.text||'')+'</textarea><div id="quickNoteAssist" class="quick-note-assist" role="status" aria-live="polite" hidden></div>'+
  '<details class="quick-more"><summary>Optional details</summary><label>Title<input id="quickNoteTitle" data-rescue-title maxlength="140" placeholder="We will create one for you" value="'+esc(draft.title||'')+'"></label>'+
  '<label>Subject<select id="quickNoteSubject"><option value="">General</option>'+subjects+'</select></label></details>'+

@@ -17,12 +17,12 @@
  const raw=name=>getComputedStyle(root).getPropertyValue('--'+name).trim();
  const token=name=>parseFloat(raw(name));
  const base=new URL('./',document.currentScript?.src||location.href);
- let ready=null,ease='power3.out';
+ let ready=null,kit=false,ease='power3.out'; // kit: gsap is there before SplitText, so its presence alone proves nothing.
  function engine(){
   const load=src=>new Promise((done,fail)=>{const node=document.createElement('script');node.src=new URL(src,base);node.onload=done;node.onerror=fail;document.head.append(node);});
   return ready||=load('vendor/gsap/gsap.min.js?v=3.15.1')
    .then(()=>Promise.all([load('vendor/gsap/SplitText.min.js?v=3.15.1'),load('vendor/gsap/CustomEase.min.js?v=3.15.1')]))
-   .then(()=>{gsap.registerPlugin(SplitText,CustomEase);ease=CustomEase.create('silk',raw('silk-ease').replace(/"/g,''));});
+   .then(()=>{gsap.registerPlugin(SplitText,CustomEase);ease=CustomEase.create('silk',raw('silk-ease').replace(/"/g,''));kit=true;});
  }
 
  const TITLES='.reader-title,.reader>h1,.library-heading h1,.library>h1';
@@ -155,7 +155,7 @@
  // the old page still exists here. Without it the new page simply enters.
  addEventListener('popstate',()=>{
   snapshot=null;
-  if(!window.gsap||!allowed()||location.hash===route)return;
+  if(!kit||!allowed()||location.hash===route)return;
   const old=article();if(!old)return;
   settle();
   const box=viewport.getBoundingClientRect(),inner=old.getBoundingClientRect(),top=Math.max(0,box.top);
@@ -169,7 +169,7 @@
  function changed(){
   const same=location.hash===route,from=route;route=location.hash;
   const page=article();if(!page)return;
-  if(!window.gsap||!allowed()){snapshot=null;return;}
+  if(!kit||!allowed()){snapshot=null;return;}
   for(const item of [...armed.values(),...running])if(!item.el.isConnected)item.finish();
   if(same){
    // The reader redraws itself after a highlight or bookmark. Only new ink moves.
@@ -237,7 +237,7 @@
  document.addEventListener('click',event=>{if(event.isTrusted&&event.target.closest('summary'))pressed=performance.now();},true);
  document.addEventListener('toggle',event=>{
   const box=event.target;
-  if(box.tagName!=='DETAILS'||!box.open||!viewport.contains(box)||performance.now()-pressed>400||!window.gsap||!allowed())return;
+  if(box.tagName!=='DETAILS'||!box.open||!viewport.contains(box)||performance.now()-pressed>400||!kit||!allowed())return;
   const body=[...box.children].filter(el=>el.tagName!=='SUMMARY');
   for(const el of targets(box))if(!el.closest('summary')){drop(el);armed.get(el)?.finish();done.add(el);}
   gsap.fromTo(body,{opacity:0,y:8},{opacity:1,y:0,duration:.36,stagger:.05,ease,clearProps:'opacity,transform'});

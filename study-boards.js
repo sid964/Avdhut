@@ -18,7 +18,7 @@ function boardCard(x){
 }
 function renderBoard(){
  const items=board();const selected=allStickies().filter(n=>!items.some(b=>b.stickyId===n.id));
- return '<section class="hero"><div class="eyebrow">ARRANGE WHAT MATTERS</div><h1>Your study board.</h1><p>Pin ideas, move cards, and make your own visual study wall.</p></section>'+
+ return '<section class="hero"><div class="eyebrow">Arrange what matters</div><h1>Your study board.</h1><p>Pin ideas, move cards, and make your own visual study wall.</p></section>'+
  '<div class="board-top"><button class="primary" data-board="add">+ Add idea card</button><select id="pinSticky" aria-label="Choose a sticky to pin"><option value="">Pin an existing sticky…</option>'+
  selected.map(n=>'<option value="'+h(n.id)+'">'+h(n.title)+'</option>').join('')+'</select><button data-board="pin" class="secondary">Pin sticky</button><button data-board="clear" class="secondary">Clear board</button></div>'+
  '<p class="study-legal">Drag cards by their handles. Positions and card text sync with your study account; the original sticky notes remain unchanged.</p>'+
@@ -48,7 +48,7 @@ function nodeHTML(n){
 }
 function renderMind(){
  const list=maps(),map=mapSelect();
- return '<section class="hero"><div class="eyebrow">CONNECT THE CONCEPTS</div><h1>Mind maps.</h1><p>Build interactive maps of theories, researchers, experiments and their relationships.</p></section>'+
+ return '<section class="hero"><div class="eyebrow">Connect the concepts</div><h1>Mind maps.</h1><p>Build interactive maps of theories, researchers, experiments and their relationships.</p></section>'+
  '<div class="mind-top"><select id="mindMapSelect" aria-label="Select mind map"><option value="">Choose a map…</option>'+list.map(m=>'<option value="'+h(m.id)+'"'+(m.id===currentMap?' selected':'')+'>'+h(m.title)+'</option>').join('')+'</select>'+
  '<button data-mind="newMap" class="primary">+ New map</button>'+
  (map?'<button data-mind="newNode" class="secondary">+ Concept</button><button data-mind="link" class="secondary">'+(linkFrom?'Choose another concept':'Connect concepts')+'</button><button data-mind="deleteMap" class="secondary">Delete map</button>':'')+'</div>'+

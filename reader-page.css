@@ -147,6 +147,7 @@
  .pd-reading .reader-outro>p {margin:0;color:var(--quiet)}
  .pd-reading .reader-outro .row-actions {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:24px;width:100%}
  .pd-reading .reader-outro button {width:auto;min-height:0;padding:0!important;border:0!important;background:none!important;color:var(--quiet)!important}
+ .pd-reading .reader-outro #markReadBtn {min-height:44px;padding:0 4px!important}
  .pd-reading .reader-outro #nextPartBtn {order:-1;margin-left:-.04em;color:var(--ink)!important;font:400 clamp(56px,7.4vw,112px)/1 var(--type)!important;letter-spacing:-.05em}
  .pd-reading .reader:not(.reader-shell) {padding-bottom:24vh!important}
  .pd-reading .reader>details {margin-top:20vh!important}

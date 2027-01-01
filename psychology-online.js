@@ -57,7 +57,7 @@ async function searchWikipedia(query,{signal,fetchImpl=fetch}={}){
 function isDictionary(){return Boolean(byId('psyDictionaryQuery'));}
 function html(){
  return '<section id="psyOnlineBlock" class="psy-online-block" aria-label="Online concept lookup" hidden>'+
- '<div class="psy-online-heading"><strong>MORE CONCEPTS ONLINE</strong><span>Wikipedia · General reference</span></div>'+
+ '<div class="psy-online-heading"><strong>More from Wikipedia</strong><span>General reference, not a textbook</span></div>'+
  '<div id="psyOnlineResults" aria-live="polite"></div>'+
  '<p class="psy-online-disclaimer">Online summaries are general references, not textbook-reviewed or clinical advice. Only your search words were sent to Wikipedia. Verify important terms with your textbook.</p></section>';
 }
@@ -149,7 +149,7 @@ function openResult(id){
  if(button&&window.PsychDeskKnowledge?.openUnder&&!window.PsychDeskKnowledge.openUnder(button))return;
  const detail=byId('psyDefinitionDetail');if(!detail)return;
  detail.innerHTML='<article class="psy-detail psy-online-detail">'+
-  '<div class="psy-detail-overline">ONLINE LOOKUP / WIKIPEDIA</div>'+
+  '<div class="psy-detail-overline">Online lookup on Wikipedia</div>'+
   '<h2>'+safe(row.term)+'</h2>'+
   '<h3>Reference summary</h3><p class="psy-definition">'+safe(row.definition)+'</p>'+
   '<a class="psy-source" href="'+safe(row.source)+'" target="_blank" rel="noopener noreferrer">Read original article ↗</a>'+

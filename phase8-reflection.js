@@ -29,7 +29,7 @@ function render(){
   const value=Math.round(s.minutesByDay[i]);
   return '<div class="p8-day'+(value?' p8-active':'')+'" aria-label="'+h(day)+': '+value+' minutes"><span aria-hidden="true">'+(value?'●':'·')+'</span><small>'+h(new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'}))+'</small></div>';
  }).join('');
- return '<details class="p8-reflection"><summary><span>Looking back at this week</span><span aria-hidden="true">⌄</span></summary>'+
+ return '<details class="p8-reflection"><summary><span>Looking back at this week</span><span class="fold-mark" aria-hidden="true"></span></summary>'+
  '<div class="p8-body"><p class="p3-muted">A quiet reflection on recorded activity, not a performance score.</p>'+
  '<div class="p8-numbers"><div><strong>'+s.totalMinutes+'</strong><span>minutes logged</span></div><div><strong>'+s.activeDays+'</strong><span>days with sessions</span></div><div><strong>'+s.reviewCount+'</strong><span>flashcard ratings</span></div></div>'+
  '<div class="p8-week" role="group" aria-label="Last seven days of logged study">'+cells+'</div>'+

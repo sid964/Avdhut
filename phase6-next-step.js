@@ -28,7 +28,7 @@ const choices=()=>{
 let selected=0;
 function render(){
  const options=choices(),current=options[Math.min(selected,options.length-1)];selected=Math.min(selected,options.length-1);
- return '<section class="p3-panel p6-panel"><div class="p6-heading"><div><span class="focus-room-overline">A SIMPLE PLACE TO BEGIN</span><h2>Just one next step.</h2><p class="p3-muted">Based on your saved study plan, due flashcards and prepared chapters. You choose what happens next.</p></div></div>'+
+ return '<section class="p3-panel p6-panel"><div class="p6-heading"><div><span class="focus-room-overline">A simple place to begin</span><h2>Just one next step.</h2><p class="p3-muted">Based on your saved study plan, due flashcards and prepared chapters. You choose what happens next.</p></div></div>'+
  '<div class="p6-choice"><span class="p6-kind">'+h(current.type==='task'?'FROM YOUR PLAN':current.type==='recall'?'READY TO REVIEW':current.type==='chapter'?'PREPARED CHAPTER':current.type==='resume'?'CONTINUE READING':'FOCUS TIME')+'</span>'+
  '<h3>'+h(current.title)+'</h3><p>'+h(current.detail)+'</p><button class="primary" type="button" data-p6="go">'+h(current.action)+' →</button></div>'+
  (options.length>1?'<div class="p6-alternatives"><span>Or choose something else</span><div>'+options.map((item,i)=>'<button type="button" data-p6="choose" data-index="'+i+'" aria-pressed="'+(selected===i)+'">'+h(item.type==='task'?'Study plan':item.type==='recall'?'Flashcards':item.type==='chapter'?'Chapter':item.type==='resume'?'Reading':'Focus')+'</button>').join('')+'</div></div>':'')+

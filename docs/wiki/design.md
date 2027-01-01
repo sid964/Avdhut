@@ -8,4 +8,11 @@ Premium and quiet: black or warm paper, one red accent, large light serif headin
 - **Layers and `!important`:** inside `@layer` the order is reversed for `!important`: a layered one **beats** an unlayered one, whatever the specificity. A new `!important` rule that must win over `polish.css` belongs in `@layer polish`. This is why a hidden menu item once stayed visible ([issues.md](issues.md), 7).
 - **Breakpoints:** 899 px (phone and tablet: bottom bar), 1100 px (one column in Dictionary and Timeline), 820 px height (the shelf drops its description).
 - **Controls:** 44 px to touch, a visible focus ring, a name for every icon. A label is never cut off: give it a row.
+- **Shared parts** are in `polish.css`, sections 16 to 20. Use these before writing a new one:
+  - *Panel:* `--paper`, one `--line` border, 16 px corners. `.card`, `.note-card`, `.material-card`, `.task-row`.
+  - *Fold:* `<details>` with `studio-disclosure`, `psy-own` or `ref-advanced`, or an empty `.fold-mark` at the end of the summary. "+" when closed, "–" when open. No other arrows.
+  - *Things to tick:* `.check-rows` around `.check-row`. The box is 20 px, the row 44 px.
+  - *Choices:* chips in a wrapping row with `aria-pressed`. A `select` draws its own arrow from `--chevron`.
+  - *Dialog:* the heading and Close stay at the top while the rest scrolls. Explanations are 14 px. Settings are `.settings-section`, with `.settings-line` for words on the left and a button on the right.
+  - *Sizes:* labels 13/600 in `--muted`, text 14 to 16, a small heading 20/600, a page heading in `--font-display`. Nothing in capitals.
 - **Words:** sentence case, plain, no exclamation marks. The same thing has the same name everywhere.

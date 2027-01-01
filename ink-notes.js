@@ -41,7 +41,7 @@ function saveChange(note,rollback,description){
 }
 function renderLibrary(){
  const all=notes().slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
- return '<div class="ink-library-top"><div><span class="ink-eyebrow">HANDWRITTEN NOTEBOOK</span><h2>Your pages</h2><p>Open a page to continue writing with a stylus, mouse or touch.</p></div>'+
+ return '<div class="ink-library-top"><div><span class="ink-eyebrow">Handwritten notebook</span><h2>Your pages</h2><p>Open a page to continue writing with a stylus, mouse or touch.</p></div>'+
  '<button class="primary ink-create" type="button" data-ink="new">+ New ink page</button></div>'+
  (all.length?'<div class="ink-gallery">'+all.map(n=>
   '<button type="button" class="ink-note-card" data-ink="open" data-id="'+h(n.id)+'"><span class="ink-paper-thumb" aria-hidden="true">✎</span>'+

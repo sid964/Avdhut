@@ -111,7 +111,7 @@ html[data-theme=dark] :is(.field,.field input,.field select,.field textarea,
 }
 html[data-theme=dark] :is(.stat .number,.task-name,.material-card h3,.subject-card strong,
  .section-row h2,.hero h1,.brand strong,.modal h2,.resource-copy strong){
- color:#eee!important;
+ color:var(--ink)!important;
 }
 html[data-theme=dark] :is(.eyebrow,.link-btn,.resource-arrow,.subject-resource-btn,.subject-edit-btn,.material-type){
  color:#a9f2c9!important;

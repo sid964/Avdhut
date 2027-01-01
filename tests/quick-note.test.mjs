@@ -42,7 +42,7 @@ test('quick capture can make a handwritten sticky without modifying notebook not
 test('quick capture exposes an uncomplicated editor and keeps unfinished drafts in tab scope',()=>{
  const h=setup();
  h.handlers.click({target:{closest:selector=>selector==='#quickNoteBtn'?{}:null},preventDefault(){}});
- assert.match(h.markup,/JUST WRITE/);
+ assert.match(h.markup,/Just write/);
  assert.match(h.markup,/Save to Notebook/);
  assert.match(h.markup,/Optional details/);
  h.handlers.input({target:{id:'quickNoteText'}});

@@ -1,0 +1,86 @@
+'use strict';
+// The shared look on a computer: one size for each control, names instead of file ids, nothing past the edge.
+// Serve the repo on 127.0.0.1:8765 first.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const used=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/before-student-desk.json'),'utf8')).storage; // a desk with reading in it
+const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
+(async()=>{
+ const browser=await chromium.launch({args:['--disable-3d-apis'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})}),failed=[];
+ const open=async(width=1440,height=900,theme='dark',saved={})=>{
+  const page=await browser.newPage({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});page.errors=[];page.setDefaultTimeout(12000);page.on('pageerror',e=>page.errors.push(e.message));
+  await page.addInitScript(([theme,saved])=>{if(window===top&&!localStorage.getItem('psychdesk-tour-v1'))for(const [key,value] of Object.entries({...saved,'psychdesk-tour-v1':'done','psychdesk-theme':theme}))localStorage.setItem(key,value);},[theme,saved]);
+  await page.route(u=>!u.href.startsWith(base),r=>r.abort());
+  await page.goto(base);await page.waitForFunction(()=>window.PsychDeskCore?.ready&&document.querySelector('.desk-book-item'));return page;
+ };
+ const add=(page,part)=>page.evaluate(part=>PsychDeskCore.commitChange(d=>{const now=new Date().toISOString();
+  if(part.card)d.cards.push({id:'c1',question:'What is reliability?',answer:'How steady a measure is.',subjectId:'cog',due:now.slice(0,10),interval:0,reps:0});
+  if(part.source)d.research.push({id:'r1',title:'The magical number seven',authors:'Miller, G.',year:1956,journal:'Psychological Review',type:'article',subjectId:'cog',createdAt:now,updatedAt:now});
+  if(part.note)d.notes.push({id:'n1',title:'First note',content:'Text',subjectId:'cog',createdAt:now,updatedAt:now});
+  if(part.syllabus)d.preferences.syllabusEnabled=true;}),part);
+ const show=(page,tab)=>page.evaluate(async tab=>{await PsychDeskCore.setTab(tab);},tab);
+ const part=async(name,run)=>{if(only&&only!==name)return;try{await run();console.log('ok   '+name);}catch(e){failed.push(name);console.log('FAIL '+name+': '+e.message.split('\n').slice(0,6).join(' '));}};
+ const done=async page=>{assert.deepEqual(page.errors,[]);await page.close();};
+ await Promise.all([
+  part('today',async()=>{ // The strip under the header uses the whole row, and the links of one row of books line up.
+   for(const [width,height] of [[1440,900],[1024,768]]){
+    const page=await open(width,height,'dark',used);await page.locator('#deskToday .desk-continue').waitFor();
+    const r=await page.evaluate(()=>{const w=s=>document.querySelector(s)?.getBoundingClientRect();
+     return {strip:w('#deskToday').width,row:w('.desktop-bookshelf').width,title:w('#deskToday .desk-continue strong').width,
+      links:[...document.querySelectorAll('.desk-bookshelf-section .desk-book-item')].map(e=>[Math.round(e.getBoundingClientRect().top),Math.round(e.querySelector('.desk-book-read').getBoundingClientRect().top)])};});
+    assert.ok(r.strip>r.row*.95,`Today is ${Math.round(r.strip)} of ${Math.round(r.row)} px wide at ${width}`);assert.ok(r.title>120,'The book has room for its name: '+r.title);
+    const rows={};for(const [top,link] of r.links)(rows[top]||=new Set()).add(link);
+    for(const links of Object.values(rows))assert.equal(links.size,1,'Links of one row of books share a line: '+[...links]);
+    await done(page);
+   }
+  }),
+  part('search',async()=>{ // Every filter can be reached, and a result says which book it is from.
+   const page=await open();await page.keyboard.press('Control+k');await page.locator('#studySearchInput').waitFor();
+   const past=await page.evaluate(()=>[...document.querySelectorAll('#main [data-extras=filterSearch]')].filter(e=>e.getBoundingClientRect().right>document.querySelector('#main').getBoundingClientRect().right).map(e=>e.textContent));
+   assert.ok(await page.locator('#main [data-extras=filterSearch]').count()>8);assert.deepEqual(past,[],'Filters past the edge');
+   await page.fill('#studySearchInput','memory');await page.waitForFunction(()=>/Biological Psychology|biological-psychology-14e/.test(document.querySelector('#searchResults').innerText));
+   const text=await page.locator('#searchResults').innerText();
+   assert.doesNotMatch(text,/undefined|[a-z]+-\d+e\b/,'Books have names');await done(page);
+  }),
+  part('references',async()=>{ // Filters come with the first source, and a draft ends each part with one full stop.
+   const page=await open();await show(page,'research');await page.locator('.ref-quick-add').waitFor();
+   assert.equal(await page.locator('.ref-controls').count(),0,'Nothing to filter yet');
+   await add(page,{source:true});await show(page,'research');await page.locator('.ref-controls').waitFor();
+   assert.equal(await page.evaluate(()=>/\.\.\s*\(/.test(document.querySelector('#main').innerText)),false,'One full stop after an initial');
+   assert.match(await page.locator('#main').innerText(),/Miller, G\. \(1956\)/);await done(page);
+  }),
+  part('cards',async()=>{ // Numbers, labels and the question read as on every other screen.
+   const page=await open();await add(page,{card:true});await show(page,'cards');await page.locator('.review-q').waitFor();
+   const labels=await page.evaluate(()=>[...document.querySelectorAll('#main .stat-label,#main .eyebrow,#main .field label')].filter(e=>e.checkVisibility()).map(e=>e.innerText));
+   assert.ok(labels.length>3);for(const label of labels)assert.ok(label!==label.toUpperCase(),'Not in capitals: '+label);
+   const style=await page.evaluate(()=>({head:getComputedStyle(document.querySelector('#main .section-row h2')).color,ink:getComputedStyle(document.querySelector('.review-q')).color}));
+   assert.equal(style.head,style.ink,'One ink for headings');await done(page);
+  }),
+  part('library',async()=>{
+   const page=await open();await add(page,{note:true});await show(page,'files');await page.locator('.library-toolbar').waitFor();
+   assert.doesNotMatch(await page.locator('#main').innerText(),/\b1 (notes|files|PDFs|links)\b/i);await done(page);
+  }),
+  part('focus',async()=>{ // Boxes to tick are 20 px with a 44 px row; folds all carry the same mark.
+   const page=await open();await show(page,'focus');await page.locator('.focus-room-optional>summary').click();
+   const ticks=await page.evaluate(()=>[...document.querySelectorAll('#main input[type=checkbox]')].filter(e=>e.checkVisibility()).map(e=>[Math.round(e.getBoundingClientRect().width),Math.round(e.closest('label').getBoundingClientRect().height)]));
+   assert.ok(ticks.length>1);for(const [box,row] of ticks){assert.equal(box,20);assert.ok(row>=44,'Row '+row);}
+   assert.doesNotMatch(await page.locator('#main').innerText(),/⌄/);await done(page);
+  }),
+  part('settings',async()=>{ // Settings can be closed from the end of the list as well as from the top.
+   for(const theme of ['dark','light']){
+    const page=await open(1280,720,theme);await page.click('#settingsBtn');await page.locator('#modalRoot .settings-section').first().waitFor();
+    const r=await page.evaluate(()=>{const m=document.querySelector('#modalRoot .modal');const box=[m,...m.querySelectorAll('*'),m.parentElement].find(e=>e.scrollHeight>e.clientHeight+80&&/auto|scroll/.test(getComputedStyle(e).overflowY));box.scrollTo({top:box.scrollHeight,behavior:'instant'});
+     const c=m.querySelector('.close'),q=c.getBoundingClientRect(),hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return {moved:box.scrollTop,size:[q.width,q.height],hit:!!hit&&c.contains(hit),notes:Math.min(...[...m.querySelectorAll('.note')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};});
+    assert.ok(r.moved>80);assert.ok(r.hit,'Close is still there at the end of the list');assert.ok(Math.min(...r.size)>=44);assert.ok(r.notes>=14,'Explanations are '+r.notes+' px');
+    await page.locator('#modalRoot .close').click();await page.waitForFunction(()=>!document.querySelector('#modalRoot .modal'));await done(page);
+   }
+  }),
+  part('dictionary',async()=>{ // Importing is one fold away and stays as it was left; the chosen filter is announced.
+   const page=await open();await show(page,'dictionary');await page.locator('#psyOwnGlossary').waitFor({timeout:8000});
+   assert.equal(await page.locator('#psyPackImportBtn').isVisible(),false);await page.click('#psyOwnGlossary>summary');
+   await page.click('[data-psy=category][data-value=Learning]');await page.locator('#psyPackImportBtn').waitFor();
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[data-psy=category][aria-pressed=true]')].map(e=>e.dataset.value)),['Learning']);await done(page);
+  }),
+ ]);
+ await browser.close();
+ if(failed.length){console.error('Failed: '+failed.join(', '));process.exit(1);}console.log('The shared look holds on a computer.');
+})().catch(e=>{console.error(e);process.exit(1);});

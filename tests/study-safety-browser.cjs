@@ -96,7 +96,8 @@ async function cardsAndDictionary(browser){
  assert.equal(outside.filter(url=>/wikipedia/.test(url)).length,0,'typing sends nothing');
  await page.click('#psyOnlineSearch');await page.locator('#psyOnlineRetry').waitFor();
  assert.equal(outside.filter(url=>/wikipedia/.test(url)).length,1,'the button sends one request');
- // The import button is there, works, and survives a redraw.
+ // The import button is in its fold, works, and the fold stays open through a redraw.
+ assert.equal(await page.locator('#psyPackImportBtn').isVisible(),false);await page.click('#psyOwnGlossary>summary');
  for(const [name,mimeType,text] of [['a.csv','text/csv','term,definition\nZeta csvterm,A definition long enough to keep.'],['b.jsonl','application/x-ndjson','{"term":"Zeta jsonlterm","definition":"A definition long enough to keep."}'],['c.ndjson','application/x-ndjson','{"term":"Zeta ndjsonterm","definition":"A definition long enough to keep."}']]){
   const before=await page.evaluate(()=>PsychDeskDictionaryPacks.count());
   const [picker]=await Promise.all([page.waitForEvent('filechooser'),page.click('#psyPackImportBtn')]);await picker.setFiles({name,mimeType,buffer:Buffer.from(text)});
