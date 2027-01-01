@@ -17,7 +17,7 @@ console.log(rows.length+' existing questions');
 // Publish pointers only, not another copy of the questions or surrounding text.
 const refs=[];
 for(const [book,dir,marker] of [
- ['biological-psychology-14e','biological-psychology-assets/comprehensive-20261122','const psychdeskBookData'],
+ ['biological-psychology-14e','biological-psychology-assets/by-chapter-20270101','const psychdeskBookData'],
  ['psychopathology-9e','psychopathology-assets','const psychdeskBookData'],
  ['dsm5-2013','dsm5-assets','<script id="book-data"']
 ]){

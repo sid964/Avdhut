@@ -1,5 +1,5 @@
 'use strict';
-// The shared look on a computer: one size for each control, names instead of file ids, nothing past the edge.
+// The shared look, mostly on a computer: one size for each control, names instead of file ids, nothing past the edge.
 // Serve the repo on 127.0.0.1:8765 first.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
 const used=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/before-student-desk.json'),'utf8')).storage; // a desk with reading in it
@@ -79,6 +79,26 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
    assert.equal(await page.locator('#psyPackImportBtn').isVisible(),false);await page.click('#psyOwnGlossary>summary');
    await page.click('[data-psy=category][data-value=Learning]');await page.locator('#psyPackImportBtn').waitFor();
    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[data-psy=category][aria-pressed=true]')].map(e=>e.dataset.value)),['Learning']);await done(page);
+  }),
+  part('touch',async()=>{ // On a phone every button of the frame and of a book's own bar is 44 px to touch, and words in the World can be read.
+   const small=(page,selector)=>page.evaluate(selector=>[...document.querySelectorAll(selector)].filter(e=>e.checkVisibility()&&e.offsetWidth>2).map(e=>{const r=e.getBoundingClientRect();return [(e.ariaLabel||e.textContent).trim().slice(0,30),Math.round(r.width),Math.round(r.height)];}).filter(([,w,h])=>w<44||h<44),selector);
+   const page=await open(390,844);assert.ok(await page.locator('.topbar button:visible').count()>3);assert.deepEqual(await small(page,'.topbar button'),[]);
+   await show(page,'dictionary');await page.locator('[data-psy=toggleSaved]').waitFor();assert.deepEqual(await small(page,'[data-psy=category],[data-psy=toggleSaved]'),[]);
+   for(const book of ['icd-11-cddr','dsm5-2013']){await page.goto(base+book+'.html');await page.locator('#continueBtn').waitFor();assert.deepEqual(await small(page,'.topbar button,body>header button,.library button'),[],book);}
+   await page.goto(base+'world/index.html');
+   assert.ok(await page.evaluate(()=>Math.min(...[...document.querySelectorAll('.world-shell *')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize))))>=12,'World text is 12 px or more');
+   await done(page);
+  }),
+  part('pictures',async()=>{ // Biological Psychology opens with its words; a chapter's pictures are fetched when one of them is near.
+   const page=await open(1280,800),asked=[];page.on('request',r=>{if(/pictures-\d+/.test(r.url()))asked.push(r.url().match(/pictures-\d+/)[0]);});
+   await page.goto(base+'biological-psychology-14e.html');await page.locator('.chapter-card').first().waitFor();assert.deepEqual(asked,[]);
+   assert.ok(await page.evaluate(()=>document.documentElement.outerHTML.length)<8e6,'The pictures are not in the page');
+   await page.evaluate(()=>location.hash='read=bp14-m1-1');await page.locator('.classroom-topic').first().waitFor();
+   await page.evaluate(()=>{document.querySelectorAll('#viewport details').forEach(d=>d.open=true);document.querySelector('#viewport .book-figure img').scrollIntoView();});
+   await page.waitForFunction(()=>{const img=document.querySelector('#viewport .book-figure img');return img.complete&&img.naturalWidth>100&&/^data:image\/webp/.test(img.src);});
+   assert.deepEqual([...new Set(asked)],['pictures-01']);assert.equal(asked.length,1,'One request for the chapter');
+   assert.equal(await page.evaluate(async()=>{let n=0;for(const p of PARTS)for(const f of p.classroomFigures||[]){const i=new Image();i.src=await loadPicture(f.image);await i.decode();n++;}return n;}),136);
+   await done(page);
   }),
  ]);
  await browser.close();

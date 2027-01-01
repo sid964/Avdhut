@@ -2,7 +2,7 @@
 Replaces working notes to ourselves with plain sentences for students, and points the
 books at PsychDesk's own fonts. Study explanations, questions and figures are not touched."""
 import re,glob,sys,json
-BOOKS={'bio':sorted(glob.glob('biological-psychology-assets/comprehensive-20261122/part-*.txt')),'psy':sorted(glob.glob('psychopathology-assets/part-*.txt'))+['psychopathology-assets/extra-diagrams.js'],'singh':['singh-research-methods.html'],'dsm':sorted(glob.glob('dsm5-assets/part-*.txt')),'corey':['counseling-psychotherapy-corey-9e.html']}
+BOOKS={'bio':sorted(glob.glob('biological-psychology-assets/by-chapter-20270101/part-*.txt')),'psy':sorted(glob.glob('psychopathology-assets/part-*.txt'))+['psychopathology-assets/extra-diagrams.js'],'singh':['singh-research-methods.html'],'dsm':sorted(glob.glob('dsm5-assets/part-*.txt')),'corey':['counseling-psychotherapy-corey-9e.html']}
 NAME={'bio':'Biological Psychology','psy':'Psychopathology','singh':'Research Methods','dsm':'DSM-5','corey':'Counseling and Psychotherapy'}
 STAY=' Your bookmarks, highlights and notes stay in this browser.'
 SAME=[('<div class="kicker">Psychology / Reading room</div>','<div class="kicker">Study notes</div>'),('<h2>Chapter shelves</h2>','<h2>Chapters</h2>'),(' extra points · source-linked',' more points from the book'),

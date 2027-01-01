@@ -71,7 +71,7 @@
  }
  async function mount(target){
   box=target;if(session){if(session.finished)finish();else{question();stop();ticker=setInterval(tick,250);}return;}box.innerHTML='<button type="button" class="primary" data-start-practice>Set up practice test</button>';
-  box.querySelector('button').onclick=async()=>{const current=box;current.textContent='Loading existing questions…';try{if(!pool){loading ||= Promise.all(['study-notes/practice-index.json','study-notes/practice-sources.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load questions');return r.json()})));[pool,refs]=await loading}if(current.isConnected){box=current;setup()}}catch(e){loading=null;if(current.isConnected){mount(current);current.append(document.createTextNode(' Could not load questions. Try again.'))}}};
+  box.querySelector('button').onclick=async()=>{const current=box;current.textContent='Loading existing questions…';try{if(!pool){loading ||= Promise.all(['study-notes/practice-index.json','study-notes/practice-sources.json?v=2'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load questions');return r.json()})));[pool,refs]=await loading}if(current.isConnected){box=current;setup()}}catch(e){loading=null;if(current.isConnected){mount(current);current.append(document.createTextNode(' Could not load questions. Try again.'))}}};
  }
  window.addEventListener('psychdesk:tab-changed',()=>{stop();session=null});
  window.PsychDeskPractice={mount};

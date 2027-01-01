@@ -5,7 +5,7 @@
 if(process.argv[2]==='--notes-book'){require('./build-concepts-notes.cjs').add(process.argv[3]);process.exit(0);}
 const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
 const {draw}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const ASSETS={'biological-psychology-14e':'biological-psychology-assets/comprehensive-20261122'};
+const ASSETS={'biological-psychology-14e':'biological-psychology-assets/by-chapter-20270101'};
 const BOOKS=['biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','counseling-psychotherapy-corey-9e'];
 // Drawings chosen by hand, made for another book on the same topic. No picture is given to two concepts of one book.
 //   book | concept | its title | drawing | book it was drawn for | title of the drawing
@@ -39,6 +39,8 @@ function redraw(d){
  const browser=await chromium.launch(),page=await browser.newPage(),index=[];
  for(const [b,id] of BOOKS.entries()){
   await page.goto('http://127.0.0.1:8765/'+id+'.html');await page.waitForSelector('[data-read]',{state:'attached'});
+  // Biological Psychology fetches its pictures a chapter at a time; here all of them are wanted.
+  await page.evaluate(async()=>{if(typeof loadPicture==='function')for(const p of PARTS)for(const f of p.classroomFigures||[])f.image=await loadPicture(f.image);});
   const book=await page.evaluate(()=>{
    const chapters=CHAPTERS.map(c=>c.title),at=new Map(CHAPTERS.map((c,i)=>[c.id,i]));
    for(const [i,c] of CHAPTERS.entries())for(const m of c.modules){at.set(m.id,i);at.set(m.readingPartId,i);}
@@ -53,7 +55,7 @@ function redraw(d){
   });
   let drawn=0,again=0;fs.mkdirSync(path.join(out,'diagrams'),{recursive:true});
   if(book.concepts.some(c=>c.g.length)){
-   const dir=ASSETS[id],parts=fs.readdirSync(path.join(__dirname,'..',dir)).filter(f=>/^part-\d+\.txt$/.test(f)).sort(),text=parts.map(f=>fs.readFileSync(path.join(__dirname,'..',dir,f),'utf8'));
+   const dir=ASSETS[id],parts=fs.readdirSync(path.join(__dirname,'..',dir)).filter(f=>/^pictures-\d+\.txt$/.test(f)).sort(),text=parts.map(f=>fs.readFileSync(path.join(__dirname,'..',dir,f),'utf8'));
    const whole=text.join('');book.files={dir,parts,sizes:text.map(t=>t.length)};
    for(const c of book.concepts)c.g=c.g.map(([number,title,image,w,h])=>{const at=whole.indexOf(image);if(at<0)throw Error('Figure '+number+' is not in the files');return [number,title,at,image.length,w,h];});
   }
