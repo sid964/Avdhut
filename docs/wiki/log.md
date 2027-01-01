@@ -20,3 +20,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Cycle 11: a book's contents keep the current topic marked when the text settles or the list is redrawn; Today says when the daily goal is reached. Not tried in a browser.
 - 2027-01-01 · Checks that scroll a book by script send a wheel event first, so the book does not put the saved place back (`issues.md` row 38).
 - 2027-01-01 · Cycle 12: "Dispute the belief" in Concept Lab works on fast screens and lets go when the slider is moved (`issues.md` row 39). Not tried in a browser.
+- 2027-01-01 · Cycle 13: an exam date in the Syllabus gives the days left and the pace to finish; the next exam shows under Today. `companion-reading-browser` waits for the book's new width before it scrolls. Not tried in a browser.

@@ -1,6 +1,6 @@
 {
- "app.css?v=4a8b037f69": "4a8b037f69113a70",
- "app.js?v=loop-1": "43ec1ffec970f6d2",
+ "app.css?v=b7313042a8": "b7313042a85e7ef1",
+ "app.js?v=loop-1": "45a6bc56edd581c9",
  "autopilot/garden.js?v=repair-20261112": "bb8b108db11077eb",
  "autopilot/imports.js?v=phase2-1": "d9be4325d5c76bcb",
  "autopilot/preparation.js?v=phase2-1": "f3f724356a7e0efd",
@@ -9,7 +9,7 @@
  "bio-book-index.js?v=right-1": "d98726d13e1149d1",
  "book-catalog.js?v=desktop-20261122": "64faf2cd02075332",
  "book-motion.js?v=start-1": "46b7addcd572191e",
- "book-reader.js?v=loop-1": "3c20422d1229884b",
+ "book-reader.js?v=loop-1": "41caf3a238386880",
  "book-suggestions.config.js?v=bookshelf-refine-2": "1747adcaaa57647e",
  "book-suggestions.js?v=bookshelf-refine-2": "714fc231a94f06e3",
  "cloud.js?v=loop-1": "21f6304312cb4f74",
