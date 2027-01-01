@@ -58,7 +58,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
     const page=await open();await page.click('a[href="./biopsychology-pinel-11e.html"]');
     let frame;for(let i=0;i<80&&!(frame=page.frames().find(f=>f!==page.mainFrame()&&f.url().includes('biopsychology')));i++)await page.waitForTimeout(100);
     await frame.waitForSelector('[data-read]');await page.waitForTimeout(1800);
-    await frame.evaluate(()=>document.querySelector('[data-read]').click());await page.waitForTimeout(1800);
+    await frame.evaluate(()=>document.querySelector('[data-read]').click());await frame.waitForFunction(()=>window.SplitText&&window.CustomEase);await page.waitForTimeout(1800);
     const both=await frame.evaluate(()=>new Promise(done=>{const seen=[];document.querySelector('#nextBtn').click();const t=performance.now();(function look(){
      const ghost=document.querySelector('.silk-ghost>*'),now=document.querySelector('#viewport>*');
      if(ghost&&now)seen.push(Math.min(+getComputedStyle(ghost).opacity,+getComputedStyle(now).opacity));

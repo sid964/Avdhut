@@ -35,6 +35,7 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 29 | Biological Psychology does not open within 20 s on a slow phone | High | 136 pictures (4.2 of 5.45 MB compressed) were written into the page's text | Text in `part-*.txt`, pictures in one `pictures-<chapter>.txt` each, fetched when a picture is near. Concept Lab and practice find their pieces by character position, so their indexes were made again | `interface-browser` pictures |
 | 30 | Phone: search, theme, account and a book's own buttons are 38 to 40 px; words in the World are 8 to 10 px | Medium | Sizes set screen by screen | 44 px in every bar, 12 px at least | `interface-browser` touch |
 | 31 | The live check would fail after the repository got its old name back | Medium | The address is written in `verify-live-release.cjs` | Changed; if the repository is renamed, change it there and in the README | the workflow |
+| 32 | Phones up to 375 px: Settings drops to a second row, under the welcome card | Medium | The name kept its width and the row wrapped | One row; the name gives way, below 380 px only the sign is shown | `interface-browser` touch, `study-safety-browser` |
 
 ## Known and open
 

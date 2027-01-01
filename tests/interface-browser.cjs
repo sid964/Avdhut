@@ -83,6 +83,10 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
   part('touch',async()=>{ // On a phone every button of the frame and of a book's own bar is 44 px to touch, and words in the World can be read.
    const small=(page,selector)=>page.evaluate(selector=>[...document.querySelectorAll(selector)].filter(e=>e.checkVisibility()&&e.offsetWidth>2).map(e=>{const r=e.getBoundingClientRect();return [(e.ariaLabel||e.textContent).trim().slice(0,30),Math.round(r.width),Math.round(r.height)];}).filter(([,w,h])=>w<44||h<44),selector);
    const page=await open(390,844);assert.ok(await page.locator('.topbar button:visible').count()>3);assert.deepEqual(await small(page,'.topbar button'),[]);
+   for(const width of [320,360,390]){await page.setViewportSize({width,height:740});
+    const bar=await page.evaluate(()=>[...document.querySelectorAll('.topbar .brand-mark,.topbar .brand strong,.topbar button')].filter(e=>e.offsetWidth>2).map(e=>e.getBoundingClientRect()).map(r=>[r.left,r.right,r.top+r.height/2]));
+    bar.reduce((a,b)=>{assert.ok(b[0]>=a[1]-1&&Math.abs(a[2]-b[2])<3,'One row, nothing over another at '+width);return b;});}
+   await page.setViewportSize({width:390,height:844});
    await show(page,'dictionary');await page.locator('[data-psy=toggleSaved]').waitFor();assert.deepEqual(await small(page,'[data-psy=category],[data-psy=toggleSaved]'),[]);
    for(const book of ['icd-11-cddr','dsm5-2013']){await page.goto(base+book+'.html');await page.locator('#continueBtn').waitFor();assert.deepEqual(await small(page,'.topbar button,body>header button,.library button'),[],book);}
    await page.goto(base+'world/index.html');

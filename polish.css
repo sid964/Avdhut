@@ -623,10 +623,15 @@ html[data-theme=dark] {--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 @layer polish {
 @media (max-width:899px) {
  .topbar :is(.icon-btn,.account-chip,.drive-status-chip) {min-width:44px!important;min-height:44px!important;margin:0!important}
- .topbar .top-actions {gap:0!important}
  :is(#main,#modalRoot) .link-btn {min-height:44px!important}
  #main :is(.psy-tabs,.study-filter-row,.psy-filter-row) button {min-width:44px;min-height:44px!important}
  #main [data-psy=category],#main [data-psy=era],#main .psy-chips [data-psy=toggleSaved],#main :is([data-psy=toggleSaved],[data-psy=toggleTimelineSaved]):not(#x) {min-width:44px;min-height:44px!important}
 }
+/* One row on every phone: the name gives way first, and without room for it only the sign stays. */
+@media (max-width:599px) {
+ .app-shell .topbar {flex-wrap:nowrap!important;gap:0!important}
+ .topbar .brand {flex:1 1 0!important;width:auto!important;min-width:0!important}
+}
+@media (max-width:379px) {.topbar .brand strong {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}}
 @media (max-width:350px) {.topbar :is(.icon-btn,.account-chip,.drive-status-chip) {min-width:40px!important;width:40px!important}}
 }
