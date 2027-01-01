@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const V={open:'3',data:'4',shell:'788910a6'};
+const V={open:'3',data:'4',shell:'start-1'};
 
 function parse(text,name){
  const chapters=[];let topic=null;
@@ -107,7 +107,7 @@ function page(b,about){
  const label=b.short||b.title;
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Study notes for ${esc(b.title)}: ${esc(about)}">
 <link rel="canonical" href="https://sid964.github.io/psychdesk/${b.id}.html">
-<title>${esc(label)} · PsychDesk</title></head><body style="margin:0;background:#faf8f3;color:#2c2924;font:16px system-ui,sans-serif"><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
+<title>${esc(label)} · PsychDesk</title><link rel="icon" href="./icons/icon-192.png"><script src="./reader-start.js?v=1"></script><link rel="prefetch" href="./fonts.css?v=2"><link rel="prefetch" href="./motion-tokens.css?v=silk-1"><link rel="prefetch" href="./silk-reader.css?v=silk-1"><link rel="prefetch" href="./reader-theme.css?v=6"><link rel="prefetch" href="./reader-page.css?v=3"><link rel="prefetch" href="./reader-place.js?v=b798c201"><link rel="prefetch" href="./reader-frame.js?v=262f6d96"><link rel="prefetch" href="./reader-type.js?v=1"><link rel="prefetch" href="./silk-reader.js?v=silk-3"><style>body{margin:0;background:#f7f4ec;color:#24211c;font:16px/1.6 system-ui,sans-serif}html[data-paper=dark] body{background:#000;color:#efeae0}</style></head><body><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
 `;
 }
 
