@@ -18,8 +18,17 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  await page.click('[data-book="3"]');const again=page.locator('.clab-shelf .clab-card').first();await again.scrollIntoViewIfNeeded();await settle(300);await page.evaluate(()=>addEventListener('click',()=>{window.clickedAt=Math.round(document.querySelector('.clab-shelf .clab-card').getBoundingClientRect().top);},{capture:true,once:true}));await again.click();const at=await page.evaluate(()=>clickedAt);await page.waitForSelector('.clab-lesson');
  if(await page.locator('.clab-next [data-open]').count()){await page.locator('.clab-next [data-open]').first().click();await settle(300);}
  await page.click('[data-home]');await page.waitForSelector('.clab-story');await settle(300);const back=await page.evaluate(()=>Math.round(document.querySelector('.clab-shelf .clab-card').getBoundingClientRect().top));assert(Math.abs(back-at)<3,'the card was at '+at+' and is now at '+back);assert(was>0);
- await page.evaluate(()=>scrollTo(0,0));await page.fill('.clab-hero [data-query]','ocd');assert.match(await page.textContent('.clab-found'),/Obsessive-Compulsive/);await page.fill('.clab-hero [data-query]','memory');assert(await page.locator('.clab-found button').count()>1,'the first search box lists matches');
- await page.fill('#clabSearch','transference');assert(await page.locator('.clab-shelf .clab-card').count()>0);await page.click('[data-book="0"]');assert.equal(await page.inputValue('#clabSearch'),'');
+ await page.evaluate(()=>scrollTo(0,0));assert.match(await page.textContent('#clabSearchStatus'),new RegExp(require('../concepts/index.json').reduce((n,b)=>n+b.concepts.length,0).toLocaleString('en-US')+' concepts across 12 books'));
+ await page.fill('#clabSearch','ocd');assert.match(await page.textContent('#clabSearchResults'),/OCD|Obsessive.compulsive/i);
+ await page.fill('#clabSearch','memory');assert.equal(await page.locator('#clabSearchResults button').count(),24);
+ await page.click('[data-search-more]');assert.equal(await page.locator('#clabSearchResults button').count(),48);
+ await page.fill('#clabSearch','transference');assert(await page.locator('#clabSearchResults .clab-card').count()>0);
+ await page.locator('[data-search-book]').selectOption('4');assert(await page.locator('#clabSearchResults .clab-card').count()>0);
+ await page.locator('#clabSearch').focus();await page.keyboard.press('ArrowDown');assert(await page.locator('#clabSearchResults button').first().evaluate(e=>e===document.activeElement));
+ await page.keyboard.press('Enter');await page.waitForSelector('.clab-lesson');await page.click('[data-home]');await page.waitForSelector('#clabSearch');
+ assert.equal(await page.inputValue('#clabSearch'),'transference');assert.equal(await page.inputValue('[data-search-book]'),'4');
+ await page.click('[data-clear-search]');assert.equal(await page.inputValue('#clabSearch'),'');
+ await page.click('[data-book="0"]');assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);
  await page.click('[data-start-practice]');await page.waitForSelector('[data-practice-setup]');
  const spill=()=>page.evaluate(()=>[...document.querySelectorAll('.clab *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('svg')).length);
  assert.equal(await spill(),0,'home overflows at '+width);

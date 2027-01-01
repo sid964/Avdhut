@@ -29,17 +29,32 @@
 .clab-hero :is(input,button) {pointer-events:auto}
 #main .clab-hero h1 {font-size:clamp(40px,5.1cqi,72px);line-height:1.02}
 #main .clab-hero>p {max-width:34ch;font-size:15px;line-height:1.6;color:var(--soft)}
-.clab-ask span {display:block;margin-bottom:4px;font-size:13px;color:var(--soft)}
-#main .clab .clab-ask input {width:100%;min-height:48px;padding:0;font:400 17px/1 var(--font-ui);color:var(--pale);background:none!important;border:solid #6b655d!important;border-width:0 0 1px!important;border-radius:0!important;box-shadow:none;caret-color:var(--coral);transition:border-color .2s}
-#main .clab .clab-ask input:focus {border-color:var(--coral)!important;box-shadow:0 1px 0 var(--coral)!important;outline:0!important}
-.clab-ask input::placeholder {color:#8d877e;opacity:1}
-.clab-found {min-height:204px;margin-top:calc(-1*var(--space-3))!important;font-size:14px;color:var(--soft)}
-.clab-found li {padding:6px 0}
-.clab-found li:has(button) {padding:0}
-.clab-found button:not([data-jump]) strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.clab-found button {display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);width:100%;min-height:40px;padding:0}
-.clab-found strong {font-weight:500;color:var(--pale)}
-.clab-found span {flex:none;font-size:12px;color:var(--soft)}
+.clab .clab-hero-search {align-self:flex-start;min-height:44px;padding:0;color:var(--coral);border-bottom:1px solid var(--coral)}
+/* Search is the first, lightweight section. Results never load a lesson until opened. */
+#main .clab>section.clab-search {padding:clamp(24px,3.5cqi,48px) var(--edge) clamp(20px,3cqi,38px);border-bottom:1px solid var(--hair);scroll-margin-top:var(--bar)}
+#main .clab .clab-search>h2 {font-size:clamp(28px,3.4cqi,44px);margin-bottom:var(--space-3)}
+.clab-search-controls {display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,240px) auto;align-items:end;gap:12px;max-width:100%}
+.clab-search-controls label {display:block;min-width:0}
+.clab-search-controls label span {display:block;font-size:13px;color:var(--soft);margin-bottom:5px}
+#main .clab .clab-search-controls :is(input,select) {display:block;width:100%;min-width:0;min-height:48px;padding:10px 13px;font:400 15px/1.4 var(--font-ui);color:var(--pale);background:#111!important;border:1px solid #645d57!important;border-radius:8px!important;box-shadow:none;outline-offset:3px}
+#main .clab .clab-search-controls :is(input,select):focus-visible {border-color:var(--coral)!important;outline:2px solid var(--coral)}
+.clab-search-controls input::placeholder {color:var(--soft);opacity:1}
+.clab .clab-search-controls [data-clear-search] {min-height:48px;padding:0 10px;color:var(--coral)}
+.clab .clab-search-controls [data-clear-search][hidden] {display:none}
+#main .clab .clab-search-status {font-size:13px;line-height:1.5;color:var(--soft);margin:12px 0 5px;font-variant-numeric:tabular-nums}
+#main .clab .clab-search-results {margin-top:8px}
+.clab .clab-search-results .clab-card {min-height:64px;padding:12px 2px}
+.clab .clab-search-results .clab-card em {overflow-wrap:anywhere}
+.clab .clab-search .clab-more {margin-top:8px}
+.clab .clab-search-browse {font-size:13px;display:inline-block}
+.clab .clab-nav {overflow-x:auto;white-space:nowrap}
+@container (max-width:600px) {
+ .clab-search-controls {grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .clab-search-input {grid-column:1/-1}
+ .clab-search-controls .clab-search-book {grid-column:1}
+ .clab-bar.clab-nav {gap:12px}
+ .clab .clab-bar.clab-nav button {font-size:13px;flex:none}
+}
 .clab-tip {position:absolute;z-index:2;left:0;top:0;max-width:280px;padding:8px 12px!important;background:#000;border:1px solid var(--hair);border-radius:8px;font-size:12px;line-height:1.45;color:var(--soft);pointer-events:none;opacity:0;transition:opacity .12s}
 .clab-tip.is-on {opacity:1}
 .clab-tip strong {display:block;font-size:14px;font-weight:600;color:var(--pale)}
@@ -171,7 +186,6 @@
  .clab-bench strong {display:block;font-size:clamp(22px,2.1cqi,30px)}
  .clab-bench .is-on strong {color:var(--pale)}
  .clab-bench li:last-child button {border-bottom:0}
- .clab-find .clab-ask {max-width:440px}
  .clab-read:has(>:nth-child(2)) {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .clab-read>.clab-head {grid-area:1/1}
  .clab-read>.clab-head~.clab-words {grid-area:2/1}
@@ -188,12 +202,11 @@
  .clab-story {height:auto;overflow:visible}
  .clab-story .clab-hero {position:relative;inset:auto;width:auto;min-height:calc(max(700px,100svh));justify-content:flex-start;padding:var(--space-4) var(--edge) 0}
  .clab-story .clab-scene {height:max(700px,100svh)}
- .clab-found {min-height:0}
  .clab-bar.clab-nav {justify-content:flex-start}
 }
 @media(hover:hover) and (pointer:fine) {
  .clab .clab-nav button:hover,.clab .clab-find [role=group] button:hover,.clab .clab-back:hover {color:var(--pale)}
- .clab .clab-card:hover strong,.clab .clab-found button:hover strong,.clab .clab-shelf summary:hover strong {color:var(--coral)}
+ .clab .clab-card:hover strong,.clab .clab-shelf summary:hover strong {color:var(--coral)}
  .clab .clab-card strong {transition:color .15s ease}
  .clab :is(.clab-choices,.clab-actions button+button,.clab-keys) button:hover {border-color:var(--pale)}
 }
