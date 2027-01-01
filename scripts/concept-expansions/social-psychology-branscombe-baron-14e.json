@@ -1,0 +1,1520 @@
+{
+ "edition": "Branscombe & Baron, Social Psychology, 14th ed.",
+ "points": [
+  [
+   0,
+   2,
+   2,
+   "Social neuroscience",
+   "Social neuroscience"
+  ],
+  [
+   0,
+   2,
+   3,
+   "Implicit processes",
+   "Implicit processes"
+  ],
+  [
+   0,
+   2,
+   4,
+   "Multicultural perspective",
+   "Multicultural perspective"
+  ],
+  [
+   0,
+   3,
+   0,
+   "Naturalistic observation",
+   "Naturalistic observation"
+  ],
+  [
+   0,
+   3,
+   1,
+   "Survey",
+   "Survey"
+  ],
+  [
+   0,
+   3,
+   2,
+   "Correlation",
+   "Correlation"
+  ],
+  [
+   0,
+   4,
+   0,
+   "Random assignment",
+   "Random assignment"
+  ],
+  [
+   0,
+   4,
+   1,
+   "Confounding",
+   "Confounding"
+  ],
+  [
+   0,
+   4,
+   2,
+   "Mediating variables",
+   "Mediating variables"
+  ],
+  [
+   0,
+   4,
+   3,
+   "Meta-analysis",
+   "Meta-analysis"
+  ],
+  [
+   0,
+   5,
+   0,
+   "Deception",
+   "Deception"
+  ],
+  [
+   0,
+   5,
+   1,
+   "Informed consent",
+   "Informed consent"
+  ],
+  [
+   0,
+   5,
+   2,
+   "Debriefing",
+   "Debriefing"
+  ],
+  [
+   1,
+   0,
+   0,
+   "Representativeness heuristic",
+   "Representativeness"
+  ],
+  [
+   1,
+   0,
+   1,
+   "Availability heuristic",
+   "Availability"
+  ],
+  [
+   1,
+   0,
+   3,
+   "Status quo heuristic",
+   "Status quo"
+  ],
+  [
+   1,
+   1,
+   1,
+   "Priming",
+   "Priming"
+  ],
+  [
+   1,
+   1,
+   2,
+   "Perseverance effect",
+   "Perseverance effect"
+  ],
+  [
+   1,
+   1,
+   4,
+   "Metaphor",
+   "Metaphor"
+  ],
+  [
+   1,
+   2,
+   0,
+   "Automatic processing",
+   "Automatic processing"
+  ],
+  [
+   1,
+   2,
+   1,
+   "Controlled processing",
+   "Controlled processing"
+  ],
+  [
+   1,
+   3,
+   1,
+   "Planning fallacy",
+   "Planning fallacy"
+  ],
+  [
+   1,
+   3,
+   2,
+   "Optimistic bias",
+   "Optimistic bias"
+  ],
+  [
+   1,
+   3,
+   3,
+   "Counterfactual thinking",
+   "Counterfactual thinking"
+  ],
+  [
+   1,
+   3,
+   4,
+   "Magical thinking",
+   "Magical thinking"
+  ],
+  [
+   1,
+   3,
+   5,
+   "Terror management",
+   "Terror management"
+  ],
+  [
+   1,
+   4,
+   0,
+   "Mood congruence effects",
+   "Mood congruence effects"
+  ],
+  [
+   1,
+   4,
+   1,
+   "Mood-dependent memory",
+   "Mood-dependent memory"
+  ],
+  [
+   1,
+   4,
+   3,
+   "Affective forecasts",
+   "Affective forecasts"
+  ],
+  [
+   2,
+   0,
+   0,
+   "Facial expressions",
+   "Facial expressions"
+  ],
+  [
+   2,
+   0,
+   2,
+   "Body language",
+   "Body language"
+  ],
+  [
+   2,
+   1,
+   0,
+   "Facial feedback hypothesis",
+   "Facial feedback hypothesis"
+  ],
+  [
+   2,
+   1,
+   1,
+   "Paralanguage",
+   "Paralanguage"
+  ],
+  [
+   2,
+   2,
+   0,
+   "Microexpressions",
+   "Microexpressions"
+  ],
+  [
+   2,
+   2,
+   1,
+   "Interchannel discrepancies",
+   "Interchannel discrepancies"
+  ],
+  [
+   2,
+   2,
+   4,
+   "Linguistic style",
+   "Linguistic style"
+  ],
+  [
+   2,
+   3,
+   0,
+   "Correspondent inference",
+   "Correspondent inference"
+  ],
+  [
+   2,
+   4,
+   0,
+   "Correspondence bias",
+   "Correspondence bias"
+  ],
+  [
+   2,
+   4,
+   1,
+   "Actor-observer effect",
+   "Actor-observer effect"
+  ],
+  [
+   2,
+   4,
+   2,
+   "Self-serving bias",
+   "Self-serving bias"
+  ],
+  [
+   2,
+   5,
+   1,
+   "Thin-slice judgments",
+   "Thin slices"
+  ],
+  [
+   2,
+   5,
+   3,
+   "Self-enhancement",
+   "Self-enhancement"
+  ],
+  [
+   3,
+   0,
+   0,
+   "Self-verification theory",
+   "Self-verification"
+  ],
+  [
+   3,
+   2,
+   0,
+   "Social identity theory",
+   "Social identity theory"
+  ],
+  [
+   3,
+   2,
+   1,
+   "Self-construal",
+   "Self-construal"
+  ],
+  [
+   3,
+   3,
+   0,
+   "Possible selves",
+   "Possible selves"
+  ],
+  [
+   3,
+   3,
+   1,
+   "Autobiographical memory",
+   "Autobiographical memory"
+  ],
+  [
+   3,
+   3,
+   2,
+   "Self-control",
+   "Self-control"
+  ],
+  [
+   3,
+   3,
+   3,
+   "Ego-depletion",
+   "Ego-depletion"
+  ],
+  [
+   3,
+   4,
+   2,
+   "Upward comparison",
+   "Upward comparison"
+  ],
+  [
+   3,
+   4,
+   3,
+   "Self-evaluation maintenance",
+   "Self-evaluation maintenance"
+  ],
+  [
+   3,
+   4,
+   4,
+   "Above average effect",
+   "Above average effect"
+  ],
+  [
+   3,
+   5,
+   3,
+   "Stereotype threat",
+   "Stereotype threat"
+  ],
+  [
+   4,
+   0,
+   0,
+   "Classical conditioning",
+   "Classical conditioning"
+  ],
+  [
+   4,
+   0,
+   1,
+   "Illusion of truth effect",
+   "Illusion of truth effect"
+  ],
+  [
+   4,
+   0,
+   2,
+   "Instrumental conditioning",
+   "Instrumental conditioning"
+  ],
+  [
+   4,
+   0,
+   3,
+   "Observational learning",
+   "Observational learning"
+  ],
+  [
+   4,
+   1,
+   2,
+   "Vested interest",
+   "Vested interest"
+  ],
+  [
+   4,
+   1,
+   3,
+   "Direct experience",
+   "Direct experience"
+  ],
+  [
+   4,
+   2,
+   0,
+   "Theory of planned behaviour",
+   "Theory of planned behaviour"
+  ],
+  [
+   4,
+   2,
+   1,
+   "Implementation intentions",
+   "Implementation intentions"
+  ],
+  [
+   4,
+   2,
+   2,
+   "Attitude-to-behaviour process model",
+   "Attitude-to-behaviour process model"
+  ],
+  [
+   4,
+   2,
+   3,
+   "Habit",
+   "Habit"
+  ],
+  [
+   4,
+   3,
+   1,
+   "Fear appeals",
+   "Fear appeals"
+  ],
+  [
+   4,
+   4,
+   0,
+   "Reactance",
+   "Reactance"
+  ],
+  [
+   4,
+   4,
+   1,
+   "Forewarning",
+   "Forewarning"
+  ],
+  [
+   4,
+   4,
+   2,
+   "Selective avoidance",
+   "Selective avoidance"
+  ],
+  [
+   4,
+   5,
+   0,
+   "Induced compliance",
+   "Induced compliance"
+  ],
+  [
+   4,
+   5,
+   1,
+   "Less-leads-to-more effect",
+   "Less-leads-to-more effect"
+  ],
+  [
+   5,
+   1,
+   0,
+   "Gender stereotypes",
+   "Gender stereotypes"
+  ],
+  [
+   5,
+   1,
+   1,
+   "Glass ceiling",
+   "Glass ceiling"
+  ],
+  [
+   5,
+   1,
+   2,
+   "Tokenism",
+   "Tokenism"
+  ],
+  [
+   5,
+   1,
+   3,
+   "Shifting standards",
+   "Shifting standards"
+  ],
+  [
+   5,
+   2,
+   1,
+   "Subtyping",
+   "Subtyping"
+  ],
+  [
+   5,
+   3,
+   1,
+   "Realistic conflict theory",
+   "Realistic conflict theory"
+  ],
+  [
+   5,
+   3,
+   2,
+   "Superordinate goals",
+   "Superordinate goals"
+  ],
+  [
+   5,
+   3,
+   3,
+   "Social categorisation",
+   "Social categorisation"
+  ],
+  [
+   5,
+   4,
+   0,
+   "Modern racism",
+   "Modern racism"
+  ],
+  [
+   5,
+   4,
+   1,
+   "Implicit associations",
+   "Implicit associations"
+  ],
+  [
+   5,
+   5,
+   0,
+   "Contact hypothesis",
+   "Contact hypothesis"
+  ],
+  [
+   6,
+   0,
+   0,
+   "Social exclusion",
+   "Social exclusion"
+  ],
+  [
+   6,
+   1,
+   0,
+   "Proximity",
+   "Proximity"
+  ],
+  [
+   6,
+   1,
+   1,
+   "Physical attractiveness",
+   "Physical attractiveness"
+  ],
+  [
+   6,
+   2,
+   2,
+   "Balance theory",
+   "Balance theory"
+  ],
+  [
+   6,
+   2,
+   3,
+   "Reciprocal liking",
+   "Reciprocal liking"
+  ],
+  [
+   6,
+   2,
+   4,
+   "Social skills",
+   "Social skills"
+  ],
+  [
+   6,
+   3,
+   0,
+   "Passionate love",
+   "Passionate love"
+  ],
+  [
+   6,
+   3,
+   1,
+   "Companionate love",
+   "Companionate love"
+  ],
+  [
+   6,
+   3,
+   2,
+   "Triangular model",
+   "Triangular model"
+  ],
+  [
+   6,
+   3,
+   3,
+   "Unrequited love",
+   "Unrequited love"
+  ],
+  [
+   6,
+   3,
+   4,
+   "Jealousy",
+   "Jealousy"
+  ],
+  [
+   6,
+   5,
+   0,
+   "Attachment styles",
+   "Attachment styles"
+  ],
+  [
+   6,
+   5,
+   3,
+   "Loneliness",
+   "Loneliness"
+  ],
+  [
+   7,
+   1,
+   0,
+   "Group cohesiveness",
+   "Cohesiveness"
+  ],
+  [
+   7,
+   1,
+   3,
+   "Nonconformity",
+   "Nonconformity"
+  ],
+  [
+   7,
+   1,
+   4,
+   "Minority influence",
+   "Minority influence"
+  ],
+  [
+   7,
+   2,
+   0,
+   "Zimbardo's prison study",
+   "Zimbardo's prison study"
+  ],
+  [
+   7,
+   3,
+   1,
+   "Foot-in-the-door",
+   "Foot-in-the-door"
+  ],
+  [
+   7,
+   3,
+   2,
+   "Lowball technique",
+   "Lowball"
+  ],
+  [
+   7,
+   3,
+   3,
+   "Door-in-the-face",
+   "Door-in-the-face"
+  ],
+  [
+   7,
+   3,
+   4,
+   "That's-not-all",
+   "That's-not-all"
+  ],
+  [
+   7,
+   3,
+   5,
+   "Deadline technique",
+   "Deadline technique"
+  ],
+  [
+   7,
+   5,
+   0,
+   "Emotional contagion",
+   "Emotional contagion"
+  ],
+  [
+   7,
+   5,
+   1,
+   "Symbolic social influence",
+   "Symbolic social influence"
+  ],
+  [
+   8,
+   0,
+   0,
+   "Empathy-altruism hypothesis",
+   "Empathy-altruism"
+  ],
+  [
+   8,
+   0,
+   1,
+   "Negative-state relief model",
+   "Negative-state relief"
+  ],
+  [
+   8,
+   0,
+   2,
+   "Empathic joy hypothesis",
+   "Empathic joy"
+  ],
+  [
+   8,
+   0,
+   3,
+   "Competitive altruism",
+   "Competitive altruism"
+  ],
+  [
+   8,
+   0,
+   4,
+   "Kin selection",
+   "Kin selection"
+  ],
+  [
+   8,
+   0,
+   5,
+   "Defensive helping",
+   "Defensive helping"
+  ],
+  [
+   8,
+   1,
+   0,
+   "Bystander effect",
+   "Bystander effect"
+  ],
+  [
+   8,
+   1,
+   1,
+   "Diffusion of responsibility",
+   "Diffusion of responsibility"
+  ],
+  [
+   8,
+   3,
+   1,
+   "Prosocial models",
+   "Prosocial models"
+  ],
+  [
+   8,
+   3,
+   2,
+   "Gratitude",
+   "Gratitude"
+  ],
+  [
+   8,
+   4,
+   0,
+   "Positive mood",
+   "Positive mood"
+  ],
+  [
+   9,
+   0,
+   1,
+   "Drive theories",
+   "Drive theories"
+  ],
+  [
+   9,
+   0,
+   2,
+   "Social learning",
+   "Social learning"
+  ],
+  [
+   9,
+   0,
+   3,
+   "General aggression model",
+   "General aggression model"
+  ],
+  [
+   9,
+   1,
+   0,
+   "Frustration-aggression hypothesis",
+   "Frustration-aggression hypothesis"
+  ],
+  [
+   9,
+   1,
+   1,
+   "Provocation",
+   "Provocation"
+  ],
+  [
+   9,
+   1,
+   2,
+   "Emotional arousal",
+   "Emotional arousal"
+  ],
+  [
+   9,
+   1,
+   3,
+   "Media violence",
+   "Media violence"
+  ],
+  [
+   9,
+   1,
+   4,
+   "Violent games",
+   "Violent games"
+  ],
+  [
+   9,
+   2,
+   2,
+   "Narcissism",
+   "Narcissism"
+  ],
+  [
+   9,
+   4,
+   1,
+   "Bully-victims",
+   "Bully-victims"
+  ],
+  [
+   9,
+   4,
+   2,
+   "Cyberbullying",
+   "Cyberbullying"
+  ],
+  [
+   9,
+   4,
+   4,
+   "Workplace aggression",
+   "Workplace aggression"
+  ],
+  [
+   9,
+   5,
+   0,
+   "Punishment",
+   "Punishment"
+  ],
+  [
+   9,
+   5,
+   1,
+   "Self-regulation",
+   "Self-regulation"
+  ],
+  [
+   9,
+   5,
+   2,
+   "Catharsis",
+   "Catharsis"
+  ],
+  [
+   9,
+   5,
+   3,
+   "Incompatible responses",
+   "Incompatible responses"
+  ],
+  [
+   9,
+   5,
+   4,
+   "Forgiveness",
+   "Forgiveness"
+  ],
+  [
+   10,
+   0,
+   1,
+   "Group roles",
+   "Roles"
+  ],
+  [
+   10,
+   0,
+   2,
+   "Group norms",
+   "Norms"
+  ],
+  [
+   10,
+   0,
+   4,
+   "Ideology",
+   "Ideology"
+  ],
+  [
+   10,
+   1,
+   3,
+   "Schisms",
+   "Schisms"
+  ],
+  [
+   10,
+   2,
+   0,
+   "Social facilitation",
+   "Social facilitation"
+  ],
+  [
+   10,
+   2,
+   2,
+   "Social loafing",
+   "Social loafing"
+  ],
+  [
+   10,
+   2,
+   3,
+   "Deindividuation",
+   "Deindividuation"
+  ],
+  [
+   10,
+   3,
+   0,
+   "Social dilemmas",
+   "Social dilemmas"
+  ],
+  [
+   10,
+   3,
+   1,
+   "Negative interdependence",
+   "Negative interdependence"
+  ],
+  [
+   10,
+   4,
+   0,
+   "Distributive justice",
+   "Distributive justice"
+  ],
+  [
+   10,
+   4,
+   1,
+   "Procedural justice",
+   "Procedural justice"
+  ],
+  [
+   10,
+   4,
+   2,
+   "Transactional justice",
+   "Transactional justice"
+  ],
+  [
+   10,
+   5,
+   0,
+   "Group polarisation",
+   "Group polarisation"
+  ],
+  [
+   10,
+   5,
+   1,
+   "Groupthink",
+   "Groupthink"
+  ],
+  [
+   10,
+   5,
+   2,
+   "Shared information",
+   "Shared information"
+  ],
+  [
+   10,
+   5,
+   3,
+   "Brainstorming",
+   "Brainstorming"
+  ],
+  [
+   10,
+   5,
+   4,
+   "Leadership",
+   "Leadership"
+  ],
+  [
+   11,
+   0,
+   2,
+   "Belonging",
+   "Belonging"
+  ],
+  [
+   11,
+   1,
+   0,
+   "Social identification",
+   "Social identification"
+  ],
+  [
+   11,
+   1,
+   2,
+   "Self-acceptance",
+   "Self-acceptance"
+  ],
+  [
+   11,
+   2,
+   0,
+   "Eyewitness lineups",
+   "Lineups"
+  ],
+  [
+   11,
+   3,
+   3,
+   "Diverse juries",
+   "Diverse juries"
+  ],
+  [
+   11,
+   4,
+   2,
+   "Happiness set point",
+   "Set point"
+  ]
+ ],
+ "additional": [
+  [
+   0,
+   0,
+   "Social cognition",
+   "The mental activities through which we interpret and remember information about people and social situations."
+  ],
+  [
+   0,
+   4,
+   "Independent variable",
+   "In a controlled experiment this is the factor the researcher changes to test its effect."
+  ],
+  [
+   0,
+   4,
+   "Dependent variable",
+   "The measured outcome used to assess whether the manipulated factor made a difference.",
+   [
+    "flow",
+    "Manipulated independent variable > Observed dependent variable"
+   ]
+  ],
+  [
+   0,
+   4,
+   "Experimental method",
+   "By varying a factor and controlling other differences, an experiment can test evidence for a causal relationship."
+  ],
+  [
+   0,
+   3,
+   "Systematic observation",
+   "Researchers record behaviour using a consistent plan rather than selecting only memorable events."
+  ],
+  [
+   1,
+   0,
+   "Anchoring and adjustment heuristic",
+   "An initial number or judgment influences later estimates even when the adjustment should have been larger.",
+   [
+    "flow",
+    "Starting estimate > Adjust for new information > Result may remain near the anchor"
+   ]
+  ],
+  [
+   1,
+   0,
+   "Action identification",
+   "The same behaviour may be interpreted in concrete terms of what someone does or abstract terms of why they do it.",
+   [
+    "compare",
+    "Low-level identification = pressing a key ; High-level identification = communicating a message"
+   ]
+  ],
+  [
+   1,
+   3,
+   "Overconfidence bias",
+   "Accuracy and confidence may diverge, with people sometimes trusting their judgments more than performance warrants."
+  ],
+  [
+   1,
+   4,
+   "Affect",
+   "The feeling tone or mood present at a given moment can influence social thought and action."
+  ],
+  [
+   2,
+   3,
+   "Attribution",
+   "An inference about the causes of conduct, including personal dispositions and circumstances."
+  ],
+  [
+   2,
+   3,
+   "Consensus information",
+   "Observing whether other people respond similarly in the same situation helps distinguish an individual cause from a situational cause."
+  ],
+  [
+   2,
+   3,
+   "Distinctiveness information",
+   "Examines whether a person's response occurs only for this target or also for other targets."
+  ],
+  [
+   2,
+   3,
+   "Consistency information",
+   "Examines whether the same individual behaves similarly toward the same target on repeated occasions.",
+   [
+    "compare",
+    "Consensus = do other people respond similarly? ; Distinctiveness = does this person respond this way elsewhere? ; Consistency = does it happen repeatedly?"
+   ]
+  ],
+  [
+   2,
+   4,
+   "Fundamental attribution error",
+   "Others' behaviour is often interpreted as reflecting personality while the circumstances influencing it receive too little weight."
+  ],
+  [
+   2,
+   5,
+   "Impression formation",
+   "Information about another person is integrated into an overall judgment that can influence interpretation of later details."
+  ],
+  [
+   2,
+   5,
+   "Ingratiation",
+   "An impression-management approach attempts to increase liking by aligning oneself with another person or conveying approval."
+  ],
+  [
+   3,
+   1,
+   "Introspection illusion",
+   "People may give their own inner explanations special weight even though they cannot directly inspect many influences on their decisions."
+  ],
+  [
+   3,
+   2,
+   "Individualism",
+   "A cultural orientation in which personal goals and independent identity receive particular emphasis."
+  ],
+  [
+   3,
+   2,
+   "Collectivism",
+   "A cultural orientation giving relatively more weight to group ties and interdependent identity."
+  ],
+  [
+   3,
+   4,
+   "Downward social comparison",
+   "Comparing oneself with someone doing less well can affect how the person evaluates their own circumstances."
+  ],
+  [
+   3,
+   4,
+   "Upward social comparison",
+   "Looking at someone who seems better off or more capable may supply a standard or an aspiration."
+  ],
+  [
+   3,
+   5,
+   "Self-esteem",
+   "An evaluative aspect of self-knowledge reflecting how positively or negatively someone regards themselves."
+  ],
+  [
+   3,
+   2,
+   "Identity fusion",
+   "Personal and group identity can become so connected that the group's interests feel personally important."
+  ],
+  [
+   4,
+   0,
+   "Conditioned stimulus",
+   "A previously neutral cue gains the ability to evoke a response through pairing with another stimulus."
+  ],
+  [
+   4,
+   0,
+   "Unconditioned stimulus",
+   "A stimulus that evokes a response before the association under study is learned."
+  ],
+  [
+   4,
+   1,
+   "Attitude clarity",
+   "The person experiences their evaluation as relatively unambiguous rather than being pulled in opposite directions."
+  ],
+  [
+   4,
+   1,
+   "Attitude correctness",
+   "A person's confidence that their own evaluation is appropriate or valid for the issue."
+  ],
+  [
+   4,
+   2,
+   "Theory of reasoned action",
+   "Intentions reflect evaluations of the behaviour and perceived social expectations; intentions in turn predict actions."
+  ],
+  [
+   4,
+   3,
+   "Systematic processing",
+   "The receiver considers the arguments carefully instead of making a judgment primarily from quick cues."
+  ],
+  [
+   4,
+   3,
+   "Heuristic processing",
+   "Simple cues, such as source credibility, can guide persuasion without extensive analysis of the message.",
+   [
+    "compare",
+    "Systematic route = examine argument quality ; Heuristic route = rely on shortcuts"
+   ]
+  ],
+  [
+   4,
+   5,
+   "Cognitive dissonance reduction",
+   "Changing beliefs, behaviour or the interpretation of a conflict can reduce tension created by incompatible cognitions."
+  ],
+  [
+   5,
+   1,
+   "Glass cliff",
+   "Women may be appointed to leadership positions disproportionately when an organisation faces especially precarious conditions."
+  ],
+  [
+   5,
+   2,
+   "Minimal groups",
+   "Categories formed on trivial distinctions can be sufficient to produce preferences for one's own group."
+  ],
+  [
+   5,
+   3,
+   "Social learning view of prejudice",
+   "Group evaluations can be acquired through observation, reinforcement and transmission of norms."
+  ],
+  [
+   5,
+   4,
+   "Bona fide pipeline",
+   "An automatic-judgment procedure uses response performance to investigate associations that may not be expressed in self-reports."
+  ],
+  [
+   5,
+   5,
+   "Common ingroup identity model",
+   "Recasting separate groups as part of one larger shared group may decrease intergroup bias.",
+   [
+    "flow",
+    "Separate us and them categories > Shared higher-level identity > Former outgroup included within us"
+   ]
+  ],
+  [
+   5,
+   5,
+   "Collective guilt",
+   "Guilt about wrongdoing associated with one's group can motivate support for efforts to address the resulting harm."
+  ],
+  [
+   6,
+   0,
+   "Need for affiliation",
+   "Motivation to establish and maintain contact with others varies with personal and situational factors."
+  ],
+  [
+   6,
+   2,
+   "Proportion of similarity",
+   "Liking may depend on how many of the relevant attitudes two people share relative to the attitudes compared."
+  ],
+  [
+   6,
+   2,
+   "Matching hypothesis",
+   "People often form relationships with partners of roughly comparable physical attractiveness."
+  ],
+  [
+   6,
+   3,
+   "Intimacy",
+   "Within the triangular account of love, closeness and mutual understanding form one component."
+  ],
+  [
+   6,
+   3,
+   "Passion",
+   "The motivational and arousal component of the triangular model of love."
+  ],
+  [
+   6,
+   3,
+   "Consummate love",
+   "In Sternberg's triangular framework, intimacy, passion and commitment are all present.",
+   [
+    "tree",
+    "Consummate love :: Intimacy = closeness ; Passion = attraction ; Commitment = decision to maintain the relationship"
+   ]
+  ],
+  [
+   6,
+   5,
+   "Preoccupied attachment style",
+   "The person desires closeness but worries that acceptance or affection will not be reliably available."
+  ],
+  [
+   6,
+   5,
+   "Dismissing attachment style",
+   "Independence is emphasised and close emotional dependence may be avoided."
+  ],
+  [
+   6,
+   5,
+   "Fearful-avoidant attachment style",
+   "A desire for close relationships can coexist with fear of rejection and avoidance of intimacy."
+  ],
+  [
+   7,
+   0,
+   "Autokinetic phenomenon",
+   "In a dark setting, a stationary light can appear to move; the ambiguous perception was used in research on norm formation."
+  ],
+  [
+   7,
+   0,
+   "Informational social influence",
+   "People adjust judgments when they treat others' reactions as information about what is correct."
+  ],
+  [
+   7,
+   0,
+   "Normative social influence",
+   "Behaviour is adjusted to gain acceptance or avoid social disapproval, even when private beliefs differ.",
+   [
+    "compare",
+    "Informational influence = seek accuracy ; Normative influence = seek social approval"
+   ]
+  ],
+  [
+   7,
+   1,
+   "Normative focus theory",
+   "Norms influence action especially when attention is directed to the relevant social rule."
+  ],
+  [
+   7,
+   1,
+   "Descriptive norms",
+   "Describe what members of a group actually tend to do, rather than what they say should be done."
+  ],
+  [
+   7,
+   1,
+   "Injunctive norms",
+   "Express what the group approves or disapproves, whether or not most members behave accordingly."
+  ],
+  [
+   8,
+   1,
+   "Pluralistic ignorance",
+   "In an ambiguous emergency, looking to other people's apparently calm behaviour can make each observer mistakenly decide that help is unnecessary."
+  ],
+  [
+   8,
+   2,
+   "Emergency interpretation",
+   "Recognising that the situation requires help is a distinct step between noticing the event and deciding to act."
+  ],
+  [
+   8,
+   3,
+   "Prosocial modelling",
+   "Seeing others provide help can make assistance more likely by supplying a behavioural example and a social norm."
+  ],
+  [
+   9,
+   0,
+   "Excitation transfer theory",
+   "Arousal remaining from an earlier event can intensify emotion during a subsequent situation when it is attributed to that situation."
+  ],
+  [
+   9,
+   1,
+   "Hostile attribution bias",
+   "An ambiguous action is interpreted as intentionally hostile, increasing the likelihood of an aggressive response."
+  ],
+  [
+   9,
+   5,
+   "Catharsis hypothesis",
+   "The idea that expressing aggression should reduce later aggression is not well supported by the research reviewed in this chapter."
+  ],
+  [
+   10,
+   0,
+   "Entitativity",
+   "The extent to which a collection of individuals is perceived as a coherent group rather than unrelated people."
+  ],
+  [
+   10,
+   0,
+   "Common-bond groups",
+   "A group's attraction rests on interpersonal connections among its members."
+  ],
+  [
+   10,
+   2,
+   "Distraction conflict theory",
+   "An audience can divide attention between the task and the other people present, increasing arousal and changing performance."
+  ],
+  [
+   10,
+   4,
+   "Bargaining",
+   "Parties communicate proposed terms and concessions in attempts to resolve their competing interests."
+  ],
+  [
+   10,
+   3,
+   "Interpersonal trust",
+   "The expectation that another person will cooperate or act reliably is important in situations involving mutual dependence."
+  ],
+  [
+   10,
+   4,
+   "Additive tasks",
+   "Group output combines contributions from individual members rather than depending on only the best or weakest member."
+  ],
+  [
+   11,
+   1,
+   "Intergroup sensitivity effect",
+   "People often respond more defensively to criticism of their group when the critic is an outsider rather than a fellow member."
+  ],
+  [
+   11,
+   4,
+   "Optimum level of well-being theory",
+   "The benefits of positive well-being may differ by goal; the highest reported happiness need not maximise every type of achievement."
+  ]
+ ]
+}
