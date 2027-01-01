@@ -1,0 +1,1443 @@
+{
+ "edition": "WHO, ICD-11 Clinical Descriptions and Diagnostic Requirements",
+ "points": [
+  [
+   0,
+   1,
+   2,
+   "Boundary with normality",
+   "Boundary with normality"
+  ],
+  [
+   0,
+   2,
+   0,
+   "Co-occurring diagnoses",
+   "Co-occurring diagnoses"
+  ],
+  [
+   0,
+   2,
+   2,
+   "Impairment",
+   "Impairment"
+  ],
+  [
+   0,
+   3,
+   0,
+   "Lifespan approach",
+   "Lifespan approach"
+  ],
+  [
+   0,
+   3,
+   2,
+   "Dimensional elements",
+   "Dimensional elements"
+  ],
+  [
+   1,
+   0,
+   1,
+   "Adaptive behaviour",
+   "Adaptive behaviour"
+  ],
+  [
+   1,
+   1,
+   0,
+   "Speech sound disorder",
+   "Speech sound disorder"
+  ],
+  [
+   1,
+   1,
+   1,
+   "Speech fluency disorder",
+   "Speech fluency disorder"
+  ],
+  [
+   1,
+   1,
+   2,
+   "Developmental language disorder",
+   "Developmental language disorder"
+  ],
+  [
+   1,
+   1,
+   3,
+   "Developmental learning disorder",
+   "Developmental learning disorder"
+  ],
+  [
+   1,
+   4,
+   0,
+   "Developmental motor coordination disorder",
+   "Developmental motor coordination disorder"
+  ],
+  [
+   1,
+   4,
+   1,
+   "Stereotyped movement disorder",
+   "Stereotyped movement disorder"
+  ],
+  [
+   1,
+   4,
+   2,
+   "Tourette syndrome",
+   "Tourette syndrome"
+  ],
+  [
+   2,
+   2,
+   0,
+   "Schizotypal disorder",
+   "Schizotypal disorder"
+  ],
+  [
+   2,
+   2,
+   1,
+   "Delusional disorder",
+   "Delusional disorder"
+  ],
+  [
+   4,
+   2,
+   0,
+   "Bipolar type I",
+   "Bipolar type I"
+  ],
+  [
+   4,
+   2,
+   1,
+   "Bipolar type II",
+   "Bipolar type II"
+  ],
+  [
+   4,
+   2,
+   2,
+   "Cyclothymic disorder",
+   "Cyclothymic disorder"
+  ],
+  [
+   4,
+   3,
+   1,
+   "Dysthymic disorder",
+   "Dysthymic disorder"
+  ],
+  [
+   4,
+   3,
+   3,
+   "Premenstrual dysphoric disorder",
+   "Premenstrual dysphoric disorder"
+  ],
+  [
+   5,
+   2,
+   0,
+   "Agoraphobia",
+   "Agoraphobia"
+  ],
+  [
+   5,
+   2,
+   1,
+   "Specific phobia",
+   "Specific phobia"
+  ],
+  [
+   5,
+   2,
+   2,
+   "Social anxiety disorder",
+   "Social anxiety disorder"
+  ],
+  [
+   5,
+   3,
+   0,
+   "Separation anxiety disorder",
+   "Separation anxiety disorder"
+  ],
+  [
+   5,
+   3,
+   1,
+   "Selective mutism",
+   "Selective mutism"
+  ],
+  [
+   6,
+   0,
+   0,
+   "Obsessions",
+   "Obsessions"
+  ],
+  [
+   6,
+   0,
+   1,
+   "Compulsions",
+   "Compulsions"
+  ],
+  [
+   6,
+   1,
+   0,
+   "Body dysmorphic disorder",
+   "Body dysmorphic disorder"
+  ],
+  [
+   6,
+   1,
+   1,
+   "Olfactory reference disorder",
+   "Olfactory reference disorder"
+  ],
+  [
+   6,
+   1,
+   2,
+   "Hypochondriasis (health anxiety disorder)",
+   "Hypochondriasis (health anxiety disorder)"
+  ],
+  [
+   6,
+   3,
+   0,
+   "Trichotillomania",
+   "Trichotillomania"
+  ],
+  [
+   6,
+   3,
+   1,
+   "Excoriation disorder",
+   "Excoriation disorder"
+  ],
+  [
+   7,
+   0,
+   0,
+   "Re-experiencing",
+   "Re-experiencing"
+  ],
+  [
+   7,
+   0,
+   1,
+   "Avoidance",
+   "Avoidance"
+  ],
+  [
+   7,
+   0,
+   2,
+   "Current threat",
+   "Current threat"
+  ],
+  [
+   7,
+   1,
+   0,
+   "Affect regulation",
+   "Affect regulation"
+  ],
+  [
+   7,
+   4,
+   0,
+   "Reactive attachment disorder",
+   "Reactive attachment disorder"
+  ],
+  [
+   8,
+   1,
+   1,
+   "Dissociative fugue",
+   "Fugue"
+  ],
+  [
+   8,
+   2,
+   1,
+   "Possession trance disorder",
+   "Possession trance disorder"
+  ],
+  [
+   8,
+   3,
+   0,
+   "Dissociative identity disorder",
+   "Dissociative identity disorder"
+  ],
+  [
+   8,
+   3,
+   1,
+   "Partial dissociative identity disorder",
+   "Partial dissociative identity disorder"
+  ],
+  [
+   8,
+   3,
+   2,
+   "Depersonalization-derealization disorder",
+   "Depersonalization-derealization disorder"
+  ],
+  [
+   9,
+   1,
+   0,
+   "Bulimia nervosa",
+   "Bulimia"
+  ],
+  [
+   9,
+   1,
+   1,
+   "Binge-eating disorder",
+   "Binge-eating disorder"
+  ],
+  [
+   9,
+   3,
+   0,
+   "Pica",
+   "Pica"
+  ],
+  [
+   9,
+   3,
+   1,
+   "Rumination-regurgitation disorder",
+   "Rumination-regurgitation disorder"
+  ],
+  [
+   12,
+   0,
+   1,
+   "Harmful pattern of substance use",
+   "Harmful pattern"
+  ],
+  [
+   12,
+   0,
+   2,
+   "Hazardous use",
+   "Hazardous use"
+  ],
+  [
+   12,
+   1,
+   0,
+   "Impaired control over substance use",
+   "Impaired control"
+  ],
+  [
+   12,
+   1,
+   1,
+   "Increasing priority of substance use",
+   "Increasing priority"
+  ],
+  [
+   12,
+   1,
+   2,
+   "Physiological features of substance dependence",
+   "Physiological features"
+  ],
+  [
+   12,
+   2,
+   0,
+   "Substance intoxication",
+   "Intoxication"
+  ],
+  [
+   12,
+   2,
+   1,
+   "Substance withdrawal",
+   "Withdrawal"
+  ],
+  [
+   12,
+   2,
+   2,
+   "Substance-induced disorders",
+   "Substance-induced disorders"
+  ],
+  [
+   13,
+   0,
+   0,
+   "Pyromania",
+   "Pyromania"
+  ],
+  [
+   13,
+   0,
+   1,
+   "Kleptomania",
+   "Kleptomania"
+  ],
+  [
+   15,
+   2,
+   2,
+   "Dissociality",
+   "Dissociality"
+  ],
+  [
+   15,
+   2,
+   4,
+   "Anankastia",
+   "Anankastia"
+  ],
+  [
+   18,
+   1,
+   1,
+   "Amnestic disorder",
+   "Amnestic disorder"
+  ],
+  [
+   18,
+   2,
+   2,
+   "Behavioural disturbances",
+   "Behavioural disturbances"
+  ],
+  [
+   18,
+   3,
+   0,
+   "Alzheimer disease",
+   "Alzheimer disease"
+  ],
+  [
+   18,
+   3,
+   1,
+   "Cerebrovascular disease",
+   "Cerebrovascular disease"
+  ],
+  [
+   18,
+   3,
+   2,
+   "Lewy body disease",
+   "Lewy body disease"
+  ],
+  [
+   19,
+   0,
+   2,
+   "Postpartum blues",
+   "Baby blues"
+  ]
+ ],
+ "additional": [
+  [
+   0,
+   0,
+   "Clinical descriptions and diagnostic requirements (CDDR)",
+   "WHO's clinical guidance explains distinguishing features of diagnostic categories and supports consistent use of ICD-11 in clinical settings."
+  ],
+  [
+   0,
+   0,
+   "Clinical utility",
+   "Classification is designed to help clinicians recognise meaningful presentations and communicate their findings in actual practice."
+  ],
+  [
+   0,
+   1,
+   "Essential diagnostic features",
+   "Features necessary for identifying the disorder are distinguished from other findings that may occur but are not universally present."
+  ],
+  [
+   0,
+   1,
+   "Additional clinical features",
+   "Clinically useful characteristics may clarify a disorder's presentation even when they are not required for assigning the diagnosis."
+  ],
+  [
+   0,
+   1,
+   "Boundary with other disorders",
+   "Differential diagnostic guidance explains how superficially similar presentations can be distinguished using their defining features and context."
+  ],
+  [
+   0,
+   2,
+   "Other specified disorders",
+   "A category can capture a clinically significant presentation when its characteristics are known but do not fit a more specific category."
+  ],
+  [
+   0,
+   2,
+   "Unspecified disorders",
+   "A category may be appropriate when a disorder in the group is evident but available information does not support a more precise classification.",
+   [
+    "compare",
+    "Other specified = reason for mismatch can be stated ; Unspecified = insufficient information for a more precise classification"
+   ]
+  ],
+  [
+   0,
+   2,
+   "Diagnostic coding",
+   "ICD alphanumeric identifiers communicate the selected diagnostic category; clinical descriptions support rather than replace judgment about the presentation."
+  ],
+  [
+   0,
+   3,
+   "Culture-related features",
+   "Cultural context can influence how distress is experienced, communicated and interpreted; unfamiliar behaviour alone does not establish disorder."
+  ],
+  [
+   0,
+   3,
+   "Developmental presentations",
+   "Clinical features may appear in different forms at different ages, and developmental level matters when evaluating impairment."
+  ],
+  [
+   1,
+   0,
+   "Mild disorder of intellectual development",
+   "Intellectual and adaptive limitations begin during development; relatively greater independence may be possible than in more severe presentations."
+  ],
+  [
+   1,
+   0,
+   "Moderate disorder of intellectual development",
+   "Developmental limitations in intellectual and adaptive functioning require more substantial support with education and daily activities."
+  ],
+  [
+   1,
+   0,
+   "Severe disorder of intellectual development",
+   "Marked intellectual and adaptive limitations are associated with extensive support requirements in everyday functioning."
+  ],
+  [
+   1,
+   0,
+   "Profound disorder of intellectual development",
+   "Very extensive limitations in intellectual and adaptive functioning generally require pervasive support across everyday settings."
+  ],
+  [
+   1,
+   0,
+   "Provisional disorder of intellectual development",
+   "A provisional designation can be used when developmentally appropriate assessment cannot yet establish the degree of impairment reliably."
+  ],
+  [
+   1,
+   1,
+   "Developmental learning disorder with impairment in reading",
+   "A persistent developmental limitation in acquisition of reading skills despite appropriate educational opportunity."
+  ],
+  [
+   1,
+   1,
+   "Developmental learning disorder with impairment in written expression",
+   "A developmental limitation affects acquisition and use of written expression, extending beyond ordinary variation in writing attainment."
+  ],
+  [
+   1,
+   1,
+   "Developmental learning disorder with impairment in mathematics",
+   "Persistent developmental difficulty concerns acquiring or using numerical and mathematical skills."
+  ],
+  [
+   1,
+   1,
+   "Developmental language disorder with impairment of receptive and expressive language",
+   "A developmental difficulty affects understanding as well as producing language for communication."
+  ],
+  [
+   1,
+   1,
+   "Developmental language disorder with mainly expressive impairment",
+   "Language production is especially affected relative to receptive abilities in this developmental presentation."
+  ],
+  [
+   1,
+   1,
+   "Developmental language disorder with mainly pragmatic impairment",
+   "The use of language in social context is disproportionately affected within this developmental language presentation."
+  ],
+  [
+   1,
+   2,
+   "Autism and functional language specifiers",
+   "ICD-11 distinguishes autism presentations partly through functional language ability and the presence or absence of intellectual developmental disorder."
+  ],
+  [
+   1,
+   3,
+   "ADHD predominantly inattentive presentation",
+   "Inattention is especially prominent in this presentation of the persistent developmentally inappropriate symptom pattern."
+  ],
+  [
+   1,
+   3,
+   "ADHD predominantly hyperactive-impulsive presentation",
+   "Hyperactivity and impulsivity predominate relative to inattentive symptoms in this presentation."
+  ],
+  [
+   1,
+   3,
+   "ADHD combined presentation",
+   "Both inattentive and hyperactive-impulsive features contribute substantially to the clinical pattern."
+  ],
+  [
+   1,
+   4,
+   "Chronic motor tic disorder",
+   "Persistent motor tics without the complete motor-plus-vocal pattern required for Tourette syndrome."
+  ],
+  [
+   1,
+   4,
+   "Chronic phonic tic disorder",
+   "Persistent vocal or phonic tics without the complete motor-plus-vocal pattern of Tourette syndrome."
+  ],
+  [
+   1,
+   4,
+   "Stereotyped movement disorder with self-injury",
+   "Repetitive stereotyped movements cause physical injury; assessment distinguishes them from tics and other causes of repeated movement."
+  ],
+  [
+   1,
+   4,
+   "Stereotyped movement disorder without self-injury",
+   "Repetitive nonfunctional movements interfere with functioning without associated self-inflicted physical injury."
+  ],
+  [
+   2,
+   0,
+   "Delusions in schizophrenia",
+   "Fixed beliefs resistant to conflicting evidence may form one domain of psychotic symptoms; shared cultural beliefs require separate consideration."
+  ],
+  [
+   2,
+   0,
+   "Hallucinations in schizophrenia",
+   "Perception-like experiences without matching external stimulation are a possible feature of psychotic presentations."
+  ],
+  [
+   2,
+   0,
+   "Thought disorder in schizophrenia",
+   "Disruption of organised thinking may be expressed through markedly disorganised speech or difficult-to-follow associations."
+  ],
+  [
+   2,
+   0,
+   "Experiences of influence, passivity or control",
+   "Thoughts, feelings or actions can be experienced as imposed or controlled by an outside influence."
+  ],
+  [
+   2,
+   1,
+   "Schizoaffective disorder, first episode",
+   "Psychotic and qualifying mood-episode features occur in the same illness episode, with the course specification indicating a first episode."
+  ],
+  [
+   2,
+   2,
+   "Schizotypal disorder and schizophrenia boundary",
+   "Schizotypal disorder involves longstanding unusual experience and interpersonal patterns without the sustained qualifying psychotic syndrome of schizophrenia."
+  ],
+  [
+   2,
+   4,
+   "Positive psychotic symptom domain",
+   "Includes psychotic experiences such as delusions and hallucinations, documented as a dimension separate from reductions in functioning."
+  ],
+  [
+   2,
+   4,
+   "Negative psychotic symptom domain",
+   "Reduced motivation, expression or social engagement are documented separately from positive psychotic manifestations."
+  ],
+  [
+   2,
+   4,
+   "Depressive psychotic symptom domain",
+   "Depressive features are rated as a separate symptom dimension in primary psychotic disorders."
+  ],
+  [
+   2,
+   4,
+   "Manic psychotic symptom domain",
+   "Manic features form another independently described symptom dimension within primary psychotic disorders."
+  ],
+  [
+   2,
+   4,
+   "Psychomotor symptom domain",
+   "Changes to movement and behavioural activity constitute a separate dimension of psychotic manifestations."
+  ],
+  [
+   2,
+   4,
+   "Cognitive symptom domain",
+   "Difficulties with thinking and other cognitive functions may be described separately from other psychotic manifestations."
+  ],
+  [
+   2,
+   4,
+   "First-episode schizophrenia",
+   "Specifies the illness course as an initial episode meeting diagnostic requirements."
+  ],
+  [
+   2,
+   4,
+   "Multiple-episode schizophrenia",
+   "The course includes more than one qualifying episode separated by periods of remission."
+  ],
+  [
+   2,
+   4,
+   "Continuous schizophrenia",
+   "The persisting pattern has met the applicable course requirements without a substantial period of remission."
+  ],
+  [
+   3,
+   0,
+   "Stupor in catatonia",
+   "Markedly reduced movement and responsiveness can be one manifestation of a broader catatonic syndrome."
+  ],
+  [
+   3,
+   0,
+   "Mutism in catatonia",
+   "Very limited or absent verbal response can be a catatonic feature but also occurs in other conditions."
+  ],
+  [
+   3,
+   0,
+   "Posturing",
+   "Spontaneous maintenance of unusual or fixed body positions can contribute to identification of a catatonic pattern."
+  ],
+  [
+   3,
+   0,
+   "Waxy flexibility",
+   "Affected limbs may maintain imposed positions with a distinctive resistance during repositioning."
+  ],
+  [
+   3,
+   0,
+   "Negativism",
+   "Resistance to instructions or external attempts to move or engage the person may occur as part of catatonia."
+  ],
+  [
+   3,
+   0,
+   "Echolalia and echopraxia",
+   "Involuntary repetition of another person's words or movements are different forms of echo phenomena."
+  ],
+  [
+   3,
+   1,
+   "Catatonia associated with another mental disorder",
+   "Catatonic features meet requirements in association with a separately identified mental disorder."
+  ],
+  [
+   3,
+   1,
+   "Catatonia induced by substances or medications",
+   "A catatonic syndrome is attributable to substance or medication effects rather than assumed to be a primary catatonic disorder."
+  ],
+  [
+   4,
+   0,
+   "Anhedonia during a depressive episode",
+   "Loss of interest or pleasure in normally valued activities can be one of the defining depressive features."
+  ],
+  [
+   4,
+   1,
+   "Manic episode",
+   "A sustained episode involves altered mood and increased energy or activity with marked change in functioning or severity."
+  ],
+  [
+   4,
+   1,
+   "Hypomanic episode",
+   "An episode of altered mood and increased activity is noticeable but does not reach the severity and impairment defining a manic episode."
+  ],
+  [
+   4,
+   1,
+   "Mixed episode",
+   "Clinically significant manic and depressive symptoms occur together or alternate rapidly within the same mood episode."
+  ],
+  [
+   4,
+   2,
+   "Bipolar type I disorder",
+   "Classification depends on a history of a qualifying manic or mixed episode; depressive episodes can also occur."
+  ],
+  [
+   4,
+   2,
+   "Bipolar type II disorder",
+   "The course includes qualifying hypomanic and depressive episodes without a history of a manic or mixed episode."
+  ],
+  [
+   4,
+   3,
+   "Single episode depressive disorder",
+   "A qualifying depressive episode occurs without prior episodes that would establish a recurrent course or bipolar disorder."
+  ],
+  [
+   4,
+   3,
+   "Recurrent depressive disorder",
+   "The history includes multiple depressive episodes separated by a period without significant mood disturbance and no qualifying mania or hypomania."
+  ],
+  [
+   4,
+   3,
+   "Mixed depressive and anxiety disorder",
+   "Both depressive and anxiety symptoms are clinically significant, but neither symptom pattern alone meets requirements for a more specific disorder."
+  ],
+  [
+   4,
+   4,
+   "Mood episode with psychotic symptoms",
+   "A mood episode can include delusions or hallucinations; diagnosis considers how those symptoms relate to the mood episode."
+  ],
+  [
+   4,
+   4,
+   "Partial remission of mood disorder",
+   "Some improvement has occurred after a qualifying episode, but residual symptoms remain."
+  ],
+  [
+   4,
+   4,
+   "Full remission of mood disorder",
+   "The previous episode has resolved to a level that no longer meets the relevant symptomatic requirements."
+  ],
+  [
+   4,
+   4,
+   "Prominent anxiety symptoms",
+   "Mood classifications can identify clinically prominent anxiety features occurring during the mood episode."
+  ],
+  [
+   5,
+   0,
+   "Generalized anxiety disorder and worry",
+   "The clinical pattern involves persistent apprehension across multiple areas of life rather than anxiety restricted to one specific feared situation."
+  ],
+  [
+   5,
+   1,
+   "Panic attack",
+   "A sudden episode of intense fear or discomfort with accompanying cognitive and bodily symptoms can occur in several disorders."
+  ],
+  [
+   5,
+   1,
+   "Panic disorder and anticipatory anxiety",
+   "Recurrent unexpected panic attacks are accompanied by ongoing concern about further attacks or changed behaviour intended to avoid them."
+  ],
+  [
+   5,
+   2,
+   "Agoraphobic avoidance",
+   "A person fears or avoids contexts where escape or obtaining help might be difficult if incapacitating symptoms occur."
+  ],
+  [
+   5,
+   2,
+   "Specific phobia and situational fear",
+   "Fear is clearly linked to a particular object or situation and leads to distress or significant avoidance."
+  ],
+  [
+   5,
+   2,
+   "Social anxiety and negative evaluation",
+   "Fear focuses on situations involving potential observation or evaluation by others."
+  ],
+  [
+   5,
+   3,
+   "Separation-related anxiety",
+   "Distress about separation from major attachment figures exceeds what is expected for the person's developmental context."
+  ],
+  [
+   6,
+   0,
+   "OCD with fair to good insight",
+   "The person can recognise the possibility that their disorder-related beliefs or fears are exaggerated or inaccurate."
+  ],
+  [
+   6,
+   0,
+   "OCD with poor to absent insight",
+   "Strong conviction in disorder-related beliefs limits recognition that these beliefs may be inaccurate."
+  ],
+  [
+   6,
+   1,
+   "Referential beliefs in olfactory reference disorder",
+   "The person may interpret other people's gestures or actions as reactions to the offensive odour they believe they emit."
+  ],
+  [
+   6,
+   1,
+   "Body dysmorphic disorder and repetitive checking",
+   "Concern with perceived appearance flaws can lead to repeated checking, comparison or attempts to conceal them."
+  ],
+  [
+   6,
+   2,
+   "Compulsive accumulation in hoarding",
+   "Persistent difficulty discarding possessions produces problematic accumulation and can impair use of living spaces."
+  ],
+  [
+   6,
+   3,
+   "Body-focused repetitive behaviour disorders",
+   "Recurring actions such as pulling hair or picking skin cause consequences and are accompanied by attempts to reduce or stop the behaviour."
+  ],
+  [
+   7,
+   0,
+   "Re-experiencing in the present",
+   "Traumatic experience is felt as if it were occurring now, rather than being solely recalled as a past event."
+  ],
+  [
+   7,
+   0,
+   "Persistent perception of heightened threat",
+   "Heightened threat perception, which can involve hypervigilance or exaggerated startle, is a core PTSD domain in ICD-11."
+  ],
+  [
+   7,
+   2,
+   "Prolonged grief and cultural context",
+   "The diagnostic distinction involves sustained, impairing grief extending beyond expectations within the person's cultural and religious context."
+  ],
+  [
+   7,
+   3,
+   "Preoccupation in adjustment disorder",
+   "Persistent distressing concern about a stressor or its consequences is distinct from the mere occurrence of the stressor."
+  ],
+  [
+   7,
+   3,
+   "Failure to adapt in adjustment disorder",
+   "The response to a stressor causes significant functional difficulties, alongside persistent preoccupation with the stressor."
+  ],
+  [
+   7,
+   4,
+   "Disinhibited social engagement disorder",
+   "Markedly indiscriminate approach behaviour toward unfamiliar adults arises in the context of severely inadequate early care."
+  ],
+  [
+   7,
+   4,
+   "Acute stress reaction",
+   "ICD-11 places this transient response to an exceptional stressor among factors influencing health status rather than treating it as a mental disorder."
+  ],
+  [
+   8,
+   0,
+   "Dissociative neurological symptoms with visual disturbance",
+   "Involuntary disruption of visual experience may be classified within the dissociative neurological symptom category when the relevant requirements are met."
+  ],
+  [
+   8,
+   0,
+   "Dissociative neurological symptoms with motor disturbance",
+   "Involuntary disruption of movement or motor function is considered in relation to neurological and other possible explanations."
+  ],
+  [
+   8,
+   0,
+   "Dissociative neurological symptoms with non-epileptic seizures",
+   "Seizure-like episodes are not attributable to the recognised epileptic process, after appropriate evaluation of alternative explanations."
+  ],
+  [
+   8,
+   1,
+   "Dissociative amnesia with fugue",
+   "Memory disruption may be accompanied by apparently purposeful travel or wandering and impaired autobiographical recall."
+  ],
+  [
+   8,
+   2,
+   "Trance disorder",
+   "A marked alteration in awareness and narrowed responsiveness is involuntary and cannot be understood solely as an accepted cultural practice."
+  ],
+  [
+   8,
+   3,
+   "Depersonalization",
+   "Experiences of detachment from oneself, one's mental activity or one's body can occur while reality testing remains intact."
+  ],
+  [
+   8,
+   3,
+   "Derealization",
+   "A person's surroundings may feel unreal or unfamiliar despite preserved recognition that this is an altered experience."
+  ],
+  [
+   9,
+   0,
+   "Anorexia nervosa in recovery",
+   "A recovery specification can describe the stage after weight has restored while the disorder remains clinically relevant."
+  ],
+  [
+   9,
+   1,
+   "Compensatory behaviours in bulimia nervosa",
+   "Repeated behaviours intended to offset eating episodes are part of the pattern that differentiates bulimia from binge-eating disorder."
+  ],
+  [
+   9,
+   2,
+   "Avoidant-restrictive food intake disorder and motivation",
+   "Clinically significant restriction is not primarily driven by weight or shape concerns, which distinguishes this pattern from anorexia nervosa."
+  ],
+  [
+   10,
+   0,
+   "Nocturnal enuresis",
+   "Recurrent inappropriate urination occurs during sleep after the age at which continence is ordinarily expected."
+  ],
+  [
+   10,
+   0,
+   "Diurnal enuresis",
+   "The inappropriate urination occurs during waking hours rather than exclusively during sleep."
+  ],
+  [
+   10,
+   1,
+   "Encopresis with constipation",
+   "A qualifying pattern of inappropriate stool passage occurs alongside constipation or overflow incontinence."
+  ],
+  [
+   10,
+   1,
+   "Encopresis without constipation",
+   "The pattern of inappropriate stool passage is not associated with constipation or overflow incontinence."
+  ],
+  [
+   11,
+   0,
+   "Bodily distress disorder severity",
+   "ICD-11 differentiates severity through the extent and persistence of distress, attention to bodily symptoms and associated impairment."
+  ],
+  [
+   12,
+   0,
+   "Episode of harmful use",
+   "A discrete episode of substance use has caused clinically significant physical or mental harm to the person or harm to others."
+  ],
+  [
+   12,
+   1,
+   "Substance dependence and remission",
+   "Course specifiers distinguish current dependence from various periods in which qualifying dependence-related features are no longer present."
+  ],
+  [
+   12,
+   1,
+   "Early full remission",
+   "The qualifying period of improvement is relatively recent and distinguished from more sustained full remission in the dependence course specification."
+  ],
+  [
+   12,
+   1,
+   "Sustained full remission",
+   "A longer period without the required dependence-related features supports a distinct course specification."
+  ],
+  [
+   12,
+   2,
+   "Alcohol-induced delirium",
+   "A clinically significant acute disturbance of attention and awareness is attributable to alcohol's effects or withdrawal, rather than presumed primary psychosis."
+  ],
+  [
+   12,
+   2,
+   "Substance-induced psychotic disorder",
+   "Psychotic symptoms develop in a temporal relationship to substance exposure or withdrawal and exceed what is typical of uncomplicated intoxication or withdrawal."
+  ],
+  [
+   12,
+   2,
+   "Substance-induced mood disorder",
+   "Clinically significant mood symptoms are attributable to substance effects or withdrawal after consideration of independent mood disorders."
+  ],
+  [
+   12,
+   2,
+   "Substance-induced anxiety disorder",
+   "Anxiety symptoms attributable to substance effects or withdrawal exceed the ordinary transient response expected in that context."
+  ],
+  [
+   12,
+   2,
+   "Opioid dependence",
+   "A dependence pattern is attributed specifically to opioid use and includes the general dependence features described in ICD-11."
+  ],
+  [
+   12,
+   2,
+   "Sedative, hypnotic or anxiolytic dependence",
+   "The dependence syndrome is attributable to the class of sedative, hypnotic or anxiolytic substances, with withdrawal and other features considered clinically."
+  ],
+  [
+   12,
+   2,
+   "Stimulant dependence",
+   "The qualifying dependence pattern is linked to stimulant substances rather than merely occasional use or transient intoxication."
+  ],
+  [
+   12,
+   2,
+   "Synthetic cannabinoid dependence",
+   "A qualifying dependence pattern involving synthetic cannabinoids is distinguished from categories concerning other substances."
+  ],
+  [
+   12,
+   2,
+   "Dissociative drug intoxication",
+   "A transient clinically significant alteration in mental or behavioural functioning is attributable to dissociative substance exposure."
+  ],
+  [
+   12,
+   2,
+   "Multiple-substance-induced disorder",
+   "Some presentations involve multiple substance classes; ICD-11 provides categories when their combined contributions cannot be reliably separated."
+  ],
+  [
+   12,
+   3,
+   "Gambling disorder, predominantly online",
+   "The problematic gambling pattern predominantly occurs using internet-based platforms and still requires significant impairment."
+  ],
+  [
+   12,
+   3,
+   "Gambling disorder, predominantly offline",
+   "The qualifying gambling pattern occurs mainly outside online environments."
+  ],
+  [
+   12,
+   3,
+   "Gaming disorder, predominantly online",
+   "The impaired-control gaming pattern predominantly takes place online and has significant functional consequences."
+  ],
+  [
+   12,
+   3,
+   "Gaming disorder, predominantly offline",
+   "The qualifying persistent gaming pattern predominantly occurs without online participation."
+  ],
+  [
+   13,
+   0,
+   "Pyromania and differential diagnosis",
+   "Recurrent inability to resist fire-setting impulses is distinguished from behaviour undertaken for other motives or within another disorder."
+  ],
+  [
+   13,
+   0,
+   "Kleptomania and differential diagnosis",
+   "Recurrent inability to resist stealing impulses is not adequately explained by acquiring items for ordinary personal gain or by another disorder."
+  ],
+  [
+   13,
+   1,
+   "Compulsive sexual behaviour disorder and moral distress",
+   "Clinical impairment arises from a persistent inability to control sexual behaviour; distress based solely on moral disapproval does not establish the disorder."
+  ],
+  [
+   14,
+   0,
+   "Oppositional defiant disorder with chronic irritability-anger",
+   "Persistent irritability and anger are prominent alongside the qualifying oppositional behaviour pattern."
+  ],
+  [
+   14,
+   0,
+   "Oppositional defiant disorder without chronic irritability-anger",
+   "Oppositional features meet requirements but a persistent pattern of chronic irritability and anger is not present."
+  ],
+  [
+   14,
+   1,
+   "Conduct-dissocial disorder, childhood onset",
+   "A qualifying persistent conduct-dissocial pattern begins during childhood rather than first appearing in adolescence."
+  ],
+  [
+   14,
+   1,
+   "Conduct-dissocial disorder, adolescent onset",
+   "The onset specification distinguishes a conduct-dissocial pattern emerging during adolescence from childhood onset."
+  ],
+  [
+   15,
+   0,
+   "Personality functioning",
+   "ICD-11 places difficulties involving self-functioning and interpersonal functioning at the centre of personality disorder diagnosis."
+  ],
+  [
+   15,
+   0,
+   "Personality difficulty",
+   "A subthreshold pattern may be clinically relevant in healthcare without meeting the impairment requirements of a personality disorder."
+  ],
+  [
+   15,
+   1,
+   "Mild personality disorder",
+   "Problems affect some aspects of self and relationships while other areas may remain relatively intact."
+  ],
+  [
+   15,
+   1,
+   "Moderate personality disorder",
+   "Disturbance involves multiple aspects of functioning and can produce substantial difficulties across important life areas."
+  ],
+  [
+   15,
+   1,
+   "Severe personality disorder",
+   "Pervasive disturbance causes extensive impairment in self-functioning, interpersonal functioning or both."
+  ],
+  [
+   15,
+   2,
+   "Negative affectivity",
+   "Personality traits include frequent or intense negative emotional responses and difficulties regulating these experiences."
+  ],
+  [
+   15,
+   2,
+   "Detachment",
+   "A trait domain characterised by interpersonal and emotional distance, including reduced engagement in social relationships."
+  ],
+  [
+   15,
+   2,
+   "Disinhibition",
+   "A trait domain involving impulsive actions and difficulty considering foreseeable consequences or sustaining planned activity."
+  ],
+  [
+   15,
+   3,
+   "Borderline pattern specifier",
+   "An optional pattern descriptor supplements severity and traits when the presentation includes characteristic instability in emotions, relationships and self-experience."
+  ],
+  [
+   16,
+   0,
+   "Exhibitionistic disorder",
+   "The classification concerns a sustained pattern of sexual arousal involving exposure to non-consenting people, subject to the diagnostic requirements."
+  ],
+  [
+   16,
+   0,
+   "Voyeuristic disorder",
+   "The category concerns a sustained pattern involving observing unsuspecting people in private situations, with requirements addressing behaviour or distress."
+  ],
+  [
+   16,
+   0,
+   "Frotteuristic disorder",
+   "The category concerns a sustained arousal pattern involving touching a non-consenting person, subject to the specific diagnostic requirements."
+  ],
+  [
+   16,
+   0,
+   "Coercive sexual sadism disorder",
+   "The focus involves non-consenting persons; the diagnostic boundary distinguishes this disorder from consensual sexual activity."
+  ],
+  [
+   16,
+   1,
+   "Paraphilic disorder involving solitary behaviour or consenting individuals",
+   "Atypical interests do not automatically constitute a disorder; the category has requirements concerning marked distress or significant risk of injury or death."
+  ],
+  [
+   17,
+   0,
+   "Factitious disorder imposed on self",
+   "Intentional falsification or induction of health-related signs involves presenting oneself as ill without being solely motivated by an obvious external reward."
+  ],
+  [
+   17,
+   1,
+   "Factitious disorder imposed on another",
+   "Intentionally falsified or induced symptoms are attributed to another person; the disorder is assigned to the person engaging in the deception."
+  ],
+  [
+   17,
+   0,
+   "Factitious disorder and malingering boundary",
+   "Both can involve deceptive presentation, but external incentives are important when distinguishing malingering from factitious disorder."
+  ],
+  [
+   18,
+   0,
+   "Delirium and attention",
+   "An acute, fluctuating disturbance of attention and awareness is central to delirium and distinguishes it from many more slowly developing cognitive disorders."
+  ],
+  [
+   18,
+   0,
+   "Delirium with altered activity",
+   "Psychomotor activity can be increased, reduced or mixed; a quiet presentation is not evidence that delirium is absent."
+  ],
+  [
+   18,
+   1,
+   "Mild neurocognitive disorder",
+   "Acquired cognitive decline is evident but independence in everyday activities is substantially preserved compared with dementia."
+  ],
+  [
+   18,
+   2,
+   "Dementia severity",
+   "The extent to which cognitive decline interferes with activities and independence informs clinical severity description."
+  ],
+  [
+   18,
+   3,
+   "Dementia due to Alzheimer disease",
+   "An acquired cognitive syndrome develops in association with Alzheimer pathology, often showing a gradual progression."
+  ],
+  [
+   18,
+   3,
+   "Dementia due to cerebrovascular disease",
+   "Cognitive decline is attributable to cerebrovascular pathology and may follow a pattern related to vascular injury."
+  ],
+  [
+   18,
+   3,
+   "Dementia due to Lewy body disease",
+   "Features such as fluctuating cognition and recurrent visual hallucinations may help distinguish this clinical pattern."
+  ],
+  [
+   18,
+   3,
+   "Frontotemporal dementia",
+   "Progressive frontal or temporal pathology may prominently affect behaviour, personality or language before other cognitive domains."
+  ],
+  [
+   18,
+   3,
+   "Dementia due to psychoactive substances",
+   "An acquired dementia syndrome is attributed to the effects of psychoactive substances after exclusion of competing explanations."
+  ],
+  [
+   19,
+   0,
+   "Mental or behavioural disorders associated with pregnancy without psychotic symptoms",
+   "A category describes qualifying symptoms linked to pregnancy, childbirth or the puerperium that do not include psychotic manifestations."
+  ],
+  [
+   19,
+   0,
+   "Mental or behavioural disorders associated with pregnancy with psychotic symptoms",
+   "A related category identifies qualifying psychotic manifestations associated with pregnancy, childbirth or the puerperium."
+  ],
+  [
+   19,
+   1,
+   "Psychological or behavioural factors affecting disorders or diseases classified elsewhere",
+   "Psychological or behavioural processes can materially influence the course or management of a separately classified health condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary neurodevelopmental syndrome",
+   "A pattern of developmental impairment is attributable to an identified physical health condition rather than a primary neurodevelopmental disorder."
+  ],
+  [
+   19,
+   2,
+   "Secondary speech or language syndrome",
+   "A speech or language disturbance within a secondary syndrome is attributed to an identified underlying medical condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary psychotic syndrome",
+   "Psychotic manifestations are judged to be a direct physiological consequence of an underlying health condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary mood syndrome",
+   "A clinically significant mood disturbance is attributable to direct pathophysiological effects of another health condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary anxiety syndrome",
+   "The qualifying anxiety symptoms arise as a physiological consequence of an underlying health condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary dissociative syndrome",
+   "Dissociative symptoms are attributable to another health condition under the secondary syndrome framework."
+  ],
+  [
+   19,
+   2,
+   "Secondary impulse control syndrome",
+   "Impaired control of impulses is attributed to pathophysiological effects of an identified medical condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary neurocognitive syndrome",
+   "Clinically significant cognitive symptoms are attributable to an underlying health condition and classified using the relevant secondary syndrome requirements."
+  ],
+  [
+   19,
+   2,
+   "Secondary personality change",
+   "An enduring change from the individual's earlier personality pattern is linked to an underlying health condition."
+  ],
+  [
+   19,
+   2,
+   "Secondary catatonia syndrome",
+   "A catatonic presentation results from the direct physiological effects of another health condition."
+  ]
+ ]
+}
