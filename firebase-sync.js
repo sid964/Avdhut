@@ -141,7 +141,9 @@ async function accountChanged(next){
  // A cached signed-in workspace must still switch safely back to guest below.
  if(!next&&!user&&core.getStorageKey()==='psychdesk-v1'){updateBadge();return;}
  // Flush the old account's editor while it still has its original owner.
- core.closeModal({force:true});
+ // A returning visitor is already at this account's desk: what they have just opened stays open.
+ const resumed=next&&!user&&core.getStorageKey()==='psychdesk-user-'+next.uid;
+ if(!resumed)core.closeModal({force:true});
  accountEpoch++;
  // Clear independent Drive authority and pending file operations, including sign-out in another tab.
  window.PsychDeskCloud?.resetSession?.({keepRefreshSession:Boolean(next && (!user || user.uid===next.uid))});
