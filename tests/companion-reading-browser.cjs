@@ -72,7 +72,8 @@ async function read(browser, id) {
     const third = async () => { await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}); };
     await third();
     await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic[open]').count(), 0); await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic:not([open])').count(), 0);
-    await third(); // folding goes to the top of the page, where a book may have a figure before its first topic
+    // Folding takes the reader to the top of the page, where a book may have a figure before its first topic. Go back down once it has.
+    await frame().waitForFunction(() => { const t = document.querySelectorAll('.classroom-topic')[2], off = t.getBoundingClientRect().top - 90; if (Math.abs(off) > 4) { scrollTo({top:scrollY + off,behavior:'instant'}); return false; } return document.querySelectorAll('.study-topic[aria-current]').length === 1; }, null, {timeout:5000,polling:150});
     await toggle.click(); await list.waitFor(); await book.locator('.study-chapter:nth-of-type(2)>summary').click(); assert.ok(await book.locator('.study-chapter:nth-of-type(2) :is(.study-topic,.study-module>summary):visible').count());
     await book.locator('.study-topic[aria-current]').click(); await gone();
   }
