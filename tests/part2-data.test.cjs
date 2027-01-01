@@ -23,7 +23,7 @@ test('every syllabus link points at an actual topic, and visibility is opt-in',(
  assert.match(fs.readFileSync('index.html','utf8'),/data-tab="syllabus" data-syllabus-nav hidden/);
 });
 test('lazy groups request scripts once, in dependency order',async()=>{
- const requested=[],window={},document={createElement:()=>({remove(){}}),head:{append:s=>{requested.push(s.src);queueMicrotask(s.onload)}}};
+ const requested=[],window={},document={createElement:()=>({remove(){}}),head:{append:s=>{if(!s.src)return;requested.push(s.src);queueMicrotask(s.onload)}}};
  vm.runInNewContext(fs.readFileSync('feature-loader.js','utf8'),{window,document});
  const api=window.PsychDeskFeatures;assert(api.needed('dictionary'));assert.equal(requested.length,0);
  await Promise.all([api.load('dictionary'),api.load('search'),api.load('timeline')]);

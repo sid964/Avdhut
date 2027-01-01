@@ -3,11 +3,11 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-function setup(){
+function setup(has=()=>true,network=async()=>{throw Error('Offline')}){
  const handlers={},matched=[],cached=[];
  const self={location:{origin:'https://example.test',href:'https://example.test/psychdesk/sw.js'},clients:{claim(){}},skipWaiting(){},addEventListener:(name,fn)=>handlers[name]=fn};
- vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request,Response,importScripts:()=>vm.runInNewContext(fs.readFileSync('offline-assets.js','utf8'),{self}),
-  fetch:async()=>{throw Error('Offline')},caches:{open:async()=>({match:async url=>{matched.push(url);return 'cached:'+url},addAll:async files=>cached.push(...files)}),keys:async()=>[]}});
+ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request,Response,setTimeout:run=>setTimeout(run,5),clearTimeout,importScripts:()=>vm.runInNewContext(fs.readFileSync('offline-assets.js','utf8'),{self}),
+  fetch:network,caches:{open:async()=>({match:async url=>{matched.push(url);return has(url)?'cached:'+url:undefined},put:async()=>{},addAll:async files=>cached.push(...files)}),keys:async()=>[]}});
  return {matched,cached,async fetch(path,mode='navigate'){let response;handlers.fetch({request:{method:'GET',url:'https://example.test'+path,mode},respondWith:value=>response=value});return response},async install(){let completion;handlers.install({waitUntil:value=>completion=value});await completion}};
 }
 test('offline World navigation serves World HTML rather than the main app shell',async()=>{
@@ -17,7 +17,18 @@ test('offline home aliases and query URLs resolve to their own cached document',
  const env=setup();for(const path of ['/psychdesk/','/psychdesk/index.html?v=release'])assert.equal(await env.fetch(path),'cached:https://example.test/psychdesk/index.html');
 });
 test('offline assets strip version queries only within the current release cache',async()=>{
- const env=setup();assert.equal(await env.fetch('/psychdesk/world/world-ui.js?v=natural-2','cors'),'cached:https://example.test/psychdesk/world/world-ui.js');
+ const env=setup(url=>!url.includes('?'));assert.equal(await env.fetch('/psychdesk/world/world-ui.js?v=natural-2','cors'),'cached:https://example.test/psychdesk/world/world-ui.js');
+ assert.deepEqual(env.matched,['https://example.test/psychdesk/world/world-ui.js?v=natural-2','https://example.test/psychdesk/world/world-ui.js'],'the exact version is tried first');
+});
+test('a saved exact version opens without the network, and no other version stands in for it while online',async()=>{
+ const url='/psychdesk/app.js?v=two',full='https://example.test'+url;
+ const saved=setup();assert.equal(await saved.fetch(url,'cors'),'cached:'+full);
+ const online=setup(key=>key!==full,async()=>new Response('two'));
+ assert.equal(await (await online.fetch(url,'cors')).text(),'two');
+});
+test('a page that the network does not deliver opens from the saved copy',async()=>{
+ const env=setup(()=>true,()=>new Promise(()=>{}));
+ assert.equal(await env.fetch('/psychdesk/'),'cached:https://example.test/psychdesk/index.html');
 });
 test('all local entrypoint assets exist and are precached, including World fallback',()=>{
  const sw=fs.readFileSync('sw.js','utf8');const files=vm.runInNewContext(sw.match(/const FILES=(\[[^;]+\]);/)[1]);

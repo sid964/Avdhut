@@ -97,7 +97,7 @@ test('storage write failure purges legacy secrets and reports that saving failed
 test('offline loading uses the current cache without deleting unrelated caches',async()=>{
  const handlers={},removed=[];let response,matched;
  const self={location:{origin:'https://sid964.github.io'},clients:{claim(){}},skipWaiting(){},addEventListener:(type,fn)=>handlers[type]=fn};
- const cache={match:async url=>{matched=url;return 'cached-script'}};
+ const cache={match:async url=>{matched=url;return url.includes('?')?undefined:'cached-script'}};
  const caches={keys:async()=>['other-app-cache','psychdesk-old','psychdesk-library-v1'],delete:async key=>removed.push(key),open:async()=>cache};
  vm.runInNewContext(source('sw.js'),{self,caches,URL,importScripts:()=>vm.runInNewContext(source('offline-assets.js'),{self}),fetch:async()=>{throw Error('offline')}});
  handlers.fetch({request:{method:'GET',url:'https://sid964.github.io/psychdesk/cloud.js?v=settings-1'},respondWith:value=>response=value});
