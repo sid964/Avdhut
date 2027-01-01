@@ -5,7 +5,7 @@ if(!core)return;
 const h=core.esc,$=s=>document.querySelector(s),getData=()=>core.getData();
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
 let libPromise=null,pdf=null,material=null,localFile=null,page=1,scale=1.1,generation=0,loading=false;
-let selected={text:'',rects:[],page:1},readerError='',fileText='',searchQuery='',searchHits=[],lastSearchIndex=-1;
+let selected={text:'',rects:[],page:1},readerError='',fileText='',searchQuery='',searchHits=[];
 let renderSequence=0,searchSequence=0,activeRender=null,requestedPage=0,mobileMode='read',tone='paper';
 const toneNames={paper:'Warm paper',sepia:'Sepia',dark:'AMOLED black'};
 const toneKey=()=> 'psychdesk-pdf-tone:'+core.getStorageKey()+':'+materialKey();
@@ -20,7 +20,7 @@ function cycleTone(){
  if(shell)shell.dataset.readerTone=tone;
  if(button)button.textContent='Appearance · '+toneNames[tone];
 }
-function releaseDocument(){activeRender?.cancel?.();activeRender=null;const old=pdf;pdf=null;old?.destroy?.()?.catch?.(()=>{});}
+function releaseDocument(){searchQuery='';searchHits=[];searchSequence++;activeRender?.cancel?.();activeRender=null;const old=pdf;pdf=null;old?.destroy?.()?.catch?.(()=>{});}
 const allHighlights=()=>Array.isArray(getData().pdfHighlights)?getData().pdfHighlights:[];
 const materialKey=()=>material?.id||(localFile?'local:'+localFile.name+':'+localFile.size+':'+(localFile.lastModified||0):'unselected');
 const bookmarkKey=()=> 'psychdesk-reader-page:'+core.getStorageKey()+':'+materialKey();
@@ -126,13 +126,19 @@ function annotationCard(x){
  (x.note?'<p>'+h(x.note)+'</p>':'')+
  '<div class="reader-highlight-actions"><button data-reader="jump" data-page="'+h(x.page)+'">Go to page</button><button data-reader="stickyHighlight" data-id="'+h(x.id)+'">Make sticky</button><button data-reader="deleteHighlight" data-id="'+h(x.id)+'">Remove</button></div></article>';
 }
+// Every page with the words, one press apart.
+function matchBar(){
+ if(!searchHits.length)return '';
+ const at=searchHits.indexOf(page);
+ return '<span class="reader-matches" role="group" aria-label="Pages with “'+h(searchQuery)+'”"><button data-reader="prevMatch" aria-label="Previous page with a match"'+(page<=searchHits[0]?' disabled':'')+'>‹</button><span role="status">“'+h(searchQuery.slice(0,24))+'” · '+(at<0?searchHits.length+(searchHits.length===1?' page':' pages'):(at+1)+' of '+searchHits.length)+'</span><button data-reader="nextMatch" aria-label="Next page with a match"'+(page>=searchHits.at(-1)?' disabled':'')+'>›</button><button data-reader="clearSearch" aria-label="Clear the search">×</button></span>';
+}
 function readerHTML(){
  if(!pdf&&!fileText)return shelf();
  const count=pdf?.numPages||1;
  return '<section class="reader-book-shell" data-reader-tone="'+tone+'"><header class="reader-hero"><div class="eyebrow">Your private reading room</div><h1>'+h(bookTitle())+'</h1><p>Read at your pace. Original PDF typography and page layout remain unchanged.</p></header>'+
- '<div class="reader-toolbar"><button data-reader="back">← PDF files</button><button data-reader="prev">←</button><span>Page <input type="number" id="readerPage" aria-label="PDF page number" min="1" max="'+count+'" value="'+page+'"> / '+count+'</span><button data-reader="next">→</button>'+
- '<button data-reader="zoomOut">−</button><span>'+Math.round(scale*100)+'%</span><button data-reader="zoomIn">+</button>'+
- '<button data-reader="appearance" aria-label="Change reading appearance">Appearance · '+toneNames[tone]+'</button><button data-reader="search">Find in book</button><button data-reader="prepareChapter" class="reader-prep-action">Prepare chapter</button></div>'+
+ '<div class="reader-toolbar"><button data-reader="back">← PDF files</button>'+(fileText?'':'<button data-reader="prev" aria-label="Previous page"'+(page<=1?' disabled':'')+'>←</button><span>Page <input type="number" id="readerPage" aria-label="PDF page number" min="1" max="'+count+'" value="'+page+'"> / '+count+'</span><button data-reader="next" aria-label="Next page"'+(page>=count?' disabled':'')+'>→</button>'+
+ '<button data-reader="zoomOut" aria-label="Smaller page">−</button><span>'+Math.round(scale*100)+'%</span><button data-reader="zoomIn" aria-label="Larger page">+</button>')+
+ '<button data-reader="appearance" aria-label="Change reading appearance">Appearance · '+toneNames[tone]+'</button>'+(fileText?'':'<button data-reader="search">Find in book</button>'+matchBar())+'<button data-reader="prepareChapter" class="reader-prep-action">Prepare chapter</button></div>'+
  '<div class="reader-mobile-switch" role="group" aria-label="Reader view"><button type="button" data-reader="viewRead" aria-pressed="'+(mobileMode==='read')+'">Reading</button><button type="button" data-reader="viewNotes" aria-pressed="'+(mobileMode==='notes')+'">My notes</button></div>'+ '<div class="reader-layout'+(mobileMode==='notes'?' reader-notes-mode':'')+'"><section class="reader-page-area"><div id="readerRenderStatus" role="status">'+(loading?'Loading page…':readerError?h(readerError):'')+'</div>'+
  (fileText?'<div id="readerMarkdown" class="reader-markdown" tabindex="0">'+h(fileText)+'</div>':'<div class="reader-canvas-scroll"><div id="readerPageSurface" class="reader-page-surface"><canvas id="readerCanvas"></canvas><div class="reader-text-layer" id="readerTextLayer"></div><div class="reader-mark-layer" id="readerMarkLayer"></div></div></div>')+
  '</section><aside class="reader-sidebar"><section class="reader-notebook-panel" aria-label="Notes for this book"><h3>My notes <span class="reader-linked-count" id="readerLinkedCount">'+linkedNotes().length+'</span></h3><p>Keep your thoughts beside the text. Each saved note links to this book and page.</p><label for="readerNoteDraft" class="reader-linked-count">Add a reading note</label><textarea id="readerNoteDraft" maxlength="2500" placeholder="What does this passage mean to you?">'+h(readDraft())+'</textarea><div class="reader-note-save"><button type="button" data-reader="saveReaderNote">Save to Notebook</button></div><div class="reader-notes-list" id="readerLinkedNotes">'+linkedNotesHTML()+'</div></section>'+relatedNotesPanel()+'<div class="study-panel-heading"><h2>Reading tools</h2><span id="readerSelectedCount">Select words on the page</span></div>'+
@@ -336,8 +342,8 @@ async function findAll(){
  const term=prompt('Find a word or phrase in this PDF:',searchQuery);
  if(!term?.trim())return;
  const documentPDF=pdf,version=generation,sequence=++searchSequence;
- searchQuery=term.toLowerCase().trim();searchHits=[];lastSearchIndex=-1;
- const max=Math.min(pdf.numPages,250),loadingEl=$('#readerRenderStatus');
+ searchQuery=term.toLowerCase().trim();searchHits=[];
+ const max=pdf.numPages,loadingEl=$('#readerRenderStatus');
  if(loadingEl)loadingEl.textContent='Searching '+max+' pages…';
  try{for(let i=1;i<=max;i++){
   if(version!==generation||sequence!==searchSequence)return;
@@ -345,10 +351,12 @@ async function findAll(){
   if(version!==generation||sequence!==searchSequence)return;
   const joined=contents.items.map(x=>x.str||'').join(' ').toLowerCase();
   if(joined.includes(searchQuery))searchHits.push(i);
+  if(i%15===0&&loadingEl)loadingEl.textContent='Searching page '+i+' of '+max+'…';
   if(i%15===0)await new Promise(resolve=>setTimeout(resolve,0));
  }
- if(loadingEl)loadingEl.textContent=searchHits.length?searchHits.length+' matching pages':'No matches in first '+max+' pages';
- if(searchHits.length){lastSearchIndex=0;await navigate(searchHits[0]);}
+ if(!searchHits.length){if(loadingEl)loadingEl.textContent='No page has “'+searchQuery+'”. A scanned PDF has no text to search.';return;}
+ // On from the page being read, as a book is searched by hand; otherwise from its first match.
+ const next=searchHits.find(n=>n>=page)||searchHits[0];if(next===page)core.render();else await navigate(next);
  }catch(error){if(version===generation&&sequence===searchSequence)core.toast('Could not search this PDF: '+String(error.message||error));}
 }
 function resetReader(){generation++;releaseDocument();material=null;localFile=null;fileText='';loading=false;readerError='';searchQuery='';searchHits=[];requestedPage=0;mobileMode='read';tone='paper';selected={text:'',rects:[],page:1};}
@@ -384,6 +392,9 @@ document.addEventListener('click',e=>{
  case 'zoomOut':zoom(-.2);break;
  case 'zoomIn':zoom(.2);break;
  case 'search':findAll();break;
+ case 'prevMatch':navigate(searchHits.findLast(n=>n<page));break;
+ case 'nextMatch':navigate(searchHits.find(n=>n>page));break;
+ case 'clearSearch':searchQuery='';searchHits=[];core.render();break;
  case 'prepareChapter':void prepareChapter();break;
  case 'mark':addHighlight();break;
  case 'sticky':textToSticky(selected.text);break;
@@ -396,6 +407,14 @@ document.addEventListener('click',e=>{
    const count=$('#readerHighlightCount');if(count)count.textContent=String(owned().length);visibleMarks();};
   if(core.removeWithUndo('Highlight removed',['pdfHighlights'],d=>{d.pdfHighlights=allHighlights().filter(x=>x.id!==b.dataset.id);},shown))shown();break;}
  }
+});
+// The arrows turn the page unless a control, a field, a selection or a wide page wants them.
+document.addEventListener('keydown',e=>{
+ const step={ArrowLeft:-1,ArrowRight:1}[e.key];
+ if(!step||!pdf||e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!$('#readerCanvas')||$('#modalRoot .modal'))return;
+ if(e.target.closest?.('input,textarea,select,a,[contenteditable]')||!window.getSelection().isCollapsed)return;
+ const sheet=$('.reader-canvas-scroll');if(sheet&&sheet.scrollWidth>sheet.clientWidth+4)return;
+ e.preventDefault();navigate(page+step);
 });
 window.addEventListener('psychdesk:tab-changed',e=>{if(e.tab!=='reader'&&(pdf||loading||fileText))resetReader();});
 window.addEventListener('psychdesk:session-reset',resetReader);

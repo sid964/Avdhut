@@ -15,3 +15,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Cycle 6: importing a backup can be undone right afterwards, and Settings says when the last backup file was saved. Not tried in a browser.
 - 2027-01-01 · Cycle 7: a Focus session can have any length from 5 to 180 minutes. Not tried in a browser.
 - 2027-01-01 · Cycle 8: a practice test goes on after a visit to another page, and is scored over the questions answered; a subject that cannot be deleted says what it holds. Not tried in a browser.
+- 2027-01-01 · Cycle 9: the PDF reader steps through every page with the searched words, searches whole books instead of 250 pages, and turns pages with ← and →. Not tried in a browser.
