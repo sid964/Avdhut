@@ -1,0 +1,1656 @@
+{
+ "edition": "Butcher, Hooley, Mineka & Dwivedi, Abnormal Psychology (uploaded edition)",
+ "points": [
+  [
+   0,
+   2,
+   0,
+   "Point prevalence",
+   "Point prevalence"
+  ],
+  [
+   0,
+   2,
+   2,
+   "Incidence",
+   "Incidence"
+  ],
+  [
+   0,
+   2,
+   3,
+   "Comorbidity",
+   "Comorbidity"
+  ],
+  [
+   0,
+   3,
+   0,
+   "Case study",
+   "Case study"
+  ],
+  [
+   0,
+   3,
+   1,
+   "Self-report",
+   "Self-report"
+  ],
+  [
+   0,
+   3,
+   3,
+   "Sampling",
+   "Sampling"
+  ],
+  [
+   0,
+   4,
+   4,
+   "Single-case design",
+   "Single-case design"
+  ],
+  [
+   1,
+   0,
+   0,
+   "Demonology",
+   "Demonology"
+  ],
+  [
+   1,
+   0,
+   1,
+   "Hippocrates",
+   "Hippocrates"
+  ],
+  [
+   1,
+   0,
+   3,
+   "Galen",
+   "Galen"
+  ],
+  [
+   1,
+   1,
+   0,
+   "Avicenna",
+   "Avicenna"
+  ],
+  [
+   1,
+   1,
+   1,
+   "Mass madness",
+   "Mass madness"
+  ],
+  [
+   1,
+   1,
+   2,
+   "Asylums",
+   "Asylums"
+  ],
+  [
+   1,
+   2,
+   0,
+   "Philippe Pinel and humanitarian reform",
+   "Pinel"
+  ],
+  [
+   1,
+   2,
+   1,
+   "William Tuke and the York Retreat",
+   "Tuke"
+  ],
+  [
+   1,
+   2,
+   2,
+   "Moral management",
+   "Moral management"
+  ],
+  [
+   1,
+   2,
+   3,
+   "Dorothea Dix",
+   "Dorothea Dix"
+  ],
+  [
+   1,
+   3,
+   0,
+   "General paresis",
+   "General paresis"
+  ],
+  [
+   1,
+   3,
+   1,
+   "Kraepelin",
+   "Kraepelin"
+  ],
+  [
+   1,
+   4,
+   3,
+   "Behaviourism",
+   "Behaviourism"
+  ],
+  [
+   2,
+   0,
+   0,
+   "Necessary cause",
+   "Necessary"
+  ],
+  [
+   2,
+   0,
+   1,
+   "Sufficient cause",
+   "Sufficient"
+  ],
+  [
+   2,
+   0,
+   2,
+   "Contributory cause",
+   "Contributory"
+  ],
+  [
+   2,
+   0,
+   4,
+   "Protective factors",
+   "Protective factors"
+  ],
+  [
+   2,
+   1,
+   3,
+   "Temperament",
+   "Temperament"
+  ],
+  [
+   2,
+   1,
+   4,
+   "Neural plasticity",
+   "Neural plasticity"
+  ],
+  [
+   2,
+   2,
+   1,
+   "Defence mechanisms",
+   "Defence mechanisms"
+  ],
+  [
+   2,
+   3,
+   0,
+   "Classical conditioning",
+   "Classical conditioning"
+  ],
+  [
+   2,
+   3,
+   1,
+   "Instrumental conditioning",
+   "Instrumental conditioning"
+  ],
+  [
+   2,
+   3,
+   2,
+   "Observational learning",
+   "Observational learning"
+  ],
+  [
+   2,
+   3,
+   3,
+   "Schemas",
+   "Schemas"
+  ],
+  [
+   2,
+   3,
+   4,
+   "Attributions",
+   "Attributions"
+  ],
+  [
+   2,
+   4,
+   1,
+   "Parenting styles",
+   "Parenting styles"
+  ],
+  [
+   3,
+   0,
+   0,
+   "Reliability",
+   "Reliability"
+  ],
+  [
+   3,
+   0,
+   1,
+   "Validity",
+   "Validity"
+  ],
+  [
+   3,
+   0,
+   2,
+   "Standardisation",
+   "Standardisation"
+  ],
+  [
+   3,
+   0,
+   3,
+   "Presenting problem",
+   "Presenting problem"
+  ],
+  [
+   3,
+   0,
+   4,
+   "Rapport",
+   "Rapport"
+  ],
+  [
+   3,
+   1,
+   0,
+   "Electroencephalography (EEG)",
+   "EEG"
+  ],
+  [
+   3,
+   1,
+   3,
+   "Neuropsychological tests",
+   "Neuropsychological tests"
+  ],
+  [
+   3,
+   2,
+   1,
+   "Unstructured interviews",
+   "Unstructured interviews"
+  ],
+  [
+   3,
+   2,
+   2,
+   "Mental status",
+   "Mental status"
+  ],
+  [
+   3,
+   2,
+   3,
+   "Rating scales",
+   "Rating scales"
+  ],
+  [
+   3,
+   3,
+   1,
+   "Sentence completion",
+   "Sentence completion"
+  ],
+  [
+   3,
+   3,
+   2,
+   "MMPI-2",
+   "MMPI-2"
+  ],
+  [
+   3,
+   3,
+   3,
+   "Intelligence tests",
+   "Intelligence tests"
+  ],
+  [
+   3,
+   4,
+   0,
+   "Categorical classification",
+   "Categorical"
+  ],
+  [
+   3,
+   4,
+   1,
+   "Dimensional classification",
+   "Dimensional"
+  ],
+  [
+   3,
+   4,
+   2,
+   "Prototypal classification",
+   "Prototypal"
+  ],
+  [
+   4,
+   0,
+   1,
+   "Appraisal",
+   "Appraisal"
+  ],
+  [
+   4,
+   0,
+   2,
+   "Resilience",
+   "Resilience"
+  ],
+  [
+   4,
+   0,
+   3,
+   "Allostatic load",
+   "Allostatic load"
+  ],
+  [
+   4,
+   1,
+   0,
+   "SAM system",
+   "SAM system"
+  ],
+  [
+   4,
+   1,
+   1,
+   "HPA system",
+   "HPA system"
+  ],
+  [
+   4,
+   1,
+   2,
+   "Cytokines",
+   "Cytokines"
+  ],
+  [
+   4,
+   1,
+   3,
+   "Psychoneuroimmunology",
+   "Psychoneuroimmunology"
+  ],
+  [
+   4,
+   2,
+   0,
+   "Type A behaviour",
+   "Type A behaviour"
+  ],
+  [
+   4,
+   2,
+   1,
+   "Type D personality",
+   "Type D personality"
+  ],
+  [
+   4,
+   2,
+   2,
+   "Depression",
+   "Depression"
+  ],
+  [
+   4,
+   3,
+   0,
+   "Adjustment disorder",
+   "Adjustment disorder"
+  ],
+  [
+   4,
+   3,
+   1,
+   "Acute stress disorder",
+   "Acute stress disorder"
+  ],
+  [
+   4,
+   3,
+   2,
+   "Post-traumatic stress disorder (PTSD)",
+   "PTSD"
+  ],
+  [
+   4,
+   4,
+   2,
+   "Prolonged exposure",
+   "Prolonged exposure"
+  ],
+  [
+   4,
+   4,
+   3,
+   "Cognitive therapy",
+   "Cognitive therapy"
+  ],
+  [
+   4,
+   4,
+   4,
+   "Debriefing",
+   "Debriefing"
+  ],
+  [
+   5,
+   0,
+   0,
+   "Panic attack",
+   "Panic attack"
+  ],
+  [
+   5,
+   1,
+   0,
+   "Specific phobia",
+   "Specific phobia"
+  ],
+  [
+   5,
+   1,
+   2,
+   "Preparedness",
+   "Preparedness"
+  ],
+  [
+   5,
+   1,
+   3,
+   "Social phobia",
+   "Social phobia"
+  ],
+  [
+   5,
+   2,
+   1,
+   "Cognitive theory",
+   "Cognitive theory"
+  ],
+  [
+   5,
+   2,
+   3,
+   "Safety behaviours",
+   "Safety behaviours"
+  ],
+  [
+   5,
+   4,
+   1,
+   "Thought suppression",
+   "Thought suppression"
+  ],
+  [
+   6,
+   0,
+   0,
+   "Persistent depressive disorder",
+   "Persistent depressive disorder"
+  ],
+  [
+   6,
+   1,
+   1,
+   "Beck's theory",
+   "Beck's theory"
+  ],
+  [
+   6,
+   1,
+   2,
+   "Hopelessness theory",
+   "Hopelessness theory"
+  ],
+  [
+   6,
+   1,
+   3,
+   "Rumination",
+   "Rumination"
+  ],
+  [
+   6,
+   2,
+   0,
+   "Manic episode",
+   "Manic episode"
+  ],
+  [
+   6,
+   2,
+   1,
+   "Hypomania",
+   "Hypomania"
+  ],
+  [
+   6,
+   2,
+   3,
+   "Cyclothymic disorder",
+   "Cyclothymic disorder"
+  ],
+  [
+   6,
+   2,
+   4,
+   "Rapid cycling",
+   "Rapid cycling"
+  ],
+  [
+   6,
+   3,
+   0,
+   "Antidepressants",
+   "Antidepressants"
+  ],
+  [
+   6,
+   3,
+   3,
+   "Psychotherapy",
+   "Psychotherapy"
+  ],
+  [
+   7,
+   0,
+   0,
+   "Somatic symptom disorder",
+   "Somatic symptom disorder"
+  ],
+  [
+   7,
+   0,
+   1,
+   "Illness anxiety disorder",
+   "Illness anxiety disorder"
+  ],
+  [
+   7,
+   0,
+   2,
+   "Cognitive model",
+   "Cognitive model"
+  ],
+  [
+   7,
+   2,
+   0,
+   "Malingering",
+   "Malingering"
+  ],
+  [
+   7,
+   2,
+   1,
+   "Factitious disorder",
+   "Factitious disorder"
+  ],
+  [
+   7,
+   3,
+   1,
+   "Dissociative amnesia",
+   "Dissociative amnesia"
+  ],
+  [
+   7,
+   3,
+   2,
+   "Fugue",
+   "Fugue"
+  ],
+  [
+   7,
+   4,
+   1,
+   "Posttraumatic theory",
+   "Posttraumatic theory"
+  ],
+  [
+   7,
+   4,
+   2,
+   "Sociocognitive theory",
+   "Sociocognitive theory"
+  ],
+  [
+   8,
+   1,
+   2,
+   "Binge-eating disorder",
+   "Binge-eating disorder"
+  ],
+  [
+   8,
+   2,
+   1,
+   "Sociocultural pressure",
+   "Sociocultural pressure"
+  ],
+  [
+   8,
+   3,
+   0,
+   "Family therapy",
+   "Family therapy"
+  ],
+  [
+   9,
+   1,
+   0,
+   "Paranoid personality disorder",
+   "Paranoid"
+  ],
+  [
+   9,
+   1,
+   1,
+   "Schizoid personality disorder",
+   "Schizoid"
+  ],
+  [
+   9,
+   1,
+   2,
+   "Schizotypal personality disorder",
+   "Schizotypal"
+  ],
+  [
+   9,
+   2,
+   1,
+   "Narcissistic personality disorder",
+   "Narcissistic"
+  ],
+  [
+   9,
+   2,
+   2,
+   "Antisocial personality disorder",
+   "Antisocial"
+  ],
+  [
+   9,
+   2,
+   3,
+   "Borderline personality disorder",
+   "Borderline"
+  ],
+  [
+   9,
+   3,
+   0,
+   "Avoidant personality disorder",
+   "Avoidant"
+  ],
+  [
+   9,
+   3,
+   1,
+   "Dependent personality disorder",
+   "Dependent"
+  ],
+  [
+   9,
+   3,
+   2,
+   "Obsessive-compulsive personality disorder",
+   "Obsessive-compulsive"
+  ],
+  [
+   9,
+   4,
+   0,
+   "Dialectical behaviour therapy",
+   "Dialectical behaviour therapy"
+  ],
+  [
+   9,
+   5,
+   1,
+   "Cleckley’s concept of psychopathy",
+   "Cleckley"
+  ],
+  [
+   10,
+   0,
+   1,
+   "Alcohol",
+   "Alcohol"
+  ],
+  [
+   10,
+   0,
+   4,
+   "Alcohol amnestic disorder",
+   "Alcohol amnestic disorder"
+  ],
+  [
+   10,
+   2,
+   2,
+   "Controlled drinking",
+   "Controlled drinking"
+  ],
+  [
+   10,
+   2,
+   3,
+   "Alcoholics Anonymous",
+   "Alcoholics Anonymous"
+  ],
+  [
+   10,
+   2,
+   4,
+   "Relapse prevention",
+   "Relapse prevention"
+  ],
+  [
+   10,
+   3,
+   0,
+   "Opiates",
+   "Opiates"
+  ],
+  [
+   10,
+   3,
+   1,
+   "Withdrawal",
+   "Withdrawal"
+  ],
+  [
+   10,
+   3,
+   2,
+   "Methadone",
+   "Methadone"
+  ],
+  [
+   10,
+   3,
+   3,
+   "Barbiturates",
+   "Barbiturates"
+  ],
+  [
+   10,
+   4,
+   0,
+   "Cocaine",
+   "Cocaine"
+  ],
+  [
+   10,
+   4,
+   1,
+   "Amphetamines",
+   "Amphetamines"
+  ],
+  [
+   10,
+   4,
+   2,
+   "Nicotine",
+   "Nicotine"
+  ],
+  [
+   10,
+   4,
+   3,
+   "LSD",
+   "LSD"
+  ],
+  [
+   10,
+   4,
+   4,
+   "Cannabis",
+   "Cannabis"
+  ],
+  [
+   10,
+   4,
+   5,
+   "Gambling disorder",
+   "Gambling disorder"
+  ],
+  [
+   11,
+   0,
+   1,
+   "Homosexuality",
+   "Homosexuality"
+  ],
+  [
+   11,
+   3,
+   3,
+   "Incest",
+   "Incest"
+  ],
+  [
+   12,
+   0,
+   0,
+   "Delusions",
+   "Delusions"
+  ],
+  [
+   12,
+   0,
+   1,
+   "Hallucinations",
+   "Hallucinations"
+  ],
+  [
+   12,
+   0,
+   3,
+   "Negative symptoms",
+   "Negative symptoms"
+  ],
+  [
+   12,
+   1,
+   0,
+   "Schizoaffective disorder",
+   "Schizoaffective disorder"
+  ],
+  [
+   12,
+   1,
+   1,
+   "Schizophreniform disorder",
+   "Schizophreniform disorder"
+  ],
+  [
+   12,
+   1,
+   2,
+   "Brief psychotic disorder",
+   "Brief psychotic disorder"
+  ],
+  [
+   12,
+   1,
+   3,
+   "Delusional disorder",
+   "Delusional disorder"
+  ],
+  [
+   12,
+   4,
+   1,
+   "Dopamine hypothesis",
+   "Dopamine hypothesis"
+  ],
+  [
+   12,
+   4,
+   2,
+   "Glutamate",
+   "Glutamate"
+  ],
+  [
+   12,
+   5,
+   0,
+   "Expressed emotion",
+   "Expressed emotion"
+  ],
+  [
+   12,
+   5,
+   3,
+   "Second-generation antipsychotics",
+   "Second-generation antipsychotics"
+  ],
+  [
+   13,
+   4,
+   0,
+   "Amnestic disorder",
+   "Amnestic disorder"
+  ],
+  [
+   13,
+   4,
+   2,
+   "Personality change",
+   "Personality change"
+  ],
+  [
+   13,
+   4,
+   3,
+   "Rehabilitation",
+   "Rehabilitation"
+  ],
+  [
+   14,
+   2,
+   0,
+   "Oppositional defiant disorder",
+   "Oppositional defiant disorder"
+  ],
+  [
+   14,
+   2,
+   1,
+   "Conduct disorder",
+   "Conduct disorder"
+  ],
+  [
+   14,
+   3,
+   0,
+   "Separation anxiety disorder",
+   "Separation anxiety disorder"
+  ],
+  [
+   14,
+   3,
+   1,
+   "Selective mutism",
+   "Selective mutism"
+  ],
+  [
+   14,
+   5,
+   0,
+   "Tourette's disorder",
+   "Tourette's disorder"
+  ],
+  [
+   14,
+   5,
+   2,
+   "Intellectual disability",
+   "Intellectual disability"
+  ],
+  [
+   15,
+   0,
+   0,
+   "Therapeutic alliance",
+   "Therapeutic alliance"
+  ],
+  [
+   15,
+   2,
+   0,
+   "Antipsychotics",
+   "Antipsychotics"
+  ],
+  [
+   15,
+   2,
+   2,
+   "Anxiolytics",
+   "Anxiolytics"
+  ],
+  [
+   15,
+   2,
+   3,
+   "Lithium",
+   "Lithium"
+  ],
+  [
+   15,
+   2,
+   4,
+   "Half-life",
+   "Half-life"
+  ],
+  [
+   15,
+   3,
+   0,
+   "Electroconvulsive therapy (ECT)",
+   "ECT"
+  ],
+  [
+   15,
+   3,
+   1,
+   "Transcranial magnetic stimulation",
+   "Transcranial magnetic stimulation"
+  ],
+  [
+   15,
+   3,
+   2,
+   "Deep brain stimulation",
+   "Deep brain stimulation"
+  ],
+  [
+   15,
+   3,
+   3,
+   "Neurosurgery",
+   "Neurosurgery"
+  ],
+  [
+   15,
+   4,
+   0,
+   "Behaviour therapy",
+   "Behaviour therapy"
+  ],
+  [
+   15,
+   4,
+   2,
+   "Humanistic therapy",
+   "Humanistic therapy"
+  ],
+  [
+   15,
+   4,
+   3,
+   "Psychodynamic therapy",
+   "Psychodynamic therapy"
+  ],
+  [
+   16,
+   0,
+   0,
+   "Universal prevention",
+   "Universal"
+  ],
+  [
+   16,
+   0,
+   1,
+   "Selective prevention",
+   "Selective"
+  ],
+  [
+   16,
+   0,
+   2,
+   "Indicated prevention",
+   "Indicated"
+  ],
+  [
+   16,
+   1,
+   0,
+   "Milieu therapy",
+   "Milieu therapy"
+  ],
+  [
+   16,
+   1,
+   1,
+   "Social learning programmes",
+   "Social learning programmes"
+  ],
+  [
+   16,
+   1,
+   2,
+   "Deinstitutionalisation",
+   "Deinstitutionalisation"
+  ],
+  [
+   16,
+   1,
+   3,
+   "Aftercare",
+   "Aftercare"
+  ],
+  [
+   16,
+   3,
+   0,
+   "Tarasoff decision",
+   "Tarasoff decision"
+  ],
+  [
+   16,
+   4,
+   0,
+   "M'Naghten rule",
+   "M'Naghten rule"
+  ],
+  [
+   16,
+   4,
+   2,
+   "Guilty but mentally ill",
+   "Guilty but mentally ill"
+  ],
+  [
+   16,
+   4,
+   3,
+   "Competence to stand trial",
+   "Competence to stand trial"
+  ]
+ ],
+ "additional": [
+  [
+   0,
+   2,
+   "Epidemiology",
+   "Studies how often disorders appear and how their distribution varies across populations."
+  ],
+  [
+   0,
+   2,
+   "Lifetime prevalence",
+   "Counts people in a population who have ever met the definition of the disorder, not merely current cases.",
+   [
+    "compare",
+    "Point prevalence = current cases ; Lifetime prevalence = anyone who has had the disorder"
+   ]
+  ],
+  [
+   0,
+   4,
+   "ABAB design",
+   "A withdrawal design compares observations during baseline, intervention, withdrawal and reintroduction of the intervention.",
+   [
+    "flow",
+    "A = baseline > B = intervention > A = withdrawal > B = reintroduction"
+   ]
+  ],
+  [
+   0,
+   4,
+   "Effect size",
+   "Quantifies how large a difference or association is, rather than just whether a statistical test is significant."
+  ],
+  [
+   0,
+   4,
+   "External validity",
+   "Concerns whether research findings extend beyond the particular people and conditions studied."
+  ],
+  [
+   0,
+   4,
+   "Internal validity",
+   "Concerns whether a design supports the claimed causal explanation instead of competing explanations."
+  ],
+  [
+   0,
+   4,
+   "Direction of effect problem",
+   "When variables covary, the association alone does not identify which variable changes the other."
+  ],
+  [
+   0,
+   4,
+   "Analogue studies",
+   "Researchers model a phenomenon under more accessible or controlled circumstances rather than studying the full clinical condition directly."
+  ],
+  [
+   1,
+   4,
+   "Catharsis",
+   "In early psychodynamic accounts, recovering and expressing blocked emotion was thought to relieve distress."
+  ],
+  [
+   1,
+   4,
+   "Free association",
+   "In psychoanalytic work, the client follows thoughts as they emerge instead of editing them for relevance or acceptability."
+  ],
+  [
+   1,
+   2,
+   "Mental hygiene movement",
+   "Historical reform sought humane mental health care and prevention rather than punishment or neglect."
+  ],
+  [
+   2,
+   1,
+   "Genotype-environment interaction",
+   "A genetic difference may affect vulnerability differently depending on the environment in which a person develops.",
+   [
+    "compare",
+    "Same predisposition = one environment may increase risk ; Different environment = risk may be reduced"
+   ]
+  ],
+  [
+   2,
+   1,
+   "Concordance rate",
+   "Describes how often both members of a related pair share the studied characteristic when one has it."
+  ],
+  [
+   2,
+   1,
+   "Adoption method",
+   "Compares resemblance to biological and adoptive relatives to investigate inherited and environmental influences."
+  ],
+  [
+   2,
+   1,
+   "Genotype",
+   "An individual's inherited genetic makeup, distinguished from its observable expression."
+  ],
+  [
+   2,
+   4,
+   "Attachment theory",
+   "Early relationships with caregivers can help shape expectations about safety and later interpersonal relationships."
+  ],
+  [
+   2,
+   3,
+   "Stimulus discrimination",
+   "Learned responding becomes selective when similar cues predict different outcomes."
+  ],
+  [
+   2,
+   3,
+   "Extinction",
+   "In conditioning, a learned response can weaken when the expected consequence no longer follows."
+  ],
+  [
+   2,
+   3,
+   "Stimulus generalization",
+   "Learning about one cue can influence responses to other similar cues."
+  ],
+  [
+   3,
+   0,
+   "Cultural competence",
+   "Assessment should interpret behaviour in its cultural context instead of assuming the examiner's own norms apply universally."
+  ],
+  [
+   3,
+   1,
+   "Aphasia",
+   "Brain dysfunction can impair the use or understanding of language even when other abilities remain."
+  ],
+  [
+   3,
+   2,
+   "Brief Psychiatric Rating Scale",
+   "A clinician-rated instrument used to record and compare the severity of psychiatric symptoms."
+  ],
+  [
+   3,
+   3,
+   "Projective tests",
+   "Ambiguous material is presented for interpretation; the examiner evaluates the responses rather than asking only fixed-choice questions."
+  ],
+  [
+   3,
+   4,
+   "Actuarial procedures",
+   "Assessment data are combined according to empirical rules rather than relying solely on a clinician's intuition."
+  ],
+  [
+   4,
+   0,
+   "Coping strategies",
+   "Responses to stress may modify the stressful circumstances, change how the person responds emotionally, or do both."
+  ],
+  [
+   4,
+   1,
+   "Cortisol",
+   "A hormone released through the HPA stress response that helps mobilise resources; persistent activation may create physiological costs.",
+   [
+    "flow",
+    "Appraised stressor > Hypothalamus and pituitary signals > Adrenal cortex = cortisol release"
+   ]
+  ],
+  [
+   4,
+   1,
+   "B cells",
+   "Immune cells involved in making antibodies that recognise particular antigens."
+  ],
+  [
+   4,
+   1,
+   "Antigens",
+   "Molecular features that can be recognised by the immune system, prompting specific immune reactions."
+  ],
+  [
+   4,
+   2,
+   "Essential hypertension",
+   "Persistently elevated blood pressure not attributed to a single identifiable underlying medical cause."
+  ],
+  [
+   5,
+   1,
+   "Blood-injection-injury phobia",
+   "Fear of blood or medical procedures can involve a distinctive fainting response, unlike many other phobic patterns."
+  ],
+  [
+   5,
+   0,
+   "Anxiety sensitivity",
+   "Fearful interpretation of anxiety sensations, such as expecting that a racing heart has dangerous consequences."
+  ],
+  [
+   5,
+   2,
+   "Interoceptive conditioning",
+   "Internal bodily sensations can become cues that predict panic or other feared experiences."
+  ],
+  [
+   5,
+   2,
+   "Exteroceptive conditioning",
+   "External cues linked with fear may themselves begin to evoke an anxiety response."
+  ],
+  [
+   5,
+   4,
+   "Compulsions",
+   "Repetitive acts or mental rituals are performed in response to distress or rigid rules; relief can reinforce repetition."
+  ],
+  [
+   5,
+   4,
+   "Obsessions",
+   "Intrusive unwanted thoughts, images or urges that repeatedly enter awareness and cause distress."
+  ],
+  [
+   5,
+   4,
+   "Exposure and response prevention",
+   "For OCD, exposure to feared cues is paired with not carrying out the customary compulsive ritual.",
+   [
+    "flow",
+    "Feared cue > Anxiety rises > Ritual is not performed > New learning about the feared cue"
+   ]
+  ],
+  [
+   5,
+   4,
+   "Body dysmorphic disorder",
+   "Distress centres on perceived defects in appearance and may involve repeated checking or comparison."
+  ],
+  [
+   5,
+   4,
+   "Trichotillomania",
+   "Repeated hair pulling associated with hair loss and difficulty stopping, rather than ordinary grooming."
+  ],
+  [
+   6,
+   0,
+   "Double depression",
+   "An older descriptive term for a major depressive episode occurring against a background of persistent depressive symptoms."
+  ],
+  [
+   6,
+   1,
+   "Negative cognitive triad",
+   "Beck's model links depressive thinking to negative views of oneself, one's situation and one's future.",
+   [
+    "tree",
+    "Depressive thinking :: Self ; World ; Future"
+   ]
+  ],
+  [
+   6,
+   1,
+   "Learned helplessness",
+   "Repeated experience of uncontrollable outcomes may foster expectations that later efforts will also be ineffective."
+  ],
+  [
+   6,
+   1,
+   "Depressogenic schemas",
+   "Relatively enduring patterns of interpretation may make negative views easier to activate during stressful events."
+  ],
+  [
+   6,
+   3,
+   "Behavioural activation",
+   "Focuses on increasing involvement in meaningful or reinforcing activities to counter patterns of inactivity and avoidance."
+  ],
+  [
+   6,
+   3,
+   "Interpersonal therapy",
+   "A structured approach to depression that concentrates on current relationship difficulties and major changes in social roles."
+  ],
+  [
+   6,
+   3,
+   "Recurrence",
+   "A later depressive episode after a period of recovery, distinct from symptoms returning before the earlier episode has resolved."
+  ],
+  [
+   8,
+   1,
+   "Compensatory behaviours",
+   "Behaviours intended to offset the effects of eating are characteristic of bulimia nervosa and distinguish it from binge-eating disorder."
+  ],
+  [
+   9,
+   2,
+   "Histrionic personality disorder",
+   "A pattern of excessive attention seeking and heightened emotional expression, conceptualised here within the DSM personality disorder framework."
+  ],
+  [
+   9,
+   5,
+   "Psychopathy",
+   "The construct emphasises interpersonal, emotional and behavioural characteristics such as manipulation, limited remorse and persistent antisocial behaviour."
+  ],
+  [
+   10,
+   1,
+   "Mesocorticolimbic dopamine pathway",
+   "A dopamine projection system involved in reward-related learning and reinforcement; substance effects can alter signalling within it."
+  ],
+  [
+   10,
+   4,
+   "Hallucinogens",
+   "Substances that may markedly alter perception and conscious experience."
+  ],
+  [
+   10,
+   0,
+   "Psychoactive substances",
+   "Substances that affect mental processes through effects on the nervous system."
+  ],
+  [
+   11,
+   5,
+   "Sexual dysfunction",
+   "A persistent difficulty in sexual response or experience, considered clinically in relation to distress and relevant context."
+  ],
+  [
+   12,
+   0,
+   "Alogia",
+   "Reduced production or richness of speech is a negative symptom rather than an unusual belief or perception."
+  ],
+  [
+   12,
+   0,
+   "Avolition",
+   "A decrease in initiating or continuing purposeful activity."
+  ],
+  [
+   12,
+   0,
+   "Flat affect",
+   "Visible emotional expression is markedly limited even though internal experience cannot be inferred from appearance alone."
+  ],
+  [
+   12,
+   3,
+   "Endophenotypes",
+   "Measurable intermediate characteristics are studied as possible links between inherited vulnerability and a complex disorder."
+  ],
+  [
+   12,
+   3,
+   "Candidate genes",
+   "Research examines selected genes as possible contributors to susceptibility, without implying that a single gene determines the disorder."
+  ],
+  [
+   12,
+   5,
+   "Cognitive remediation",
+   "Structured practice targets difficulties in mental skills and functioning in people with schizophrenia."
+  ],
+  [
+   13,
+   3,
+   "Amyloid plaques",
+   "Deposits of beta-amyloid outside neurons are one characteristic pathological feature of Alzheimer's disease."
+  ],
+  [
+   13,
+   3,
+   "Neurofibrillary tangles",
+   "Abnormal tau-containing structures inside neurons are another characteristic pathological finding.",
+   [
+    "compare",
+    "Amyloid plaques = extracellular deposits ; Neurofibrillary tangles = intracellular tau pathology"
+   ]
+  ],
+  [
+   13,
+   4,
+   "Anterograde amnesia",
+   "A person has pronounced difficulty forming lasting new memories after the causative event."
+  ],
+  [
+   13,
+   4,
+   "Retrograde amnesia",
+   "Access to memories formed before an injury or illness is impaired."
+  ],
+  [
+   14,
+   0,
+   "Developmental psychopathology",
+   "Studies how patterns of adjustment and disorder change across development through interacting risk and protective influences."
+  ],
+  [
+   14,
+   5,
+   "Down syndrome",
+   "A chromosomal condition associated with characteristic developmental and cognitive differences."
+  ],
+  [
+   14,
+   4,
+   "Echolalia",
+   "The repetition of another person's speech, which can occur in several developmental and clinical contexts."
+  ],
+  [
+   14,
+   5,
+   "Enuresis",
+   "Repeated urination in inappropriate places at a developmental stage when continence is expected."
+  ],
+  [
+   14,
+   5,
+   "Encopresis",
+   "Recurrent passage of stool in inappropriate places after the developmental period in which toileting is normally acquired."
+  ],
+  [
+   15,
+   1,
+   "Randomized clinical trials",
+   "Participants are assigned by chance to treatment conditions to compare outcomes while reducing selection bias."
+  ],
+  [
+   15,
+   1,
+   "Manualized therapy",
+   "A written treatment protocol specifies major procedures, supporting consistency when therapies are evaluated."
+  ],
+  [
+   15,
+   4,
+   "In vivo exposure",
+   "Exposure occurs in a real-world setting rather than only in imagination."
+  ],
+  [
+   15,
+   4,
+   "Imaginal exposure",
+   "The feared situation or memory is approached mentally rather than encountered in the actual setting."
+  ],
+  [
+   15,
+   4,
+   "Token economy",
+   "Desired behaviours earn tokens that can later be exchanged for valued outcomes.",
+   [
+    "flow",
+    "Target behaviour occurs > Token earned > Token exchanged for a valued outcome"
+   ]
+  ],
+  [
+   15,
+   4,
+   "Transference",
+   "Feelings and expectations linked to significant earlier relationships may become apparent in the therapeutic relationship."
+  ],
+  [
+   15,
+   4,
+   "Countertransference",
+   "The therapist's reactions to the client may include personal patterns that require awareness and reflection."
+  ],
+  [
+   15,
+   4,
+   "Motivational interviewing",
+   "A collaborative conversational approach explores ambivalence and supports a client's own reasons for change."
+  ],
+  [
+   16,
+   2,
+   "Civil commitment",
+   "A legal process that may allow treatment or hospitalisation without consent under jurisdiction-specific requirements."
+  ],
+  [
+   16,
+   4,
+   "Insanity defence",
+   "A legal doctrine concerned with criminal responsibility at the time of an offence; it is distinct from clinical diagnosis."
+  ]
+ ]
+}

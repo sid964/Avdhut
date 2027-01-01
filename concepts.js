@@ -9,8 +9,8 @@
   {id:'singh-research-methods',name:'Research Methods',by:'A. K. Singh'},{id:'dsm5-2013',name:'DSM-5',by:'American Psychiatric Association'},{id:'counseling-psychotherapy-corey-9e',name:'Counseling and Psychotherapy',by:'Gerald Corey'}];
  const state={view:'home',book:0,query:'',shown:60,quiz:0,open:new Set(['0:0']),lesson:null};let index=null,homeAt=0,resumed=false;const files=new Map();
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Concept notes unavailable ('+r.status+')');return r.json();};
- const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=6').then(v=>{index=v;for(const b of v.slice(BOOKS.length))BOOKS.push({id:b.id,name:b.name,by:b.by});return index;});
- const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=6').then(async data=>{if(data.notesBook){const source=await get('study-notes/'+data.notesBook+'.json');for(const c of data.concepts){const p=c.notesPicture;c.originalDrawings=source.chapters[p.chapter].topics[p.topic].pictures||[];}}return data;}).catch(e=>{files.delete(b);throw e;}));return files.get(b);};
+ const loadIndex=()=>index?Promise.resolve(index):get('concepts/index.json?v=7').then(v=>{index=v;for(const b of v.slice(BOOKS.length))BOOKS.push({id:b.id,name:b.name,by:b.by});return index;});
+ const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=7').then(async data=>{if(data.notesBook){const source=await get('study-notes/'+data.notesBook+'.json');for(const c of data.concepts){const p=c.notesPicture,drawings=p?(source.chapters[p.chapter].topics[p.topic].pictures||[]):[];c.originalDrawings=[...(p?.indexes?drawings.filter((_,i)=>p.indexes.includes(i)):drawings),...(c.extraDrawings||[])];}}return data;}).catch(e=>{files.delete(b);throw e;}));return files.get(b);};
  const calm=()=>!engine?.isEnabled()||engine.getMode()!=='gentle';
  const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
  const icon=name=>'<span class="clab-icon" data-figure="'+name+'" aria-hidden="true"><img src="concepts/icons/'+name+'.webp?v=2" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
@@ -52,19 +52,19 @@
   return {lead,rest,points,checks:(c.r&&c.r.length?c.r:points.filter(p=>!VAGUE.test(p[0])).map(([l,t])=>['What does the note say about “'+l+'”?',t]).slice(0,4)).concat(c.r?[]:[['Explain “'+c.t+'” in your own words.',lead]])};
  }
  function lessonPage(){
-  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p)+'&topic='+encodeURIComponent(c.k),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
-  const sibs=data.concepts.map((x,n)=>[x,n]).filter(([x,n])=>x.p===c.p&&n!==i).slice(0,9),controls=e?[...e.controls.map(k=>'<label>'+esc(k.label)+'<output data-out="'+k.id+'"></output><input type="range" data-control="'+k.id+'" min="'+k.min+'" max="'+k.max+'" step="'+(k.step||1)+'"></label>'),
+  const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p)+'&topic='+encodeURIComponent(c.topicId||c.k),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
+  const sibs=data.concepts.map((x,n)=>[x,n]).filter(([x,n])=>x.p===c.p&&n!==i).sort(([a],[b])=>Number(b.k===(c.topicId||c.k)||b.topicId===(c.topicId||c.k))-Number(a.k===(c.topicId||c.k)||a.topicId===(c.topicId||c.k))).slice(0,9),controls=e?[...e.controls.map(k=>'<label>'+esc(k.label)+'<output data-out="'+k.id+'"></output><input type="range" data-control="'+k.id+'" min="'+k.min+'" max="'+k.max+'" step="'+(k.step||1)+'"></label>'),
    e.choices?'<div class="clab-choices" role="group" aria-label="Choose one">'+e.choices.map(([id,l])=>'<button type="button" data-act="'+id+'" data-choice>'+esc(l)+'</button>').join('')+'</div>':'',
    e.actions.length?'<div class="clab-actions">'+e.actions.map(([id,l])=>'<button type="button" data-act="'+id+'">'+esc(l)+'</button>').join('')+'</div>':'',
    e.keypad?'<div class="clab-keys" role="group" aria-label="Digits">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-act="'+n+'">'+n+'</button>').join('')+'</div>':''].join(''):'';
   const heading='<header class="clab-title"><p>'+esc(book.name)+' · '+esc(data.chapters[c.c])+(c.n?' · p. '+c.n:'')+'</p><h1'+(title.length>58?' class="is-long"':'')+'>'+esc(title)+'</h1></header>';
-  const words='<h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'');
+  const words='<h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(c.reference?'<p class="clab-model-note"><b>Source:</b> '+esc(c.reference)+' · '+esc(data.chapters[c.c])+'.</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'');
   const keys=points.length?'<section class="clab-points"><h2>'+plural(points.length,'key point')+'</h2><ol>'+points.map(([l,t],n)=>'<li><b aria-hidden="true">'+(n+1)+'</b><div>'+(VAGUE.test(l)?'':'<h3>'+esc(l)+'</h3>')+'<p>'+esc(t)+'</p></div></li>').join('')+'</ol>'+(c.x?'<p class="clab-example"><b>For example</b> '+esc(typeof c.x==='string'?c.x:c.x.text||'')+'</p>':'')+'</section>':'';
   return '<article class="clab clab-lesson" data-page="lesson"><div class="clab-bar"><button type="button" class="clab-back" data-home>← Concept Lab</button></div>'+
    (e?'<section class="clab-bay"><canvas class="clab-solid" aria-hidden="true"></canvas><canvas class="clab-model" role="img" aria-label="'+esc(e.invite)+'"></canvas><div class="clab-hero">'+heading+'<aside class="clab-panel" aria-label="Controls and readings"><h2>'+esc(e.invite)+'</h2><dl></dl>'+controls+'<p class="clab-say" role="status"></p></aside></div></section>':'')+
    '<section class="clab-read">'+(e?'':'<div class="clab-head">'+heading+'</div>')+'<div class="clab-words">'+words+(shown?keys:'')+'</div>'+(shown?'<aside class="clab-pictures'+((shown.match(/<figure/g)||[]).length===1?' is-one':'')+'">'+shown+'</aside>':keys)+'</section>'+
    (checks.length?'<section class="clab-check"><h2>Can you explain it?</h2><div class="clab-list">'+checks.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></section>':'')+
-   '<section class="clab-next"><a class="clab-source" href="'+route+'"><span>From the notes'+(c.n?' · p. '+c.n:'')+'</span><strong>Read this in '+esc(book.name)+'</strong><em>'+esc(book.by)+' →</em></a>'+
+   '<section class="clab-next"><a class="clab-source" href="'+route+'"><span>'+ (c.sourceType==='source-reviewed'?'Related study notes: '+esc(c.sourceTopic):'From the notes')+(c.n?' · p. '+c.n:'')+'</span><strong>'+ (c.sourceType==='source-reviewed'?'Open related topic in ':'Read this in ')+esc(book.name)+'</strong><em>'+esc(book.by)+' →</em></a>'+
    (sibs.length?'<div><h2>Nearby concepts</h2><ul class="clab-grid">'+sibs.map(([x,n])=>card(b,n,x.t)).join('')+'</ul></div>':'')+'</section></article>';
  }
  function card(b,n,title,sub){return '<li><button type="button" class="clab-card" data-open="'+b+':'+n+'"><strong>'+esc(title)+'</strong>'+(sub?'<em>'+esc(sub)+'</em>':'')+'</button></li>';}
@@ -124,7 +124,7 @@
  // --- Pictures -------------------------------------------------------------------
  function fitCanvas(canvas){const r=canvas.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);if(!r.width)return null;canvas.width=Math.round(r.width*k);canvas.height=Math.round(r.height*k);const x=canvas.getContext('2d');x.scaleBy=k;x.setTransform(k,0,0,k,0,0);return {x,w:r.width,h:r.height,k};}
  const fresh=e=>{const s={};for(const c of e.controls)s[c.id]=c.value;e.start(s,e);return s;};
- const scenes=()=>import('./concept-scene.js?v=6');
+ const scenes=()=>import('./concept-scene.js?v=7');
  let live=null;
  // A figure of the book is read from the book's own file, where its place is known.
  const pages=new Map(),page=url=>{if(!pages.has(url))pages.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.text();}).catch(e=>{pages.delete(url);throw e;}));return pages.get(url);};

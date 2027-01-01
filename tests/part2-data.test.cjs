@@ -3,7 +3,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const rows=require('../study-notes/search-index.json'),concepts=require('../concepts/index.json'),questions=require('../study-notes/practice-index.json');
 test('global book search covers all twelve books with exact matching IDs',()=>{
  assert.equal(new Set(rows.map(r=>r[0])).size,12);
- assert.equal(rows.length,concepts.reduce((n,b)=>n+b.concepts.length,0));
+ const bookTopics=new Set(rows.map(r=>r[0]+'|'+r[2]));
+ for(const b of concepts){const lab=require('../concepts/'+b.id+'.json');for(const c of lab.concepts)assert(bookTopics.has(b.id+'|'+(c.topicId||c.k)),c.k);}
+ assert.equal(rows.length,concepts.reduce((n,b)=>n+require('../concepts/'+b.id+'.json').concepts.filter(c=>!c.topicId).length,0));
  const ids=new Set();for(const [book,part,key,title,chapter] of rows){assert(book&&part&&key&&title&&chapter);assert(!ids.has(book+'|'+key));ids.add(book+'|'+key)}
 });
 test('practice questions and answers are all present in the original notes',()=>{

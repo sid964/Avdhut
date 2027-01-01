@@ -7,7 +7,7 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
  const y=()=>page.evaluate(()=>Math.round(scrollY)),settle=ms=>page.waitForTimeout(ms);
- assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);assert.match(await page.textContent('.clab-hero'),/2,577 concepts/);
+ assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);assert.match(await page.textContent('.clab-hero'),new RegExp(require('../concepts/index.json').reduce((n,b)=>n+b.concepts.length,0).toLocaleString('en-US')+' concepts'));
  // Nothing holds the page still: the experiments follow straight after the first screen.
  assert(await page.evaluate(()=>{const s=document.querySelector('.clab-story'),l=document.querySelector('.clab-labs');return l.getBoundingClientRect().top-s.getBoundingClientRect().bottom<2&&s.offsetHeight<=Math.max(innerWidth<700?1500:0,innerHeight);}),'the first screen is no taller than the window');
  if(width>=900){await page.mouse.move(900,400);await page.mouse.wheel(0,300);await settle(500);assert.equal(await y(),300,'the wheel scrolls over the model');}

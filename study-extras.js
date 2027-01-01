@@ -17,7 +17,7 @@ function loadSearchIndex(){
  if(indexPending)return indexPending;
  indexStatus='Loading book and concept titles…';
  const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
- indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=6')]).then(([topics,books])=>{
+ indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7')]).then(([topics,books])=>{
   bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter}));
   conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c]})));
   indexStatus='';
