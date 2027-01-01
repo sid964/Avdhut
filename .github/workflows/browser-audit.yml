@@ -32,7 +32,7 @@ jobs:
           node-version: '24'
       - name: Install one browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4
           npx playwright install --with-deps chromium
       - name: Start local site
         run: |
@@ -57,12 +57,6 @@ jobs:
         run: node tests/data-safety-browser.cjs
       - name: Full storage, slow Google hosts, dictionary privacy and card review
         run: node tests/study-safety-browser.cjs
-      - name: 3D bookshelf
-        timeout-minutes: 10
-        run: node tests/shelf-3d-browser.cjs
-      - name: Concept Lab
-        timeout-minutes: 10
-        run: node tests/concept-lab-browser.cjs
       - name: Every screen at six widths
         run: node tests/site-screens-browser.cjs
       - name: Accessibility of every screen and book page
@@ -88,6 +82,13 @@ jobs:
         run: node tests/first-visit-intro-browser.cjs
       - name: Legacy PDF highlighting and note data compatibility
         run: node --test tests/pdf-reader-tone.test.cjs tests/reader-note.test.cjs
+      # Last, because they draw 3D without a graphics card: if one stops, the checks above have already reported.
+      - name: 3D bookshelf
+        timeout-minutes: 10
+        run: node tests/shelf-3d-browser.cjs
+      - name: Concept Lab
+        timeout-minutes: 10
+        run: node tests/concept-lab-browser.cjs
       - name: Attach screenshots for review
         if: always()
         uses: actions/upload-artifact@v4
