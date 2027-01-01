@@ -2,7 +2,7 @@
 
 Study notes for twelve psychology textbooks, with the tools to learn from them. A static site: no build server and no account needed.
 
-**Live site:** https://sid964.github.io/Avdhut/
+**Live site:** https://sid964.github.io/psychdesk/
 
 ## What is in it
 

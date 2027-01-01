@@ -76,6 +76,8 @@ async function smallJobs(browser){
  await go();await page.evaluate(()=>PsychDeskCore.setTab('focus'));
  assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme,'Theme is remembered');
  await page.locator('[data-action=completeTimer]:not([disabled])').click();
+ // Saved inside a lock, so that two tabs cannot log one session twice: a moment after the click, not during it.
+ await page.waitForFunction(()=>PsychDeskCore.getData().sessions.length>0);
  const saved=await data();assert.deepEqual([saved.sessions.length,saved.stickies.length,saved.dictionaryEntries.length],[1,1,1]);
  assert.deepEqual(errors,[]);await context.close();
 }

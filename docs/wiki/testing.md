@@ -30,4 +30,4 @@ Writing one
 
 `page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.
 
-Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` and nothing more. With `--ignore-gpu-blocklist` the whole page is drawn by the software GPU: on GitHub that step never finished (30 December 2026, `main` and #121, cancelled after 25 minutes), which hid every step after it. The 3D steps now have their own time limit.
+Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. On GitHub the 3D shelf check often stopped for good at "into the notes" (opening a book from its 3D view), with Playwright 1.56.1 (Chromium 141), on the release of 30 December 2026 as well as after it. With 1.63.0 (Chrome 159) the same check has always finished. The cause was not found in the app; since 2 January 2027 the workflow uses 1.63.0. The check prints each stage, has a time limit, and runs last.

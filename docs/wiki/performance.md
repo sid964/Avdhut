@@ -31,7 +31,7 @@ LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Met in every row above except Concep
 
 ## What is left
 
-- **Biological Psychology is 5.5 MB compressed** because its pictures are inside the text. On the slow phone it does not open within 20 s, before or after. Moving the pictures into files that load as they are reached is the largest gain still available.
+- ~~Biological Psychology is 5.5 MB compressed~~ 1.3 MB since cycle 1 of the audit loop: same slow phone, chapters shown after 8.5 s instead of 30.0 s. Its 1.2 MB of text could still be split by chapter.
 - First paint on a slow phone is decided by `app.css` (72 KB compressed, 374 KB of rules from 52 files) competing with fonts, covers and 45 scripts.
 - All start-up scripts together are about 250 KB compressed. They run in under 100 ms on a desktop, so they cost download time, not smoothness.
 
