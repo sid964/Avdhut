@@ -625,6 +625,7 @@ document.addEventListener('click',e=>{let nav=e.target.closest('[data-tab]');if(
 document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject'){timer.subjectId=e.target.value;saveTimer()}});
 function replaceData(imported,local=false){
  validateSnapshot(imported);
+ if(!local)takeOtherTab();
  if(!local&&data.readers)imported={...imported,readers:combineReaders(data.readers,imported.readers),readersMigrated:data.readersMigrated};
  if(!imported||![1,2].includes(imported.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(imported[k]))||
  (imported.notes&&!Array.isArray(imported.notes))|| (imported.stickies&&!Array.isArray(imported.stickies))|| ['inkNotes','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].some(key=>imported[key]&&!Array.isArray(imported[key]))|| (imported.reviews&&!Array.isArray(imported.reviews))) throw Error('Invalid PsychDesk snapshot');
@@ -693,52 +694,123 @@ window.addEventListener('storage',event=>{
  if([...main.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(field=>field.value!==field.defaultValue))return;
  render();
 });
+function readerFields(){return ['done','bookmarks','highlights'];}
+function readerItemKey(value){
+ return typeof value==='string'?'s:'+value:typeof value?.id==='string'?'id:'+value.id:'value:'+JSON.stringify(value);
+}
+function readerObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value);}
+function readerSame(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function readerHash(text){
+ let a=0xdeadbeef,b=0x41c6ce57;
+ for(let i=0;i<text.length;i++){a=Math.imul(a^text.charCodeAt(i),2654435761);b=Math.imul(b^text.charCodeAt(i),1597334677);}
+ return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)+'-'+text.length;
+}
+function noteVector(r,key){
+ const text=r.notes?.[key];
+ return r.noteVersions?.[key]||(text?{['legacy-'+readerHash(text)]:1}:{});
+}
+function joinVectors(a,b){
+ return Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].sort().map(k=>[k,Math.max(a[k]||0,b[k]||0)]));
+}
+function dominates(a,b){return Object.keys(b).every(k=>(a[k]||0)>=b[k]);}
+function fieldMap(r,field){return new Map((r[field]||[]).map(v=>[readerItemKey(v),v]));}
 function checkReaders(records={}){
- const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
- if(!object(records)||Object.entries(records).some(([key,r])=>!/^psychdesk-reader:[\w.:-]+$/.test(key)||!object(r)||
-  ['bookmarks','done','highlights'].some(k=>r[k]!=null&&!Array.isArray(r[k]))||
-  ['positions','anchors','notes','resume'].some(k=>r[k]!=null&&!object(r[k]))||
-  Object.values(r.notes||{}).some(v=>typeof v!=='string')))throw Error('Invalid book records. The original data is unchanged.');
+ if(!readerObject(records)||Object.entries(records).some(([key,r])=>!/^psychdesk-reader:[\w.:-]+$/.test(key)||!readerObject(r)||
+  readerFields().some(k=>r[k]!=null&&(!Array.isArray(r[k])||r[k].some(v=>k==='highlights'?!readerObject(v):typeof v!=='string')))||
+  ['positions','anchors','notes','resume','itemChanges','noteVersions'].some(k=>r[k]!=null&&!readerObject(r[k]))||
+  Object.values(r.notes||{}).some(v=>typeof v!=='string')||
+  Object.values(r.positions||{}).some(v=>!Number.isFinite(v)||v<0)||
+  Object.values(r.anchors||{}).some(v=>!readerObject(v)||!Number.isFinite(v.at)||!Number.isFinite(v.offset)||!Number.isFinite(v.y)||(v.topic!=null&&typeof v.topic!=='string'))||
+  Object.entries(r.itemChanges||{}).some(([k,v])=>!readerFields().includes(k)||!readerObject(v)||Object.values(v).some(n=>!Number.isSafeInteger(n)||n===0))||
+  Object.values(r.noteVersions||{}).some(v=>!readerObject(v)||Object.values(v).some(n=>!Number.isSafeInteger(n)||n<1))))
+  throw Error('Invalid book records. The original data is unchanged.');
+}
+// Record only changes relative to the copy that this reader actually displayed.
+// Signed timestamps describe addition/removal; a note vector describes the
+// versions it has seen, so simultaneous edits are retained but stale ones aren't.
+function recordReaderChanges(before={},next={},writer,now=Date.now()){
+ const result=structuredClone(next);
+ result.itemChanges=structuredClone(before.itemChanges||{});
+ result.noteVersions=structuredClone(before.noteVersions||{});
+ for(const field of readerFields()){
+  const a=fieldMap(before,field),b=fieldMap(next,field),changes=result.itemChanges[field]??={};
+  for(const k of new Set([...a.keys(),...b.keys()])){
+   if(readerSame(a.get(k),b.get(k)))continue;
+   const t=Math.max(now,Math.abs(changes[k]||0)+1);
+   changes[k]=b.has(k)?t:-t;
+  }
+ }
+ for(const k of new Set([...Object.keys(before.notes||{}),...Object.keys(next.notes||{})])){
+  if((before.notes?.[k]||'')===(next.notes?.[k]||''))continue;
+  const vector=noteVector(before,k);
+  result.noteVersions[k]={...vector,[writer]:Math.max(now,(vector[writer]||0)+1)};
+ }
+ return result;
+}
+function mergeReaderRecord(a,b){
+ const aTime=a.readAt||0,bTime=b.readAt||0;
+ const [older,newer]=aTime>bTime?[b,a]:[a,b];
+ const out={...older,...newer,notes:{},positions:{...older.positions,...newer.positions},anchors:{},itemChanges:{},noteVersions:{}};
+ for(const k of [...new Set([...Object.keys(a.anchors||{}),...Object.keys(b.anchors||{})])].sort()){
+  const x=a.anchors?.[k],y=b.anchors?.[k],useA=!y||!!x&&x.at>y.at;
+  out.anchors[k]=useA?x:y;
+  const pos=(useA?a:b).positions?.[k];
+  if(pos!=null)out.positions[k]=pos;
+ }
+ for(const field of readerFields()){
+  const x=fieldMap(a,field),y=fieldMap(b,field);
+  const ac=a.itemChanges?.[field]||{},bc=b.itemChanges?.[field]||{},changes={};
+  out[field]=[];
+  for(const k of [...new Set([...x.keys(),...y.keys(),...Object.keys(ac),...Object.keys(bc)])].sort()){
+   const u=ac[k]||0,v=bc[k]||0;
+   // A removal wins a tie. Preserve explicit removals in backups and on the cloud.
+   const clock=Math.abs(u)>Math.abs(v)?u:Math.abs(v)>Math.abs(u)?v:Math.min(u,v);
+   if(clock)changes[k]=clock;
+   if(clock<0)continue;
+   const item=Math.abs(u)>Math.abs(v)?x.get(k)??y.get(k):y.get(k)??x.get(k);
+   if(item!==undefined)out[field].push(item);
+  }
+  out.itemChanges[field]=changes;
+ }
+ for(const k of [...new Set([...Object.keys(a.notes||{}),...Object.keys(b.notes||{}),...Object.keys(a.noteVersions||{}),...Object.keys(b.noteVersions||{})])].sort()){
+  const x=a.notes?.[k]||'',y=b.notes?.[k]||'',u=noteVector(a,k),v=noteVector(b,k);
+  const aNew=dominates(u,v),bNew=dominates(v,u);
+  out.notes[k]=aNew&&!bNew?x:bNew&&!aNew?y:x===y?x:x.includes(y)?x:y.includes(x)?y:[x,y].filter(Boolean).sort().join('\n\n');
+  const joined=joinVectors(u,v);
+  if(Object.keys(joined).length)out.noteVersions[k]=joined;
+ }
+ return out;
 }
 function combineReaders(local={},incoming={}){
- const out=structuredClone(local);
- for(const [key,next] of Object.entries(incoming)){
-  const old=out[key];
-  if(!old){out[key]=structuredClone(next);continue;}
-  const [a,b]=(old.readAt||0)>(next.readAt||0)?[next,old]:[old,next];
-  const r=out[key]={...a,...b,notes:{...a.notes,...b.notes},positions:{...a.positions,...b.positions},anchors:{...a.anchors}};
-  for(const [id,anchor] of Object.entries(b.anchors||{}))if(!(r.anchors[id]?.at>anchor.at))r.anchors[id]=anchor;
-  for(const field of ['done','bookmarks','highlights']){
-   const items=[...(a[field]||[]),...(b[field]||[])];
-   r[field]=[...new Map(items.map(x=>[JSON.stringify(x),x])).values()];
-  }
-  for(const [id,text] of Object.entries(a.notes||{})){
-   const other=b.notes?.[id]||'';
-   r.notes[id]=other.includes(text)?other:text.includes(other)?text:[text,other].sort().join('\n\n');
-  }
+ const out={};
+ for(const key of [...new Set([...Object.keys(local||{}),...Object.keys(incoming||{})])].sort()){
+  const x=local?.[key],y=incoming?.[key];
+  out[key]=!x?structuredClone(y):!y||readerSame(x,y)?structuredClone(x):mergeReaderRecord(x,y);
  }
  return out;
 }
 function migrateReaders(){
  if(storageKey!=='psychdesk-v1'||data.readersMigrated)return;
- const records={};
+ const records={};let failed=0;
  try{
-  for(const k of Object.keys(localStorage).filter(k=>k.startsWith('psychdesk-reader:'))){
-   const value=JSON.parse(localStorage.getItem(k));
-   checkReaders({[k]:value});records[k]=value;
+  for(const k of (typeof localStorage.key==='function'?Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)):Object.keys(localStorage))){
+   if(!k?.startsWith('psychdesk-reader:'))continue;
+   try{const value=JSON.parse(localStorage.getItem(k));checkReaders({[k]:value});records[k]=value;}catch{failed++;}
   }
-  if(Object.keys(records).length)commitChange(()=>{data.readers=combineReaders(records,data.readers);data.readersMigrated=true;});
- }catch{toast('Could not import all book records. Original browser copies are still available.');}
+ }catch{failed++;}
+ // Each valid record is copied even if another legacy record is damaged.
+ if(Object.keys(records).length||!failed)commitChange(()=>{data.readers=combineReaders(records,data.readers);data.readersMigrated=!failed;});
+ if(failed)toast('Some original reading records need recovery; valid records were copied and all originals retained.');
 }
 window.PsychDeskReading={
  open(key){
-  const owner=storageKey;
+  const owner=storageKey,writer=id();
   let base=structuredClone(data.readers?.[key]);
-  return {raw:JSON.stringify(base||{}),write(value){
+  return {raw:JSON.stringify(base||{}),read(){return owner===storageKey?structuredClone(data.readers?.[key]||{}):null;},write(value){
    if(storageKey!==owner)return false;
    takeOtherTab();
    const current=data.readers?.[key];
-   let next=structuredClone(value);
+   let next=recordReaderChanges(base||{},value,writer);
    if(current&&!same(current,base))next=combineReaders({[key]:current},{[key]:next})[key];
    if(!commitChange(()=>{(data.readers??={})[key]=next;}))return false;
    Object.assign(value,structuredClone(next));

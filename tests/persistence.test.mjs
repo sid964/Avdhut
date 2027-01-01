@@ -597,3 +597,36 @@ test('a backup can bring back a note that was deleted earlier, in every tab',()=
  two.core.commitChange(data=>data.notes.push({id:'after',title:'after'}));
  assert.deepEqual(ids().sort(),['after','back']);
 });
+
+test('two independent devices automatically merge reading-only changes and preserve both notes',async()=>{
+ const remote={record:{revision:1,data:backup()}};
+ const snapshot=()=>({exists:()=>true,data:()=>remote.record,metadata:{hasPendingWrites:false}});
+ const create=async name=>{
+  const env=environment();env.context.crypto={randomUUID:()=>name};
+  const fb=firebase(env,{getDocFromServer:async()=>snapshot(),serverTimestamp:()=>0,
+   runTransaction:async(_,fn)=>{let next;const value=await fn({get:async()=>snapshot(),set:(_,record)=>{next=record}});remote.record=next;return value}});
+  await fb.change({uid:'alice'});await fb.api.syncNow();return {env,fb};
+ };
+ const a=await create('desktop'),b=await create('phone'),key='psychdesk-reader:fixture';
+ for(const [device,term,at] of [[a,'desktop',100],[b,'phone',200]]){
+  const store=device.env.window.PsychDeskReading.open(key);
+  assert.equal(store.write({notes:{p:term},done:[term],bookmarks:[],highlights:[],readAt:at,positions:{p:at/10}}),true);
+ }
+ await a.fb.api.syncNow();await b.fb.api.syncNow();
+ const record=JSON.parse(remote.record.dataJson).readers[key];
+ assert.match(record.notes.p,/desktop/);assert.match(record.notes.p,/phone/);
+ assert.deepEqual(record.done.sort(),['desktop','phone']);assert.equal(record.positions.p,20);
+ assert.equal(b.env.window.PsychDeskFirebase.getConnectionStatus().conflict,false);
+});
+test('forced sync uses captured account data even if another account opens while it waits',async()=>{
+ const env=environment(),transaction=deferred();let callback,uploaded;
+ const original={revision:1,data:backup()};
+ const fb=firebase(env,{getDocFromServer:async()=>({exists:()=>true,data:()=>original}),runTransaction:async(_,fn)=>{callback=fn;return transaction.promise}});
+ await fb.change({uid:'alice'});
+ env.core.commitChange(d=>{d.notes.push({id:'alice-note',title:'A',body:'A'});});
+ const save=fb.api.syncNow(true);
+ await fb.change({uid:'bob'});env.core.commitChange(d=>{d.notes.push({id:'bob-note',title:'B',body:'B'});});
+ const next=await callback({get:async()=>({exists:()=>true,data:()=>original}),set:(_,record)=>{uploaded=JSON.parse(record.dataJson)}});
+ transaction.resolve(next);await save;
+ assert.ok(uploaded.notes.some(n=>n.id==='alice-note'));assert.ok(!uploaded.notes.some(n=>n.id==='bob-note'));
+});
