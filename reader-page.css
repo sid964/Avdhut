@@ -273,7 +273,7 @@ html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
 .pd-options{width:min(88vw,310px);background:var(--canvas,#222);color:var(--ink,#fff);padding:14px;border-radius:16px}
 .pd-options button{display:block;width:100%;min-height:46px;text-align:left;color:inherit}
 @media(max-width:899px){
- html.is-embedded body :is(#topbar,header) :is(#bookmarkBtn,[data-open=notes],#notesBtn,#settingsBtn,#pdfBtn,.pd-tools,.pd-focus,.pd-split,.pd-rail),
+ html.is-embedded body :is(#topbar,header) :is(#bookmarkBtn,[data-open=notes],#notesBtn,#settingsBtn,#pdfBtn,.pd-search-all,.pd-tools,.pd-focus,.pd-split,.pd-rail),
  html.is-embedded body #viewport .pd-fold,
  html.pd-reading:not(.pd-learn) body #viewport .reader-meta-row.pd-dressed{display:none!important}
  html.is-embedded body :is(#topbar,header) button.pd-more{display:inline-flex!important;align-items:center;width:auto!important;padding:0 12px!important}

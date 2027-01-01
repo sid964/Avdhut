@@ -38,8 +38,9 @@ async function reader(browser,id,width,height){
   },target.topic);
   assert.ok(exact!==undefined&&Math.abs(exact-95)<180||id==='dsm5-2013',id+' exact topic '+exact);
   await page.mouse.move(width/2,height*.65);await page.mouse.wheel(0,420);await page.waitForTimeout(350);
-  const saved=()=>frame.evaluate(()=>{const p=typeof currentPart==='undefined'?current:currentPart;PsychDeskPlace.flush();const at=state.places?.[p.id];return {y:scrollY,key:KEY,anchor:at?{topic:at.topic,into:Math.round(at.into*50)/50}:null,part:p.id};});
-  const original=await saved();assert.ok(original.anchor&&original.y>0,id+' saved reading anchor');
+  const saved=()=>frame.evaluate(()=>{const p=typeof currentPart==='undefined'?current:currentPart;PsychDeskPlace.flush();const at=state.places?.[p.id];const el=at?.topic&&PsychDeskPlace.find(at.topic); // Where the topic is on the screen: what the reader sees, whatever stands above it.
+   return {y:el?Math.round(el.getBoundingClientRect().top):scrollY,scrolled:scrollY,key:KEY,anchor:at?{topic:at.topic,into:Math.round(at.into*50)/50}:null,part:p.id};});
+  const original=await saved();assert.ok(original.anchor&&original.scrolled>0,id+' saved reading anchor');
   async function check(label){const state=await saved();assert.deepEqual(state.anchor,original.anchor,id+' '+label+' changed saved anchor');assert.equal(state.part,original.part);assert.ok(Math.abs(state.y-original.y)<=12,id+' '+label+' moved '+original.y+' → '+state.y);}
   for(let i=0;i<3;i++){await page.reload();({frame,f}=await ready(page,id));await check('reload '+(i+1));}
   await f.locator('.pd-back').click();await page.locator('.desk-continue').waitFor({timeout:8000});await page.locator('.desk-continue').click();({frame,f}=await ready(page,id));await check('Continue reading');

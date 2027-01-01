@@ -51,6 +51,7 @@
     const b=head.querySelector(selector);
     if(b&&!b.disabled)option(label==='Save'?'Bookmark':label,()=>b.click());
    }
+   option('Search all books',()=>desk.searchAll());
    option('Close',()=>more.focus());
    document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal();
   });

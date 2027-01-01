@@ -354,7 +354,11 @@
     const turned = frame && active.id === target.id && target.anchor && active.anchor !== target.anchor;
     const fresh = !frame || active.id !== target.id || (turned && !turnTo(target.anchor));
     if (fresh) createFrame(target);
-    else { tellFrame('psychdesk:reader-shown'); syncFrameRoute(); }
+    else {
+      // The page of notes has the window to itself again, as it was left: no reflow, so the place holds.
+      if (wasHidden) try { setReading(frame.contentDocument.documentElement.classList.contains('pd-reading') && matchMedia('(min-width:900px)').matches); } catch {}
+      tellFrame('psychdesk:reader-shown'); syncFrameRoute();
+    }
     if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
@@ -443,7 +447,7 @@
     // Explicit bookshelf navigation must not walk the iframe's chapter history.
     history.pushState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
     hide();
-if (!main.querySelector('.desktop-bookshelf')) { scroll = 0; window.PsychDeskCore?.setTab('today'); } // The Today strip refreshes itself on psychdesk:reader-returned.
+    if (!main.querySelector('.desktop-bookshelf')) { scroll = 0; window.PsychDeskCore?.setTab('today'); } // The Today strip refreshes itself on psychdesk:reader-returned.
   }
   back.addEventListener('click', exitToShelf);
   focus.addEventListener('click', () => setFocus(!focused));
