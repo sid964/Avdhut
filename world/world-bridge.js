@@ -172,8 +172,10 @@ window.addEventListener('psychdesk:tab-changed',event=>{
 const observer=new MutationObserver(attachLaunch);
 observer.observe(main,{childList:true,subtree:true});
 attachLaunch();
-if(!isCompanionRoute()&&(initial.kind!=='tab'||initial.tab!=='today')){
- queueMicrotask(()=>restore(initial));
+if(!isCompanionRoute()){
+ // World and Garden open over the Bookshelf; every other page is drawn first, never after it.
+ if(initial.kind!=='tab'||initial.tab==='today')window.PsychDeskCore?.routed?.();
+ if(initial.kind!=='tab'||initial.tab!=='today')queueMicrotask(()=>restore(initial));
 }
 window.PsychDeskWorldNavigation={openWorld,closeWorld:requestClose,getView:()=>validView(history.state?.[KEY])};
 })();

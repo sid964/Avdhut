@@ -207,7 +207,8 @@
       if (url.origin !== root.origin || url.pathname !== bookURL(active.id).pathname) return;
       standalone.href = url.href;
       const next = '#companion/' + active.id + (url.hash ? '/' + encodeURIComponent(url.hash.slice(1)) : '');
-      if (location.hash !== next) history.replaceState(history.state, '', next);
+      // Only while the address is still the book's: on the way out it already names the page being returned to.
+      if (route() && location.hash !== next) history.replaceState(history.state, '', next);
       active.anchor = url.hash.slice(1);
       if (active.anchor.startsWith('read=')) {
         const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
@@ -449,4 +450,5 @@
   window.addEventListener('psychdesk:account-ready', refreshAccount);
   window.addEventListener('psychdesk:changed', () => { if (toolsOpen) renderNotes(); });
   readRoute();
+  if (route()) core()?.routed?.(); // the Bookshelf waits behind the open book
 })();
