@@ -1,8 +1,9 @@
 'use strict';
 // The 3D shelf with a software renderer. Guest only; serve on 127.0.0.1:8765.
+// Without --ignore-gpu-blocklist: with it the whole page is drawn by the software GPU, and GitHub's machines never finish.
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{
- const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  for(const width of[1440,390]){
   const page=await browser.newPage({viewport:{width,height:width===390?844:900},serviceWorkers:'block'});page.setDefaultTimeout(60000);
   const problems=[];page.on('pageerror',e=>problems.push(e.message));

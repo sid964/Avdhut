@@ -1,7 +1,7 @@
 /* Concept Lab: opens, lists every concept, runs each experiment, returns with Back, and links to the notes.
    Usage: python3 -m http.server 8765, then node tests/concept-lab-browser.cjs */
 const {chromium}=require('playwright'),assert=require('node:assert');
-(async()=>{const browser=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+(async()=>{const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const context=await browser.newContext({viewport:{width,height:width<700?844:900},serviceWorkers:'block'});await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));

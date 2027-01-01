@@ -29,3 +29,5 @@ Writing one
 `tests/fixtures/before-student-desk.json` was made by the release before books joined the record: what a browser had saved, and a backup it exported. Keep it. If the way data is saved changes again, make a new one with the **old** code first and test both.
 
 `page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.
+
+Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` and nothing more. With `--ignore-gpu-blocklist` the whole page is drawn by the software GPU: on GitHub that step never finished (30 December 2026, `main` and #121, cancelled after 25 minutes), which hid every step after it. The 3D steps now have their own time limit.
