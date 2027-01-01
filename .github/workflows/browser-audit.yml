@@ -71,6 +71,7 @@ jobs:
           node tests/world-navigation-browser.cjs
           node tests/biological-companion-browser.cjs
           node tests/companion-reading-browser.cjs
+          node tests/companion-opening-browser.cjs
       - name: Chapter reader and document reader
         run: |
           node tests/book-reader-browser.cjs

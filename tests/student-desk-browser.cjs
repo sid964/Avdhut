@@ -108,6 +108,20 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
    }
   });
 
+  await section('10 The chosen mode is marked on a phone, and Tools can be closed at every size',async()=>{
+   const t=await desk('phone');await t.go();const frame=await t.book('biopsychology-pinel-11e',0);
+   for(const mode of ['revise','recall','learn']){
+    await frame.locator('[data-pd-mode='+mode+']').click();
+    assert.deepEqual(await frame.evaluate(()=>[...document.querySelectorAll('.pd-modes button')].filter(b=>getComputedStyle(b).textDecorationLine==='underline').map(b=>b.dataset.pdMode)),[mode]);
+   }
+   const panel=t.page.locator('#companionTools'),open=async()=>{await frame.locator('.pd-more').click();await frame.locator('.pd-options button',{hasText:'Tools'}).click();await panel.waitFor();};
+   await open();await panel.locator('.companion-tools-close').click();await panel.waitFor({state:'hidden'});assert.equal(await frame.evaluate(()=>document.activeElement.className.includes('pd-more')),true,'back to Menu');
+   await open();await t.page.locator('#companionNote').focus();await t.page.keyboard.press('Escape');await panel.waitFor({state:'hidden'});await t.close();
+   // At 1280 the open panel leaves a book's front page too narrow for the full bar: the word Tools must stay in it.
+   const d=await desk('desktop');await d.go('#companion/biopsychology-pinel-11e');await d.page.waitForFunction(()=>document.querySelector('#companionWorkspace.has-reader-bar:not(.is-opening)'));
+   const word=d.page.frameLocator('#companionFrame').locator('.pd-tools');await word.click();await d.page.locator('#companionTools').waitFor();await word.click();await d.page.locator('#companionTools').waitFor({state:'hidden'});await d.close();
+  });
+
   await section('11 Chapters are called chapters',async()=>{
    const t=await desk('desktop');await t.go();
    for(const [id,modules] of [['biopsychology-pinel-11e',false],['counseling-psychotherapy-corey-9e',false],['singh-research-methods',false],['biological-psychology-14e',true]]){

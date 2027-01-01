@@ -24,8 +24,9 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 18 | Desktop: a book shown again is narrower, so the text reflows under the reader | Medium | The page of notes did not get the whole window back | `setReading()` when the book is shown again | `student-part1-browser` |
 | 19 | Phone: DSM-5 shows its whole contents list above the text | High | The list is open by default and stands above the page on a phone | Closed on phones, without changing the saved choice | `student-part1-browser` |
 | 20 | Reloading inside the World drops the reader on the page behind it | Medium | That page's files arrive after `restore()` has finished, and its `tab-changed` was written to the history as a new visit | `behind` names the page being fetched; its arrival no longer counts as a visit | `world-navigation-browser` |
+| 21 | Below about 1,220 px the Tools panel can be opened but not closed, except through Menu | High | The compact toolbar hides the Tools button, and the panel had no button of its own | The panel has Close and answers Escape; the word Tools stays in the bar beside an open panel | `student-desk-browser` 10, `companion-opening-browser` |
+| 22 | Phone: nothing shows which of Learn, Revise and Recall is chosen | Medium | The mark was written only in the wide layout | The same mark in the compact layout | `student-desk-browser` 10 |
 
 ## Known and open
 
-- `world-navigation-browser` fails at its "Every World destination" loop, before and after this work. The same steps work by hand and in a script with the same clicks. Cause not found.
 - The site's own metadata (canonical link, `og:url`, `sitemap.xml`) names `https://sid964.github.io/psychdesk/`. Since the repository was renamed on 1 January 2027 that address is a 404 and the site is at `/Avdhut/`. Renaming the repository back repairs every old link, bookmark and installed app at once; otherwise the metadata has to change. This is the owner's decision.

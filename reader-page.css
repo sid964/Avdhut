@@ -290,6 +290,12 @@ html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{paddin
 }
 html.is-embedded body #viewport button.pd-add{display:inline-flex;padding:10px 14px;min-height:44px;border:1px solid currentColor;border-radius:10px;color:inherit;background:transparent;margin:12px 0;font:500 14px/1.4 system-ui}
 @media(min-width:900px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-bar.pd-more{display:none!important}}
+/* A book beside the open Tools panel is often narrow enough for this toolbar. The word stays while the panel is open, so the same press closes it. */
+@media(min-width:560px) and (max-width:899px){
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true]:not(#x){display:inline-flex!important;align-items:center;width:auto!important;min-height:44px!important;padding:0 7px!important;font-size:0!important}
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true] svg{display:none!important}
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true]::after{content:attr(data-word);font:600 12px/1 var(--pd-ui);text-decoration:underline;text-underline-offset:6px}
+}
 /* Shared mobile reading controls: one named toolbar, one mode row. */
 @media(max-width:899px){
  html.is-embedded body :is(#topbar,body>header){grid-template-columns:1fr 1fr!important;gap:0!important;padding:0 8px!important;overflow:visible!important}
@@ -306,6 +312,7 @@ html.is-embedded body #viewport button.pd-add{display:inline-flex;padding:10px 1
  html.is-embedded.pd-reading body :is(#topbar,body>header){height:96px!important;min-height:96px!important;grid-template-rows:48px 48px!important}
  html.is-embedded.pd-reading body :is(#topbar,body>header) .pd-modes:not([hidden]){display:flex!important;grid-column:1/-1;grid-row:2;justify-content:center;gap:8px}
  html.is-embedded.pd-reading .pd-modes button{min-height:44px!important;padding:0 16px!important}
+ html.is-embedded.pd-reading .pd-modes button[aria-pressed=true]{color:var(--ink)!important;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
  html.is-embedded.pd-reading :is(#coreyModes,#learningModes,.modebar [data-mode]){display:none!important}
  html.is-embedded.pd-reading :is(.study-sidebar,.workspace>aside){top:96px!important;height:calc(100dvh - 96px)!important}
  html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:8px!important}
