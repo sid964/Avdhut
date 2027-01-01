@@ -195,7 +195,7 @@
   const rows=[
    (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':''),
    due?'<button type="button" class="desk-today-stat" data-action="reviewCards"><strong>'+due+'</strong><span>'+(due===1?'Card':'Cards')+' due</span></button>':'',
-   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>Daily study goal</span><i class="desk-today-bar" aria-hidden="true" style="--done:'+Math.min(100,Math.round(minutes/goal*100))+'%"></i></button>':''
+   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>'+(minutes>=goal?'Daily goal reached':'Daily study goal')+'</span><i class="desk-today-bar" aria-hidden="true" style="--done:'+Math.min(100,Math.round(minutes/goal*100))+'%"></i></button>':''
   ].filter(Boolean);
   return rows.length?'<section class="desk-today" aria-label="Today"><h2>Today</h2><div>'+rows.join('')+'</div></section>':'';
  }

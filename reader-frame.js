@@ -208,7 +208,7 @@
   const line=$('#footer .progress-track span');if(line){const max=root.scrollHeight-innerHeight;line.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';}
   const topics=$$('.classroom-topic');if(!topics.length)return;
   let now=null;if(topics[0].offsetParent)for(const t of topics){if(t.getBoundingClientRect().top>140)break;now=t;}
-  const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied)return;spied=id;
+  const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied&&(!id||$('.study-topic[aria-current]')))return;spied=id;
   for(const b of $$('.study-topic[aria-current]'))b.removeAttribute('aria-current');
   // Before the first topic, and in Revise and Recall, no single topic is current.
   const row=id&&$('.study-topic[data-study-topic="'+CSS.escape(id)+'"]');if(!row)return;
@@ -218,6 +218,8 @@
  }
  let due=0;const soon=()=>{due||=requestAnimationFrame(()=>{due=0;track();});};
  addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
+ // Text that settles after the last scroll moves the topics without a scroll event.
+ if($('#viewport'))new ResizeObserver(soon).observe($('#viewport'));
  const shade=document.createElement('div');shade.className='pd-shade';shade.addEventListener('click',()=>shelf(false,true));document.body.append(shade);
  document.addEventListener('click',event=>{
   if(!wide.matches||!reading())return;

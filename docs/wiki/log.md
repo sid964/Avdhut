@@ -17,3 +17,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Cycle 8: a practice test goes on after a visit to another page, and is scored over the questions answered; a subject that cannot be deleted says what it holds. Not tried in a browser.
 - 2027-01-01 · Cycle 9: the PDF reader steps through every page with the searched words, searches whole books instead of 250 pages, and turns pages with ← and →. Not tried in a browser.
 - 2027-01-01 · Cycle 10: deleting a subject or a Library entry happens at once with Undo, like cards and notes. Not tried in a browser. `companion-reading-browser` reads the place at the moment Learn is left.
+- 2027-01-01 · Cycle 11: a book's contents keep the current topic marked when the text settles or the list is redrawn; Today says when the daily goal is reached. Not tried in a browser.
