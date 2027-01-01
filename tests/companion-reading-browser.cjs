@@ -18,7 +18,7 @@ async function read(browser, id) {
   await page.waitForFunction(() => document.querySelector('#companionWorkspace.has-reader-bar:not(.is-opening)'));
   const book = page.frameLocator('#companionFrame'), dsm = id === 'dsm5-2013';
   const frame = () => page.frames().find(f => new URL(f.url()).pathname.endsWith(id + '.html'));
-  const saved = () => frame().evaluate(() => Object.keys(localStorage).map(k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }).find(v => v && Array.isArray(v.highlights) && Array.isArray(v.done) && v.resume && (v.highlights.length || v.done.length || v.bookmarks.length)) || null);
+  const saved = () => frame().evaluate(() => parent.PsychDeskCore.getData().readers?.[KEY]||null);
   // One sidebar at a time, and the choice saved for the rest of PsychDesk is left alone.
   assert.equal(await page.locator('.desktop-rail').evaluate(e => e.offsetWidth), 76, 'icons beside an open book');
   assert.equal(await page.evaluate(() => localStorage.getItem('psychdesk-rail')), null);
@@ -82,7 +82,7 @@ async function read(browser, id) {
 
   // What the reader does is still saved by the book itself.
   await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = document.querySelector('.classroom-topic-body p[data-para],article p[data-para]'), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });
-  await book.locator(dsm ? '#highlightBtn' : '#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();
+  await book.locator('#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();
   await book.locator('#bookmarkBtn').click();
   await book.locator(dsm ? '#markBtn' : '.pd-mark').click(); await page.waitForTimeout(60);
   if (!dsm) assert.equal(await book.locator('.pd-mark').getAttribute('aria-pressed'), 'true');

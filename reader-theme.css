@@ -142,3 +142,7 @@ body[data-screen=reader] .classroom-topic>summary .classroom-page {padding-right
  html body #viewport .featured :is(.feature-copy,.feature-actions,.controls,button){width:100%!important;min-width:0;box-sizing:border-box}
  html body #viewport .featured :is(.feature-actions,.controls){display:grid!important;grid-template-columns:1fr!important;gap:8px}
 }
+@media(max-width:899px){
+ html.is-embedded body #viewport .featured>div:not(.book-cover){min-width:0;width:100%}
+ html.is-embedded body #viewport .featured .book-cover{flex:none}
+}

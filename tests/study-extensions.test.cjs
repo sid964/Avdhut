@@ -141,7 +141,7 @@ test('script loading, study-data isolation, and PWA updates remain intact',()=>{
  }
  assert.ok(html.indexOf('psychology-knowledge.js')<html.indexOf('psychology-connections.js'));
  assert.ok(html.indexOf('cloud.js')<html.indexOf('note-history.js'));
- assert.ok(!script('app.js').includes('noteVersions:'));
+ assert.ok(!script('app.js').includes('data.noteVersions=')); // Reader-specific version vectors are stored inside reader records only.
  const cloud=script('cloud.js');
  assert.ok(cloud.includes('verifyDriveConnection'));
  assert.ok(cloud.includes("driveVerified=true;storeDriveSession(email)"));

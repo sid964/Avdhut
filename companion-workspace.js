@@ -127,30 +127,44 @@
   }
   function renderLookup() {
     results.replaceChildren();
-    const q = lookup.value.trim().toLocaleLowerCase();
-    if (q.length < 2) { results.append(textNode('p', 'Search indexed textbook headings or existing glossary terms.')); return; }
-    const rows=(window.PsychDeskTopicIndex||[]).filter(row=>row[3]?.toLocaleLowerCase().includes(q));
-    function showMatches(current){
-      for(const [id,part,topic,title] of rows.filter(r=>(r[0]===active?.id)===current).slice(0,12)){
-        const link=document.createElement('a');
-        link.href=window.PsychDeskTopics.href(id,part,topic);
-        link.append(textNode('strong',title),textNode('small',books[id]));
-        link.onclick=e=>{
-          if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-          e.preventDefault();setTools(false);window.PsychDeskTopics.open(id,part,topic);
-        };
-        results.append(link);
+    const q = lookup.value.trim();
+    if (q.length < 2) { results.append(textNode('p', 'Search the study notes and dictionary.')); return; }
+    const rows=window.PsychDeskTopics.search(q);
+    function group(label,items,render){
+      if(!items.length)return;
+      const section=document.createElement('section'),heading=textNode('h3',label+' · '+items.length);
+      section.append(heading);results.append(section);
+      let shown=0;
+      function more(){
+        section.querySelector('.lookup-more')?.remove();
+        for(const item of items.slice(shown,shown+12))section.append(render(item));
+        shown+=12;
+        if(shown<items.length){
+          const b=textNode('button','Show more ('+(items.length-shown)+')');b.type='button';b.className='lookup-more';b.onclick=more;section.append(b);
+        }
       }
+      more();
     }
-    showMatches(true);
-    const entries = (window.PsychDeskKnowledge?.findTerms(q, 'All', false) || []).slice(0, 4);
-    for (const item of entries) {
-      const section = document.createElement('article');
-      section.append(textNode('h3', item.term), textNode('p', item.definition), textNode('small', 'Psychology Dictionary · ' + (item.category || 'General')));
-      results.append(section);
+    function linkFor([id,part,topic,title]){
+      const link=document.createElement('a');
+      link.href=window.PsychDeskTopics.href(id,part,topic);
+      link.append(textNode('strong',title),textNode('small',books[id]));
+      link.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();setTools(false);window.PsychDeskTopics.open(id,part,topic);
+      };
+      return link;
     }
-    showMatches(false);
-    if (!entries.length && !rows.length) results.append(textNode('p', 'No matching entries.'));
+    group('This book',rows.filter(r=>r[0]===active?.id),linkFor);
+    const lower=q.toLocaleLowerCase();
+    const entries=(window.PsychDeskKnowledge?.findTerms(q,'All',false)||[]).sort((a,b)=>Number(b.term.toLocaleLowerCase()===lower)-Number(a.term.toLocaleLowerCase()===lower)||Number(b.term.toLocaleLowerCase().includes(lower))-Number(a.term.toLocaleLowerCase().includes(lower)));
+    group('Dictionary',entries,item=>{
+      const section=document.createElement('article');
+      section.append(textNode('h3',item.term),textNode('p',item.definition),textNode('small',item.category||'General'));
+      return section;
+    });
+    group('Other books',rows.filter(r=>r[0]!==active?.id),linkFor);
+    if(!entries.length&&!rows.length)results.append(textNode('p','No matching entries.'));
   }
   function renderNotes() {
     recent.replaceChildren();
@@ -210,7 +224,7 @@
     try {
       const url = new URL(frame.contentWindow.location.href);
       if (url.origin !== root.origin || url.pathname !== bookURL(active.id).pathname) return;
-      standalone.href = url.href;
+      standalone.href = new URL('#companion/'+active.id+(url.hash?'/'+encodeURIComponent(url.hash.slice(1)):''),root).href;
       const chapter=frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
       window.pdBookName=chapter?chapter+' · '+books[active.id]:books[active.id];
       core()?.showCountdown();
@@ -219,7 +233,7 @@
       active.anchor = url.hash.slice(1);
       if (active.anchor.startsWith('read=')) {
         const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
-        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor.split('~')[0], title: heading })); }
+        if (heading && frame.contentWindow.hasReadingProgress?.() && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor.split('~')[0], title: heading })); }
       }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
@@ -327,11 +341,11 @@
     if (wasHidden) lendRail(true);
     shell?.classList.add('companion-open');
     title.textContent = books[target.id];
-    if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
-    standalone.href = bookURL(target.id, target.anchor).href;
+    standalone.href = new URL('#companion/'+target.id+(target.anchor?'/'+encodeURIComponent(target.anchor):''),root).href;
     const fresh = !frame || active.id !== target.id || (target.anchor && active.anchor !== target.anchor);
     if (fresh) createFrame(target);
-    else syncFrameRoute();
+    else {syncFrameRoute();if(wasHidden)try{frame.contentWindow.resumeVisibleReader?.();}catch{}}
+    if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
       // Reconcile its URL even when document.open() removes the hash listener.
@@ -356,6 +370,7 @@
     motion()?.cancel();
     motion()?.still(frame);
     setFocus(false);
+    try{frame?.contentWindow.saveReading?.();}catch{}
     host.hidden = true;
     window.pdBookName='';core()?.showCountdown();
     main.hidden = false;
@@ -379,7 +394,22 @@
     if (target) show(target);
     else hide();
   }
+  function searchTopics(raw){
+    const q=String(raw||'').trim().normalize('NFKD').toLowerCase(),rows=window.PsychDeskTopicIndex||[],postings=window.PsychDeskTopicTerms||{};
+    if(q.length<2)return [];
+    const words=[...new Set(q.match(/[a-z][a-z0-9-]{2,}/g)||[])].filter(w=>Object.hasOwn(postings,w)).slice(0,24);
+    const counts=new Map();
+    for(const word of words)for(const i of postings[word])counts.set(i,(counts.get(i)||0)+1);
+    return rows.map((row,i)=>{
+      const title=row[3].toLowerCase(),hits=counts.get(i)||0;
+      const full=title===q?1000:title.startsWith(q)?600:title.includes(q)?400:0;
+      const heading=words.filter(w=>title.includes(w)).length;
+      const match=words.length>0&&hits>=Math.max(1,Math.ceil(words.length*.7));
+      return {row,score:full+heading*20+(match?hits*4:0),match:full>0||(heading>0&&heading+hits>=Math.max(1,Math.ceil(words.length*.7)))||match};
+    }).filter(x=>x.match).sort((a,b)=>b.score-a.score||a.row[3].localeCompare(b.row[3])).map(x=>x.row);
+  }
   window.PsychDeskTopics=Object.freeze({
+    search:searchTopics,bookName:id=>books[id]||id,
     href(id,part,topic=''){
       if(!own(id)||![part,topic].every(v=>/^[\w.-]*$/.test(v)))return '';
       return '#companion/'+id+'/'+encodeURIComponent('read='+part+(topic?'~'+topic:''));
@@ -453,8 +483,10 @@
       noteStatus.textContent = '';
       lookup.value = '';
     }
+    if(active&&frame&&!host.hidden)try{frame.contentWindow.refreshReadingState?.();}catch{}
     if (toolsOpen) { renderLookup(); renderNotes(); }
   }
+  window.addEventListener('psychdesk:other-tab',refreshAccount);
   window.addEventListener('psychdesk:reader-account', refreshAccount);
   window.addEventListener('psychdesk:data-replaced', refreshAccount);
   window.addEventListener('psychdesk:account-ready', refreshAccount);

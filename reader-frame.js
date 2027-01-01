@@ -1,64 +1,114 @@
-// The page can change height after the reader script has rendered the chapter.
+// Store a semantic reading anchor only when the reader actually scrolls.
 (()=>{
  history.scrollRestoration='manual';
  const dsm=typeof currentPart==='undefined';
  const part=()=>dsm?current:currentPart;
- const visible=()=>!document.hidden&&innerHeight&&(!frameElement||frameElement.getClientRects().length);
+ const visible=()=>!document.hidden&&innerHeight>0&&(!frameElement||frameElement.getClientRects().length>0);
+ const topOf=t=>t.getBoundingClientRect().top+scrollY;
  const topics=()=>{
   const headings=Array.from(document.querySelectorAll('.classroom-topic,.deep-topic')).filter(t=>t.getClientRects().length);
   return headings.length?headings:Array.from(document.querySelectorAll('p[data-para]')).filter(t=>t.getClientRects().length);
  };
  const key=t=>t.id||'para-'+t.dataset.para;
- const topOf=t=>t.getBoundingClientRect().top+scrollY;
- let generation=0,armed=false,lastY=0;
- for(const type of ['wheel','touchmove','pointerdown','keydown'])addEventListener(type,event=>{
-  if(!event.isTrusted||!visible())return;
-  generation++;armed=true;
- },{passive:true,capture:true});
+ let generation=0,lastY=scrollY,intentUntil=0,restoring=false,waiting=null,scrollbar=false;
+ const practice=()=>document.documentElement.classList.contains('pd-reading')&&!document.documentElement.classList.contains('pd-learn');
+ function gesture(event){
+  if(!event.isTrusted||!visible()||practice())return;
+  if(event.target?.closest?.('input,textarea,select,[contenteditable],dialog,#drawer,#sidebar,#studySidebar'))return;
+  generation++;restoring=false;waiting=null;intentUntil=performance.now()+1200;
+ }
+ addEventListener('wheel',gesture,{passive:true,capture:true});
+ addEventListener('touchmove',gesture,{passive:true,capture:true});
+ addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(event.key)&&!(event.key===' '&&event.target?.closest?.('button,a,summary')))gesture(event);
+ },true);
+ addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.clientX>=document.documentElement.clientWidth){scrollbar=true;gesture(event);}
+ },true);
+ addEventListener('pointermove',event=>{if(scrollbar)gesture(event);},true);
+ addEventListener('pointerup',()=>scrollbar=false,true);
+ addEventListener('pointercancel',()=>scrollbar=false,true);
  window.saveReading=()=>{
-  const id=part()?.id,max=document.documentElement.scrollHeight-innerHeight;
-  if(document.documentElement.classList.contains("pd-reading")&&!document.documentElement.classList.contains("pd-learn"))return;
-  if(!armed||!id||!visible()||max<=0||lastY===scrollY)return;
+  const p=part(),id=p?.id,max=document.documentElement.scrollHeight-innerHeight;
+  if(restoring||performance.now()>intentUntil||!id||!visible()||practice()||max<=0||lastY===scrollY)return false;
   lastY=scrollY;
+  intentUntil=performance.now()+700; // include a touch scroll's momentum
   if(location.hash.includes('~'))history.replaceState(history.state,'',location.hash.split('~')[0]);
-  const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1)?.closest('.classroom-topic,.deep-topic,p[data-para]');
+  const t=topics().filter(t=>topOf(t)<=scrollY+100).at(-1)||Array.from(document.querySelectorAll('p[data-para]')).filter(t=>t.getClientRects().length&&topOf(t)<=scrollY+100).at(-1);
   const percent=Math.round(100*scrollY/max);
   state.positions[id]=dsm?scrollY:percent;
   state.resume={partId:id,percent};
-  (state.anchors??={})[id]={topic:t&&key(t),offset:t?scrollY+100-topOf(t):0,y:scrollY,at:Date.now()};
+  (state.anchors??={})[id]={topic:t?key(t):null,offset:t?scrollY+100-topOf(t):0,y:scrollY,at:Date.now()};
   state.readAt=Date.now();
-  save();
+  state.bookId=location.pathname.split('/').pop().replace('.html','');
+  state.lastTitle=p.title;
+  save();return true;
  };
  addEventListener('scroll',window.saveReading,{passive:true});
+ addEventListener('pagehide',window.saveReading);
+ window.cancelReadingRestore=()=>{generation++;waiting=null;restoring=false;intentUntil=0;lastY=scrollY;};
  window.restoreReading=async id=>{
-  const token=++generation;
-  armed=false;
+  const token=++generation;restoring=true;intentUntil=0;waiting=id;
   await document.fonts.ready;
-  let height=-1,stable=0;
-  function settle(){
+  let height=-1,stableSince=performance.now(),started=stableSince;
+  function apply(){
    if(token!==generation||part()?.id!==id)return;
-   const h=document.documentElement.scrollHeight;
-   stable=h===height?stable+1:0;height=h;
-   if(!visible()||stable<5)return requestAnimationFrame(settle);
+   if(!visible()){waiting=id;return;}
+   const h=document.documentElement.scrollHeight,now=performance.now();
+   if(h!==height){height=h;stableSince=now;}
+   if(now-stableSince<180&&now-started<3000)return requestAnimationFrame(apply);
    const topic=location.hash.split('~')[1];
-   const target=topic&&(/^question-\d+$/.test(topic)&&document.getElementById(topic)||document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&document.getElementById('guide-copy')));
-   if(target){
-    target.open=true;
-    scrollTo({top:topOf(target)-95,behavior:'instant'});
-    lastY=scrollY;
-    return;
+   let target=topic&&(document.getElementById(topic)||document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&!topic.startsWith('question-')&&document.getElementById('guide-copy')));
+   if(topic?.startsWith('question-')&&(!target||!target.getClientRects().length)){
+    const recall=document.querySelector('.pd-modes [data-pd-mode=recall],.modebar [data-mode=recall]');
+    if(recall?.getAttribute('aria-pressed')!=='true'&&recall){
+     recall.click();
+     // The mode can redraw the questions, so re-find the target after its layout settles.
+     if(part()?.id===id)window.restoreReading(id);
+     return;
+    }
+    target=document.getElementById(topic);
    }
-   const a=state.anchors?.[id],t=a?.topic&&(topics().find(n=>key(n)===a.topic)||Array.from(document.querySelectorAll('p[data-para]')).find(n=>key(n)===a.topic));
+   const a=state.anchors?.[id];
+   const t=a?.topic&&(topics().find(n=>key(n)===a.topic)||Array.from(document.querySelectorAll('p[data-para]')).find(n=>key(n)===a.topic));
    const legacy=state.positions[id]??(state.resume?.partId===id?state.resume.percent:0);
-   const y=t?topOf(t)+a.offset-100:a?.y??(dsm?legacy:(h-innerHeight)*legacy/100);
-   window.scrollTo({top:y,behavior:'instant'});
-   lastY=scrollY;
+   if(target)target.open=true;
+   if(t?.tagName==='DETAILS'&&a.offset>t.getBoundingClientRect().height)t.open=true;
+   const y=target?topOf(target)-95:t?topOf(t)+a.offset-100:a?.y??(dsm?legacy:(h-innerHeight)*legacy/100);
+   scrollTo({top:Math.max(0,y),behavior:'instant'});lastY=scrollY;waiting=null;
+   // A late image/font resize may still affect the anchor. ResizeObserver
+   // re-aligns briefly, but any actual user scroll immediately cancels this.
+   setTimeout(()=>{if(token===generation)restoring=false;},650);
+   const observer=new ResizeObserver(()=>{
+    if(token!==generation||!restoring||!visible()||part()?.id!==id)return;
+    const node=target||t;if(node?.isConnected){scrollTo({top:Math.max(0,topOf(node)+(target?-95:a.offset-100)),behavior:'instant'});lastY=scrollY;}
+   });
+   observer.observe(document.querySelector('#viewport')||document.body);
+   setTimeout(()=>observer.disconnect(),700);
   }
-  requestAnimationFrame(settle);
+  requestAnimationFrame(apply);
  };
- if(dsm&&innerWidth<900&&part()&&!state.sidebarCollapsed){
-  state.sidebarCollapsed=true;settings();
- }
+ window.hasReadingProgress=()=>!!(state.readAt||state.resume?.percent||state.done?.length||Object.values(state.positions||{}).some(n=>n>0));
+ window.refreshReadingState=()=>{
+  if(typeof readerStore==='undefined'||!readerStore?.read)return;
+  const fresh=readerStore.read();
+  if(!fresh||JSON.stringify(fresh)===JSON.stringify(state))return;
+  // Never replace a note editor while it has focus. Its next save merges the remote copy.
+  if(document.activeElement?.closest('input,textarea,[contenteditable],dialog,#drawer'))return;
+  Object.assign(state,fresh);readerStore.adopt?.(fresh);
+  if(part()&&visible()){
+   // Apply annotations without moving a reader who is actively reading.
+   const y=scrollY;
+   if(dsm)reader(current,true);else renderReader(currentPart,false);
+   requestAnimationFrame(()=>{window.cancelReadingRestore();scrollTo({top:y,behavior:'instant'});});
+  }else if(!part())dsm?library():renderLibrary();
+ };
+ window.resumeVisibleReader=()=>{
+  if(part()&&visible()&&!practice())window.restoreReading(waiting||part().id);
+ };
+ addEventListener('visibilitychange',()=>{if(waiting&&visible())window.resumeVisibleReader();});
+ if(dsm&&innerWidth<900&&part()&&!state.sidebarCollapsed){state.sidebarCollapsed=true;settings();}
  if(part())window.restoreReading(part().id);
 })();
 /* Joins an open study book to the PsychDesk window around it: one header instead of two,
@@ -134,9 +184,11 @@
  function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q)){const say=b.dataset.says||word;if(b.dataset.word!==say)b.dataset.word=say;}}
  function setMode(next){
   const now=mode();if(next===now)return;
+  window.saveReading?.();window.cancelReadingRestore?.();
   spots[now]=scrollY;
   if(filtered()){own=next;const recap=$('.pd-revision');if(recap)recap.open=next==='revise';}else native().find(b=>nameOf(b)===next)?.click();
   dress();scrollTo({top:spots[next]||0,behavior:'instant'});
+  if(!location.hash.includes('~question-'))requestAnimationFrame(()=>{window.cancelReadingRestore?.();scrollTo({top:spots[next]||0,behavior:'instant'});});
  }
  function cardActions(){
   const items=$$('#viewport .self-check-item,#viewport details.q');
@@ -147,8 +199,7 @@
   function cards(p){
    const checks=p.selfCheck||p.recall||[],notes=p.classroomNotes||[];
    return checks.map((q,i)=>{
-    const linked=notes.find(t=>t.headingId===q.topicId||t.recall?.question===q.question);
-    const note=linked||(notes.length===checks.length?notes[i]:notes.length===1?notes[0]:null);
+    const note=notes.find(t=>t.headingId===q.topicId||t.recall?.question===q.question&&t.recall?.answer===q.answer)||(notes.length===1&&typeof currentPart==='undefined'?notes[0]:null);
     // A module-wide question has no single heading. Link to that exact question.
     const topic=note?.headingId||'question-'+i;
     const source=parent.PsychDeskTopics.href(book,p.id,topic);
@@ -170,6 +221,7 @@
     }
    }))return;
    button.textContent=count?'Added '+count+' to My cards':'Already in My cards';
+   const status=$('#pd-card-status');if(status)status.textContent=button.textContent;
   }
   function control(label,records){
    const b=document.createElement('button');b.type='button';b.className='pd-add';b.textContent=label;
@@ -179,7 +231,9 @@
    item.id='question-'+i;
    if(rows[i])item.append(control('Add to My cards',[rows[i]]));
   });
-  items.at(-1).after(control("Add this chapter’s questions",PARTS.filter(p=>p.chapterId===part.chapterId).flatMap(cards)));
+  const status=document.createElement('span');status.id='pd-card-status';status.setAttribute('role','status');status.className='pd-card-status';
+  const bulk=control("Add this chapter’s questions",PARTS.filter(p=>p.chapterId===part.chapterId).flatMap(cards));bulk.classList.add('pd-add-chapter');
+  items[0].before(bulk,status);
  }
  function dress(){
   join();words();
@@ -294,8 +348,8 @@
   if(dsm){
    menu=document.createElement('div');menu.className='selection-menu';menu.id='selectionMenu';menu.hidden=true;document.body.append(menu);
   }
-  function action(label,run){
-   const b=document.createElement('button');b.type='button';b.textContent=label;
+  function action(label,run,id){
+   const b=document.createElement('button');b.type='button';b.textContent=label;if(id)b.id=id;
    b.onmousedown=e=>e.preventDefault();
    b.onclick=()=>{
     const quote=dsm?draft:selectionDraft?.quote;
@@ -305,15 +359,19 @@
    menu.append(b);
   }
   if(dsm){
-   action('Highlight',()=>highlight());
+   action('Highlight',()=>highlight(),'highlightAction');
    action('Quote to notes',quote=>{
     const id=current.id;
     state.notes[id]=[state.notes[id],'“'+quote+'”'].filter(Boolean).join('\n\n');
     save();notes();
-   });
+   },'quoteToNotes');
   }
   action('Look up',quote=>desk.lookup(quote));
-  action('Make a card',quote=>parent.PsychDeskCore.cardForm({id:'',question:'',answer:quote,subjectId:''}));
+  action('Make a card',quote=>{
+   const p=typeof currentPart==='undefined'?current:currentPart;
+   const topic=getSelection()?.anchorNode?.parentElement?.closest('.classroom-topic')?.id?.replace(/^classroom-topic-/,'')||p.classroomNotes?.[0]?.headingId||'';
+   parent.PsychDeskCore.cardForm({id:'',question:'',answer:quote,subjectId:'',source:parent.PsychDeskTopics.href(root.dataset.book,p.id,topic)});
+  });
   document.addEventListener('selectionchange',()=>{
    const s=getSelection();
    if(menu.contains(document.activeElement)&&s.isCollapsed)return;

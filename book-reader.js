@@ -167,7 +167,13 @@
  function cover(id){const b=SHELF.find(item=>item.id===id);return b?{style:boards(b),html:printed(b),words:b.words}:null;}
  // Where this browser last had a book open. Written by companion-workspace.js.
  function lastRead(){
-  try{const v=JSON.parse(localStorage.getItem('psychdesk-last-read:'+window.PsychDeskCore.getStorageKey())||(window.PsychDeskCore.getStorageKey()==='psychdesk-v1'&&localStorage.getItem('psychdesk-last-read'))||'null'),book=v&&SHELF.find(b=>b.id===v.id);
+  try{
+   const latest=Object.values(window.PsychDeskCore.getData().readers||{}).filter(r=>r.readAt&&r.bookId&&r.resume?.partId).sort((a,b)=>b.readAt-a.readAt)[0];
+   if(latest){
+    const book=SHELF.find(b=>b.id===latest.bookId);
+    if(book)return {book,anchor:'read='+encodeURIComponent(latest.resume.partId),title:String(latest.lastTitle||book.title).slice(0,140)};
+   }
+   const v=JSON.parse(localStorage.getItem('psychdesk-last-read:'+window.PsychDeskCore.getStorageKey())||(window.PsychDeskCore.getStorageKey()==='psychdesk-v1'&&localStorage.getItem('psychdesk-last-read'))||'null'),book=v&&SHELF.find(b=>b.id===v.id);
    return book&&typeof v.anchor==='string'&&/^read=[\w%.-]+(?:~[\w.-]+)?$/.test(v.anchor)&&typeof v.title==='string'?{book,anchor:v.anchor,title:v.title.slice(0,140)}:null;}catch{return null;}
  }
  // The books themselves, chapter by chapter. The text comes from the reader's own files (textbooks.js).

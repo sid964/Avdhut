@@ -11,7 +11,7 @@ const dateToday=()=>core.today();
 const timestamp=()=>new Date().toISOString();
 const clip=(s,n)=>String(s||'').slice(0,n);
 let query='',searchType='all',researchFilter='all',voiceMode='idle',recognition=null,voiceText='',voiceInterim='',voiceTitle='',voiceSubject='',lastCards=[],ambient=null,ambientMode='off';
-const categories=[['notes','Notes'],['stickies','Stickies'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','Research'],['dictionary','Dictionary'],['timeline','Timeline']];
+const categories=[['notes','Notes'],['stickies','Stickies'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['topics','Study notes'],['pdfHighlights','PDF highlights'],['research','Research'],['dictionary','Dictionary'],['timeline','Timeline']];
 function searchItems(q=query,type=searchType){
  const term=String(q).toLocaleLowerCase().trim();
  const sources=[
@@ -25,8 +25,9 @@ function searchItems(q=query,type=searchType){
   ['dictionary',window.PsychDeskKnowledge?.glossary?.()||[],v=>v.term+' '+v.definition+' '+(v.example||''),v=>v.term,v=>'dictionary'],
   ['timeline',window.PsychDeskKnowledge?.history?.()||[],v=>v.year+' '+v.title+' '+v.description+' '+(v.people||''),v=>v.year+' · '+v.title,v=>'timeline']
  ];
- return sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
-  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).map(x=>({kind,title:label(x),excerpt:clip(String(content(x)),185),id:x.id||'',tab:tab(x)}))).slice(0,100);
+ const notes=(type==='all'||type==='topics')?(window.PsychDeskTopics?.search(term)||[]).map(([book,part,topic,title])=>({kind:'topics',title,excerpt:window.PsychDeskTopics.bookName(book),href:window.PsychDeskTopics.href(book,part,topic)})):[];
+ return [...sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
+  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).map(x=>({kind,title:label(x),excerpt:clip(String(content(x)),185),id:x.id||'',tab:tab(x)}))),...notes].slice(0,100);
 }
 function renderSearch(){
  const list=searchItems();
@@ -39,6 +40,7 @@ function searchResults(list=searchItems()){
  if(!query.trim())return '<div class="study-empty">Start typing to search your entire PsychDesk workspace.</div>';
  if(!list.length)return '<div class="study-empty">No matching study content. Try a different keyword or filter.</div>';
  return '<div class="study-result-count">'+list.length+' results found (up to 100)</div>'+list.map(x=>
+  x.href?'<a class="study-search-hit" href="'+h(x.href)+'"><span class="study-kind">Study notes</span><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></a>':
   '<button class="study-search-hit" data-extras="openSearch" data-tab="'+h(x.tab)+'" data-kind="'+h(x.kind)+'" data-id="'+h(x.id)+'"><span class="study-kind">'+h(categories.find(c=>c[0]===x.kind)?.[1]||x.kind)+'</span><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></button>').join('');
 }
 function lookupDOI(raw){
@@ -109,7 +111,8 @@ function renderVoice(){
  '<div class="study-voice-buttons"><button data-extras="startVoice" class="primary" '+(!available||voiceMode==='listening'?'disabled':'')+'>🎙 Start dictation</button><button data-extras="stopVoice" class="secondary" '+(voiceMode!=='listening'?'disabled':'')+'>Stop</button><button data-extras="saveVoice" class="secondary">Save as study note</button></div>'+
  (!available?'<p class="study-warning">Speech recognition is unavailable in this browser. Try Chrome on Android or desktop. You can still type and save a voice-style note.</p>':'')+
  '<p id="voiceHelp" role="status" class="study-voice-help">'+(voiceMode==='listening'?'Speak naturally. Stop when finished.':'Audio is not stored by PsychDesk; only the reviewed transcript is saved.')+'</p></div>'+
- '<div class="section-row"><h2>Saved voice transcripts</h2></div><div class="study-reference-grid">'+(recordings.length?recordings.map(n=>'<button class="study-search-hit" data-extras="openVoiceNote" data-id="'+h(n.id)+'"><strong>'+h(n.title)+'</strong><small>'+h(clip(n.body,180))+'</small></button>').join(''):'<div class="study-empty">No saved transcripts yet.</div>')+'</div>';
+ '<div class="section-row"><h2>Saved voice transcripts</h2></div><div class="study-reference-grid">'+(recordings.length?recordings.map(n=>x.href?'<a class="study-search-hit" href="'+h(x.href)+'"><span class="study-kind">Study notes</span><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></a>':
+  '<button class="study-search-hit" data-extras="openVoiceNote" data-id="'+h(n.id)+'"><strong>'+h(n.title)+'</strong><small>'+h(clip(n.body,180))+'</small></button>').join(''):'<div class="study-empty">No saved transcripts yet.</div>')+'</div>';
 }
 function updateVoiceButtons(){const start=$('[data-extras="startVoice"]'),stop=$('[data-extras="stopVoice"]');if(start)start.disabled=voiceMode==='listening';if(stop)stop.disabled=voiceMode!=='listening';}
 function stopVoice(){try{recognition?.stop();}catch{}recognition=null;voiceMode='idle';const i=$('#voiceIndicator');if(i){i.classList.remove('on');i.textContent='● Ready';}const el=$('#voiceHelp');if(el)el.textContent='Dictation stopped. Review the transcript before saving.';updateVoiceButtons();}

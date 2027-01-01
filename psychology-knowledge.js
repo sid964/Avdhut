@@ -15,11 +15,18 @@ const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
   return index().filter(item=>[item.term,item.chapter,item.module,item.summary].join(' ').toLocaleLowerCase().includes(term)).slice(0,18);
  }
  function textbookResults(){
-  const matches=textbookMatches();
   if(!dictQuery.trim())return '';
-  return '<section class="desk-index-results" aria-label="Indexed textbook results"><h2>From your bookshelf <small>'+matches.length+' matches'+(matches.length===18?' shown':'')+'</small></h2>'+
-   (matches.length?matches.map(item=>'<a href="./biological-psychology-14e.html" class="desk-index-match" title="Open Biological Psychology study companion"><strong>'+h(item.term)+'</strong><span>'+h(item.chapter)+' · '+h(item.module)+(item.page?' · p. '+h(item.page):'')+'</span>'+(item.summary?'<p>'+h(item.summary)+'</p>':'')+'</a>').join(''):'<p class="note">No indexed book headings matched this search.</p>')+'</section>';
+  const topics=window.PsychDeskTopics;
+  if(topics){
+   const matches=topics.search(dictQuery);
+   return '<section class="desk-index-results" aria-label="Indexed textbook results"><h2>From your bookshelf <small>'+Math.min(matches.length,18)+' of '+matches.length+' matches</small></h2>'+
+    (matches.length?matches.slice(0,18).map(([id,part,topic,title])=>'<a href="'+h(topics.href(id,part,topic))+'" class="desk-index-match"><strong>'+h(title)+'</strong><span>'+h(topics.bookName(id))+'</span></a>').join(''):'<p>No matching study-note topics.</p>')+'</section>';
+  }
+  const matches=textbookMatches();
+  return '<section class="desk-index-results" aria-label="Indexed textbook results"><h2>From your bookshelf <small>'+matches.length+' matches</small></h2>'+
+   (matches.length?matches.map(item=>'<a href="./biological-psychology-14e.html" class="desk-index-match"><strong>'+h(item.term)+'</strong><span>'+h(item.chapter)+' · '+h(item.module)+'</span></a>').join(''):'<p>No matching study-note topics.</p>')+'</section>';
  }
+
 const history=()=>[...corpus.timeline,...list('timelineEvents')].sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
 const categories=['All','Learning','Cognition','Biological','Emotion and motivation','Personality','Development','Social','Work','Research','Clinical'];
 const eras=[['all','All eras'],['foundations','Foundations'],['learning','Learning'],['cognition','Cognition'],['social','Social'],['clinical','Clinical'],['research','Research'],['development','Development']];
@@ -39,23 +46,54 @@ function findTerms(q=dictQuery,category=dictCategory,bookmarked=dictSavedOnly){
   (!term||[entry.term,entry.definition,entry.example,entry.category].join(' ').toLocaleLowerCase().includes(term))
  ).sort((a,b)=>a.term.localeCompare(b.term));
 }
-const inlineDetails=matchMedia('(max-width:1100px)');
+const inlineDetails=typeof matchMedia==='function'?matchMedia('(max-width:1100px)'):{matches:false,addEventListener(){}};
+const afterRender=typeof queueMicrotask==='function'?queueMicrotask:fn=>Promise.resolve().then(fn);
+let dictAnchor='';
+function selectedRow(list,id){return Array.from(list.querySelectorAll('button[data-id]')).find(b=>b.dataset.id===id);}
 function placeDetails(focus=false){
- for(const [listId,detailId] of [['psyDictionaryResults','psyDefinitionDetail'],['psyTimelineEvents','psyEventDetail']]){
+ for(const [listId,detailId,anchor] of [['psyDictionaryResults','psyDefinitionDetail',dictAnchor||dictSelected],['psyTimelineEvents','psyEventDetail',timelineSelected]]){
   const list=$('#'+listId),detail=$('#'+detailId);
   if(!list||!detail)continue;
-  const row=list.querySelector('button.active');
+  const row=selectedRow(list,anchor),before=row?.getBoundingClientRect().top;
+  for(const b of list.querySelectorAll(':scope > button[data-id]')){
+   const active=b===row;b.classList.toggle('active',active);
+   b.setAttribute('aria-expanded',String(active));b.setAttribute('aria-controls',detailId);
+  }
   if(inlineDetails.matches&&row){
-   row.after(detail);
-   if(focus){row.focus({preventScroll:true});row.scrollIntoView({block:'nearest'});}
-  }else list.closest('.psy-layout,.psy-timeline-layout').append(detail);
+   if(row.nextElementSibling!==detail)row.after(detail);
+   // Keep the tapped row in view even when a preceding definition is removed.
+   list.scrollTop+=row.getBoundingClientRect().top-before;
+  }else if(detail.parentElement===list)list.closest('.psy-layout,.psy-timeline-layout').append(detail);
+  if(focus&&row){row.focus({preventScroll:true});}
  }
 }
 inlineDetails.addEventListener('change',()=>placeDetails());
+function selectTerm(id,related=false){
+ if(!termById(id))return;
+ const list=$('#psyDictionaryResults'),detail=$('#psyDefinitionDetail');
+ if(!related)dictAnchor=id;
+ else if(!dictAnchor)dictAnchor=dictSelected;
+ dictSelected=id;
+ // Preserve the active filter and every existing result node, including scroll position.
+ if(detail){
+  detail.innerHTML=dictionaryDetail(termById(id))+textbookResults();
+  placeDetails(!related);
+  if(related){
+   const head=detail.querySelector('h2');head?.setAttribute('tabindex','-1');head?.focus({preventScroll:true});
+   if(inlineDetails.matches)head?.scrollIntoView({block:'nearest'});
+  }
+ }
+}
+function selectEvent(id){
+ if(!eventById(id))return;
+ timelineSelected=id;
+ const detail=$('#psyEventDetail');
+ if(detail){detail.innerHTML=eventDetail(eventById(id));placeDetails(true);}
+}
 function renderDictionary(){
- queueMicrotask(()=>placeDetails());
+ afterRender(()=>placeDetails());
  const entries=findTerms();
- if(!entries.some(x=>x.id===dictSelected))dictSelected=entries[0]?.id||'';
+ if(!entries.some(x=>x.id===(dictAnchor||dictSelected))){dictSelected=entries[0]?.id||'';dictAnchor=dictSelected;}
  return '<section class="hero psy-hero page-head"><h1>Dictionary</h1><p>'+(corpus.definitions.length+list('dictionaryEntries').length)+' psychology terms in plain language.</p></section>'+
  '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the dictionary</span><input type="search" id="psyDictionaryQuery" aria-label="Search psychology dictionary" value="'+h(dictQuery)+'" placeholder="Try: negative reinforcement, validity, memory…" aria-describedby="psySearchPrivacy"></label>'+
  '<button type="button" data-psy="addTerm" class="primary">Add a term</button><button type="button" data-tab="cards" class="secondary">My cards</button></div>'+
@@ -70,7 +108,7 @@ function renderDictionary(){
 }
 function dictionaryResults(entries=findTerms()){
  if(!entries.length)return '<div class="psy-empty">No matching terms. Try another topic or add your own definition.</div>';
- return entries.map(entry=>'<button type="button" class="psy-entry'+(dictSelected===entry.id?' active':'')+'" data-psy="selectTerm" data-id="'+h(entry.id)+'">'+
+ return entries.map(entry=>'<button type="button" class="psy-entry'+((dictAnchor||dictSelected)===entry.id?' active':'')+'" data-psy="selectTerm" data-id="'+h(entry.id)+'">'+
  '<span><strong>'+h(entry.term)+'</strong><small>'+h(entry.category)+(entry.personal?' · My entry':'')+'</small></span><span class="psy-chevron">'+'<svg class="pd-icon" aria-hidden="true"><use href="#i-'+(isMarked('dictionaryBookmarks',entry.id)?'bookmark':'next')+'"/></svg>'+'</span></button>').join('');
 }
 function dictionaryDetail(entry){
@@ -91,9 +129,9 @@ function dictionaryDetail(entry){
 function refreshDictionary(){
  const detail=$("#psyDefinitionDetail");
  if(detail)detail.closest(".psy-layout,.psy-timeline-layout").append(detail);
- queueMicrotask(()=>placeDetails());
+ afterRender(()=>placeDetails());
  const entries=findTerms(),container=$('#psyDictionaryResults');
- if(!entries.some(x=>x.id===dictSelected))dictSelected=entries[0]?.id||'';
+ if(!entries.some(x=>x.id===(dictAnchor||dictSelected))){dictSelected=entries[0]?.id||'';dictAnchor=dictSelected;}
  if(container)container.innerHTML=dictionaryResults(entries);
  if($('#psyDictionaryCount'))$('#psyDictionaryCount').textContent=entries.length+' definitions';
  if($('#psyDefinitionDetail'))$('#psyDefinitionDetail').innerHTML=dictionaryDetail(termById(dictSelected))+textbookResults();
@@ -136,7 +174,7 @@ function saveTerm(event){
  const newEntry={id:id||core.id(),term,category:f.elements.category.value,definition,example:f.elements.example.value.trim().slice(0,700),source:validUrl(f.elements.source.value),related:[],personal:true};
  const d=data(),before=list('dictionaryEntries'),arr=before.slice(),index=arr.findIndex(x=>x.id===id);
  if(index>=0)arr[index]=newEntry;else arr.push(newEntry);
- d.dictionaryEntries=arr;if(core.save()===false){d.dictionaryEntries=before;return;}dictSelected=newEntry.id;
+ d.dictionaryEntries=arr;if(core.save()===false){d.dictionaryEntries=before;return;}dictSelected=newEntry.id;dictAnchor=dictSelected;
  core.closeModal();core.render();core.toast('Definition saved');
 }
 function timelineEntries(q=timelineQuery,era=timelineEra,savedOnly=timelineSavedOnly){
@@ -144,7 +182,7 @@ function timelineEntries(q=timelineQuery,era=timelineEra,savedOnly=timelineSaved
  return history().filter(event=>(!savedOnly||isMarked('timelineBookmarks',event.id))&&(era==='all'||event.era===era)&&
  (!needle||[event.title,event.description,event.people,event.year].join(' ').toLocaleLowerCase().includes(needle)));
 }
-function renderTimeline(){queueMicrotask(()=>placeDetails());
+function renderTimeline(){afterRender(()=>placeDetails());
  const events=timelineEntries();
  if(!events.some(x=>x.id===timelineSelected))timelineSelected=events[0]?.id||'';
  const first=history()[0]?.year||1859,last=history().slice(-1)[0]?.year||1988;
@@ -182,7 +220,7 @@ function eventDetail(event){
 function refreshTimeline(){
  const detail=$("#psyEventDetail");
  if(detail)detail.closest(".psy-layout,.psy-timeline-layout").append(detail);
- queueMicrotask(()=>placeDetails());
+ afterRender(()=>placeDetails());
  const events=timelineEntries();
  if(!events.some(x=>x.id===timelineSelected))timelineSelected=events[0]?.id||'';
  if($('#psyTimelineEvents'))$('#psyTimelineEvents').innerHTML=timelineCards(events);
@@ -221,7 +259,7 @@ function saveEventNote(id){
 document.addEventListener('input',e=>{
  if(e.target?.id==='psyDictionaryQuery'){
   dictQuery=e.target.value;
-  const filtered=findTerms();if(!filtered.some(t=>t.id===dictSelected))dictSelected=filtered[0]?.id||'';
+  const filtered=findTerms();if(!filtered.some(t=>t.id===dictSelected))dictSelected=filtered[0]?.id||'';dictAnchor=dictSelected;
   refreshDictionary();
  }
  if(e.target?.id==='psyTimelineQuery'){
@@ -238,22 +276,20 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-psy]');if(!b)return;
  e.preventDefault();const action=b.dataset.psy,id=b.dataset.id;
  switch(action){
-  case 'category':dictCategory=b.dataset.value;core.render();break;
-  case 'toggleSaved':dictSavedOnly=!dictSavedOnly;core.render();break;
-  case 'related':
-   if(!findTerms().some(t=>t.id===id)){dictQuery='';dictCategory='All';dictSavedOnly=false;dictSelected=id;core.render();placeDetails(true);break;}
-   // fall through
-  case 'selectTerm':dictSelected=id;refreshDictionary();placeDetails(true);break;
+  case 'category':dictCategory=b.dataset.value;dictAnchor='';core.render();break;
+  case 'toggleSaved':dictSavedOnly=!dictSavedOnly;dictAnchor='';core.render();break;
+  case 'related':selectTerm(id,true);break;
+  case 'selectTerm':selectTerm(id);break;
   case 'bookmark':toggleMark('dictionaryBookmarks',id);refreshDictionary();break;
   case 'addTerm':termEditor(null);break;
   case 'editTerm':{const entry=termById(id);if(entry?.personal)termEditor(entry);break;}
-  case 'deleteTerm':if(confirm('Delete this personal glossary entry?')){if(!core.commitChange(()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';core.render();}break;
+  case 'deleteTerm':if(confirm('Delete this personal glossary entry?')){if(!core.commitChange(()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';dictAnchor='';core.render();}break;
   case 'noteTerm':{const t=termById(id);if(t)addNotebook(t.term,t.definition+(t.example?'\n\nExample: '+t.example:''),'psychology-dictionary');break;}
   case 'stickyTerm':{const t=termById(id);if(t)addSticky(t.term,t.definition+(t.example?'\nExample: '+t.example:''));break;}
   case 'cardTerm':{const t=termById(id);if(t)addFlashcard('Define '+t.term+'.',t.definition);break;}
   case 'era':timelineEra=b.dataset.value;core.render();break;
   case 'toggleTimelineSaved':timelineSavedOnly=!timelineSavedOnly;core.render();break;
-  case 'selectEvent':timelineSelected=id;refreshTimeline();break;
+  case 'selectEvent':selectEvent(id);break;
   case 'bookmarkEvent':toggleMark('timelineBookmarks',id);refreshTimeline();break;
   case 'saveEventNote':saveEventNote(id);break;
   case 'noteEvent':{const event=eventById(id);if(event)addNotebook(event.year+' · '+event.title,event.description+'\n\nPeople: '+event.people,'psychology-history');break;}
@@ -263,8 +299,8 @@ document.addEventListener('click',e=>{
   case 'deleteEvent':if(confirm('Delete this personal timeline milestone?')){if(!core.commitChange(()=>{data().timelineEvents=list('timelineEvents').filter(x=>x.id!==id);data().timelineBookmarks=list('timelineBookmarks').filter(x=>x!==id);data().timelineAnnotations=list('timelineAnnotations').filter(x=>x.eventId!==id)}))break;timelineSelected='';core.render();}break;
  }
 });
-window.addEventListener('psychdesk:session-reset',()=>{dictQuery='';dictCategory='All';dictSavedOnly=false;dictSelected='';timelineQuery='';timelineEra='all';timelineSelected='';timelineSavedOnly=false;});
-function openTerm(id){if(!termById(id))return;dictSelected=id;dictQuery='';dictCategory='All';dictSavedOnly=false;core.setTab('dictionary');}
+window.addEventListener('psychdesk:session-reset',()=>{dictQuery='';dictCategory='All';dictSavedOnly=false;dictSelected='';dictAnchor='';timelineQuery='';timelineEra='all';timelineSelected='';timelineSavedOnly=false;});
+function openTerm(id){if(!termById(id))return;dictSelected=id;dictAnchor=id;dictQuery='';dictCategory='All';dictSavedOnly=false;core.setTab('dictionary');}
 function openEvent(id){if(!eventById(id))return;timelineSelected=id;timelineQuery='';timelineEra='all';timelineSavedOnly=false;core.setTab('timeline');}
 window.PsychDeskKnowledge={renderDictionary,renderTimeline,findTerms,timelineEntries,termById,eventById,glossary,history,openTerm,openEvent};
 })();

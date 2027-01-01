@@ -128,7 +128,7 @@ function loadTimer(migrateLegacy=false){
  }catch{return fallback;}
 }
 let timer=loadTimer(true);
-const saveTimer=()=>{try{localStorage.setItem(timerKey(),JSON.stringify(timer))}catch{}};
+const saveTimer=()=>{try{localStorage.setItem(timerKey(),JSON.stringify(timer));return true}catch{toast('Could not save the timer. Your previous saved timer is unchanged.');return false}};
 const $=s=>document.querySelector(s),main=$('#main');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
@@ -359,13 +359,14 @@ ${tasks.length?tasks.map(taskRow).join(''):`<div class="empty">Nothing here yet.
 <div class="resource-hint">✦ Each subject has its own books, PDFs, notes and study links.</div><div class="spacer"></div><p class="note">Starter subjects are examples. Tap any subject to rename or delete it to match your actual syllabus.</p>`}
 let reviewSession=null;
 function undoRating(){
+ takeOtherTab();
  const last=reviewSession?.last;
  if(!last)return;
  const card=data.cards.find(c=>c.id===last.before.id);
  const i=data.reviews.findIndex(r=>r.id===last.review);
  if(i<0||!same(card,last.after)){toast('Card changed elsewhere. Undo unavailable.');return;}
  if(!commitChange(()=>{data.cards[data.cards.indexOf(card)]=last.before;data.reviews.splice(i,1);}))return;
- reviewSession.last=null;reviewSession.count--;selectedReviewId=card.id;flip=true;render();
+ reviewSession.last=null;reviewSession.count--;reviewSession.queue=last.queue;reviewSession.completed=last.completed;reviewSession.repeated=last.repeated;selectedReviewId=card.id;flip=true;render();
 }
 function cardOrigin(c){
  return typeof c.source==='string'&&/^#companion\/[a-z0-9-]+\/read%3D[\w.~-]+$/.test(c.source)?
@@ -374,7 +375,9 @@ function cardOrigin(c){
 function reviewDialog(c,remaining){
  queueMicrotask(()=>{
   const d=$('#reviewRoom');if(!d||d.open)return;
-  d.showModal();
+  d.showModal();showCountdown();
+  (d.querySelector(flip?'[data-rating=again]':'[data-action=flip]')||d.querySelector('h1'))?.focus();
+  d.addEventListener('click',e=>{if(e.target.closest('a[href^="#companion/"]')){d.close();reviewSession=null;flip=false;selectedReviewId=null;queueMicrotask(()=>{if(tab==='cards')render();});}});
   d.oncancel=e=>{e.preventDefault();setTab('cards');};
   d.onkeydown=e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
@@ -383,9 +386,9 @@ function reviewDialog(c,remaining){
    if(button){e.preventDefault();button.click();}
   };
   let start;
-  d.ontouchstart=e=>{start=e.touches[0];};
+  d.ontouchstart=e=>{start=e.target.closest('button,a,input,textarea')?null:e.touches[0];};
   d.ontouchend=e=>{
-   if(!start)return;
+   if(!start||getSelection()?.toString())return;
    const end=e.changedTouches[0],dx=end.clientX-start.clientX;
    if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(end.clientY-start.clientY)){
     d.querySelector(flip?(dx<0?'[data-rating=again]':'[data-rating=good]'):'[data-action=flip]')?.click();
@@ -397,11 +400,11 @@ function reviewDialog(c,remaining){
  ${c?`<h1>${esc(c.question)}</h1>${cardOrigin(c)}${flip?`<p class="review-text">${esc(c.answer)}</p>
  <div class="review-btns">${ratings.map((r,i)=>`<button data-action="rate" data-id="${esc(c.id)}" data-rating="${r}">${i+1} · ${r[0].toUpperCase()+r.slice(1)}<small>${whenDue(c,r)}</small></button>`).join('')}</div>
  <p>Swipe left for Again or right for Good.</p>`:'<button class="primary" data-action="flip">Reveal answer · Space</button>'}`:
- `<h1>Session complete</h1><p>${reviewSession.count} ratings · No cards due in this selection.</p><button data-tab="cards">Back to My cards</button>`}
+ `<h1 tabindex="-1">Session complete</h1><p>${reviewSession.completed} cards reviewed · ${reviewSession.repeated} Again ratings · ${reviewSession.count} total ratings.</p><button data-tab="cards">Back to My cards</button>`}
  </div></dialog>`;
 }
 function renderRecall(){if(recallSubjectFilter!=='all'&&!data.subjects.some(s=>s.id===recallSubjectFilter))recallSubjectFilter='all';const deck=data.cards.filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter),revs=dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter);if(selectedReviewId&&!revs.find(c=>c.id===selectedReviewId))selectedReviewId=null;let c=revs.find(c=>c.id===selectedReviewId)||revs[0];
-if(reviewSession)return reviewDialog(c,revs.length);
+if(reviewSession){reviewSession.queue=reviewSession.queue.filter(id=>revs.some(c=>c.id===id));return reviewDialog(revs.find(c=>c.id===reviewSession.queue[0]),reviewSession.queue.length);}
 return `<section class="hero page-head"><h1>My cards</h1>${c?'<button class="primary" data-action="beginReview">Start full-screen review</button>':''}<p>Answer first, then look. Each card comes back when it is time to see it again.</p></section>
 <div class="summary-grid"><div class="stat"><span class="number">${data.cards.length}</span><span class="stat-label">TOTAL CARDS</span></div><div class="stat"><span class="number">${revs.length}</span><span class="stat-label">DUE NOW</span></div><div class="stat"><span class="number">${data.reviews.filter(r=>r.day===today()).length}</span><span class="stat-label">REVIEWED TODAY</span></div></div>
 <div class="field"><label for="recallSubjectFilter">Review subject</label><select id="recallSubjectFilter"><option value="all">All subjects</option>${data.subjects.map(s=>`<option value="${esc(s.id)}" ${recallSubjectFilter===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="section-row"><h2>Review queue</h2><button class="link-btn" data-action="newCard">+ New card</button></div>
@@ -507,7 +510,7 @@ document.addEventListener('keydown',event=>{
 function subjectOptions(sel){return `<option value="">General / unassigned</option>${data.subjects.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('')}`}
 function taskForm(t){t||={title:'',subjectId:data.subjects[0]?.id||'',due:today(),minutes:25,id:''};openModal(t.id?'Edit study topic':'New study topic',`<form id="taskForm"><input type="hidden" name="id" value="${esc(t.id)}"><div class="field"><label>Topic / task *</label><input name="title" maxlength="140" required placeholder="e.g. Classical conditioning" value="${esc(t.title)}"></div><div class="field"><label>Subject</label><select name="subjectId">${subjectOptions(t.subjectId)}</select></div><div class="field"><label>Target date</label><input name="due" type="date" value="${esc(t.due||'')}"></div><div class="field"><label>Estimated study minutes</label><input name="minutes" type="number" min="5" max="480" value="${t.minutes||25}"></div><div class="modal-footer"><button type="submit" class="primary">Save topic</button>${t.id?`<button type="button" class="secondary" data-action="deleteTask" data-id="${esc(t.id)}">Delete</button>`:''}</div></form>`);$('#taskForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),title=String(f.get('title')||'').trim();if(!title)return;let existing=data.tasks.find(x=>x.id===f.get('id'));let obj={id:existing?.id||id(),title,subjectId:String(f.get('subjectId')||''),due:String(f.get('due')||''),minutes:Math.max(5,Math.min(480,Number(f.get('minutes'))||25)),done:existing?.done||false,completedAt:existing?.completedAt||''};if(!commitChange(()=>{if(existing)Object.assign(existing,obj);else data.tasks.push(obj)}))return;closeModal();render();toast('Study topic saved')});}
 function subjectForm(s){s||={id:'',name:'',color:colors[data.subjects.length%colors.length]};openModal(s.id?'Edit subject':'New subject',`<form id="subjectForm"><input type="hidden" name="id" value="${esc(s.id)}"><div class="field"><label>Subject name *</label><input name="name" maxlength="65" required placeholder="e.g. Abnormal Psychology" value="${esc(s.name)}"></div><div class="field"><label>Subject color</label><select name="color">${colors.map(c=>`<option value="${c}" ${s.color===c?'selected':''}>${{'#47796f':'Forest','#c9965d':'Ochre','#667da6':'Slate blue','#9b75a1':'Lilac','#b86d6d':'Rose','#6a9681':'Sage'}[c]}</option>`).join('')}</select></div><div class="field"><label>Personal study links (optional)</label><textarea name="resources" rows="3" placeholder="Video title | https://example.com/video">${esc((s.resources||[]).map(r=>r.title+' | '+r.url).join('\n'))}</textarea><div class="field-hint">One resource per line: Title | URL. Links sync with your subject.</div></div><div class="modal-footer"><button class="primary" type="submit">Save subject</button>${s.id?`<button class="secondary" type="button" data-action="deleteSubject" data-id="${esc(s.id)}">Delete</button>`:''}</div></form>`);$('#subjectForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),nm=String(f.get('name')||'').trim();if(!nm)return;let existing=data.subjects.find(x=>x.id===f.get('id'));const resources=String(f.get('resources')||'').split('\n').map(x=>x.split('|')).filter(x=>x.length>=2).map(x=>({title:String(x[0]).trim().slice(0,95),url:String(x.slice(1).join('|')).trim()})).filter(x=>x.title&&/^https?:\/\//i.test(x.url)&&x.url.length<1200).slice(0,12);if(!commitChange(()=>{if(existing){existing.name=nm;existing.color=String(f.get('color'));existing.resources=resources}else data.subjects.push({id:id(),name:nm,color:String(f.get('color')),resources})}))return;closeModal();render();toast('Subject saved')});}
-function cardForm(c){c||={id:'',question:'',answer:'',subjectId:data.subjects[0]?.id||''};openModal(c.id?'Edit flashcard':'Create flashcard',`<form id="cardForm"><input type="hidden" name="id" value="${esc(c.id)}"><div class="field"><label>Question *</label><textarea name="question" maxlength="500" required placeholder="What is operant conditioning?">${esc(c.question)}</textarea></div><div class="field"><label>Answer *</label><textarea name="answer" maxlength="1500" required placeholder="Your explanation in your own words">${esc(c.answer)}</textarea></div><div class="field"><label>Subject</label><select name="subjectId">${subjectOptions(c.subjectId)}</select></div><div class="modal-footer"><button class="primary" type="submit">Save card</button>${c.id?`<button class="secondary" type="button" data-action="deleteCard" data-id="${esc(c.id)}">Delete</button>`:''}</div></form>`);$('#cardForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),q=String(f.get('question')||'').trim(),a=String(f.get('answer')||'').trim();if(!q||!a)return;let existing=data.cards.find(c=>c.id===f.get('id'));if(!commitChange(()=>{if(existing){existing.question=q;existing.answer=a;existing.subjectId=String(f.get('subjectId'))}else data.cards.push({id:id(),question:q,answer:a,subjectId:String(f.get('subjectId')),due:today(),interval:0,reps:0})}))return;closeModal();render();toast('Flashcard saved')});}
+function cardForm(c){c||={id:'',question:'',answer:'',subjectId:data.subjects[0]?.id||''};openModal(c.id?'Edit flashcard':'Create flashcard',`<form id="cardForm"><input type="hidden" name="id" value="${esc(c.id)}"><div class="field"><label>Question *</label><textarea name="question" maxlength="500" required placeholder="What is operant conditioning?">${esc(c.question)}</textarea></div><div class="field"><label>Answer *</label><textarea name="answer" maxlength="1500" required placeholder="Your explanation in your own words">${esc(c.answer)}</textarea></div><div class="field"><label>Subject</label><select name="subjectId">${subjectOptions(c.subjectId)}</select></div><div class="modal-footer"><button class="primary" type="submit">Save card</button>${c.id?`<button class="secondary" type="button" data-action="deleteCard" data-id="${esc(c.id)}">Delete</button>`:''}</div></form>`);$('#cardForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),q=String(f.get('question')||'').trim(),a=String(f.get('answer')||'').trim();if(!q||!a)return;let existing=data.cards.find(c=>c.id===f.get('id'));if(!commitChange(()=>{if(existing){existing.question=q;existing.answer=a;existing.subjectId=String(f.get('subjectId'))}else data.cards.push({id:id(),question:q,answer:a,subjectId:String(f.get('subjectId')),due:today(),interval:0,reps:0,...(c.source?{source:c.source}:{})})}))return;closeModal();render();toast('Flashcard saved')});}
 const ratings=['again','hard','good','easy'];
 function reviewDays(card,rating){
  const prev=card.interval||0;
@@ -521,10 +524,12 @@ function whenDue(card,rating){
 }
 function updateReview(card,rating){
  if(!ratings.includes(rating))return;
+ const requested=structuredClone(card);takeOtherTab();card=data.cards.find(c=>c.id===requested.id);
+ if(!same(requested,card)){toast('This card changed in another tab. Review the current card again.');flip=false;render();return;}
  const before=structuredClone(card),review=id();
  const nextDue=dueCards().find(c=>c.id!==card.id&&(recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter));
  if(!commitChange(()=>{card.interval=reviewDays(card,rating);card.reps=(card.reps||0)+1;card.due=addDays(today(),card.interval);data.reviews.push({id:review,day:today(),cardId:card.id,rating})}))return;
- if(reviewSession){reviewSession.count++;reviewSession.last={before,review,after:structuredClone(card)};}
+ if(reviewSession){reviewSession.last={before,review,after:structuredClone(card),queue:[...reviewSession.queue],completed:reviewSession.completed,repeated:reviewSession.repeated};reviewSession.count++;reviewSession.queue=reviewSession.queue.filter(id=>id!==card.id);if(rating==='again'){reviewSession.queue.push(card.id);reviewSession.repeated++;}else reviewSession.completed++;}
  selectedReviewId=nextDue?.id||null;flip=false;render();const next=document.querySelector('[data-action="flip"]')||main.querySelector('h1');if(next){next.setAttribute('tabindex','-1');next.focus({preventScroll:true});}toast(!card.interval?"Again this session":`Next review in ${card.interval} day${card.interval===1?'':'s'}`);}
 function settings(){openModal('Your study settings',`<div class="settings-section settings-rail"><h3>Sidebar</h3><div class="rail-choice" role="group" aria-label="Sidebar">${[['open','Full'],['closed','Icons only'],['hidden','Hidden']].map(([v,l])=>`<button type="button" data-rail="${v}" aria-pressed="${v===(document.querySelector('.rail-hidden')?'hidden':document.querySelector('.academic-rail-collapsed')?'closed':'open')}">${l}</button>`).join('')}</div></div><div class="settings-section"><h3>First-visit introduction</h3><p class="note">A quick look at the Bookshelf, Focus room, study tools and account sync.</p><button type="button" class="secondary" data-action="replayTour">Replay introduction</button></div><div class="settings-section"><h3>Daily goal</h3><form id="goalForm"><div class="field"><label>Minutes to study per day</label><input name="goal" data-quiet type="number" min="5" max="600" value="${data.preferences.dailyGoal||60}"></div><button class="primary" type="submit" style="width:100%">Save goal</button></form></div><div class="settings-section"><h3>Your Google account</h3><p class="note">Google sign-in synchronizes notes, topics, flashcards and progress across devices using Firestore.</p><button class="secondary" data-action="accountSettings" style="width:100%">Manage Google login & sync →</button></div><div class="settings-section"><h3>Google Drive & files</h3><p class="note">Store your books and PDFs in Drive and back up your study workspace.</p><button class="secondary" data-action="cloudSettings" style="width:100%">Manage Drive & backups →</button></div><div class="settings-section"><h3>Backup your learning</h3><p class="note">Your topics, notes, flashcards and study logs are kept locally, and synced when signed in. Export a JSON backup periodically. Import will replace your current data.</p><div class="button-row"><button class="secondary" data-action="export">Export backup</button><button class="secondary" data-action="import">Import backup</button></div><input id="backupFile" type="file" accept="application/json,.json" hidden></div><div class="settings-section"><h3>Privacy and limitations</h3><ul class="mini-list"><li>No advertising or tracking. Google Drive communicates with Google when you connect or use file and backup actions.</li><li>Cloud Firestore sync is automatic after Google login; Google Drive backup is optional and manual.</li><li>Clearing app/browser storage can erase progress unless you have a backup.</li><li>Focus notifications are optional. Turn them on in Focus.</li></ul></div><p class="tiny">PsychDesk v3.0 · Google login + cloud sync</p>`);$('#goalForm').addEventListener('submit',e=>{e.preventDefault();if(!commitChange(()=>{data.preferences.dailyGoal=Math.max(5,Math.min(600,Number(new FormData(e.target).get('goal'))||60))}))return;closeModal();render();toast('Daily goal updated')});$('#backupFile').addEventListener('change',e=>{let file=e.target.files?.[0];if(file)file.text().then(importBackup).catch(()=>toast('Could not read file'))});}
 function exportBackup(){let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);return}let blob=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='psychdesk-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Backup file prepared')}
@@ -549,54 +554,115 @@ function prepareBell(){
  try{focusAudio??=new AudioContext();focusAudio.resume().catch(()=>{});}catch{}
 }
 for(const event of ['keydown','pointerdown'])document.addEventListener(event,()=>{
- if(timer.running&&!focusAudio)prepareBell();
+ if(timer.running&&(!focusAudio||focusAudio.state==='suspended'))prepareBell();
 },{capture:true});
 function focusNotice(session){
- const undo=document.createElement('button'),owner=storageKey;
- undo.className='focus-badge';undo.textContent='Logged '+session.minutes+' min · Undo';
- undo.onclick=()=>{
-  if(owner===storageKey&&commitChange(()=>{data.sessions=data.sessions.filter(s=>s.id!==session.id)})){
-   undo.remove();if(tab==='focus')render();
-  }
- };
- document.body.append(undo);setTimeout(()=>undo.remove(),30000);
- if(!data.preferences?.silentFocus&&focusAudio){
+ toast('Focus complete. Logged '+session.minutes+' minutes.');
+ if(!data.preferences?.silentFocus&&focusAudio?.state==='running')try{
   const ctx=focusAudio,o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
-  o.frequency.value=660;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+  o.frequency.value=660;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.065,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
   o.connect(g).connect(ctx.destination);o.start();o.stop(t+1.25);
- }
+ }catch{}
  if(data.preferences?.focusNotify&&window.Notification?.permission==='granted'){
   const title='Focus complete · '+session.minutes+' minutes logged';
-  try{new Notification(title)}catch{navigator.serviceWorker?.ready.then(r=>r.showNotification(title)).catch(()=>{});}
+  try{new Notification(title,{tag:session.id})}catch{navigator.serviceWorker?.ready.then(r=>r.showNotification(title,{tag:session.id})).catch(()=>{});}
  }
+}
+// One timer record per account. All commands re-read it inside the same lock;
+// an old tab cannot overwrite a paused/reset timer or log the same run twice.
+async function withTimerLock(action,owner=storageKey){
+ const key='psychdesk-timer-v2:'+owner;
+ const run=()=>{if(storageKey!==owner)return;timer=loadTimer();return action();};
+ if(navigator.locks)return navigator.locks.request(key,run);
+ // Compatibility fallback for insecure origins/older browsers. The deterministic
+ // run id also protects the session merge if a tab is suspended during a lease.
+ const leaseKey=key+':lease',token=id();
+ for(let attempt=0;attempt<40;attempt++){
+  if(storageKey!==owner)return;
+  let owned=false;
+  try{
+   const lease=JSON.parse(localStorage.getItem(leaseKey)||'null');
+   if(!lease||lease.expires<Date.now()){
+    localStorage.setItem(leaseKey,JSON.stringify({token,expires:Date.now()+2000}));
+    // Yield so a competing writer can be detected before entering the section.
+    await new Promise(resolve=>setTimeout(resolve,15));
+    owned=JSON.parse(localStorage.getItem(leaseKey)||'null')?.token===token;
+   }
+  }catch{toast('Timer storage is unavailable. No session was changed.');return;}
+  if(owned)try{return run();}finally{
+   try{if(JSON.parse(localStorage.getItem(leaseKey)||'null')?.token===token)localStorage.removeItem(leaseKey);}catch{}
+  }
+  await new Promise(resolve=>setTimeout(resolve,30+Math.random()*30));
+ }
+ toast('The timer is busy in another tab. Try again.');
+}
+function runId(t){return t.runId||'focus-'+t.endsAt;}
+function logTimer(automatic=false){
+ if(automatic&&(!timer.running||timer.remaining>0))return;
+ const seconds=timer.startedTotal-timer.remaining;
+ if(seconds<60){if(!automatic)toast('Study for at least one minute to log a session.');return;}
+ const finishedAt=automatic?timer.endsAt:Date.now();
+ const sid=runId(timer),session={id:sid,day:localDay(new Date(finishedAt)),minutes:Math.round(seconds/60),subjectId:timer.subjectId,completedAt:new Date(finishedAt).toISOString()};
+ takeOtherTab();
+ if(gone.get('sessions/'+sid)>0){ // Undo already committed before a tab closed.
+  timer={...timer,remaining:timer.startedTotal,running:false,endsAt:0,runId:null,lastLogged:null};saveTimer();return;
+ }
+ let added=false;
+ if(!data.sessions.some(s=>s.id===sid)){
+  if(!commitChange(()=>{if(!data.sessions.some(s=>s.id===sid)){data.sessions.push(session);added=true;}}))return;
+ }
+ timer={...timer,remaining:timer.startedTotal,running:false,endsAt:0,runId:null,lastLogged:sid};
+ saveTimer();
+ if(added)focusNotice(session);
+ if(tab==='focus')render();showCountdown();
 }
 function autoFinish(){
  if(finishing)return;
  finishing=true;
- const owner=storageKey,end=timer.endsAt;
- function finish(){
-  if(storageKey!==owner)return;
-  const latest=loadTimer();
-  if(latest.endsAt!==end||!latest.running){timer=latest;return;}
-  takeOtherTab();
-  const session={id:'focus-'+end,day:today(),minutes:latest.duration,subjectId:latest.subjectId,completedAt:new Date(end).toISOString()};
-  if(!data.sessions.some(s=>s.id===session.id)){
-   if(!commitChange(()=>data.sessions.push(session)))return;
-   focusNotice(session);
-  }
-  timer={...latest,running:false,remaining:latest.startedTotal,endsAt:0};
-  saveTimer();if(tab==='focus')render();
- }
- (navigator.locks?navigator.locks.request(timerKey(),finish):Promise.resolve().then(finish)).finally(()=>finishing=false);
+ withTimerLock(()=>logTimer(true)).catch(e=>toast('Could not log focus session: '+e.message)).finally(()=>finishing=false);
+}
+function timerCommand(action,value){
+ if(action==='start')prepareBell();
+ return withTimerLock(()=>{
+  if(timer.running&&timer.remaining===0){logTimer(true);if(action!=='start')return;}
+  if(action==='start'){
+   if(timer.running)return;
+   if(!timer.remaining)timer.remaining=timer.startedTotal;
+   timer.runId=timer.runId||('focus-'+id());timer.running=true;timer.endsAt=Date.now()+timer.remaining*1000;
+  }else if(action==='pause'){timer.running=false;}
+  else if(action==='reset'){timer={...timer,running:false,remaining:timer.startedTotal,endsAt:0,runId:null};}
+  else if(action==='length'&&!timer.running&&[15,25,40,50].includes(value))timer={...timer,duration:value,remaining:value*60,startedTotal:value*60,runId:null,endsAt:0};
+  else if(action==='subject')timer.subjectId=value;
+  else if(action==='finish'){logTimer();return;}
+  else if(action==='undo'){
+   const sid=timer.lastLogged;if(!sid)return;
+   takeOtherTab();
+   if(!commitChange(()=>{data.sessions=data.sessions.filter(s=>s.id!==sid);} ))return;
+   timer.lastLogged=null;
+  }else if(action==='dismiss')timer.lastLogged=null;
+  saveTimer();if(tab==='focus')render();showCountdown();
+ }).catch(error=>toast('Could not update the focus timer: '+error.message));
 }
 function showCountdown(){
+ const host=($('dialog#reviewRoom[open]')||document.body);
  let badge=$('#focusCountdown');
  if(!badge&&timer.running){
-  badge=document.createElement('span');badge.id='focusCountdown';badge.className='focus-badge';document.body.append(badge);
+  badge=document.createElement('span');badge.id='focusCountdown';badge.className='focus-badge';badge.setAttribute('role','timer');host.append(badge);
  }
- const room=$('#reviewRoom');
- if(badge&&badge.parentNode!==(room||document.body))(room||document.body).append(badge);
+ if(badge&&badge.parentNode!==host)host.append(badge);
  if(badge){badge.hidden=!timer.running;badge.textContent=clock(timer.remaining);}
+ let undo=$('#focusUndo');
+ const session=timer.lastLogged&&data.sessions.find(s=>s.id===timer.lastLogged);
+ if(session&&!undo){
+  undo=document.createElement('div');undo.id='focusUndo';undo.className='focus-badge';
+  const text=document.createElement('span'),button=document.createElement('button'),close=document.createElement('button');
+  text.className='focus-undo-text';text.setAttribute('role','status');
+  button.textContent='Undo';button.onclick=()=>timerCommand('undo');
+  close.textContent='Dismiss';close.onclick=()=>timerCommand('dismiss');
+  undo.append(text,button,close);host.append(undo);
+ }
+ if(undo&&undo.parentNode!==host)host.append(undo);
+ if(undo&&undo.querySelector('.focus-undo-text')){undo.hidden=!session;if(session)undo.querySelector('.focus-undo-text').textContent='Logged '+session.minutes+' min';}
  const base=(window.pdBookName||window.pdScreenName||'Bookshelf')+' · PsychDesk';
  const title=(timer.running?clock(timer.remaining)+' · ':'')+base;
  if(document.title!==title)document.title=title;
@@ -605,24 +671,26 @@ document.addEventListener('change',async event=>{
  const el=event.target;
  if(!['focusSound','focusNotify'].includes(el.id))return;
  const owner=storageKey;
- if(el.id==='focusNotify'&&el.checked)el.checked=await Notification.requestPermission()==='granted';
+ if(el.id==='focusNotify'&&el.checked)try{el.checked=await Notification.requestPermission()==='granted';}catch{el.checked=false;toast('Notifications are unavailable in this browser.');}
  if(owner===storageKey)commitChange(()=>{(data.preferences??={})[el.id==='focusSound'?'silentFocus':'focusNotify']=el.id==='focusSound'?!el.checked:el.checked;});
 });
 function tick(){if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));if(timer.remaining===0){autoFinish()}let el=$('#clock');if(el)el.textContent=clock(timer.remaining);const ring=document.querySelector('.focus-room-ring');if(ring){const total=Math.max(1,timer.startedTotal||timer.duration*60);if(typeof ring.style?.setProperty==='function')ring.style.setProperty('--focus-progress',Math.max(0,Math.min(100,(total-timer.remaining)/total*100)).toFixed(2)+'%');if(typeof ring.setAttribute==='function')ring.setAttribute('aria-label','Remaining focus time '+clock(timer.remaining));}const finish=$('[data-action="completeTimer"]');if(finish)finish.disabled=timer.startedTotal-timer.remaining<60}}
 setInterval(()=>{if(timer.running)tick();showCountdown();},700);
-function completeTimer(){tick();if(finishing)return;let seconds=Math.max(0,timer.startedTotal-timer.remaining);let min=Math.round(seconds/60);if(seconds<60){toast('Study for at least one minute to log a session.');return}if(!commitChange(()=>data.sessions.push({id:id(),day:today(),minutes:min,subjectId:timer.subjectId,completedAt:new Date().toISOString()})))return;let v=timer.duration;timer={duration:v,remaining:v*60,startedTotal:v*60,endsAt:0,running:false,subjectId:timer.subjectId};saveTimer();render();toast(`Logged ${min} focused minutes`);}
-function openStudyTopic(taskId){const topic=data.tasks.find(t=>t.id===taskId&&!t.done);if(!topic)return false;if(!timer.running){focusTopicId=topic.id;timer.subjectId=topic.subjectId||'';saveTimer();}else toast('Your current focus timer is still running.');setTab('focus');return true;}
+function completeTimer(){return timerCommand("finish");}
+function openStudyTopic(taskId){const topic=data.tasks.find(t=>t.id===taskId&&!t.done);if(!topic)return false;if(!timer.running){focusTopicId=topic.id;timerCommand('subject',topic.subjectId||'');}else toast('Your current focus timer is still running.');setTab('focus');return true;}
 function invoke(a,el){let i=el.dataset.id;switch(a){case 'studyTopic':openStudyTopic(i);break;case 'addSyllabusTopic':addSyllabusTopic(el);break;case 'accountSettings':account();break;case 'cloudSettings':window.PsychDeskCloud?.openSettings();break;case 'goNotes':setTab('notes');break;case 'goInsights':setTab('insights');break;case 'goFocus':setTab('focus');break;case 'goRecall':setTab('recall');break;case 'newTask':taskForm();break;case 'editTask':taskForm(data.tasks.find(t=>t.id===i));break;case 'newSubject':subjectForm();break;case 'editSubject':subjectForm(subj(i));break;case 'subjectResources':resourceDialog(subj(i));break;case 'subjectMaterials':window.PsychDeskMaterials?.open(i);break;case 'reviewCards':setTab('cards');main.querySelector('[data-action="flip"]')?.focus();break;case 'newCard':cardForm(tab==='cards'&&recallSubjectFilter!=='all'?{id:'',question:'',answer:'',subjectId:recallSubjectFilter}:null);break;case 'editCard':cardForm(data.cards.find(t=>t.id===i));break;case 'toggleTask':{let t=data.tasks.find(x=>x.id===i);if(t){if(commitChange(()=>{t.done=!t.done;t.completedAt=t.done?today():''})){render();}}break}case 'deleteTask':if(confirm('Delete this study topic?')){if(!commitChange(()=>{data.tasks=data.tasks.filter(t=>t.id!==i)}))break;closeModal();render();toast('Topic deleted')}break;
 case 'deleteSubject':{let used=data.tasks.some(t=>t.subjectId===i)||data.cards.some(c=>c.subjectId===i)||data.sessions.some(v=>v.subjectId===i)||data.notes.some(n=>n.subjectId===i)||data.inkNotes.some(n=>n.subjectId===i)||data.materials.some(m=>m.subjectId===i)||data.stickies.some(n=>n.subjectId===i)||data.research.some(n=>n.subjectId===i);if(used){toast('Move or delete associated materials, notes, topics, flashcards, and sessions first.');break}if(confirm('Delete this subject?')){if(!commitChange(()=>{data.subjects=data.subjects.filter(t=>t.id!==i)}))break;if(timer.subjectId===i){timer.subjectId='';saveTimer()}if(subjectFilter===i)subjectFilter='all';closeModal();render()};break}
 case 'deleteCard':if(confirm('Delete this flashcard?')){if(!commitChange(()=>{data.cards=data.cards.filter(c=>c.id!==i)}))break;closeModal();render()}break;
-case 'filterTask':taskFilter=el.dataset.value;render();document.querySelector('[data-action="filterTask"][data-value="'+taskFilter+'"]')?.focus();break;case 'flip':flip=true;render();document.querySelector('[data-action="rate"]')?.focus();break;
-case 'beginReview':reviewSession={count:0};flip=false;render();break;case 'undoRating':undoRating();break;case 'rate':{let c=data.cards.find(c=>c.id===i);if(c)updateReview(c,el.dataset.rating);break}
-case 'closeModal':closeModal();break;case 'timerLength':{let n=Number(el.dataset.min);if(!timer.running&&[15,25,40,50].includes(n)){timer.duration=n;timer.remaining=n*60;timer.startedTotal=n*60;saveTimer();render()}break}
-case 'startTimer':{prepareBell();if(timer.remaining<=0){timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining}timer.running=true;timer.endsAt=Date.now()+timer.remaining*1000;saveTimer();render();break}
-case 'pause':tick();if(finishing)break;timer.running=false;saveTimer();render();break;case 'resetTimer':if(confirm('Reset the timer without logging?')){timer.running=false;timer.remaining=timer.duration*60;timer.startedTotal=timer.remaining;saveTimer();render()}break;case 'completeTimer':completeTimer();break;case 'calendar':calendar(data.tasks.find(t=>t.id===i));break;case 'export':exportBackup();break;case 'import':importAction();break;case 'downloadRecovery':downloadRecovery();break;case 'startRecovery':startRecovery();break;
+case 'filterTask':taskFilter=el.dataset.value;render();document.querySelector('[data-action="filterTask"][data-value="'+taskFilter+'"]')?.focus();break;case 'flip':if(!reviewSession&&tab==='cards'){const queue=dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter).map(c=>c.id);if(selectedReviewId&&queue.includes(selectedReviewId)){queue.splice(queue.indexOf(selectedReviewId),1);queue.unshift(selectedReviewId);}reviewSession={count:0,completed:0,repeated:0,queue};}flip=true;render();document.querySelector('[data-action="rate"]')?.focus();break;
+case 'beginReview':reviewSession={count:0,completed:0,repeated:0,queue:dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter).map(c=>c.id)};flip=false;render();break;case 'undoRating':undoRating();break;case 'rate':{let c=data.cards.find(c=>c.id===i);if(c)updateReview(c,el.dataset.rating);break}
+case 'closeModal':closeModal();break;case 'timerLength':timerCommand('length',Number(el.dataset.min));break;
+case 'startTimer':timerCommand('start');break;
+case 'pause':timerCommand('pause');break;
+case 'resetTimer':if(confirm('Reset the timer without logging?'))timerCommand('reset');break;
+case 'completeTimer':completeTimer();break;case 'calendar':calendar(data.tasks.find(t=>t.id===i));break;case 'export':exportBackup();break;case 'import':importAction();break;case 'downloadRecovery':downloadRecovery();break;case 'startRecovery':startRecovery();break;
 }}
 document.addEventListener('click',e=>{let nav=e.target.closest('[data-tab]');if(nav){setTab(nav.dataset.tab);return}let btn=e.target.closest('[data-action]');if(btn){invoke(btn.dataset.action,btn);return}if(e.target.classList.contains('modal-overlay'))closeModal()});
-document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject'){timer.subjectId=e.target.value;saveTimer()}});
+document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject')timerCommand('subject',e.target.value)});
 function replaceData(imported,local=false){
  validateSnapshot(imported);
  if(!local)takeOtherTab();
@@ -647,7 +715,7 @@ function ensureSubjectDepartments(){
 function useStorageKey(key){
  if(!/^psychdesk-(?:v1|user-[A-Za-z0-9_-]+)$/.test(key))throw Error('Invalid local account');
  const accountSwitch=storageKey!==key;
- if(accountSwitch)saveTimer();
+ if(accountSwitch&&timer.running&&timer.remaining===0)autoFinish();
  storageKey=key;
  if(accountSwitch){reviewSession=null;timer=loadTimer();subjectFilter='all';recallSubjectFilter='all';selectedReviewId=null;focusTopicId='';}
  let raw;
@@ -679,12 +747,13 @@ function useStorageKey(key){
   timer.subjectId=data.subjects[0]?.id||'';
   if(tab==='focus')render();
  }
- // Account initialization does not reset a running or completed focus session.
- saveTimer();
+ // Only initialize an absent timer; an existing timer may have been updated by another tab.
+ try{if(localStorage.getItem(timerKey())===null)saveTimer();}catch{}
+ showCountdown();
 }
 // Another tab saved or changed the timer: follow it, but never redraw over something being written.
 window.addEventListener('storage',event=>{
- if(event.key===timerKey()){timer=loadTimer();if(tab==='focus')render();return;}
+ if(event.key===timerKey()){timer=loadTimer();if(tab==='focus')render();showCountdown();return;}
  if(event.key!==storageKey)return;
  const {changed,missing}=takeOtherTab();
  if(missing)save();
@@ -806,7 +875,7 @@ window.PsychDeskReading={
  open(key){
   const owner=storageKey,writer=id();
   let base=structuredClone(data.readers?.[key]);
-  return {raw:JSON.stringify(base||{}),read(){return owner===storageKey?structuredClone(data.readers?.[key]||{}):null;},write(value){
+  return {raw:JSON.stringify(base||{}),read(){return owner===storageKey?structuredClone(data.readers?.[key]||{}):null;},adopt(value){if(owner===storageKey)base=structuredClone(value);},write(value){
    if(storageKey!==owner)return false;
    takeOtherTab();
    const current=data.readers?.[key];
