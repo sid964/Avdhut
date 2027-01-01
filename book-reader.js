@@ -186,6 +186,13 @@
  }
  // Flat covers stand on the stage until the 3D books are ready. index.html paints the same five first.
  const still='<div class="shelf3d-still" aria-hidden="true">'+[10,11,0,1,2].map(i=>'<img src="./book-covers/'+SHELF[i].id+'.webp" alt="" width="506" height="648">').join('')+'</div>';
+ function continueMarkup(last=lastRead()){return (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'');}
+ function refreshContinue(){
+  const shelf=document.querySelector('.desktop-bookshelf');if(!shelf)return;
+  const current=shelf.querySelector('.desk-continue'),html=continueMarkup();
+  if(current){if(html)current.outerHTML=html;else current.remove();}
+  else if(html)(shelf.querySelector('.shelf3d')||shelf.querySelector('.desk-bookshelf-header'))?.insertAdjacentHTML('afterend',html);
+ }
  function renderHome(){
   const last=lastRead(),solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
   const notes='<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">Notes</h2><p class="desk-section-lead">Every topic explained in short, with key points and questions.</p>'+
@@ -196,7 +203,7 @@
    '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
    (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
-   (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':'')+
+   continueMarkup(last)+
    // Without the 3D shelf the covers themselves are the shelf, so they come first.
    (solid?renderBooks()+notes:notes+renderBooks())+
    renderExplore()+
@@ -498,6 +505,6 @@ function renderBlock(block, highlights) {
   focus = false;
   current = {};
  });
- window.PsychDeskBooks = {render,renderHome,cover,afterRender,sourceLink,open,latestBook,validateCatalog};
+ window.PsychDeskBooks = {render,renderHome,refreshContinue,cover,afterRender,sourceLink,open,latestBook,validateCatalog};
  if (/^#books(?:\/|$)/.test(location.hash)) readRoute();
 })();

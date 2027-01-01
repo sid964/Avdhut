@@ -430,9 +430,9 @@
     // Explicit bookshelf navigation must not walk the iframe's chapter history.
     history.pushState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
     hide();
-    // Re-render the shelf so the Continue reading link reflects the position just saved.
-    scroll = 0;
-    window.PsychDeskCore?.setTab('today');
+    // Refresh just the Continue card: keep the selected book, layout and 3D canvas alive.
+    if(main.querySelector('.desktop-bookshelf'))window.PsychDeskBooks?.refreshContinue();
+    else {scroll=0;window.PsychDeskCore?.setTab('today');}
   }
   back.addEventListener('click', exitToShelf);
   focus.addEventListener('click', () => setFocus(!focused));
