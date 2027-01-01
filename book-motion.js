@@ -24,9 +24,9 @@
   if(shelf){shelf.attach();return;}
   if(trying)return;trying=true;
   try{
-   if(engine.canDraw3D()){const {mountShelf}=await import('./shelf-3d.js?v=8');if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
+   if(engine.canDraw3D()){const [{mountShelf}]=await Promise.all([import('./shelf-3d.js?v=9'),import('./vendor/three/three.subset.min.js?v=0.160.0-3')]);if(engine.isEnabled())shelf=window.PsychDeskShelf3D=await mountShelf({main,engine});}
   }catch(error){engine.no3D();console.warn('3D shelf unavailable; using the standard shelf.',error);}
-  if(!shelf){const room=main.querySelector('.desktop-bookshelf.has-shelf3d');room?.classList.remove('has-shelf3d','is-arriving');room?.querySelector('.shelf3d-wait')?.remove();}
+  if(!shelf){const room=main.querySelector('.desktop-bookshelf.has-shelf3d');room?.classList.remove('has-shelf3d');room?.querySelector('.shelf3d-wait')?.remove();}
   trying=false;
  }
  function warm(){
@@ -34,7 +34,7 @@
   // Nothing loads at startup, on other pages, or when motion is reduced.
   if(ready||!engine.isEnabled()||!main.querySelector('.book3d'))return;
   ready=true;
-  const start=()=>Promise.all([loadFlight(),raise().then(()=>shelf||loadSprings())]).catch(()=>{ready=false;});
+  const start=()=>raise().then(()=>Promise.all([loadFlight(),shelf||loadSprings()])).catch(()=>{ready=false;});
   window.requestIdleCallback?requestIdleCallback(start,{timeout:1500}):setTimeout(start,300);
  }
 

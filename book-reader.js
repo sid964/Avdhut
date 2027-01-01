@@ -204,10 +204,10 @@
    '<div class="desk-books-grid">'+SHELF.map(b=>'<article class="desk-book-item desk-featured-book">'+
     '<a class="desk-book-cover desk-original-cover" style="'+boards(b)+'" href="./'+b.id+'.html" aria-label="Open '+esc(b.title)+' study notes">'+printed(b,solid)+'</a>'+
     '<div class="desk-book-copy"><h3>'+esc(b.title)+'</h3><span>'+esc(b.by)+'</span><p>'+esc(b.about)+(b.checking?' Still being checked against the book.':'')+'</p><a class="desk-book-read" href="./'+b.id+'.html" aria-label="Open study notes: '+esc(b.title)+'">Open study notes</a></div></article>').join('')+'</div></section>';
-  return '<section class="desktop-bookshelf'+(solid?' has-shelf3d is-arriving':'')+'" aria-label="Bookshelf">'+
+  return '<section class="desktop-bookshelf'+(solid?' has-shelf3d':'')+'" aria-label="Bookshelf">'+
    '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
-   (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2></div></div>':'')+
+   (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2><p class="shelf3d-about">Notes on every topic in all 14 chapters: 448 explanations with key points, figures and a glossary.</p><div class="shelf3d-go"><a class="primary shelf3d-open" href="./'+first.id+'.html" aria-label="Open study notes: '+first.title+'">Open study notes</a></div></div></div>':'')+
    '<div id="deskToday">'+todayStrip()+'</div>'+notes+renderBooks()+
    renderExplore()+
    '<p class="desk-suggest">Is there a book you need? <button type="button" class="link-btn" data-book-suggest="open">Suggest a book</button></p></section>';

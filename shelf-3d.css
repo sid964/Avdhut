@@ -16,8 +16,8 @@
 .shelf3d-still img:nth-child(2){--n:1}.shelf3d-still img:nth-child(3){--n:2}.shelf3d-still img:nth-child(4){--n:3}.shelf3d-still img:nth-child(5){--n:4}
 .first-paint .desk-book-cover img {display:block;width:100%;height:100%;object-fit:cover}
 .first-paint-wait {margin:0;padding:64px 0;color:var(--muted)}
-/* On a quick start the real heading arrives first, with its own reveal. */
-@media (prefers-reduced-motion:no-preference) {:is(.first-paint h1,.first-paint-wait) {animation:first-paint .2s .25s backwards}}
+/* Shown only when the page asked for takes a moment. */
+@media (prefers-reduced-motion:no-preference) {.first-paint-wait {animation:first-paint .2s .25s backwards}}
 @keyframes first-paint {from {opacity:0}}
 .shelf3d-info {position:absolute;left:var(--gutter);bottom:var(--space-3);width:min(56%,760px);pointer-events:none}
 .shelf3d-meta {display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:12px;color:var(--muted)}
@@ -35,7 +35,10 @@
 .shelf3d-views button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
 .shelf3d-tools .shelf3d-icon {width:44px;padding:0;display:grid;place-items:center}
 .shelf3d svg {width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.shelf3d-tag {position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s}
+.shelf3d-tag {position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .3s}
+/* These join the words once the books are there to use them on. */
+.shelf3d :is(.shelf3d-tools,.shelf3d-go button) {transition:opacity .35s}
+.shelf3d.is-new :is(.shelf3d-tools,.shelf3d-go button) {opacity:0;pointer-events:none}
 .shelf3d-tag::before {content:"";position:absolute;left:-5px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 25%,transparent)}
 .shelf3d-tag span {display:block;width:max-content;margin-left:14px;padding:4px 11px 5px;background:var(--ink);color:var(--bg);font:700 20px/1 var(--font-hand)}
 .shelf3d-tag em {display:block;width:max-content;margin:3px 0 0 14px;padding:5px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 12px/1 var(--font-ui)}

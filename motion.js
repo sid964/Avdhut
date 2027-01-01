@@ -35,9 +35,9 @@
  }
  function offset(el,axis){try{return new DOMMatrixReadOnly(getComputedStyle(el).transform)[axis==='X'?'m41':'m42'];}catch{return 0;}}
  function disconnect(){observer?.disconnect();observer=null;}
- let painted=false; // The heading in index.html was already on screen: do not hide it to reveal it again.
+ let painted=false; // index.html already shows this page: it is not hidden in order to be revealed again.
  function beforeRender(root){
-  const first=root.querySelector?.('[data-first-paint] h1');if(first&&Number(getComputedStyle(first).opacity)>.1)painted=true;
+  if(root.querySelector?.('[data-first-paint] h1'))painted=true;
   releaseScene?.();disconnect();for(const el of [...active.keys()])if(el!==root&&root.contains(el))stop(el);}
  function navigate(from,to){if(from===to)return;positions.set(from,scrollY);const source=order.indexOf(from),destination=order.indexOf(to);pending={direction:source>=0&&destination>=0&&destination<source?-1:1};}
  function observeSections(root,tab){
@@ -257,7 +257,7 @@
    const start=active.has(root)?offset(root,'X'):(pending?.direction||1)*(innerWidth<650?16:24);
    stop(root);
    // Drawing and canvas workspaces are immediately stable on entry.
-   if(!introduce(root,tab)&&!['ink','board','mindmap','reader'].includes(tab))enter(root,initial?'Y':'X',initial?24:start,duration('navigation'));
+   if(!(initial&&painted)&&!introduce(root,tab)&&!['ink','board','mindmap','reader'].includes(tab))enter(root,initial?'Y':'X',initial?24:start,duration('navigation'));
   }else introduce(root,tab);
   root.dataset.motionDirection=pending?.direction===-1?'backward':'forward';pending=null;
   const homeNow=tab==='today'&&Boolean(root.querySelector('.garden-home'));
