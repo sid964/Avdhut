@@ -26,3 +26,5 @@ Writing one
 - Software 3D in a test machine takes about 80 ms a frame, so long tasks measured there say nothing about a real computer.
 
 `page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.
+
+Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` and nothing more. With `--ignore-gpu-blocklist` the whole page is drawn by the software GPU: on GitHub that step never finished (30 December 2026, `main` and #121, cancelled after 25 minutes), which hid every step after it. The 3D steps now have their own time limit.

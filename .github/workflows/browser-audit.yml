@@ -52,8 +52,10 @@ jobs:
       - name: Full storage, slow Google hosts, dictionary privacy and card review
         run: node tests/study-safety-browser.cjs
       - name: 3D bookshelf
+        timeout-minutes: 10
         run: node tests/shelf-3d-browser.cjs
       - name: Concept Lab
+        timeout-minutes: 10
         run: node tests/concept-lab-browser.cjs
       - name: Every screen at six widths
         run: node tests/site-screens-browser.cjs
