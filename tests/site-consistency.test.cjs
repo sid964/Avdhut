@@ -24,3 +24,9 @@ test('accounts load last and hold nothing up; what they import is kept offline',
  assert.ok(scripts.every(m=>!/^https?:/.test(m[1])),'no other host is needed at startup');
  assert.match(read('firebase-sync.js'),/import '\.\/page-ready\.js'/);assert.ok(read('sw.js').includes("'./page-ready.js'"));
 });
+test('no file still carries the marks of an unfinished merge',()=>{
+ // A workflow with them is refused by GitHub, and the browser checks silently do not run.
+ const {execFileSync}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');
+ const files=execFileSync('git',['ls-files','-z','*.yml','*.js','*.cjs','*.mjs','*.css','*.html','*.json','*.md'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+ assert.deepEqual(files.filter(f=>fs.existsSync(path.join(root,f))&&/^(?:<{7}|>{7}) /m.test(fs.readFileSync(path.join(root,f),'utf8'))),[]);
+});

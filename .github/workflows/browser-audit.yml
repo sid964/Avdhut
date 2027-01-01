@@ -57,17 +57,8 @@ jobs:
         run: node tests/data-safety-browser.cjs
       - name: Full storage, slow Google hosts, dictionary privacy and card review
         run: node tests/study-safety-browser.cjs
-<<<<<<< HEAD
-      - name: 3D bookshelf
-        timeout-minutes: 10
-        run: node tests/shelf-3d-browser.cjs
-      - name: Concept Lab
-        timeout-minutes: 10
-        run: node tests/concept-lab-browser.cjs
       - name: The shared look and touch sizes
         run: node tests/interface-browser.cjs
-=======
->>>>>>> c94fc98f957f0910713e0eed0d08fd7345f26e15
       - name: Every screen at six widths
         run: node tests/site-screens-browser.cjs
       - name: Accessibility of every screen and book page
