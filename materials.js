@@ -47,11 +47,7 @@ case 'read':if(item)window.PsychDeskReader?.open(item.id);break;
  case 'upload':uploadDialog();break;case 'cancel':cloud.cancelUpload();break;
  case 'note':cloud.noteEditor({id:'',title:'',body:'',tags:'',subjectId:current().id});break;
  case 'link':editor();break;case 'edit':if(item)editor(item);break;
- case 'remove':if(item&&confirm('Remove this library entry? The original file will remain in Drive.')){
-  const d=core.getData(),old=d.materials;d.materials=d.materials.filter(m=>m.id!==item.id);
-  if(core.save()===false){d.materials=old;core.toast('Could not remove library entry: storage unavailable.');}
-  else core.render();
- }break;
+ case 'remove':if(item&&core.removeWithUndo(item.driveId?'Removed from your Library. The file is still in Drive.':'Removed from your Library',['materials'],d=>{d.materials=d.materials.filter(m=>m.id!==item.id);}))core.render();break;
  case 'resources':core.resourceDialog(current());break;
 }});
 window.addEventListener('psychdesk:session-reset',()=>{generation++;uploading=false;selected='';});

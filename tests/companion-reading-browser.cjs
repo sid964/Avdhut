@@ -49,16 +49,17 @@ async function read(browser, id) {
   // Learn, Revise and Recall show different things, and Learn comes back where it was left.
   const shows = () => frame().evaluate(() => document.querySelector('.reader-shell,.reader').innerText);
   const learn = await shows();
-  const mid = await frame().evaluate(() => { scrollTo({top:Math.min(700,document.documentElement.scrollHeight - innerHeight),behavior:'instant'}); return scrollY; });
+  await frame().evaluate(() => scrollTo({top:Math.min(700,document.documentElement.scrollHeight - innerHeight),behavior:'instant'}));
   await frame().waitForFunction(() => document.querySelector('.top-caption strong').textContent === document.querySelector('.reader-title,.reader>h1').textContent.trim(), null, {timeout:3000}); // the title moves into the header
-  await book.locator('.pd-modes [data-pd-mode=revise]').click(); const revise = await shows();
+  // The place is read as Learn is left: a picture that arrives above it may have moved it since.
+  const mid = await frame().evaluate(() => { const at = scrollY; document.querySelector('.pd-modes [data-pd-mode=revise]').click(); return at; }); assert.ok(mid > 300, 'scrolled '+mid); const revise = await shows();
   assert.equal(await frame().evaluate(() => scrollY), 0);
   await book.locator('.pd-modes [data-pd-mode=recall]').click(); const recall = await shows();
   assert.equal(await book.locator('.pd-modes [data-pd-mode=recall]').getAttribute('aria-pressed'), 'true');
   assert.ok(revise.length > 200 && recall.length > 80 && new Set([learn,revise,recall]).size === 3, [learn.length,revise.length,recall.length].join());
   assert.ok(await book.locator('.self-check-item:visible,.q:visible').count(), 'questions to answer');
   await book.locator('.pd-modes [data-pd-mode=learn]').click();
-  assert.ok(Math.abs(await frame().evaluate(() => scrollY) - mid) <= 2); assert.equal((await shows()).length, learn.length);
+  const back = await frame().evaluate(() => scrollY); assert.ok(Math.abs(back - mid) <= 2, 'left at '+mid+', back at '+back); assert.equal((await shows()).length, learn.length);
 
   // Contents lies over the page: it opens from its word, and leaves on Escape or a press beside it.
   const list = book.locator('#studySidebar,#sidebar'), toggle = book.locator('.top-start [data-open=contents],#toggleContents');
