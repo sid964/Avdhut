@@ -1,0 +1,2421 @@
+{
+ "edition": "Pinel & Barnes, Biopsychology, 11th ed.",
+ "points": [
+  [
+   0,
+   1,
+   1,
+   "Experiment",
+   "Experiment"
+  ],
+  [
+   0,
+   1,
+   2,
+   "Quasiexperimental study",
+   "Quasiexperimental study"
+  ],
+  [
+   0,
+   1,
+   3,
+   "Case study",
+   "Case study"
+  ],
+  [
+   0,
+   2,
+   0,
+   "Physiological psychology",
+   "Physiological psychology"
+  ],
+  [
+   0,
+   2,
+   1,
+   "Psychopharmacology",
+   "Psychopharmacology"
+  ],
+  [
+   0,
+   2,
+   2,
+   "Neuropsychology",
+   "Neuropsychology"
+  ],
+  [
+   0,
+   2,
+   3,
+   "Psychophysiology",
+   "Psychophysiology"
+  ],
+  [
+   0,
+   2,
+   4,
+   "Cognitive neuroscience",
+   "Cognitive neuroscience"
+  ],
+  [
+   0,
+   2,
+   5,
+   "Comparative psychology",
+   "Comparative psychology"
+  ],
+  [
+   0,
+   3,
+   0,
+   "Converging operations",
+   "Converging operations"
+  ],
+  [
+   0,
+   3,
+   1,
+   "Scientific inference",
+   "Scientific inference"
+  ],
+  [
+   0,
+   4,
+   1,
+   "Morgan's Canon",
+   "Morgan's Canon"
+  ],
+  [
+   0,
+   4,
+   2,
+   "Prefrontal lobotomy",
+   "Prefrontal lobotomy"
+  ],
+  [
+   1,
+   1,
+   1,
+   "Evolutionary fitness",
+   "Fitness"
+  ],
+  [
+   1,
+   1,
+   4,
+   "Exaptation",
+   "Exaptation"
+  ],
+  [
+   1,
+   2,
+   1,
+   "Mate bonding",
+   "Mate bonding"
+  ],
+  [
+   1,
+   3,
+   1,
+   "Chromosomes",
+   "Chromosomes"
+  ],
+  [
+   1,
+   3,
+   2,
+   "Replication",
+   "Replication"
+  ],
+  [
+   1,
+   3,
+   3,
+   "Gene expression",
+   "Gene expression"
+  ],
+  [
+   1,
+   3,
+   4,
+   "Epigenetics",
+   "Epigenetics"
+  ],
+  [
+   1,
+   4,
+   1,
+   "Phenylketonuria",
+   "Phenylketonuria"
+  ],
+  [
+   1,
+   4,
+   3,
+   "Heritability estimate",
+   "Heritability estimate"
+  ],
+  [
+   2,
+   0,
+   3,
+   "Cranial nerves",
+   "Cranial nerves"
+  ],
+  [
+   2,
+   1,
+   0,
+   "Meninges",
+   "Meninges"
+  ],
+  [
+   2,
+   1,
+   1,
+   "Cerebrospinal fluid",
+   "Cerebrospinal fluid"
+  ],
+  [
+   2,
+   1,
+   2,
+   "Ventricles",
+   "Ventricles"
+  ],
+  [
+   2,
+   1,
+   3,
+   "Blood-brain barrier",
+   "Blood-brain barrier"
+  ],
+  [
+   2,
+   2,
+   3,
+   "Microglia",
+   "Microglia"
+  ],
+  [
+   2,
+   2,
+   4,
+   "Astrocytes",
+   "Astrocytes"
+  ],
+  [
+   2,
+   3,
+   0,
+   "Golgi stain",
+   "Golgi stain"
+  ],
+  [
+   2,
+   3,
+   2,
+   "Electron microscopy",
+   "Electron microscopy"
+  ],
+  [
+   2,
+   4,
+   1,
+   "Mesencephalon",
+   "Mesencephalon"
+  ],
+  [
+   2,
+   4,
+   3,
+   "Telencephalon",
+   "Telencephalon"
+  ],
+  [
+   2,
+   4,
+   4,
+   "Neocortex",
+   "Neocortex"
+  ],
+  [
+   2,
+   4,
+   5,
+   "Basal ganglia",
+   "Basal ganglia"
+  ],
+  [
+   3,
+   0,
+   3,
+   "Ion channels",
+   "Ion channels"
+  ],
+  [
+   3,
+   1,
+   0,
+   "Excitatory postsynaptic potential (EPSP)",
+   "EPSP"
+  ],
+  [
+   3,
+   1,
+   3,
+   "Summation",
+   "Summation"
+  ],
+  [
+   3,
+   2,
+   1,
+   "Repolarisation",
+   "Repolarisation"
+  ],
+  [
+   3,
+   2,
+   2,
+   "Refractory periods",
+   "Refractory periods"
+  ],
+  [
+   3,
+   2,
+   3,
+   "Saltatory conduction",
+   "Saltatory conduction"
+  ],
+  [
+   3,
+   3,
+   0,
+   "Ionotropic receptors",
+   "Ionotropic receptors"
+  ],
+  [
+   3,
+   3,
+   1,
+   "Metabotropic receptors",
+   "Metabotropic receptors"
+  ],
+  [
+   3,
+   3,
+   2,
+   "Autoreceptors",
+   "Autoreceptors"
+  ],
+  [
+   3,
+   4,
+   0,
+   "Amino acids",
+   "Amino acids"
+  ],
+  [
+   3,
+   4,
+   1,
+   "Monoamines",
+   "Monoamines"
+  ],
+  [
+   3,
+   4,
+   2,
+   "Acetylcholine",
+   "Acetylcholine"
+  ],
+  [
+   3,
+   5,
+   1,
+   "Benzodiazepines",
+   "Benzodiazepines"
+  ],
+  [
+   3,
+   5,
+   3,
+   "Botox",
+   "Botox"
+  ],
+  [
+   4,
+   0,
+   1,
+   "Positron emission tomography (PET)",
+   "PET"
+  ],
+  [
+   4,
+   0,
+   2,
+   "Magnetic resonance imaging (MRI)",
+   "MRI"
+  ],
+  [
+   4,
+   0,
+   3,
+   "Diffusion tensor MRI",
+   "Diffusion tensor MRI"
+  ],
+  [
+   4,
+   0,
+   4,
+   "fMRI",
+   "fMRI"
+  ],
+  [
+   4,
+   1,
+   0,
+   "Transcranial magnetic stimulation (TMS)",
+   "TMS"
+  ],
+  [
+   4,
+   1,
+   1,
+   "Electroencephalography (EEG)",
+   "EEG"
+  ],
+  [
+   4,
+   1,
+   2,
+   "Event-related potentials",
+   "Event-related potentials"
+  ],
+  [
+   4,
+   2,
+   0,
+   "Stereotaxic surgery",
+   "Stereotaxic surgery"
+  ],
+  [
+   4,
+   2,
+   1,
+   "Lesions",
+   "Lesions"
+  ],
+  [
+   4,
+   2,
+   2,
+   "Electrical stimulation",
+   "Electrical stimulation"
+  ],
+  [
+   4,
+   3,
+   1,
+   "Neurotoxins",
+   "Neurotoxins"
+  ],
+  [
+   4,
+   3,
+   2,
+   "Cerebral dialysis",
+   "Cerebral dialysis"
+  ],
+  [
+   4,
+   3,
+   5,
+   "Optogenetics",
+   "Optogenetics"
+  ],
+  [
+   4,
+   4,
+   0,
+   "WAIS",
+   "WAIS"
+  ],
+  [
+   4,
+   4,
+   1,
+   "Token test",
+   "Token test"
+  ],
+  [
+   4,
+   5,
+   0,
+   "Paired-image subtraction",
+   "Paired-image subtraction"
+  ],
+  [
+   4,
+   5,
+   1,
+   "Default mode network",
+   "Default mode network"
+  ],
+  [
+   4,
+   5,
+   3,
+   "Conditioned taste aversion",
+   "Conditioned taste aversion"
+  ],
+  [
+   5,
+   0,
+   2,
+   "Binocular disparity",
+   "Binocular disparity"
+  ],
+  [
+   5,
+   1,
+   0,
+   "Fovea",
+   "Fovea"
+  ],
+  [
+   5,
+   1,
+   1,
+   "Blind spot",
+   "Blind spot"
+  ],
+  [
+   5,
+   1,
+   4,
+   "Transduction",
+   "Transduction"
+  ],
+  [
+   5,
+   2,
+   1,
+   "Retinotopic mapping",
+   "Retinotopic"
+  ],
+  [
+   5,
+   3,
+   0,
+   "Contrast enhancement",
+   "Contrast enhancement"
+  ],
+  [
+   5,
+   4,
+   0,
+   "Component theory",
+   "Component theory"
+  ],
+  [
+   5,
+   4,
+   1,
+   "Opponent-process theory",
+   "Opponent-process theory"
+  ],
+  [
+   5,
+   4,
+   2,
+   "Colour constancy",
+   "Colour constancy"
+  ],
+  [
+   5,
+   5,
+   0,
+   "Scotoma",
+   "Scotoma"
+  ],
+  [
+   5,
+   5,
+   1,
+   "Blindsight",
+   "Blindsight"
+  ],
+  [
+   5,
+   5,
+   4,
+   "Prosopagnosia",
+   "Prosopagnosia"
+  ],
+  [
+   5,
+   5,
+   5,
+   "Akinetopsia",
+   "Akinetopsia"
+  ],
+  [
+   6,
+   0,
+   1,
+   "Functional segregation",
+   "Functional segregation"
+  ],
+  [
+   6,
+   0,
+   2,
+   "Parallel processing",
+   "Parallel processing"
+  ],
+  [
+   6,
+   0,
+   3,
+   "Binding problem",
+   "Binding problem"
+  ],
+  [
+   6,
+   1,
+   0,
+   "Organ of Corti",
+   "Organ of Corti"
+  ],
+  [
+   6,
+   1,
+   3,
+   "Auditory cortex",
+   "Auditory cortex"
+  ],
+  [
+   6,
+   2,
+   2,
+   "Somatosensory homunculus",
+   "Somatosensory homunculus"
+  ],
+  [
+   6,
+   3,
+   0,
+   "Phantom limb",
+   "Phantom limb"
+  ],
+  [
+   6,
+   3,
+   1,
+   "Astereognosia",
+   "Astereognosia"
+  ],
+  [
+   6,
+   3,
+   2,
+   "Asomatognosia",
+   "Asomatognosia"
+  ],
+  [
+   6,
+   3,
+   3,
+   "Rubber-hand illusion",
+   "Rubber-hand illusion"
+  ],
+  [
+   6,
+   4,
+   0,
+   "Olfaction",
+   "Olfaction"
+  ],
+  [
+   6,
+   5,
+   1,
+   "Cocktail-party phenomenon",
+   "Cocktail-party phenomenon"
+  ],
+  [
+   6,
+   5,
+   2,
+   "Change blindness",
+   "Change blindness"
+  ],
+  [
+   6,
+   5,
+   3,
+   "Simultanagnosia",
+   "Simultanagnosia"
+  ],
+  [
+   7,
+   0,
+   1,
+   "Sensory feedback",
+   "Sensory feedback"
+  ],
+  [
+   7,
+   1,
+   0,
+   "Posterior parietal cortex",
+   "Posterior parietal cortex"
+  ],
+  [
+   7,
+   1,
+   1,
+   "Dorsolateral prefrontal cortex",
+   "Dorsolateral prefrontal cortex"
+  ],
+  [
+   7,
+   1,
+   3,
+   "Mirror neurons",
+   "Mirror neurons"
+  ],
+  [
+   7,
+   2,
+   0,
+   "Motor homunculus",
+   "Motor homunculus"
+  ],
+  [
+   7,
+   3,
+   0,
+   "Cerebellum",
+   "Cerebellum"
+  ],
+  [
+   7,
+   4,
+   0,
+   "Motor unit",
+   "Motor unit"
+  ],
+  [
+   7,
+   4,
+   2,
+   "Reflexes",
+   "Reflexes"
+  ],
+  [
+   7,
+   4,
+   3,
+   "Central sensorimotor programmes",
+   "Central sensorimotor programmes"
+  ],
+  [
+   7,
+   4,
+   4,
+   "Response chunking",
+   "Response chunking"
+  ],
+  [
+   8,
+   0,
+   3,
+   "Axonal growth",
+   "Axon growth"
+  ],
+  [
+   8,
+   0,
+   4,
+   "Synapse formation",
+   "Synapse formation"
+  ],
+  [
+   8,
+   1,
+   0,
+   "Neurotrophins",
+   "Neurotrophins"
+  ],
+  [
+   8,
+   1,
+   1,
+   "Apoptosis",
+   "Apoptosis"
+  ],
+  [
+   8,
+   2,
+   3,
+   "Perseveration",
+   "Perseveration"
+  ],
+  [
+   8,
+   3,
+   1,
+   "Ocular dominance",
+   "Ocular dominance"
+  ],
+  [
+   8,
+   4,
+   0,
+   "Adult neurogenesis",
+   "Adult neurogenesis"
+  ],
+  [
+   8,
+   4,
+   1,
+   "Cortical reorganisation",
+   "Cortical reorganisation"
+  ],
+  [
+   8,
+   4,
+   2,
+   "Autism spectrum disorder",
+   "Autism spectrum disorder"
+  ],
+  [
+   8,
+   4,
+   3,
+   "Williams syndrome",
+   "Williams syndrome"
+  ],
+  [
+   9,
+   0,
+   2,
+   "Haemorrhage",
+   "Haemorrhage"
+  ],
+  [
+   9,
+   0,
+   3,
+   "Ischaemia",
+   "Ischaemia"
+  ],
+  [
+   9,
+   1,
+   0,
+   "Contusion",
+   "Contusion"
+  ],
+  [
+   9,
+   1,
+   1,
+   "Concussion",
+   "Concussion"
+  ],
+  [
+   9,
+   1,
+   2,
+   "Encephalitis",
+   "Encephalitis"
+  ],
+  [
+   9,
+   2,
+   0,
+   "Epilepsy",
+   "Epilepsy"
+  ],
+  [
+   9,
+   2,
+   2,
+   "Parkinson's disease",
+   "Parkinson's disease"
+  ],
+  [
+   9,
+   3,
+   0,
+   "Huntington's disease",
+   "Huntington's disease"
+  ],
+  [
+   9,
+   3,
+   1,
+   "Multiple sclerosis",
+   "Multiple sclerosis"
+  ],
+  [
+   9,
+   3,
+   2,
+   "Alzheimer's disease",
+   "Alzheimer's disease"
+  ],
+  [
+   9,
+   4,
+   1,
+   "Regeneration",
+   "Regeneration"
+  ],
+  [
+   9,
+   4,
+   3,
+   "Recovery of function",
+   "Recovery of function"
+  ],
+  [
+   10,
+   0,
+   2,
+   "Implicit memory",
+   "Implicit memory"
+  ],
+  [
+   10,
+   1,
+   0,
+   "Episodic memory",
+   "Episodic memory"
+  ],
+  [
+   10,
+   1,
+   2,
+   "Korsakoff's syndrome",
+   "Korsakoff's syndrome"
+  ],
+  [
+   10,
+   2,
+   1,
+   "Electroconvulsive shock",
+   "Electroconvulsive shock"
+  ],
+  [
+   10,
+   2,
+   3,
+   "Reconsolidation",
+   "Reconsolidation"
+  ],
+  [
+   10,
+   3,
+   0,
+   "Delayed nonmatching-to-sample",
+   "Delayed nonmatching-to-sample"
+  ],
+  [
+   10,
+   3,
+   1,
+   "Spatial memory",
+   "Spatial memory"
+  ],
+  [
+   10,
+   3,
+   2,
+   "Place cells",
+   "Place cells"
+  ],
+  [
+   10,
+   3,
+   3,
+   "Grid cells",
+   "Grid cells"
+  ],
+  [
+   10,
+   4,
+   2,
+   "Prefrontal cortex",
+   "Prefrontal cortex"
+  ],
+  [
+   10,
+   5,
+   0,
+   "Hebb's postulate",
+   "Hebb's postulate"
+  ],
+  [
+   10,
+   5,
+   1,
+   "NMDA receptors",
+   "NMDA receptors"
+  ],
+  [
+   10,
+   5,
+   3,
+   "Long-term depression",
+   "Long-term depression"
+  ],
+  [
+   11,
+   0,
+   0,
+   "Cephalic phase",
+   "Cephalic phase"
+  ],
+  [
+   11,
+   0,
+   1,
+   "Absorptive phase",
+   "Absorptive phase"
+  ],
+  [
+   11,
+   0,
+   2,
+   "Fasting phase",
+   "Fasting phase"
+  ],
+  [
+   11,
+   1,
+   2,
+   "Positive-incentive theory",
+   "Positive-incentive theory"
+  ],
+  [
+   11,
+   2,
+   3,
+   "Sham eating",
+   "Sham eating"
+  ],
+  [
+   11,
+   3,
+   0,
+   "VMH lesions",
+   "VMH lesions"
+  ],
+  [
+   11,
+   3,
+   2,
+   "Gut peptides",
+   "Gut peptides"
+  ],
+  [
+   11,
+   3,
+   3,
+   "Arcuate nucleus",
+   "Arcuate nucleus"
+  ],
+  [
+   11,
+   4,
+   0,
+   "Settling point",
+   "Settling point"
+  ],
+  [
+   11,
+   4,
+   2,
+   "Leptin",
+   "Leptin"
+  ],
+  [
+   11,
+   5,
+   0,
+   "Anorexia nervosa",
+   "Anorexia nervosa"
+  ],
+  [
+   11,
+   5,
+   1,
+   "Bulimia nervosa",
+   "Bulimia"
+  ],
+  [
+   12,
+   0,
+   0,
+   "Gonads",
+   "Gonads"
+  ],
+  [
+   12,
+   0,
+   1,
+   "Anterior pituitary",
+   "Anterior pituitary"
+  ],
+  [
+   12,
+   0,
+   2,
+   "Hypothalamus",
+   "Hypothalamus"
+  ],
+  [
+   12,
+   1,
+   0,
+   "Sry gene",
+   "Sry gene"
+  ],
+  [
+   12,
+   1,
+   3,
+   "Puberty",
+   "Puberty"
+  ],
+  [
+   12,
+   2,
+   0,
+   "Aromatisation hypothesis",
+   "Aromatisation hypothesis"
+  ],
+  [
+   12,
+   3,
+   1,
+   "Congenital adrenal hyperplasia",
+   "Congenital adrenal hyperplasia"
+  ],
+  [
+   12,
+   4,
+   3,
+   "Oxytocin",
+   "Oxytocin"
+  ],
+  [
+   12,
+   5,
+   1,
+   "Fraternal birth order effect",
+   "Fraternal birth order effect"
+  ],
+  [
+   13,
+   0,
+   1,
+   "REM sleep",
+   "REM sleep"
+  ],
+  [
+   13,
+   1,
+   2,
+   "Activation-synthesis theory",
+   "Activation-synthesis"
+  ],
+  [
+   13,
+   2,
+   0,
+   "Executive function",
+   "Executive function"
+  ],
+  [
+   13,
+   2,
+   1,
+   "Microsleeps",
+   "Microsleeps"
+  ],
+  [
+   13,
+   2,
+   2,
+   "REM rebound",
+   "REM rebound"
+  ],
+  [
+   13,
+   3,
+   0,
+   "Zeitgebers",
+   "Zeitgebers"
+  ],
+  [
+   13,
+   3,
+   1,
+   "Free-running rhythm",
+   "Free-running rhythm"
+  ],
+  [
+   13,
+   3,
+   2,
+   "Suprachiasmatic nuclei",
+   "Suprachiasmatic nuclei"
+  ],
+  [
+   13,
+   3,
+   3,
+   "Jet lag",
+   "Jet lag"
+  ],
+  [
+   13,
+   4,
+   1,
+   "Reticular formation",
+   "Reticular formation"
+  ],
+  [
+   13,
+   4,
+   2,
+   "Hypnotics",
+   "Hypnotics"
+  ],
+  [
+   13,
+   4,
+   4,
+   "Melatonin",
+   "Melatonin"
+  ],
+  [
+   13,
+   5,
+   1,
+   "Sleep apnoea",
+   "Sleep apnoea"
+  ],
+  [
+   13,
+   5,
+   2,
+   "Restless legs syndrome",
+   "Restless legs syndrome"
+  ],
+  [
+   13,
+   5,
+   3,
+   "Narcolepsy",
+   "Narcolepsy"
+  ],
+  [
+   13,
+   5,
+   4,
+   "REM-sleep behaviour disorder",
+   "REM-sleep behaviour disorder"
+  ],
+  [
+   14,
+   0,
+   1,
+   "Metabolism",
+   "Metabolism"
+  ],
+  [
+   14,
+   0,
+   2,
+   "Drug tolerance",
+   "Tolerance"
+  ],
+  [
+   14,
+   0,
+   3,
+   "Drug sensitisation",
+   "Sensitisation"
+  ],
+  [
+   14,
+   0,
+   4,
+   "Drug withdrawal",
+   "Withdrawal"
+  ],
+  [
+   14,
+   1,
+   0,
+   "Contingent tolerance",
+   "Contingent tolerance"
+  ],
+  [
+   14,
+   1,
+   1,
+   "Conditioned tolerance",
+   "Conditioned tolerance"
+  ],
+  [
+   14,
+   2,
+   0,
+   "Nicotine",
+   "Nicotine"
+  ],
+  [
+   14,
+   2,
+   4,
+   "Opioids",
+   "Opioids"
+  ],
+  [
+   14,
+   3,
+   0,
+   "Physical dependence",
+   "Physical dependence"
+  ],
+  [
+   14,
+   3,
+   1,
+   "Positive incentive",
+   "Positive incentive"
+  ],
+  [
+   14,
+   3,
+   2,
+   "Incentive-sensitisation theory",
+   "Incentive-sensitisation theory"
+  ],
+  [
+   14,
+   4,
+   0,
+   "Mesocorticolimbic pathway",
+   "Mesocorticolimbic pathway"
+  ],
+  [
+   14,
+   5,
+   3,
+   "Incubation",
+   "Incubation"
+  ],
+  [
+   15,
+   0,
+   2,
+   "Sodium amytal test",
+   "Sodium amytal test"
+  ],
+  [
+   15,
+   0,
+   3,
+   "Handedness",
+   "Handedness"
+  ],
+  [
+   15,
+   2,
+   3,
+   "Hemispheric anatomical asymmetry",
+   "Anatomical asymmetry"
+  ],
+  [
+   15,
+   3,
+   1,
+   "Arcuate fasciculus",
+   "Arcuate fasciculus"
+  ],
+  [
+   15,
+   4,
+   2,
+   "Developmental dyslexia",
+   "Developmental dyslexia"
+  ],
+  [
+   16,
+   0,
+   1,
+   "James-Lange theory of emotion",
+   "James-Lange"
+  ],
+  [
+   16,
+   0,
+   2,
+   "Cannon-Bard theory of emotion",
+   "Cannon-Bard"
+  ],
+  [
+   16,
+   1,
+   0,
+   "Autonomic nervous system",
+   "Autonomic nervous system"
+  ],
+  [
+   16,
+   1,
+   1,
+   "Polygraph",
+   "Polygraph"
+  ],
+  [
+   16,
+   1,
+   2,
+   "Facial expression",
+   "Facial expression"
+  ],
+  [
+   16,
+   1,
+   3,
+   "Microexpressions",
+   "Microexpressions"
+  ],
+  [
+   16,
+   2,
+   1,
+   "Testosterone",
+   "Testosterone"
+  ],
+  [
+   16,
+   2,
+   2,
+   "Fear conditioning",
+   "Fear conditioning"
+  ],
+  [
+   16,
+   3,
+   1,
+   "Subordination stress",
+   "Subordination stress"
+  ],
+  [
+   16,
+   3,
+   2,
+   "Gastric ulcers",
+   "Gastric ulcers"
+  ],
+  [
+   17,
+   0,
+   2,
+   "Dopamine theory",
+   "Dopamine theory"
+  ],
+  [
+   17,
+   1,
+   0,
+   "Monoamine theory",
+   "Monoamine theory"
+  ],
+  [
+   17,
+   1,
+   2,
+   "Ketamine",
+   "Ketamine"
+  ],
+  [
+   17,
+   1,
+   3,
+   "Neuroplasticity theory",
+   "Neuroplasticity theory"
+  ],
+  [
+   17,
+   1,
+   4,
+   "Brain stimulation",
+   "Brain stimulation"
+  ],
+  [
+   17,
+   2,
+   0,
+   "Mania",
+   "Mania"
+  ],
+  [
+   17,
+   2,
+   1,
+   "Lithium",
+   "Lithium"
+  ],
+  [
+   17,
+   4,
+   0,
+   "Tics",
+   "Tics"
+  ]
+ ],
+ "additional": [
+  [
+   0,
+   0,
+   "Neuroanatomy",
+   "Studies the organisation and structure of the nervous system across regions, pathways and cells."
+  ],
+  [
+   0,
+   0,
+   "Neurochemistry",
+   "Investigates the chemical processes and molecules involved in nervous system function."
+  ],
+  [
+   0,
+   0,
+   "Neuroendocrinology",
+   "Studies communication and mutual regulation between nervous activity and hormone systems."
+  ],
+  [
+   0,
+   0,
+   "Neuropathology",
+   "Investigates structural and functional changes associated with disease or injury of nervous tissue."
+  ],
+  [
+   0,
+   0,
+   "Neurophysiology",
+   "Examines electrical and other functional processes in neurons and neural circuits."
+  ],
+  [
+   0,
+   1,
+   "Between-subjects design",
+   "Different participants receive the different experimental conditions, avoiding repeated exposure to every condition."
+  ],
+  [
+   0,
+   1,
+   "Within-subjects design",
+   "The same participants experience multiple conditions, allowing individual differences to be held more constant.",
+   [
+    "compare",
+    "Between subjects = different participants per condition ; Within subjects = same participants across conditions"
+   ]
+  ],
+  [
+   0,
+   1,
+   "Translational research",
+   "Links findings from basic research with investigations of their practical or clinical application."
+  ],
+  [
+   1,
+   0,
+   "Cartesian dualism",
+   "A historical view treats mind and physical body as separate kinds of entities; biopsychology examines behaviour through their biological relationships."
+  ],
+  [
+   1,
+   1,
+   "Natural selection",
+   "Inherited variations that influence reproductive success can become more or less prevalent across generations."
+  ],
+  [
+   1,
+   1,
+   "Homologous structures",
+   "Corresponding structures in species may reflect common evolutionary ancestry even when their present functions differ."
+  ],
+  [
+   1,
+   3,
+   "Allele",
+   "One of the possible alternative forms of a gene."
+  ],
+  [
+   1,
+   3,
+   "Homozygous",
+   "For a particular gene locus, the inherited copies represent the same allele."
+  ],
+  [
+   1,
+   3,
+   "Heterozygous",
+   "For a particular gene locus, the copies inherited from the two parents differ."
+  ],
+  [
+   1,
+   3,
+   "Meiosis",
+   "Cell division produces reproductive cells with a reduced chromosome complement and enables genetic recombination."
+  ],
+  [
+   1,
+   3,
+   "Mitosis",
+   "Cell division normally produces daughter cells with matching sets of chromosomes."
+  ],
+  [
+   1,
+   3,
+   "Transcription",
+   "Genetic information in DNA is used to synthesise an RNA molecule."
+  ],
+  [
+   1,
+   3,
+   "Translation",
+   "Ribosomes use information in messenger RNA to assemble amino acids into a protein.",
+   [
+    "flow",
+    "DNA information > Transcription into RNA > Translation into protein"
+   ]
+  ],
+  [
+   1,
+   3,
+   "DNA methylation",
+   "Chemical methyl groups on DNA can influence regulation of gene expression without changing the base sequence."
+  ],
+  [
+   1,
+   3,
+   "Histone remodeling",
+   "Changes to DNA-associated histone proteins can alter accessibility of genes to the transcriptional machinery."
+  ],
+  [
+   2,
+   0,
+   "Central nervous system",
+   "Consists of brain and spinal cord, where information is integrated and many neural responses are organised."
+  ],
+  [
+   2,
+   0,
+   "Peripheral nervous system",
+   "Nerves outside the central nervous system connect it with sensory structures, muscles and organs."
+  ],
+  [
+   2,
+   0,
+   "Sympathetic nervous system",
+   "This autonomic division coordinates many bodily changes associated with mobilisation and action."
+  ],
+  [
+   2,
+   0,
+   "Parasympathetic nervous system",
+   "This autonomic division contributes to functions such as digestion and restoration when active mobilisation is not required."
+  ],
+  [
+   2,
+   2,
+   "Axonal myelin",
+   "Insulating material around many axons increases conduction efficiency, with interruptions at nodes of Ranvier."
+  ],
+  [
+   2,
+   2,
+   "Oligodendrocytes",
+   "Glial cells form insulating myelin around axons in the central nervous system."
+  ],
+  [
+   2,
+   2,
+   "Schwann cells",
+   "In the peripheral nervous system, these glial cells ensheath axons and may form myelin around them.",
+   [
+    "compare",
+    "Oligodendrocytes = central myelin ; Schwann cells = peripheral myelin"
+   ]
+  ],
+  [
+   2,
+   2,
+   "Dendritic spines",
+   "Small protrusions of dendrites frequently contain postsynaptic sites where neurons receive input."
+  ],
+  [
+   2,
+   4,
+   "Medulla",
+   "Lower brainstem structure containing circuits involved in essential autonomic functions."
+  ],
+  [
+   2,
+   4,
+   "Pons",
+   "A brainstem structure participating in communication with the cerebellum and regulation of numerous functions."
+  ],
+  [
+   2,
+   4,
+   "Diencephalon",
+   "Forebrain region housing structures including the thalamus and hypothalamus."
+  ],
+  [
+   2,
+   4,
+   "Hippocampus",
+   "A medial temporal structure important in several forms of memory and spatial processing."
+  ],
+  [
+   2,
+   4,
+   "Corpus callosum",
+   "Large bundle of fibres that connects cortical regions of the two cerebral hemispheres."
+  ],
+  [
+   3,
+   0,
+   "Sodium-potassium pump",
+   "Uses energy to move sodium and potassium across the neuronal membrane, maintaining concentration gradients."
+  ],
+  [
+   3,
+   1,
+   "Inhibitory postsynaptic potential (IPSP)",
+   "A postsynaptic electrical change that makes action potential generation less likely under typical conditions."
+  ],
+  [
+   3,
+   1,
+   "Depolarization",
+   "A decrease in the difference between membrane potential and zero can bring a neuron toward its firing threshold."
+  ],
+  [
+   3,
+   1,
+   "Hyperpolarization",
+   "The intracellular voltage becomes more negative relative to the outside of the membrane."
+  ],
+  [
+   3,
+   2,
+   "Voltage-gated ion channels",
+   "Changes in membrane voltage affect the opening of these channels, permitting ions to cross the membrane."
+  ],
+  [
+   3,
+   2,
+   "Absolute refractory period",
+   "Following action potential initiation, another action potential cannot be triggered until the relevant channels recover."
+  ],
+  [
+   3,
+   2,
+   "Relative refractory period",
+   "A stronger-than-usual stimulus may initiate a second action potential while the membrane has not fully recovered."
+  ],
+  [
+   3,
+   2,
+   "Nodes of Ranvier",
+   "Gaps in the myelin sheath contain ion channels that regenerate the action potential along a myelinated axon.",
+   [
+    "flow",
+    "Myelinated segment = fast passive spread > Node = regenerate action potential > Next myelinated segment"
+   ]
+  ],
+  [
+   3,
+   3,
+   "Ligand",
+   "A chemical molecule that binds to a particular receptor, potentially altering its activity."
+  ],
+  [
+   3,
+   3,
+   "Second messenger",
+   "Intracellular signalling molecules relay or amplify signals initiated at a membrane receptor."
+  ],
+  [
+   3,
+   3,
+   "Reuptake",
+   "Transporters remove released transmitter from the synaptic space by moving it into cells."
+  ],
+  [
+   3,
+   3,
+   "Enzymatic degradation",
+   "Enzymes break down certain neurotransmitters, reducing their continuing action in the synapse."
+  ],
+  [
+   3,
+   4,
+   "Glutamate",
+   "A major excitatory signalling molecule in the central nervous system, also important in synaptic plasticity."
+  ],
+  [
+   3,
+   4,
+   "GABA",
+   "A major inhibitory neurotransmitter in the adult central nervous system; its actions help regulate neuronal excitability."
+  ],
+  [
+   3,
+   4,
+   "Monoamine neurotransmitters",
+   "This group includes dopamine, serotonin and noradrenaline, with widely distributed modulatory effects."
+  ],
+  [
+   4,
+   0,
+   "Spatial resolution",
+   "Describes the detail with which a brain measurement can distinguish activity or anatomy at different locations."
+  ],
+  [
+   4,
+   0,
+   "Temporal resolution",
+   "Describes how precisely a measurement method distinguishes events occurring close together in time.",
+   [
+    "compare",
+    "Spatial resolution = where activity is located ; Temporal resolution = when activity occurs"
+   ]
+  ],
+  [
+   4,
+   0,
+   "BOLD signal",
+   "An indirect fMRI signal depends on changes in the oxygenation of blood accompanying neural activity."
+  ],
+  [
+   4,
+   1,
+   "Magnetoencephalography (MEG)",
+   "Detects magnetic fields associated with neuronal electrical activity to study their timing and distribution."
+  ],
+  [
+   4,
+   1,
+   "Electromyography (EMG)",
+   "Electrodes record electrical activity produced by skeletal muscles."
+  ],
+  [
+   4,
+   1,
+   "Electrooculography (EOG)",
+   "Records changes in electrical potential related to movements of the eyes."
+  ],
+  [
+   4,
+   1,
+   "P300",
+   "A positive event-related electrical component associated with processing a noteworthy stimulus, commonly occurring hundreds of milliseconds later."
+  ],
+  [
+   4,
+   2,
+   "Stereotaxic atlas",
+   "An anatomical coordinate system helps researchers localise particular neural structures consistently in experimental work."
+  ],
+  [
+   4,
+   3,
+   "Gene knockout",
+   "Research animals can be engineered with a selected gene disabled to investigate its contribution to a phenotype."
+  ],
+  [
+   4,
+   3,
+   "Green fluorescent protein",
+   "A fluorescent marker used to make labelled cells or patterns of gene expression visible in research."
+  ],
+  [
+   5,
+   0,
+   "Accommodation",
+   "The lens changes shape to focus objects at different distances onto the retina."
+  ],
+  [
+   5,
+   1,
+   "Rhodopsin",
+   "A light-sensitive pigment in rods changes molecular state when struck by light, beginning the transduction process."
+  ],
+  [
+   5,
+   1,
+   "Purkinje effect",
+   "As light decreases, relative visual sensitivity shifts toward shorter wavelengths because rods contribute more strongly."
+  ],
+  [
+   5,
+   1,
+   "Retinal ganglion cells",
+   "Receive input from retinal circuits and send axons that collectively form the optic nerve."
+  ],
+  [
+   5,
+   2,
+   "Lateral geniculate nucleus",
+   "A thalamic visual relay receives retinal signals and sends organised projections toward primary visual cortex."
+  ],
+  [
+   5,
+   2,
+   "Parvocellular layers",
+   "Visual relay layers especially associated with fine spatial detail and colour processing."
+  ],
+  [
+   5,
+   2,
+   "Magnocellular layers",
+   "Visual relay layers especially associated with rapidly changing stimuli and motion-related information."
+  ],
+  [
+   5,
+   3,
+   "Receptive field",
+   "The region of sensory space in which stimulation can influence the firing of a particular neuron."
+  ],
+  [
+   5,
+   3,
+   "On-center cell",
+   "Light in the central receptive-field zone increases firing relative to illumination of the surrounding zone."
+  ],
+  [
+   5,
+   3,
+   "Off-center cell",
+   "Responds preferentially to reduced illumination in the centre of the receptive field, relative to its surround."
+  ],
+  [
+   5,
+   5,
+   "Dorsal visual stream",
+   "Visual cortical pathway important for spatial processing and guiding visually directed action."
+  ],
+  [
+   5,
+   5,
+   "Ventral visual stream",
+   "Visual cortical pathway important for recognising and identifying what objects are.",
+   [
+    "compare",
+    "Dorsal stream = spatial guidance and action ; Ventral stream = object identification"
+   ]
+  ],
+  [
+   6,
+   0,
+   "Primary sensory cortex",
+   "The first major cortical area reached by the information from a particular sensory system through its principal pathway."
+  ],
+  [
+   6,
+   0,
+   "Association cortex",
+   "Integrates information across cortical regions and can contribute to multimodal processing."
+  ],
+  [
+   6,
+   1,
+   "Basilar membrane",
+   "Vibration patterns at different cochlear positions contribute to the separation of sound frequencies."
+  ],
+  [
+   6,
+   1,
+   "Hair cells",
+   "Mechanical movement in the cochlea changes hair-cell signalling and thereby influences auditory nerve activity."
+  ],
+  [
+   6,
+   1,
+   "Medial geniculate nucleus",
+   "Thalamic relay participating in the auditory pathway to cerebral cortex."
+  ],
+  [
+   6,
+   1,
+   "Tinnitus",
+   "The experience of sound in the absence of a matching external acoustic stimulus."
+  ],
+  [
+   6,
+   2,
+   "Stereognosis",
+   "The ability to identify an object by touch using information about its form, texture and other properties."
+  ],
+  [
+   6,
+   2,
+   "Anterolateral system",
+   "A major ascending pathway carries information including pain and temperature signals."
+  ],
+  [
+   6,
+   2,
+   "Dorsal-column medial-lemniscus pathway",
+   "A major ascending somatosensory pathway carries information related to discriminative touch and body position."
+  ],
+  [
+   6,
+   4,
+   "Olfactory bulbs",
+   "Receive signals from olfactory receptor neurons before processing and transmission to other brain regions."
+  ],
+  [
+   6,
+   4,
+   "Anosmia",
+   "A loss of the ability to detect odours that can arise from damage to peripheral or central olfactory systems."
+  ],
+  [
+   6,
+   4,
+   "Ageusia",
+   "Loss of gustatory sensation, distinguished from impaired perception of flavour due to reduced smell."
+  ],
+  [
+   7,
+   1,
+   "Supplementary motor area",
+   "Secondary motor cortex participates in preparing and organising internally guided movement sequences."
+  ],
+  [
+   7,
+   1,
+   "Premotor cortex",
+   "Secondary motor cortex contributes to selecting and preparing movements using cues and context."
+  ],
+  [
+   7,
+   1,
+   "Apraxia",
+   "Difficulty carrying out skilled purposeful actions is not adequately explained by simple weakness or sensory loss."
+  ],
+  [
+   7,
+   4,
+   "Muscle spindle",
+   "Sensory receptors respond to muscle length and changes in length, supplying feedback for movement control."
+  ],
+  [
+   7,
+   4,
+   "Golgi tendon organ",
+   "Receptors associated with tendons provide information about muscle tension."
+  ],
+  [
+   8,
+   0,
+   "Neural plate",
+   "A sheet of developing embryonic cells folds to form the neural tube."
+  ],
+  [
+   8,
+   0,
+   "Neural tube",
+   "The early embryonic structure from which the brain and spinal cord develop."
+  ],
+  [
+   8,
+   0,
+   "Radial migration",
+   "Many developing neurons travel along radial glial scaffolds to reach their eventual positions."
+  ],
+  [
+   8,
+   0,
+   "Tangential migration",
+   "Developing cells may migrate along routes oriented across rather than radially outward from proliferative zones."
+  ],
+  [
+   8,
+   0,
+   "Growth cone",
+   "At the tip of a developing axon, specialised structures respond to guidance signals and direct extension."
+  ],
+  [
+   8,
+   1,
+   "Brain-derived neurotrophic factor",
+   "A neurotrophin influences survival, development and plasticity of certain neurons."
+  ],
+  [
+   8,
+   1,
+   "Necrosis",
+   "Cell death after severe damage differs mechanistically from regulated programmed cell death."
+  ],
+  [
+   8,
+   3,
+   "Critical period",
+   "The development of a specific neural or behavioural function depends strongly on experience during a restricted interval."
+  ],
+  [
+   8,
+   3,
+   "Sensitive period",
+   "Experience has an especially strong developmental effect during an interval, although change may still be possible afterward."
+  ],
+  [
+   9,
+   0,
+   "Thrombosis",
+   "A blood clot forming within a vessel can interrupt brain perfusion and cause ischemic injury."
+  ],
+  [
+   9,
+   0,
+   "Embolism",
+   "Material carried through the circulation may lodge in a cerebral vessel and obstruct blood flow."
+  ],
+  [
+   9,
+   0,
+   "Ischemic penumbra",
+   "Tissue surrounding a severely deprived region may be impaired yet still potentially viable for a period."
+  ],
+  [
+   9,
+   1,
+   "Contrecoup injury",
+   "Brain damage can occur opposite the impact site when the brain moves within the skull."
+  ],
+  [
+   9,
+   2,
+   "Focal seizure",
+   "Abnormal seizure activity begins within a limited network in one cerebral hemisphere."
+  ],
+  [
+   9,
+   2,
+   "Generalized seizure",
+   "Seizure activity rapidly involves bilateral networks rather than remaining confined to a focal area."
+  ],
+  [
+   9,
+   2,
+   "Absence seizure",
+   "Brief interruption of awareness can occur with characteristic widespread electrical activity."
+  ],
+  [
+   9,
+   3,
+   "Lewy bodies",
+   "Abnormal intracellular protein inclusions are associated with Parkinson's disease and some neurocognitive disorders."
+  ],
+  [
+   10,
+   0,
+   "Bilateral medial temporal lobectomy",
+   "The historical surgical case of H.M. showed that removing medial temporal structures seriously impaired new lasting explicit memories."
+  ],
+  [
+   10,
+   1,
+   "Semantic memory",
+   "Explicit knowledge about facts and meanings can be distinguished from recall of personal episodes."
+  ],
+  [
+   10,
+   1,
+   "Repetition priming",
+   "Prior exposure to an item improves certain later responses to it even without deliberate recollection."
+  ],
+  [
+   10,
+   2,
+   "Engram",
+   "A proposed physical change or trace in neural tissue that represents learned information."
+  ],
+  [
+   10,
+   2,
+   "Dual-trace theory",
+   "The persistence of hippocampal involvement in memory can differ depending on the kind of retrieval and its detailed contextual content."
+  ],
+  [
+   10,
+   3,
+   "Entorhinal cortex",
+   "Provides important interfaces between hippocampus and neocortex and contains spatially responsive cell populations."
+  ],
+  [
+   10,
+   3,
+   "Reference memory",
+   "In a repeatedly performed task, the information that remains relevant across trials is distinguished from trial-specific content."
+  ],
+  [
+   11,
+   0,
+   "Insulin",
+   "A pancreatic hormone that helps regulate circulating glucose and energy storage, particularly after nutrient absorption."
+  ],
+  [
+   11,
+   0,
+   "Glucagon",
+   "A pancreatic hormone involved in mobilising stored energy and supporting circulating glucose availability."
+  ],
+  [
+   11,
+   1,
+   "Homeostasis",
+   "Regulatory processes counter disturbances and help maintain physiological variables within functional ranges."
+  ],
+  [
+   11,
+   2,
+   "Sensory-specific satiety",
+   "The attractiveness of a recently eaten food may decline relative to foods with different sensory properties."
+  ],
+  [
+   12,
+   0,
+   "Endocrine glands",
+   "Release hormonal signals into circulation, allowing communication with responsive tissues at a distance."
+  ],
+  [
+   12,
+   0,
+   "Exocrine glands",
+   "Release substances through ducts onto body surfaces or into body cavities rather than principally acting via blood-borne signalling."
+  ],
+  [
+   12,
+   0,
+   "Pulsatile hormone release",
+   "Hormonal output may occur in repeated bursts rather than at a constant concentration."
+  ],
+  [
+   12,
+   1,
+   "Wolffian ducts",
+   "Embryonic duct structures can develop into internal reproductive passages under appropriate androgenic signalling."
+  ],
+  [
+   12,
+   1,
+   "Müllerian ducts",
+   "Embryonic structures contribute to development of internal reproductive organs when not suppressed by specific developmental signals."
+  ],
+  [
+   12,
+   2,
+   "Aromatase",
+   "An enzyme converts certain androgen molecules into estrogens in tissues including the brain."
+  ],
+  [
+   13,
+   0,
+   "Alpha waves",
+   "Rhythmic EEG activity often observed during relaxed wakefulness, especially when the eyes are closed."
+  ],
+  [
+   13,
+   0,
+   "Delta waves",
+   "Slow, large-amplitude EEG rhythms characteristic of deeper non-REM sleep."
+  ],
+  [
+   13,
+   1,
+   "Lucid dreaming",
+   "The dreamer is aware during the dream that they are dreaming."
+  ],
+  [
+   13,
+   3,
+   "Melanopsin",
+   "A photopigment in specialised retinal cells contributes to signalling environmental light information to the circadian system."
+  ],
+  [
+   13,
+   3,
+   "Internal desynchronization",
+   "After a time-zone shift or other schedule disruption, internal biological rhythms can temporarily fall out of alignment with one another."
+  ],
+  [
+   13,
+   4,
+   "Reticular activating system",
+   "Brainstem networks contribute to cortical arousal and regulation of sleep-wake states."
+  ],
+  [
+   14,
+   0,
+   "Cross tolerance",
+   "Tolerance to one substance can reduce responsiveness to another substance that produces some similar physiological effects."
+  ],
+  [
+   14,
+   0,
+   "Metabolic tolerance",
+   "Changes in processing a substance alter the amount reaching its sites of action."
+  ],
+  [
+   14,
+   0,
+   "Functional tolerance",
+   "Neural or other physiological adaptations reduce responsiveness at the sites where a substance acts."
+  ],
+  [
+   14,
+   1,
+   "Conditioned compensatory responses",
+   "Cues associated with prior substance exposure can evoke physiological responses that oppose some substance effects."
+  ],
+  [
+   14,
+   4,
+   "Nucleus accumbens",
+   "Part of the ventral striatum linked with reinforcement learning and motivated behaviour through interactions with dopamine pathways."
+  ],
+  [
+   15,
+   0,
+   "Cerebral commissures",
+   "Fibre pathways link structures across the two cerebral hemispheres, allowing interhemispheric communication."
+  ],
+  [
+   15,
+   0,
+   "Lateralization of function",
+   "Some operations are supported more strongly by one hemisphere, although both hemispheres participate in many activities."
+  ],
+  [
+   15,
+   1,
+   "Commissurotomy",
+   "A historical surgical approach disconnected selected commissural pathways and made some interhemispheric functions experimentally distinguishable."
+  ],
+  [
+   15,
+   1,
+   "Chimeric figures",
+   "Stimuli made from two differing visual halves allow studies of how separated hemispheres process and report visual information."
+  ],
+  [
+   15,
+   3,
+   "Broca's area",
+   "A left frontal cortical region associated with language production within a distributed language network."
+  ],
+  [
+   15,
+   3,
+   "Wernicke's area",
+   "A posterior temporal region traditionally associated with language comprehension, though modern views involve broader networks."
+  ],
+  [
+   15,
+   4,
+   "Surface dyslexia",
+   "Reading difficulty is especially apparent for irregularly spelled words when relying on spelling-to-sound patterns."
+  ],
+  [
+   15,
+   4,
+   "Deep dyslexia",
+   "Acquired reading impairment can include semantic reading errors and particular difficulty reading unfamiliar words."
+  ],
+  [
+   16,
+   0,
+   "Sham rage",
+   "Historical observations of intense defensive-like behaviour in animals after certain brain manipulations informed research on emotion circuits."
+  ],
+  [
+   16,
+   2,
+   "Klüver-Bucy syndrome",
+   "A set of behavioural changes observed after temporal-lobe damage helped highlight the importance of limbic circuitry."
+  ],
+  [
+   16,
+   4,
+   "Antibody",
+   "An immune protein binds specific molecular features of an antigen as part of adaptive immune responses."
+  ],
+  [
+   17,
+   0,
+   "Positive symptoms of schizophrenia",
+   "Experiences or behaviours added to typical functioning, such as hallucinations or delusional interpretations."
+  ],
+  [
+   17,
+   0,
+   "Negative symptoms of schizophrenia",
+   "Reductions in ordinary capacities such as motivated activity, emotional expression or spontaneous speech."
+  ],
+  [
+   17,
+   1,
+   "Anhedonia",
+   "A reduced ability or tendency to experience pleasure is a feature of several psychiatric conditions."
+  ],
+  [
+   17,
+   1,
+   "Selective serotonin reuptake inhibitors",
+   "A class of antidepressant medications affects serotonin signalling by inhibiting its transporter."
+  ],
+  [
+   17,
+   1,
+   "Monoamine oxidase inhibitors",
+   "These medications inhibit enzymes that metabolise monoamine neurotransmitters."
+  ],
+  [
+   17,
+   2,
+   "Euthymia",
+   "A relatively stable mood state without a current marked manic or depressive episode."
+  ],
+  [
+   17,
+   4,
+   "Tic",
+   "Sudden recurrent motor movement or vocalisation, often experienced with a preceding urge."
+  ],
+  [
+   17,
+   5,
+   "Clinical trial phases",
+   "Drug research progresses through successive stages examining safety and therapeutic evidence before broader evaluation."
+  ]
+ ]
+}
