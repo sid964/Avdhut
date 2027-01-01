@@ -19,8 +19,8 @@ let revision = 0, signedInReady = false, busy = false, dirty = false, conflict =
 let syncTimer = null, changes = 0, localGuest = null, lastError = '', accountEpoch = 0;
 const status = (text, state='idle') => { if (accountBtn) { accountBtn.textContent = text; accountBtn.dataset.state=state; accountBtn.title=text; accountBtn.setAttribute('aria-label',text+': Google account and sync status'); }};
 const uidKey = (part) => `psychdesk-${part}-${user?.uid || 'guest'}`;
-const valid = (d) => Boolean(d && [1,2].includes(d.version) && ['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k])) && (!d.notes || Array.isArray(d.notes)) && (!d.stickies || Array.isArray(d.stickies)) && ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].every(k=>!d[k]||Array.isArray(d[k])));
-const isCustomized = (d) => Boolean(d.bookReading?.length || d.pdfReading?.length || d.tasks?.length || d.cards?.length || d.notes?.length || d.stickies?.length || d.inkNotes?.length || d.research?.length || d.boardItems?.length || d.mindMaps?.length || d.pdfHighlights?.length || d.dictionaryEntries?.length || d.dictionaryBookmarks?.length || d.timelineEvents?.length || d.timelineBookmarks?.length || d.timelineAnnotations?.length || d.sessions?.length || d.reviews?.length || Number(d.preferences?.dailyGoal||60)!==60 || d.subjects?.length!==5 || d.subjects?.some((s,i)=>s.name!==['Cognitive Psychology','Biological Psychology','Developmental Psychology','Social Psychology','Research Methods'][i]));
+const valid = (d) => Boolean(d && (d.readers==null||typeof d.readers==='object'&&!Array.isArray(d.readers)) && [1,2].includes(d.version) && ['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k])) && (!d.notes || Array.isArray(d.notes)) && (!d.stickies || Array.isArray(d.stickies)) && ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].every(k=>!d[k]||Array.isArray(d[k])));
+const isCustomized = (d) => Boolean(Object.keys(d.readers||{}).length || d.bookReading?.length || d.pdfReading?.length || d.tasks?.length || d.cards?.length || d.notes?.length || d.stickies?.length || d.inkNotes?.length || d.research?.length || d.boardItems?.length || d.mindMaps?.length || d.pdfHighlights?.length || d.dictionaryEntries?.length || d.dictionaryBookmarks?.length || d.timelineEvents?.length || d.timelineBookmarks?.length || d.timelineAnnotations?.length || d.sessions?.length || d.reviews?.length || Number(d.preferences?.dailyGoal||60)!==60 || d.subjects?.length!==5 || d.subjects?.some((s,i)=>s.name!==['Cognitive Psychology','Biological Psychology','Developmental Psychology','Social Psychology','Research Methods'][i]));
 const sanitize = (raw) => {if(!valid(raw))throw Error('Cloud data is not a valid PsychDesk backup'); core.validateSnapshot(raw);return JSON.parse(JSON.stringify(raw));};
 // Firestore rejects arrays directly containing arrays, e.g. ink strokes.p =
 // [[x, y, pressure], ...]. Store the complete account snapshot as JSON text so
@@ -154,7 +154,7 @@ async function accountChanged(next){
  let oldGuest=null;
  try{oldGuest=JSON.parse(localStorage.getItem('psychdesk-v1')||'null');}
  catch{oldGuest=null;} // Bad guest JSON must not prevent loading a valid Google account.
- if(!valid(oldGuest))oldGuest=core.getData();
+ if(!valid(oldGuest))oldGuest=core.getStorageKey()==='psychdesk-v1'?core.getData():{version:2,subjects:[],tasks:[],cards:[],sessions:[]};
  user=next;localGuest=structuredClone(oldGuest);
  try{localStorage.setItem('psychdesk-last-user-v3',next.uid);}catch{}
  core.useStorageKey('psychdesk-user-'+next.uid);
@@ -174,6 +174,45 @@ async function accountChanged(next){
  try { await initializeAccount(); }
  catch(e){if(user!==next)return;lastError='Could not load cloud: '+messageError(e); signedInReady=false;updateBadge();console.error(e);}
 }
+// A cloud load can add local-only annotations. Send that union back after
+// adopting the remote revision, with the normal conflict and byte checks.
+// Compare only ordinary study data. Reader data has its own merge rules;
+// unrelated notebook/card conflicts continue to use the existing account UI.
+function canonical(value){
+ if(Array.isArray(value))return value.map(canonical);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(k=>value[k]!==undefined).map(k=>[k,canonical(value[k])]));
+ return value;
+}
+function ordinaryState(data){
+ const copy={...data};delete copy.readers;delete copy.readersMigrated;delete copy.exportedAt;
+ for(const [key,value] of Object.entries(copy))if(Array.isArray(value)&&!value.length)delete copy[key];
+ return JSON.stringify(canonical(copy));
+}
+function fingerprint(text){
+ let a=0xdeadbeef,b=0x41c6ce57;
+ for(let i=0;i<text.length;i++){a=Math.imul(a^text.charCodeAt(i),2654435761);b=Math.imul(b^text.charCodeAt(i),1597334677);}
+ return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)+'-'+text.length;
+}
+function cloudBase(){
+ try{return JSON.parse(localStorage.getItem(uidKey('reader-cloud-base'))||'null');}catch{return null;}
+}
+function storeCloudBase(study,rev){
+ try{localStorage.setItem(uidKey('reader-cloud-base'),JSON.stringify({revision:rev,ordinary:fingerprint(ordinaryState(study))}));}catch{}
+}
+function readingDiff(a,b){return JSON.stringify(canonical(a.readers||{}))!==JSON.stringify(canonical(b.readers||{}));}
+function reconcileReading(local,remote,base,force=false){
+ if(!force&&!readingDiff(local,remote))return null;
+ const l=ordinaryState(local),r=ordinaryState(remote),same=l===r;
+ const localUnchanged=base?.ordinary===fingerprint(l),remoteUnchanged=base?.ordinary===fingerprint(r);
+ if(!force&&!same&&!localUnchanged&&!remoteUnchanged)return null;
+ const chosen=!force&&!same&&localUnchanged?remote:local;
+ return {...chosen,readers:core.combineReaders(local.readers,remote.readers),readersMigrated:local.readersMigrated||remote.readersMigrated};
+}
+function publishMergedReading(remote){
+ if(readingDiff(remote,core.getData())){
+  notePending(true);scheduleSync();
+ }
+}
 async function initializeAccount(){
  if(!user||!navigator.onLine)return;
  const epoch=accountEpoch, changesAtStart=changes;
@@ -190,12 +229,18 @@ async function initializeAccount(){
  }
  if(remote){
   if(dirty && revision !== remoteRev){
-   conflict=true;signedInReady=true;updateBadge();notify('Your offline changes differ from the cloud. Open Account to choose a copy.');
+   const merged=reconcileReading(core.getData(),remoteData,cloudBase());
+   if(merged){
+    core.replaceData(merged);rememberRevision(remoteRev);storeCloudBase(remoteData,remoteRev);
+    signedInReady=true;notePending(true);await syncNow();
+   }else{
+    conflict=true;signedInReady=true;updateBadge();notify('Your offline changes differ from the cloud. Open Account to choose a copy.');
+   }
   }else if(dirty && revision === remoteRev){
    signedInReady=true;await syncNow();
   }else{
    core.replaceData(remoteData);
-   rememberRevision(remoteRev);notePending(false);signedInReady=true;updateBadge();
+   rememberRevision(remoteRev);storeCloudBase(remoteData,remoteRev);notePending(false);signedInReady=true;publishMergedReading(remoteData);updateBadge();
   }
  }else{
   // First sign-in on an empty account: offer migration of old offline study data.
@@ -220,13 +265,17 @@ async function initializeAccount(){
   }
   // Another tab still has work to upload; replacing the shared record here would lose it.
   if(!dirty&&pendingInStorage())return;
-  if(dirty||document.querySelector('#modalRoot .modal')){
-   conflict=true;updateBadge();return;
-  }
   let incoming;
   try{incoming=decodeCloudData(record);}
   catch(e){conflict=true;lastError=messageError(e);updateBadge();return;}
-  try{core.replaceData(incoming);rememberRevision(nextRev);updateBadge();}
+  if(dirty||document.querySelector('#modalRoot .modal')){
+   const merged=!document.querySelector('#modalRoot .modal')&&reconcileReading(core.getData(),incoming,cloudBase());
+   if(!merged){conflict=true;updateBadge();return;}
+   try{core.replaceData(merged);rememberRevision(nextRev);storeCloudBase(incoming,nextRev);notePending(true);scheduleSync();}
+   catch(e){conflict=true;lastError=messageError(e);updateBadge();}
+   return;
+  }
+  try{core.replaceData(incoming);rememberRevision(nextRev);storeCloudBase(incoming,nextRev);publishMergedReading(incoming);updateBadge();}
   catch(e){conflict=true;lastError='Could not preserve this cloud update on device: '+messageError(e);updateBadge();}
  }, e=>{if(epoch!==accountEpoch)return;lastError='Realtime sync stopped: '+messageError(e);updateBadge();});
 }
@@ -235,23 +284,43 @@ async function syncNow(force=false,button){
  if(!navigator.onLine){lastError='Offline';updateBadge();return;}
  adoptStoredRevision();
  const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes, sent=storedText();
- let encoded;
- try{encoded=encodeCloudData(core.getData());}
- catch(e){lastError=messageError(e);updateBadge();return;}
+ const local=structuredClone(core.getData()),base=cloudBase();
+ let encoded,uploaded=local;
+ try{encoded=encodeCloudData(local);}
+ catch(e){lastError=messageError(e);notify(lastError);return;}
  const finish=window.PsychDeskFeedback?.(button);
  busy=true;lastError='';updateBadge();
  try {
   const newRev=await runTransaction(db,async tx=>{
    const snap=await tx.get(ref),currentRev=snap.exists()?Number(snap.data().revision)||0:0;
-   if(!force && currentRev!==oldRev) throw Error('CHANGED_ELSEWHERE');
+   uploaded=local;
+   const record=snap.exists()?snap.data():null;
+   if(record&&(record.data||record.dataJson)){
+    const remote=decodeCloudData(record);
+    if(force||currentRev!==oldRev){
+     uploaded=reconcileReading(local,remote,base,force);
+     if(!uploaded)throw Error('CHANGED_ELSEWHERE');
+    }else if(readingDiff(local,remote))uploaded={...local,readers:core.combineReaders(local.readers,remote.readers)};
+   }else if(!force&&currentRev!==oldRev)throw Error('CHANGED_ELSEWHERE');
+   encoded=encodeCloudData(uploaded);
    const nr=currentRev+1;
    tx.set(ref,{revision:nr,...encoded,browser:browserId,updatedAt:serverTimestamp()});
    return nr;
   });
   if(epoch!==accountEpoch||!user||user.uid!==startUid)return;
-  rememberRevision(newRev);
-  if(seq!==changes)notePending(true);
-  else if(storedText()===sent)notePending(false);
+  const unchanged=seq===changes&&storedText()===sent;
+  // A newer local edit may have arrived while the transaction was pending.
+  if(ordinaryState(uploaded)!==ordinaryState(local)&&!unchanged){
+   core.commitChange(d=>{d.readers=core.combineReaders(d.readers,uploaded.readers);});
+   rememberRevision(newRev);storeCloudBase(uploaded,newRev);notePending(true);
+   conflict=true;notify('Cloud study data changed during a new local edit. Open Account to reconcile the remaining study changes.');
+   return;
+  }
+  if(unchanged&&(readingDiff(uploaded,local)||ordinaryState(uploaded)!==ordinaryState(local)))core.replaceData(uploaded);
+  else if(readingDiff(uploaded,local))core.commitChange(d=>{d.readers=core.combineReaders(d.readers,uploaded.readers);});
+  rememberRevision(newRev);storeCloudBase(uploaded,newRev);
+  if(unchanged)notePending(false);
+  else if(seq!==changes)notePending(true);
   else dirty=false; // A second tab saved meanwhile. It uploads that itself; the stored flag stays set.
   conflict=false;lastError='';
   finish?.('success');
@@ -273,8 +342,8 @@ async function reloadCloud(button){
   const snap=await getDocFromServer(refFor());if(epoch!==accountEpoch)return;if(!snap.exists())throw Error('No compatible data saved to cloud yet.');
   if(changes!==changesAtStart)throw Error('You made new edits while the cloud copy was loading. Nothing was replaced. Retry when you are ready.');
   const restored=decodeCloudData(snap.data());
-  core.replaceData(restored);rememberRevision(Number(snap.data().revision)||0);
-  notePending(false);conflict=false;lastError='';signedInReady=true;core.closeModal();notify('Latest cloud progress loaded');
+  core.replaceData(restored);rememberRevision(Number(snap.data().revision)||0);storeCloudBase(restored,revision);
+  notePending(false);conflict=false;lastError='';signedInReady=true;publishMergedReading(restored);core.closeModal();notify('Latest cloud progress loaded');
   finish?.('success');
  }catch(e){if(epoch===accountEpoch){finish?.('error');alert('Could not reload: '+messageError(e));}}
  finally{finish?.();}

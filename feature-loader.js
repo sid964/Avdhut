@@ -6,7 +6,8 @@
   concepts:['concept-icons.js?v=light-2','concept-experiments.js?v=light-2','practice-test.js?v=3','concept-search.js?v=1','concepts.js?v=start-1'],
   syllabus:['syllabus-links.js?v=1','syllabus-data.js?v=semester1-1'],
   research:['reference-manager.js?v=desk-20261230'],
-  board:['study-boards.js?v=calm-20261102-1']
+  board:['study-boards.js?v=calm-20261102-1'],
+  lookup:['topic-index.js?v=student-1']
  };
  const alias={search:'dictionary',timeline:'dictionary',mindmap:'board'};
  const group=tab=>alias[tab]||tab,ready=new Set(),pending=new Map(),scripts=new Map();

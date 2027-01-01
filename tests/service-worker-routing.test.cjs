@@ -51,3 +51,16 @@ test('repaired entrypoint scripts do not reuse their obsolete HTTP-cache URLs',(
   assert.ok(url,'missing script '+file);assert.notEqual(url,file+'?v='+version,'stale URL for '+file);
  }
 });
+
+test('the offline copy made after the first visit holds every large reader chunk',async()=>{
+ const handlers={},cached=new Set();
+ const self={location:{origin:'https://example.test',href:'https://example.test/psychdesk/sw.js'},clients:{claim(){}},skipWaiting(){},addEventListener:(name,fn)=>handlers[name]=fn};
+ class LocalRequest{constructor(url){this.url=url}}
+ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request:LocalRequest,Response,importScripts:()=>vm.runInNewContext(fs.readFileSync('offline-assets.js','utf8'),{self}),
+  caches:{open:async()=>({match:async url=>cached.has(url),add:async req=>cached.add(req.url),addAll:async rows=>rows.forEach(r=>cached.add(r.url))})}});
+ let completion;handlers.install({waitUntil:value=>completion=value});await completion;
+ handlers.message({data:{type:'psychdesk:cache-secondary'},waitUntil:value=>completion=value});await completion;
+ for(const [dir,count] of [['dsm5-assets',14],['psychopathology-assets',23],['biological-psychology-assets/comprehensive-20261122',29]]){
+  for(let i=0;i<count;i++)assert.ok(cached.has('./'+dir+'/part-'+String(i).padStart(2,'0')+'.txt'));
+ }
+});

@@ -14,6 +14,13 @@
   else try{localStorage.setItem(LAST,body.dataset.theme);}catch{}
   show(body.dataset.theme);
  }
+ // A book page opened on its own starts from the copy that was used last: its own, or the one PsychDesk keeps for a
+ // guest. A signed-in reader's record is never shown outside PsychDesk.
+ window.psychdeskReaderRaw=key=>{
+  const own=read(key);if(read('psychdesk-last-user-v3'))return own;
+  try{const kept=JSON.parse(read('psychdesk-v1')||'{}').readers?.[key];if(kept&&(kept.readAt||0)>(JSON.parse(own||'{}').readAt||0))return JSON.stringify(kept);}catch{}
+  return own;
+ };
  function begin(){
   if(!document.body)return false;
   follow();new MutationObserver(follow).observe(document.body,{attributes:true,attributeFilter:['data-theme']});return true;

@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const V={open:'3',data:'4',shell:'start-1'};
+const V={open:'3',data:'4',shell:'student-1'};
 
 function parse(text,name){
  const chapters=[];let topic=null;
@@ -91,9 +91,7 @@ function shell(){
  swap('Search ${BOOK.coverage.indexedTopicHeadings} indexed headings and ${BOOK.coverage.detailedFactPoints} detailed source points.','Search ${BOOK.coverage.indexedTopicHeadings} topics and ${BOOK.coverage.detailedFactPoints} key points.');
  swap('<strong>Counseling and Psychotherapy</strong><span>Gerald Corey · 9th edition</span>','<strong>{{short}}</strong><span>{{by}}{{editionDot}}</span>');
  swap("'Corey, Counseling and Psychotherapy, 9th ed. · Printed page '","'{{short}} · Printed page '");
- swap('<strong>${overall} / ${PARTS.length}</strong><span>Modules marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
- swap('study modules marked studied','chapters marked studied');
- swap(' · Module ${escapeHTML(part.moduleNumber)}</span>','</span>');
+ swap('<strong>${overall} / ${PARTS.length}</strong><span>Chapters marked studied</span>','<strong>${BOOK.coverage.detailedFactPoints}</strong><span>key points</span>');
  swap('id="pdfBtn"','id="pdfBtn" data-says="Book"');
  swap('<b>Figure ${escapeHTML(f.number)}</b>','<b>Diagram ${escapeHTML(f.number)}</b>');
  swap("'Figure '+figure.number","'Diagram '+figure.number");
@@ -107,7 +105,7 @@ function page(b,about){
  const label=b.short||b.title;
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Study notes for ${esc(b.title)}: ${esc(about)}">
 <link rel="canonical" href="https://sid964.github.io/psychdesk/${b.id}.html">
-<title>${esc(label)} · PsychDesk</title><link rel="icon" href="./icons/icon-192.png"><script src="./reader-start.js?v=1"></script><link rel="prefetch" href="./fonts.css?v=2"><link rel="prefetch" href="./motion-tokens.css?v=silk-1"><link rel="prefetch" href="./silk-reader.css?v=silk-1"><link rel="prefetch" href="./reader-theme.css?v=6"><link rel="prefetch" href="./reader-page.css?v=3"><link rel="prefetch" href="./reader-place.js?v=b798c201"><link rel="prefetch" href="./reader-frame.js?v=262f6d96"><link rel="prefetch" href="./reader-type.js?v=1"><link rel="prefetch" href="./silk-reader.js?v=silk-3"><style>body{margin:0;background:#f7f4ec;color:#24211c;font:16px/1.6 system-ui,sans-serif}html[data-paper=dark] body{background:#000;color:#efeae0}</style></head><body><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
+<title>${esc(label)} · PsychDesk</title><link rel="icon" href="./icons/icon-192.png"><script src="./reader-start.js?v=student-1"></script><link rel="prefetch" href="./fonts.css?v=2"><link rel="prefetch" href="./motion-tokens.css?v=silk-1"><link rel="prefetch" href="./silk-reader.css?v=silk-1"><link rel="prefetch" href="./reader-theme.css?v=student-1"><link rel="prefetch" href="./reader-page.css?v=student-1"><link rel="prefetch" href="./reader-place.js?v=student-1"><link rel="prefetch" href="./reader-frame.js?v=student-1"><link rel="prefetch" href="./reader-type.js?v=1"><link rel="prefetch" href="./silk-reader.js?v=silk-3"><style>body{margin:0;background:#f7f4ec;color:#24211c;font:16px/1.6 system-ui,sans-serif}html[data-paper=dark] body{background:#000;color:#efeae0}</style></head><body><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
 `;
 }
 

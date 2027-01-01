@@ -239,7 +239,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  #main .psy-top-tools {grid-template-columns:1fr 1fr!important}
  #main .psy-top-tools .psy-input-label {grid-column:1/-1}
  #main .psy-detail {padding:24px!important}
- #main .shelf3d .shelf3d-about,.shelf3d-go {display:none!important}
+ #main .shelf3d .shelf3d-about {display:none!important}
  #main :is(.sticky-compose,.sticky-live,.focus-room-panel,.ref-quick-add) {padding:20px!important}
 }
 }
@@ -438,3 +438,22 @@ html:has(#main .clab) {background-color:var(--bg)}
 .syllabus-links {padding:6px 0 6px 20px;list-style:disc}
 .syllabus-links li {display:list-item!important}
 .syllabus-course input[type=checkbox] {margin-inline-end:6px;accent-color:var(--accent)}
+@media(max-width:899px){#main .shelf3d-info .shelf3d-go{display:flex!important;margin-top:8px}#main .shelf3d .shelf3d-info{bottom:78px}}
+body.companion-open #modalRoot .modal-overlay{z-index:2147483640!important}
+#companionLookupResults>section{display:grid;gap:8px;margin-block:12px}
+#companionLookupResults>section>h3{margin:0;color:var(--muted);font-size:13px}
+#companionLookupResults .lookup-more{min-height:44px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:899px){
+ #main .shelf3d-go .shelf3d-open{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+ #main .shelf3d-go{flex-wrap:wrap}
+}
+/* Reduced-motion/no-WebGL mobile fallback: keep the first study action above navigation. */
+@media(max-width:899px){
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-bookshelf-header{margin-bottom:18px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-books-grid{gap:24px 14px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy{display:flex;flex-direction:column;gap:3px}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy h3{order:0}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-read{order:1;min-height:44px;display:flex;align-items:center}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy span{order:2}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy p{order:3}
+}
