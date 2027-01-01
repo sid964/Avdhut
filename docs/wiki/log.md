@@ -13,3 +13,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Cycle 4: the Dictionary puts the term itself first; every search takes words in any order; an empty result says what to do and offers it. Not tried in a browser.
 - 2027-01-01 · Cycle 5: ← and → turn the notes in every book. Not tried in a browser.
 - 2027-01-01 · Cycle 6: importing a backup can be undone right afterwards, and Settings says when the last backup file was saved. Not tried in a browser.
+- 2027-01-01 · Cycle 7: a Focus session can have any length from 5 to 180 minutes. Not tried in a browser.

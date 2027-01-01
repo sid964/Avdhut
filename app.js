@@ -114,13 +114,14 @@ data.materials=Array.isArray(data.materials)?data.materials:[];data.stickies=Arr
 known=recordIds(data);
 let tab='today',taskFilter='upcoming',subjectFilter='all',recallSubjectFilter='all',focusTopicId='',flip=false,selectedReviewId=null;
 const timerKey=()=> 'psychdesk-timer-v2:'+storageKey;
+const focusLengths=[15,25,40,50],focusLength=n=>Number.isInteger(n)&&n>=5&&n<=180;
 const freshTimer=()=>({duration:25,remaining:25*60,endsAt:0,running:false,subjectId:data.subjects[0]?.id||'',startedTotal:25*60});
 function loadTimer(migrateLegacy=false){
  const fallback=freshTimer();
  try{
   const current=localStorage.getItem(timerKey());
   const previous=JSON.parse(current||(migrateLegacy?localStorage.getItem('psychdesk-timer-v1'):null)||'null');
-  if(!previous||![15,25,40,50].includes(previous.duration)||!Number.isFinite(previous.remaining)||previous.remaining<0||
+  if(!previous||!focusLength(previous.duration)||!Number.isFinite(previous.remaining)||previous.remaining<0||
    previous.startedTotal!==previous.duration*60||previous.remaining>previous.startedTotal||typeof previous.running!=='boolean'||
    !Number.isFinite(previous.endsAt)||typeof previous.subjectId!=='string')return fallback;
   if(previous.running)previous.remaining=Math.max(0,Math.min(previous.startedTotal,Math.ceil((previous.endsAt-Date.now())/1000)));
@@ -466,7 +467,8 @@ function renderFocus(extrasMarkup=''){
    <div class="focus-room-clock-column"><div class="timer-ring focus-room-ring" style="--focus-progress:${progress.toFixed(2)}%" aria-label="Remaining focus time ${clock(remaining)}"><div class="focus-room-clock-inner"><div class="focus-clock" id="clock" role="timer" aria-live="off">${clock(remaining)}</div><span>remaining</span></div></div></div>
    <div class="focus-room-settings">
     <div class="focus-room-field"><span class="focus-room-field-label">Length</span>
-     <div class="select-strip" role="group" aria-label="Session length">${[15,25,40,50].map(n=>`<button type="button" data-action="timerLength" data-min="${n}" aria-pressed="${timer.duration===n}" class="${timer.duration===n?'active':''}" ${timer.running?'disabled':''}>${n} min</button>`).join('')}</div>
+     <div class="select-strip" role="group" aria-label="Session length">${focusLengths.map(n=>`<button type="button" data-action="timerLength" data-min="${n}" aria-pressed="${timer.duration===n}" class="${timer.duration===n?'active':''}" ${timer.running?'disabled':''}>${n} min</button>`).join('')}</div>
+     <label class="focus-other">Your own <input id="focusOther" type="number" inputmode="numeric" min="5" max="180" step="1" placeholder="5 to 180" value="${focusLengths.includes(timer.duration)?'':timer.duration}" ${timer.running?'disabled':''}> min</label>
     </div>
     <div class="focus-room-field"><label for="focusSubject" class="focus-room-field-label">Subject</label><select id="focusSubject" ${timer.running?'disabled':''}><option value="">General study</option>${subjects.map(sub=>`<option value="${esc(sub.id)}" ${sub.id===timer.subjectId?'selected':''}>${esc(sub.name)}</option>`).join('')}</select></div>
     <div class="focus-room-actions">
@@ -705,7 +707,7 @@ function timerCommand(action,value){
    timer.runId=timer.runId||('focus-'+id());timer.running=true;timer.endsAt=Date.now()+timer.remaining*1000;
   }else if(action==='pause'){timer.running=false;}
   else if(action==='reset'){timer={...timer,running:false,remaining:timer.startedTotal,endsAt:0,runId:null};}
-  else if(action==='length'&&!timer.running&&[15,25,40,50].includes(value))timer={...timer,duration:value,remaining:value*60,startedTotal:value*60,runId:null,endsAt:0};
+  else if(action==='length'&&!timer.running&&focusLength(value))timer={...timer,duration:value,remaining:value*60,startedTotal:value*60,runId:null,endsAt:0};
   else if(action==='subject')timer.subjectId=value;
   else if(action==='finish'){logTimer();return;}
   else if(action==='undo'){
@@ -748,6 +750,11 @@ document.addEventListener('change',async event=>{
  const owner=storageKey;
  if(el.id==='focusNotify'&&el.checked)try{el.checked=await Notification.requestPermission()==='granted';}catch{el.checked=false;toast('Notifications are unavailable in this browser.');}
  if(owner===storageKey)commitChange(()=>{(data.preferences??={})[el.id==='focusSound'?'silentFocus':'focusNotify']=el.id==='focusSound'?!el.checked:el.checked;});
+});
+document.addEventListener('change',event=>{
+ if(event.target.id!=='focusOther'||!event.target.value)return;
+ const minutes=Number(event.target.value);
+ if(focusLength(minutes))timerCommand('length',minutes);else toast('Choose a whole number from 5 to 180 minutes.');
 });
 function tick(){if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));if(timer.remaining===0){autoFinish()}let el=$('#clock');if(el)el.textContent=clock(timer.remaining);const ring=document.querySelector('.focus-room-ring');if(ring){const total=Math.max(1,timer.startedTotal||timer.duration*60);if(typeof ring.style?.setProperty==='function')ring.style.setProperty('--focus-progress',Math.max(0,Math.min(100,(total-timer.remaining)/total*100)).toFixed(2)+'%');if(typeof ring.setAttribute==='function')ring.setAttribute('aria-label','Remaining focus time '+clock(timer.remaining));}const finish=$('[data-action="completeTimer"]');if(finish)finish.disabled=timer.startedTotal-timer.remaining<60}}
 setInterval(()=>{if(timer.running)tick();showCountdown();},700);
