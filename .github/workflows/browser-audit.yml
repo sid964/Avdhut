@@ -41,6 +41,8 @@ jobs:
             curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break
             sleep 1
           done
+      - name: Opening PsychDesk, from the first paint
+        run: node tests/startup-browser.cjs
       - name: Desktop bookshelf, dictionary, Focus and native PDF smoke
         run: node tests/desktop-bookshelf-browser.cjs
       - name: Transitions, closing dialogs and the shelf without 3D

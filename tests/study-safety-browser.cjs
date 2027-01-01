@@ -10,7 +10,7 @@ async function visit(browser,size,{tour=false,answer=route=>route.abort()}={}){
  const outside=[];await context.route(optional,route=>{outside.push(route.request().url());return answer(route);});
  if(!tour)await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
  const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
- return {context,page,errors,outside,go:async()=>{await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.PsychDeskConcepts);}};
+ return {context,page,errors,outside,go:async()=>{await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.PsychDeskCore?.ready);await page.evaluate(()=>PsychDeskFeatures.load('concepts'));}};
 }
 // Storage fails as a full disk does. 'main' leaves room for the small recovery draft only.
 const fill=(page,mode)=>page.evaluate(mode=>{
@@ -74,7 +74,7 @@ async function firstScreen(browser,size){
  assert.equal(await page.evaluate(()=>Boolean(window.PsychDeskCore)),false);
  assert.equal(await page.evaluate(()=>new Set([...document.querySelectorAll('#main a.desk-book-read')].map(a=>a.getAttribute('href'))).size),12,'twelve books before any script');
  hold=false;waiting.forEach(route=>route.continue());
- await page.waitForFunction(()=>window.PsychDeskConcepts&&!document.querySelector('[data-first-paint]'));
+ await page.waitForFunction(()=>window.PsychDeskCore?.ready&&!document.querySelector('[data-first-paint]'));
  assert.ok(outside.some(url=>/firebase/.test(url)));assert.ok(!outside.some(url=>/gsi/.test(url)),'Google consent waits until Drive is wanted');
  await page.click('#accountBtn');assert.match(await page.innerText('#modalRoot'),/works without an account/);await page.keyboard.press('Escape');
  // The welcome card covers no control and is easy to put away.

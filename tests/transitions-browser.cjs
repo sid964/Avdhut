@@ -32,7 +32,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
     assert.deepEqual(await look('.modal-exit'),before,'A closing dialog looks like the open one');
     await page.waitForFunction(()=>!document.querySelector('.modal-exit'));
     // A page arrives with a fade and a short step.
-    const frames=await page.evaluate(()=>{PsychDeskCore.setTab('dictionary');return document.querySelector('#main').getAnimations()[0].effect.getKeyframes().map(f=>[+f.opacity,Math.abs(parseFloat(f.transform.match(/\((-?[\d.]+)/)?.[1]||0))]);});
+    const frames=await page.evaluate(async()=>{await PsychDeskCore.setTab('dictionary');return document.querySelector('#main').getAnimations()[0].effect.getKeyframes().map(f=>[+f.opacity,Math.abs(parseFloat(f.transform.match(/\((-?[\d.]+)/)?.[1]||0))]);});
     assert.equal(frames[0][0],0);assert.ok(Math.max(...frames.map(f=>f[1]))<=24,'No page slides out from under the sidebar');
     // Forwards comes from the right, backwards from the left; then everything is still.
     const step=tab=>page.evaluate(tab=>{PsychDeskCore.setTab(tab);return parseFloat(document.querySelector('#main').getAnimations()[0].effect.getKeyframes()[0].transform.match(/\((-?[\d.]+)/)[1])},tab);
