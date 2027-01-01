@@ -344,7 +344,7 @@
     standalone.href = new URL('#companion/'+target.id+(target.anchor?'/'+encodeURIComponent(target.anchor):''),root).href;
     const fresh = !frame || active.id !== target.id || (target.anchor && active.anchor !== target.anchor);
     if (fresh) createFrame(target);
-    else {syncFrameRoute();if(wasHidden)try{frame.contentWindow.resumeVisibleReader?.();}catch{}}
+    else {syncFrameRoute();if(wasHidden)try{setReading(frame.contentDocument.documentElement.classList.contains('pd-reading')&&matchMedia('(min-width:900px)').matches);frame.contentWindow.resumeVisibleReader?.();}catch{}}
     if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
@@ -430,10 +430,9 @@
     // Explicit bookshelf navigation must not walk the iframe's chapter history.
     history.pushState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
     hide();
-    if (!main.querySelector('.desktop-bookshelf')) {
-      scroll = 0;
-      window.PsychDeskCore?.setTab('today');
-    }
+    // Re-render the shelf so the Continue reading link reflects the position just saved.
+    scroll = 0;
+    window.PsychDeskCore?.setTab('today');
   }
   back.addEventListener('click', exitToShelf);
   focus.addEventListener('click', () => setFocus(!focused));

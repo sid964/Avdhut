@@ -60,7 +60,7 @@
    if(now-stableSince<180&&now-started<3000)return requestAnimationFrame(apply);
    const topic=location.hash.split('~')[1];
    let target=topic&&(document.getElementById(topic)||document.getElementById('classroom-topic-'+topic)||document.getElementById('deep-topic-'+topic)||document.getElementById('topic-'+topic)||(dsm&&!topic.startsWith('question-')&&document.getElementById('guide-copy')));
-   if(topic?.startsWith('question-')&&(!target||!target.getClientRects().length)){
+   if(topic?.startsWith('question-')){
     const recall=document.querySelector('.pd-modes [data-pd-mode=recall],.modebar [data-mode=recall]');
     if(recall?.getAttribute('aria-pressed')!=='true'&&recall){
      recall.click();

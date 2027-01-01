@@ -440,3 +440,13 @@ body.companion-open #modalRoot .modal-overlay{z-index:2147483640!important}
  #main .shelf3d-go .shelf3d-open{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
  #main .shelf3d-go{flex-wrap:wrap}
 }
+/* Reduced-motion/no-WebGL mobile fallback: keep the first study action above navigation. */
+@media(max-width:899px){
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-bookshelf-header{margin-bottom:18px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-books-grid{gap:24px 14px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy{display:flex;flex-direction:column;gap:3px}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy h3{order:0}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-read{order:1;min-height:44px;display:flex;align-items:center}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy span{order:2}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy p{order:3}
+}

@@ -38,8 +38,8 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 - Notes save as you type. A recovery draft and up to eight earlier versions of each note are kept on the device. If the browser's storage is full, the editor stays open and offers **Retry saving**, **Copy text** and **Download .txt**.
 - **Dictionary searches stay on the device.** Only the **Search Wikipedia** button sends the words you typed to wikipedia.org. **Find research** sends them to Europe PMC and OpenAlex, also only when pressed.
 - Imported glossaries (`.csv`, `.jsonl` or `.ndjson`, with `term` and `definition`; `category`, `example` and `source` are optional) are kept in this browser and are not synced.
-- Backups contain notes and settings, not book files.
-- The app works offline after the first visit. The service worker downloads the larger readers in the background on first activation. Allow that download to finish before disconnecting.
+- Backups contain notes, cards, study logs, reading places, studied chapters, bookmarks, highlights, book notes and settings, not book files. Legacy browser-only book records are copied to the guest workspace, not silently assigned to a Google account. Export a guest backup and import it into your account only if you want to transfer that work.
+- The app works offline after the first visit. The service worker downloads the larger readers in the background during first installation. Allow the service worker to become active before disconnecting; this ensures all twelve readers are cached. A failed installation leaves the previous offline release intact.
 
 ## Working on the site
 

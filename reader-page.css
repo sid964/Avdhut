@@ -309,3 +309,18 @@ html.pd-reading:not(.pd-learn)[data-book=dsm5-2013] #viewport .reader article{ma
 html.pd-reading:not(.pd-learn) #viewport .pd-add-chapter{margin:4px 0!important;min-height:40px!important}
 html.is-embedded .pd-card-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.is-embedded body #selectionMenu button{min-height:44px}
+/* Practice filtering must work on a phone as well as on the desktop layout. */
+html[data-pd-mode=recall] #viewport .reader-copy,
+html[data-pd-mode=revise] #viewport :is(.self-check,.reader-opening,.module-diagrams,.classroom-source-extra,.module-objectives,.glossary-deep,.module-recap:not(.pd-revision),.classroom-research,.topic-study-figures,.classroom-source:not(.pd-revision *),.classroom-label,.classroom-map),
+html[data-pd-mode=revise] #viewport :is(.classroom-topic-body>p,.has-revision .classroom-module,.pd-revision>summary),
+html.pd-reading:not(.pd-learn) #viewport :is(.pd-note,.pd-act,.reader-subtitle,.reader>article>h2){display:none!important}
+html[data-pd-mode=revise] #viewport .classroom-topic[data-depth]{margin:8px 0!important;padding:0!important}
+html[data-pd-mode=revise] #viewport .classroom-topic[data-depth]>summary{padding:8px 0!important;margin:0!important;font-size:clamp(18px,2vw,24px)!important;gap:8px!important}
+html[data-pd-mode=revise] #viewport .topic-study-grid{margin:0!important;display:block!important}
+html[data-pd-mode=revise] #viewport .pd-revision ol{margin:0!important;padding-top:0!important}
+html[data-pd-mode=revise] #viewport .pd-revision li:first-child{padding-top:8px!important}
+/* The selected mode already identifies Revision; go straight to its first topic. */
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h2{display:none!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h3:first-of-type{margin:0 0 6px!important;padding:0!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>p:first-of-type{margin-top:0!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>ul:first-of-type{margin-top:4px!important}
