@@ -31,7 +31,8 @@ const narrowQuery=window.matchMedia?.('(max-width:1100px)'),narrow=()=>Boolean(n
 const detailBox=(id,html,under)=>'<div class="psy-detail-box'+(under?' is-under':'')+'" id="'+id+'"'+(html?'':' hidden')+'>'+html+'</div>';
 function openUnder(row,boxId='psyDefinitionDetail'){
  const box=$('#'+boxId),scope=row.closest('.psy-layout,.psy-timeline-layout');if(!box||!scope)return null;
- const top=row.getBoundingClientRect().top,again=box.previousElementSibling===row&&!box.hidden;
+ // A meaning that the search opened by itself is not closed by the first tap on its word: that tap asks for it.
+ const top=row.getBoundingClientRect().top,again=box.previousElementSibling===row&&!box.hidden&&!('auto' in box.dataset);delete box.dataset.auto;
  for(const el of scope.querySelectorAll('.psy-entry.active,.psy-timeline-card.active')){el.classList.remove('active');if(narrow())el.setAttribute('aria-expanded','false');}
  if(narrow()&&again){box.hidden=true;return null;} // A second tap closes it.
  row.classList.add('active');box.hidden=false;
@@ -279,6 +280,7 @@ document.addEventListener('input',e=>{
   if(narrow())dictSelected=q&&(filtered.length===1?filtered[0]:filtered.find(t=>t.term.toLocaleLowerCase()===q))?.id||'';
   else if(!filtered.some(t=>t.id===dictSelected))dictSelected=filtered[0]?.id||'';
   refreshDictionary();
+  if(narrow()&&dictSelected){const box=$('#psyDefinitionDetail');if(box)box.dataset.auto='';}
  }
  if(e.target?.id==='psyTimelineQuery'){
   timelineQuery=e.target.value;const filtered=timelineEntries();

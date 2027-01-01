@@ -53,7 +53,7 @@ const watch=()=>{
   // 3. Book pages open on their own paper, already laid out.
   for(const [id,theme,want] of [['biological-psychology-14e','dark','dark'],['dsm5-2013','dark','dark'],['biopsychology-pinel-11e','light','sepia'],['counseling-psychotherapy-corey-9e','dark','dark']]){
    t=await open(id+'.html',{seed:`localStorage.setItem('psychdesk-theme','${theme}')`});
-   await t.page.waitForFunction(()=>document.body.dataset.theme&&document.querySelector('#viewport h1,#viewport h2,main h1'),null,{timeout:30000});await t.page.waitForTimeout(800);
+   await t.page.waitForFunction(()=>document.body?.dataset.theme&&document.querySelector('#viewport h1,#viewport h2,main h1'),null,{timeout:30000});await t.page.waitForTimeout(800);
    const papers=new Set((await t.seen()).map(s=>s.theme).filter(Boolean));
    assert.deepEqual([...papers],[want],id+' never shows another paper first');
    assert.ok(await t.shift()<.1,id+' layout shift '+await t.shift());assert.deepEqual(t.errors,[]);await t.close();
