@@ -20,8 +20,9 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 14 | Settings opens with the cursor in the Syllabus checkbox instead of at the top | Low | The field lacked `data-quiet` | Added | `transitions-browser` |
 | 15 | White flash before the dark page | Low | Nothing told the browser the page was dark until the stylesheet arrived | `color-scheme` and the page colour are in the first bytes | recordings |
 | 16 | `favicon.ico` 404 on every book page | Low | The written-in page had no icon link | Added with the head | console |
+| 17 | Phone: typing a word exactly and then tapping it in the Dictionary closes its meaning | Medium | The search had already opened it, and a second tap closes | The first tap after an automatic opening keeps it open | `study-safety-browser` |
+| 20 | Reloading inside the World drops the reader on the page behind it | Medium | That page's files arrive after `restore()` has finished, and its `tab-changed` was written to the history as a new visit | `behind` names the page being fetched; its arrival no longer counts as a visit | `world-navigation-browser` |
 
 ## Known and open
 
-- `world-navigation-browser` fails at its "Every World destination" loop, before and after this work. The same steps work by hand and in a script with the same clicks. Cause not found.
 - The site's own metadata (canonical link, `og:url`, `sitemap.xml`) names `https://sid964.github.io/psychdesk/`. Since the repository was renamed on 1 January 2027 that address is a 404 and the site is at `/Avdhut/`. Renaming the repository back repairs every old link, bookmark and installed app at once; otherwise the metadata has to change. This is the owner's decision.

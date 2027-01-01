@@ -24,3 +24,5 @@ Writing one
 - Wait for a state, never for a time. Screens load their code when first opened, so `await PsychDeskCore.setTab(...)`.
 - Google is always mocked. Real sign-in, sync between two devices and Drive can only be checked by hand.
 - Software 3D in a test machine takes about 80 ms a frame, so long tasks measured there say nothing about a real computer.
+
+`page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.

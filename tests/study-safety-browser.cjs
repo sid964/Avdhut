@@ -118,7 +118,7 @@ async function cardsAndDictionary(browser){
  const today=await page.evaluate(()=>PsychDeskCore.today()),after=await cards();
  assert.equal(after.filter(card=>card.due>today&&card.reps===1&&card.interval===1).length,1);assert.equal(await page.evaluate(()=>PsychDeskCore.getData().reviews.length),1);
  // The schedule and the address survive a reload.
- await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.PsychDeskConcepts&&/My cards/.test(document.querySelector('#main h1')?.textContent));
+ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.PsychDeskCore?.ready&&/My cards/.test(document.querySelector('#main h1')?.textContent));
  assert.deepEqual(await cards(),after);assert.equal(await page.evaluate(()=>PsychDeskCore.dueCards().length),1);
  await page.click('.bottom-nav [data-tab=tools]');assert.match(await page.innerText('#main [data-tab=cards]'),/1 card is ready to review/);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
