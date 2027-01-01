@@ -18,7 +18,7 @@ async function read(browser, id) {
   await page.waitForFunction(() => document.querySelector('#companionWorkspace.has-reader-bar:not(.is-opening)'));
   const book = page.frameLocator('#companionFrame'), dsm = id === 'dsm5-2013';
   const frame = () => page.frames().find(f => new URL(f.url()).pathname.endsWith(id + '.html'));
-  const saved = () => frame().evaluate(() => Object.keys(localStorage).map(k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }).find(v => v && Array.isArray(v.highlights) && Array.isArray(v.done) && v.resume && (v.highlights.length || v.done.length || v.bookmarks.length)) || null);
+  const saved = () => frame().evaluate(() => parent.PsychDeskCore.getData().readers?.[KEY]||null);
   // One sidebar at a time, and the choice saved for the rest of PsychDesk is left alone.
   assert.equal(await page.locator('.desktop-rail').evaluate(e => e.offsetWidth), 76, 'icons beside an open book');
   assert.equal(await page.evaluate(() => localStorage.getItem('psychdesk-rail')), null);
@@ -44,7 +44,7 @@ async function read(browser, id) {
   assert.equal(look.modes, 'Learntrue,Revisefalse,Recallfalse');
   assert.ok(look.title < 300 && look.size >= 26 && look.dim >= 4.5, JSON.stringify(look));
   assert.ok(look.off <= 2 && look.over <= 0, JSON.stringify(look));
-  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',Tools,Focus');
+  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',All books,Tools,Focus');
 
   // Learn, Revise and Recall show different things, and Learn comes back where it was left.
   const shows = () => frame().evaluate(() => document.querySelector('.reader-shell,.reader').innerText);
@@ -69,9 +69,11 @@ async function read(browser, id) {
   await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 76); await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 0);
   if (!dsm) {
     // The list follows the reader, and a chapter with one module opens straight to its topics.
-    await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); });
-    await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000});
+    const third = async () => { await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}); };
+    await third();
     await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic[open]').count(), 0); await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic:not([open])').count(), 0);
+    // Folding takes the reader to the top of the page, where a book may have a figure before its first topic. Go back down once it has.
+    await frame().waitForFunction(() => { const t = document.querySelectorAll('.classroom-topic')[2], off = t.getBoundingClientRect().top - 90; if (Math.abs(off) > 4) { scrollTo({top:scrollY + off,behavior:'instant'}); return false; } return document.querySelectorAll('.study-topic[aria-current]').length === 1; }, null, {timeout:5000,polling:150});
     await toggle.click(); await list.waitFor(); await book.locator('.study-chapter:nth-of-type(2)>summary').click(); assert.ok(await book.locator('.study-chapter:nth-of-type(2) :is(.study-topic,.study-module>summary):visible').count());
     await book.locator('.study-topic[aria-current]').click(); await gone();
   }
@@ -82,7 +84,7 @@ async function read(browser, id) {
 
   // What the reader does is still saved by the book itself.
   await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = document.querySelector('.classroom-topic-body p[data-para],article p[data-para]'), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });
-  await book.locator(dsm ? '#highlightBtn' : '#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();
+  await book.locator('#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();
   await book.locator('#bookmarkBtn').click();
   await book.locator(dsm ? '#markBtn' : '.pd-mark').click(); await page.waitForTimeout(60);
   if (!dsm) assert.equal(await book.locator('.pd-mark').getAttribute('aria-pressed'), 'true');

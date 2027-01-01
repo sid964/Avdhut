@@ -34,12 +34,12 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 
 ## Your data
 
-- As a guest, everything stays in this browser. With Google sign-in, study data syncs to a Firestore document only your account can read. The synced copy is limited to 750,000 bytes; books are not part of it.
+- As a guest, everything stays in this browser. With Google sign-in, study data syncs to a Firestore document only your account can read. The synced copy is limited to 750,000 bytes; reader notes, places, studied chapters, highlights and bookmarks count toward that limit. Book files stay outside the snapshot.
 - Notes save as you type. A recovery draft and up to eight earlier versions of each note are kept on the device. If the browser's storage is full, the editor stays open and offers **Retry saving**, **Copy text** and **Download .txt**.
 - **Dictionary searches stay on the device.** Only the **Search Wikipedia** button sends the words you typed to wikipedia.org. **Find research** sends them to Europe PMC and OpenAlex, also only when pressed.
 - Imported glossaries (`.csv`, `.jsonl` or `.ndjson`, with `term` and `definition`; `category`, `example` and `source` are optional) are kept in this browser and are not synced.
-- Backups contain notes and settings, not book files.
-- The app works offline after the first visit. The largest note pages are kept once you have opened them.
+- Backups contain notes, cards, study logs, reading places, studied chapters, bookmarks, highlights, book notes and settings, not book files. Legacy browser-only book records are copied to the guest workspace, not silently assigned to a Google account. Export a guest backup and import it into your account only if you want to transfer that work.
+- The app works offline after the first visit. The service worker downloads the larger readers in the background during first installation. Allow the service worker to become active before disconnecting; this ensures all twelve readers are cached. A failed installation leaves the previous offline release intact.
 
 ## Working on the site
 
@@ -51,8 +51,14 @@ python3 -m http.server 8765      # then open http://127.0.0.1:8765
 
 - **Styles:** edit the source stylesheets, never `app.css`. Then run `node scripts/build-styles.cjs`; `--check` reports a stale bundle. Their order is in `styles.order.json`.
 - **Study notes:** see [BOOKS.md](BOOKS.md).
-- **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, and change the `?v=` of each changed file in `index.html`.
+- **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, change the `?v=` of each changed file wherever it is loaded, and run `node scripts/lock-versions.cjs`. The full list is in [release.md](docs/wiki/release.md).
 - **Deployment:** GitHub Pages publishes the root of `main`. `verify-live-release.yml` then compares the live files with the repository.
+
+### Reader links and saved data
+
+Use `PsychDeskTopics.href(bookId, partId, headingId)` for a link or `PsychDeskTopics.open(bookId, partId, headingId)` for navigation. Omitting the heading keeps the chapter route. Run `node scripts/build-topics.cjs` after rebuilding notes to refresh the heading index. Questions without a one-to-one heading use a question anchor within the reading part.
+
+The embedded readers use the active workspace snapshot. Original shared reader keys are retained and copied to the guest workspace. Sign-in on an empty account can import guest work. Cloud conflicts still use the account controls. Export a safety backup before resolving a conflict.
 
 ### Tests
 
@@ -66,6 +72,7 @@ node --test tests/site-consistency.test.cjs     # one file
 Browser tests need the local server above, and `playwright` (some also need `axe-core`):
 
 ```sh
+node tests/startup-browser.cjs         # what is on screen from the first paint onwards
 node tests/study-safety-browser.cjs    # full storage, slow hosts, dictionary privacy, card review
 node tests/site-screens-browser.cjs    # every screen at six widths
 node tests/shelf-3d-browser.cjs        # 3D bookshelf
@@ -76,6 +83,7 @@ node tests/concept-lab-browser.cjs     # Concept Lab
 
 ## More
 
+- [How PsychDesk works, and what has gone wrong before](docs/wiki/index.md)
 - [Google and Firebase setup](docs/google-setup.md)
 - [Third-party software, fonts, models and text](docs/ATTRIBUTION.md)
 - [Earlier release notes](docs/release-notes-2026.md)

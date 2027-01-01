@@ -279,13 +279,13 @@ export async function mountShelf({main,engine,onReady}) {
  const scene=new Scene(),camera=new PerspectiveCamera(30,1,.1,100);camera.position.z=10;
  const light=(color,power,x,y,z)=>{const l=new DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);};
  scene.add(new AmbientLight(0xffffff,.72));light(0xffffff,2.5,-3,5,7);light(0xbfd4ff,1.4,6,2,-5);light(0xffe9d0,.6,5,-3,6);
- let width=1,height=1,unit=1,small=false,full=false,stageH=1;
+ let width=1,height=1,unit=1,small=false,full=false,stageH=1,handover=null,arriving=true;
  function size(){
   const box=full?{width:document.documentElement.clientWidth,height:innerHeight}:stage.getBoundingClientRect();
   if(!box.width||!box.height)return;
   width=box.width;height=box.height;if(!full)stageH=height;small=width<760||width<=height;
   renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));renderer.setSize(width,height,false);
-  camera.aspect=width/height;camera.updateProjectionMatrix();unit=20*Math.tan(camera.fov*Math.PI/360)/height;if(!full)measure();wake();
+  camera.aspect=width/height;camera.updateProjectionMatrix();unit=20*Math.tan(camera.fov*Math.PI/360)/height;if(!full)measure();if(handover)matchCovers();else wake();
  }
 
  // --- Drawn surfaces ---------------------------------------------------------
@@ -310,10 +310,12 @@ export async function mountShelf({main,engine,onReady}) {
   const long=b.title.length>30;x.font="300 "+(long?54:78)+"px 'PsychDesk Display',Georgia,serif";let y=280;for(const l of lines(x,b.title,w-150)){x.fillText(l,w/2,y);y+=long?62:84;}
   x.font='italic 400 25px Georgia,serif';x.fillText([b.edition,b.year].filter(Boolean).join(' · '),w/2,y+12);x.fillRect(w/2-20,y+50,40,2);
   x.font='500 20px '+SANS;x.fillText('Begins with',w/2,h-190);x.font='italic 400 27px Georgia,serif';let f=h-150;for(const l of lines(x,b.first,w-180)){x.fillText(l,w/2,f);f+=34;}});
- const image=src=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.src=src;});
+ const image=src=>{const i=new Image();i.src=src;return i.decode().then(()=>i,()=>null);};
+ // The page keeps answering between one book and the next.
+ const breathe=()=>new Promise(done=>setTimeout(done,0));
+ const printed=art=>{const t=new CanvasTexture(art);t.colorSpace=SRGBColorSpace;t.anisotropy=8;return t;};
  // Covers without artwork keep the printed-title design the shelf already uses.
- const cover=(b,art)=>surface(760,973,(x,w,h)=>{
-  if(art){x.imageSmoothingQuality='high';x.drawImage(art,0,0,w,h);return;}
+ const cover=(b,art)=>art?printed(art):surface(760,973,(x,w,h)=>{
   x.fillStyle=b.board;x.fillRect(0,0,w,h);x.fillStyle=b.ink;x.font='600 23px '+SANS;x.fillText([b.edition,b.year].filter(Boolean).join(' · '),74,104);
   x.font="300 82px 'PsychDesk Display',Georgia,serif";const all=lines(x,b.title,w-140);let y=h/2-all.length*41+60;for(const l of all){x.fillText(l,72,y);y+=84;}
   x.font='600 23px '+SANS;x.fillText(b.author,74,h-76);});
@@ -323,7 +325,14 @@ export async function mountShelf({main,engine,onReady}) {
  const paper=o=>new MeshStandardMaterial({roughness:.95,...o});
  small=innerWidth<760;
  const art=await Promise.all(BOOKS.map(b=>b.cover?image('book-covers/'+b.cover):null));
- const kits=BOOKS.map((b,i)=>({w:BOOK_H*(b.size?b.size[0]/b.size[1]:760/973),edge:board({color:new Color(b.board)}),front:board({map:cover(b,art[i])}),spine:board({map:spine(b)}),back:board({map:back(b)}),page:paper({map:page(b)})}));
+ // The back cover and title page are out of sight on the shelf, so they are drawn once the shelf has settled (dress).
+ const cloth=b=>surface(8,8,x=>{x.fillStyle=b.board;x.fillRect(0,0,8,8);}),kits=[];
+ for(const [i,b] of BOOKS.entries()){
+  kits.push({w:BOOK_H*(b.size?b.size[0]/b.size[1]:760/973),edge:board({color:new Color(b.board)}),front:board({map:cover(b,art[i])}),spine:board({map:spine(b)}),back:board({map:cloth(b)}),page:paper({map:plain}),dressed:false});
+  await breathe();
+ }
+ function dress(i){const k=kits[i],b=BOOKS[i];if(k.dressed)return;k.dressed=true;k.back.map.dispose();k.back.map=back(b);k.page.map=page(b);}
+ function dressAll(i=0){if(gone||i>=N)return;const next=()=>{dress(i);dressAll(i+1);};window.requestIdleCallback?requestIdleCallback(next,{timeout:2000}):setTimeout(next,60);}
  const inner=paper({map:plain}),fibre=paper({color:0xe9e1cf}),side=paper({map:edges}),head=paper({map:heads});
  function build(copy){
   const b=BOOKS[copy%N],k=kits[copy%N],g=new Group(),t=.014,D=b.depth,e=k.edge;
@@ -365,7 +374,7 @@ export async function mountShelf({main,engine,onReady}) {
  }
  const spot=n=>{const r=d('[data-spot="'+n+'"]').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,h:r.height};};
  function place(dt){
-  const ease=1-Math.exp(-dt*7.5),scrolled=scroller.scrollTop,map=full?origin.h/height:1;
+  const ease=1-Math.exp(-dt*(arriving?4.6:7.5)),scrolled=scroller.scrollTop,map=full?origin.h/height:1;
   const R1=depth>0?spot(1):null,R2=depth>0?spot(2):null;let moving=false;
   for(const g of groups){
    const u=g.userData,o=offset(u.copy);wave(o,wp,wq);const sk=line(o,sp,sq,u.book);g.visible=near(u.copy)||layout<.15||u.copy===chosen;
@@ -383,6 +392,7 @@ export async function mountShelf({main,engine,onReady}) {
    // A book that wraps round the end of the row is off screen; it does not cross it.
    if(g.position.distanceToSquared(tp)>60&&mode==='browse'&&!full){g.position.copy(tp);g.quaternion.copy(tq);}
    if(g.position.distanceToSquared(tp)>1e-6||Math.abs(g.quaternion.dot(tq))<.999999||Math.abs(u.open-u.openTo)>.001)moving=true;
+   if(arriving&&Math.abs(o)<.5&&g.position.distanceToSquared(tp)<.002)arriving=false;
    g.position.lerp(tp,ease);g.quaternion.slerp(tq,ease);g.scale.lerp(ts,ease);
    u.open+=(u.openTo-u.open)*(1-Math.exp(-dt*5));u.hinge.rotation.y=-2.55*smooth(u.open);
   }
@@ -431,7 +441,7 @@ export async function mountShelf({main,engine,onReady}) {
  }
  function enter(){
   if(mode!=='browse')return;
-  to=Math.round(at);chosen=((to%COPIES)+COPIES)%COPIES;const b=BOOKS[chosen%N],u=groups[chosen].userData;
+  to=Math.round(at);chosen=((to%COPIES)+COPIES)%COPIES;dress(chosen%N);const b=BOOKS[chosen%N],u=groups[chosen].userData;
   returnFocus=document.activeElement;mode='detail';u.want=false;yaw=0;yawTo=-Math.PI*2;yawSpeed=0;reading=false;time=0;hover=-1;
   detail.setAttribute('aria-label',b.title);d('.shelf3d-sample h2').textContent=b.title;d('.shelf3d-by').textContent=b.author+' · from “'+b.first+'”';
   d('.shelf3d-excerpt').innerHTML=b.excerpt.split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ');
@@ -460,7 +470,7 @@ export async function mountShelf({main,engine,onReady}) {
  function arrive(id){
   if(!stage.isConnected||mode!=='browse'||full)return false;
   const i=BOOKS.findIndex(b=>b.id===id);if(i<0)return false;
-  size();goBook(i);at=to;show(i,true);place(.0001);
+  dress(i);handover=arriving=false;size();goBook(i);at=to;show(i,true);place(.0001);
   const g=groups[((to%COPIES)+COPIES)%COPIES],u=g.userData;
   g.position.set(0,0,2);g.quaternion.setFromEuler(new Euler(.05,.35,0));u.open=1;u.openTo=0;wake();return true;
  }
@@ -521,17 +531,19 @@ export async function mountShelf({main,engine,onReady}) {
  scroller.addEventListener('scroll',()=>wake(),{passive:true});
 
  // --- The label at the chosen book's corner -------------------------------------
- const tag=$('.shelf3d-tag');
+ // It is written once its book has arrived and its handwriting has loaded, never in a stand-in font.
+ const tag=$('.shelf3d-tag');let inked=false;
+ document.fonts.load("700 20px Caveat").catch(()=>{}).then(()=>{inked=true;wake();});
  function label(){
   const g=groups[((Math.round(at)%COPIES)+COPIES)%COPIES],u=g.userData;let best=null;
   for(const x of[-1,1])for(const z of[-1,1]){v.set(x*u.w/2,BOOK_H/2,z*BOOKS[u.book].depth/2).applyMatrix4(g.matrixWorld).project(camera);const p={x:(v.x+1)/2*width,y:(1-v.y)/2*height};if(!best||p.x-p.y*.4>best.x-best.y*.4)best=p;}
-  tag.style.opacity=mode!=='browse'||full||Math.abs(at-Math.round(at))>.3?0:1;
+  tag.style.opacity=arriving||!inked||mode!=='browse'||full||Math.abs(at-Math.round(at))>.3?0:1;
   tag.style.transform='translate('+clamp(best.x+10,8,width-tag.offsetWidth-10)+'px,'+Math.max(8,best.y-14)+'px)';
  }
 
  // --- One loop, only while something is moving and visible ------------------------
  let frame=0,last=0,visible=true,gone=false;
- function wake(){if(!frame&&visible&&!gone&&!document.hidden&&stage.isConnected){last=performance.now();frame=requestAnimationFrame(draw);}}
+ function wake(){if(!frame&&!handover&&visible&&!gone&&!document.hidden&&stage.isConnected){last=performance.now();frame=requestAnimationFrame(draw);}}
  function draw(now){
   frame=0;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;
   at+=(to-at)*(1-Math.exp(-dt*6.5));const near=turn(Math.round(at));if(near!==active&&mode==='browse')show(near);
@@ -551,7 +563,30 @@ export async function mountShelf({main,engine,onReady}) {
 
  function attach(){
   const shelf=main.querySelector('.desktop-bookshelf');if(!shelf||stage.parentElement===shelf)return;
-  shelf.classList.add('has-shelf3d');shelf.querySelector('.shelf3d-wait')?.remove();shelf.prepend(stage);requestAnimationFrame(()=>shelf.classList.remove('is-arriving'));sight.observe(stage);resize.observe(stage);size();
+  const waiting=shelf.querySelector('.shelf3d-wait'),covers=waiting?.querySelector('.shelf3d-still');
+  shelf.classList.add('has-shelf3d');shelf.prepend(stage);
+  handover=arriving&&covers?.firstElementChild?.offsetHeight?covers:null;
+  sight.observe(stage);resize.observe(stage);size();
+  if(!handover){waiting?.remove();stage.classList.remove('is-new');arriving=false;scene.updateMatrixWorld();renderer.render(scene,camera);return;}
+  // The stage has the same words in the same place, so only the covers are left to dissolve into their books.
+  waiting.querySelector('.shelf3d-info')?.remove();
+  const begin=()=>{if(handover!==covers)return;waiting.remove();handover=null;stage.classList.remove('is-new');wake();};
+  const fade=engine.play(covers,[{opacity:1},{opacity:0}],{duration:200});
+  covers.style.opacity='0';fade?fade.finished.then(begin,begin):begin();
+ }
+ // The flat covers already on the page become the books. Each book starts exactly over its own picture, as thin as
+ // the picture; the others wait further along the same row. Nothing leaves the page and nothing is ever missing from it.
+ function matchCovers(){
+  const home=stage.getBoundingClientRect(),pictures=handover.children;
+  for(const g of groups){
+   const u=g.userData,o=offset(u.copy),picture=pictures[Math.round(o)+2];
+   if(picture){
+    const r=picture.getBoundingClientRect(),s=picture.offsetHeight*unit/BOOK_H;
+    g.position.set((r.left+r.width/2-home.left-width/2)*unit,(height/2-(r.top+r.height/2-home.top))*unit,0);
+    g.quaternion.setFromEuler(e.set(0,0,-(parseFloat(getComputedStyle(picture).rotate)||0)*Math.PI/180,'XYZ'));g.scale.set(s,s,.02);
+   }else{wave(o+Math.sign(o)*7,g.position,g.quaternion);g.scale.setScalar(small?1.12:1.26);}
+  }
+  scene.updateMatrixWorld();renderer.render(scene,camera);
  }
  const api={rect,arrive,attach,get active(){return stage.isConnected&&!gone;},
   unmount(){
@@ -561,7 +596,11 @@ export async function mountShelf({main,engine,onReady}) {
   },
   // For tests.
   state:()=>({active,mode,full,moving:!!frame,layout:layoutTo,open:chosen===null?0:groups[chosen].userData.open,x:groups.map(g=>g.position.x),shown:groups.filter(g=>g.visible).map(g=>({book:BOOKS[g.userData.book].id,x:g.position.x,half:BOOKS[g.userData.book].depth/2*g.scale.x})).sort((a,b)=>a.x-b.x)})};
- for(const g of groups){wave(offset(g.userData.copy),g.position,g.quaternion);g.position.y-=5;}
- show(0,true);attach();onReady?.();
+ for(const g of groups){wave(offset(g.userData.copy),g.position,g.quaternion);g.scale.setScalar(small?1.12:1.26);}
+ show(0,true);
+ // Shaders compile and pictures reach the graphics card while the still covers are on the page, a little at a time.
+ await renderer.compileAsync(scene,camera);
+ for(const k of kits){renderer.initTexture(k.front.map);renderer.initTexture(k.spine.map);await breathe();}
+ stage.classList.add('is-new');attach();onReady?.();dressAll();
  return api;
 }

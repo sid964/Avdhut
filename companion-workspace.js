@@ -38,7 +38,7 @@
   host.id = 'companionWorkspace';
   host.hidden = true;
   host.setAttribute('aria-label', 'Book reading workspace');
-  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><div class="companion-type" aria-hidden="true" hidden></div><div class="companion-desk" hidden><div class="companion-desk-book desk-original-cover"></div><div class="companion-wait"><span class="companion-progress is-unknown" aria-hidden="true"><i></i></span><p class="companion-status" role="status"></p></div></div><div class="companion-cover" aria-hidden="true" hidden><div class="companion-desk-book desk-original-cover"></div></div></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
+  host.innerHTML = '<header class="companion-toolbar"><button type="button" class="companion-back">Bookshelf</button><h1 tabindex="-1"></h1><button type="button" class="companion-tools-toggle" aria-expanded="false" aria-controls="companionTools">Study tools</button><button type="button" class="companion-focus" aria-pressed="false">Focus mode</button><a class="companion-standalone" target="_blank" rel="noopener">Open separately ↗</a></header><div class="companion-body"><div class="companion-frame-slot"><div class="companion-type" aria-hidden="true" hidden></div><div class="companion-desk" hidden><div class="companion-desk-book desk-original-cover"></div><div class="companion-wait"><span class="companion-progress is-unknown" aria-hidden="true"><i></i></span><p class="companion-status" role="status"></p></div></div><div class="companion-cover" aria-hidden="true" hidden><div class="companion-desk-book desk-original-cover"></div></div></div><aside id="companionTools" class="companion-tools" aria-label="Study tools" hidden><div class="companion-resizer" role="separator" aria-label="Study tools width" aria-orientation="vertical" tabindex="0" aria-valuemin="260" aria-valuemax="480" aria-valuenow="320"></div><div class="companion-tool-content"><button type="button" class="companion-tools-close" aria-label="Close tools">Close</button><h2>Dictionary</h2><label for="companionLookup">Look up a concept</label><input id="companionLookup" type="search" placeholder="Search your bookshelf" autocomplete="off"><div id="companionLookupResults" aria-live="polite"></div><section class="companion-notes"><h2>Sticky notes</h2><form id="companionNoteForm"><label for="companionNote">Capture a thought</label><textarea id="companionNote" rows="4" maxlength="4500" required></textarea><button type="submit">Save note</button><p id="companionNoteStatus" role="status"></p></form><div id="companionRecentNotes"></div></section></div></aside></div>';
   main.after(host);
   const title = host.querySelector('h1');
   const back = host.querySelector('.companion-back');
@@ -111,7 +111,7 @@
   const resizer = host.querySelector('.companion-resizer');
   const core = () => window.PsychDeskCore;
   const textNode = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
-  let toolsOpen = false, lastSaved = '';
+  let toolsOpen = false, lastSaved = '', ready = false; // ready: the search data has been fetched, which happens on first use
   let width = 320;
   // `slide` is for the reader's own open and close. Focus mode clears the desk at once.
   function setTools(value, slide = false) {
@@ -123,29 +123,49 @@
       tools.inert = false;
     }
     toolsToggle.setAttribute('aria-expanded', String(value && !focused));
-    if (value && !focused) { renderLookup(); renderNotes(); window.PsychDeskFeatures?.load('dictionary').then(()=>{if(toolsOpen)renderLookup()}).catch(()=>{}); }
+    if (value && !focused) { renderLookup(); renderNotes(); ready = false; Promise.allSettled(['dictionary', 'lookup'].map(group => window.PsychDeskFeatures?.load(group))).then(() => { ready = true; if (toolsOpen) renderLookup(); }); }
   }
   function renderLookup() {
     results.replaceChildren();
-    const q = lookup.value.trim().toLocaleLowerCase();
-    if (q.length < 2) { results.append(textNode('p', 'Search indexed textbook headings or existing glossary terms.')); return; }
-    const entries = (window.PsychDeskKnowledge?.findTerms(q, 'All', false) || []).slice(0, 4);
-    for (const item of entries) {
-      const section = document.createElement('article');
-      section.append(textNode('h3', item.term), textNode('p', item.definition), textNode('small', 'Psychology Dictionary · ' + (item.category || 'General')));
-      results.append(section);
+    const q = lookup.value.trim();
+    if (q.length < 2) { results.append(textNode('p', 'Search the study notes and dictionary.')); return; }
+    if (!ready) { results.append(textNode('p', 'Getting the notes ready to search…')); return; }
+    const rows=window.PsychDeskTopics.search(q);
+    function group(label,items,render){
+      if(!items.length)return;
+      const section=document.createElement('section'),heading=textNode('h3',label+' · '+items.length);
+      section.append(heading);results.append(section);
+      let shown=0;
+      function more(){
+        section.querySelector('.lookup-more')?.remove();
+        for(const item of items.slice(shown,shown+12))section.append(render(item));
+        shown+=12;
+        if(shown<items.length){
+          const b=textNode('button','Show more ('+(items.length-shown)+')');b.type='button';b.className='lookup-more';b.onclick=more;section.append(b);
+        }
+      }
+      more();
     }
-    const rows = (window.PsychDeskBiologicalIndex || []).filter(item => [item.term,item.chapter,item.module,item.summary].join(' ').toLocaleLowerCase().includes(q)).slice(0, 6);
-    if (rows.length) results.append(textNode('h3', 'From Biological Psychology'));
-    for (const item of rows) {
-      const link = document.createElement('a');
-      link.href = bookURL('biological-psychology-14e').href;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.append(textNode('strong', item.term), textNode('small', [item.chapter, item.module, item.page ? 'p. ' + item.page : ''].filter(Boolean).join(' · ')));
-      results.append(link);
+    function linkFor([id,part,topic,title]){
+      const link=document.createElement('a');
+      link.href=window.PsychDeskTopics.href(id,part,topic);
+      link.append(textNode('strong',title),textNode('small',books[id]));
+      link.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();setTools(false);window.PsychDeskTopics.open(id,part,topic);
+      };
+      return link;
     }
-    if (!entries.length && !rows.length) results.append(textNode('p', 'No matching entries.'));
+    group('This book',rows.filter(r=>r[0]===active?.id),linkFor);
+    const lower=q.toLocaleLowerCase();
+    const entries=(window.PsychDeskKnowledge?.findTerms(q,'All',false)||[]).sort((a,b)=>Number(b.term.toLocaleLowerCase()===lower)-Number(a.term.toLocaleLowerCase()===lower)||Number(b.term.toLocaleLowerCase().includes(lower))-Number(a.term.toLocaleLowerCase().includes(lower)));
+    group('Dictionary',entries,item=>{
+      const section=document.createElement('article');
+      section.append(textNode('h3',item.term),textNode('p',item.definition),textNode('small',item.category||'General'));
+      return section;
+    });
+    group('Other books',rows.filter(r=>r[0]!==active?.id),linkFor);
+    if(!entries.length&&!rows.length)results.append(textNode('p','No matching entries.'));
   }
   function renderNotes() {
     recent.replaceChildren();
@@ -158,6 +178,13 @@
     }
   }
   toolsToggle.addEventListener('click', () => setTools(!toolsOpen, true));
+  // On a narrow window the book's own Tools button is inside its Menu, so the panel can always be closed from itself.
+  function closeTools() {
+    setTools(false, true); syncReader();
+    try { const bar = frame.contentDocument; [...bar.querySelectorAll('.pd-tools,.pd-more')].find(button => button.offsetWidth)?.focus({ preventScroll: true }); } catch { /* the book is being replaced */ }
+  }
+  tools.querySelector('.companion-tools-close').addEventListener('click', closeTools);
+  tools.addEventListener('keydown', event => { if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); closeTools(); } });
   lookup.addEventListener('input', renderLookup);
   host.querySelector('#companionNoteForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -205,13 +232,17 @@
     try {
       const url = new URL(frame.contentWindow.location.href);
       if (url.origin !== root.origin || url.pathname !== bookURL(active.id).pathname) return;
-      standalone.href = url.href;
+      standalone.href = new URL('#companion/'+active.id+(url.hash?'/'+encodeURIComponent(url.hash.slice(1)):''),root).href;
+      const chapter=frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
+      window.pdBookName=chapter?chapter+' · '+books[active.id]:books[active.id];
+      core()?.showCountdown();
       const next = '#companion/' + active.id + (url.hash ? '/' + encodeURIComponent(url.hash.slice(1)) : '');
-      if (location.hash !== next) history.replaceState(history.state, '', next);
+      // Only while the address is still the book's: on the way out it already names the page being returned to.
+      if (route() && location.hash !== next) history.replaceState(history.state, '', next);
       active.anchor = url.hash.slice(1);
       if (active.anchor.startsWith('read=')) {
         const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
-        if (heading && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read', JSON.stringify({ id: active.id, anchor: active.anchor, title: heading })); }
+        if (heading && frame.contentWindow.PsychDeskPlace?.begun() && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor.split('&')[0], title: heading })); }
       }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
@@ -278,7 +309,8 @@
   }
   // The book's own header takes over from this one as soon as it has drawn.
   window.PsychDeskCompanion = Object.freeze({
-    searchAll: () => window.PsychDeskExtras?.openSearch(), exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
+    searchAll: () => window.PsychDeskExtras?.openSearch(), lookup: text => { setFocus(false); lookup.value = text; setTools(true); lookup.focus(); },
+    exit: () => exitToShelf(), tools: () => { setTools(!toolsOpen, true); syncReader(); }, focus: () => { setFocus(!focused); syncReader(); },
     rail: flipRail, state: () => ({ tools: toolsOpen, focus: focused, rail: railState() }), progress: setProgress,
     reading: on => setReading(on && !host.hidden),
     // A book that cannot load shows its own message, under this window's header.
@@ -325,12 +357,16 @@
     if (wasHidden) lendRail(true);
     shell?.classList.add('companion-open');
     title.textContent = books[target.id];
-    if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
-    standalone.href = bookURL(target.id, target.anchor).href;
+    standalone.href = new URL('#companion/' + target.id + (target.anchor ? '/' + encodeURIComponent(target.anchor) : ''), root).href;
     const turned = frame && active.id === target.id && target.anchor && active.anchor !== target.anchor;
     const fresh = !frame || active.id !== target.id || (turned && !turnTo(target.anchor));
     if (fresh) createFrame(target);
-    else { tellFrame('psychdesk:reader-shown'); syncFrameRoute(); }
+    else {
+      // The page of notes has the window to itself again, as it was left: no reflow, so the place holds.
+      if (wasHidden) try { setReading(frame.contentDocument.documentElement.classList.contains('pd-reading') && matchMedia('(min-width:900px)').matches); } catch {}
+      tellFrame('psychdesk:reader-shown'); syncFrameRoute();
+    }
+    if (toolsOpen && !focused) { renderLookup(); renderNotes(); }
     if (wasHidden) {
       // A companion may replace its own document after loading its text chunks.
       // Reconcile its URL even when document.open() removes the hash listener.
@@ -358,6 +394,7 @@
     motion()?.still(frame);
     setFocus(false);
     host.hidden = true;
+    window.pdBookName='';core()?.showCountdown();
     main.hidden = false;
     window.dispatchEvent(new Event('psychdesk:reader-returned'));
     shell?.classList.remove('companion-open');
@@ -380,6 +417,32 @@
     if (target) show(target);
     else hide();
   }
+  function searchTopics(raw){
+    const q=String(raw||'').trim().normalize('NFKD').toLowerCase(),rows=window.PsychDeskTopicIndex||[],postings=window.PsychDeskTopicTerms||{};
+    if(q.length<2)return [];
+    const words=[...new Set(q.match(/[a-z][a-z0-9-]{2,}/g)||[])].filter(w=>Object.hasOwn(postings,w)).slice(0,24);
+    const counts=new Map();
+    for(const word of words)for(const i of postings[word])counts.set(i,(counts.get(i)||0)+1);
+    return rows.map((row,i)=>{
+      const title=row[3].toLowerCase(),hits=counts.get(i)||0;
+      const full=title===q?1000:title.startsWith(q)?600:title.includes(q)?400:0;
+      const heading=words.filter(w=>title.includes(w)).length;
+      const match=words.length>0&&hits>=Math.max(1,Math.ceil(words.length*.7));
+      return {row,score:full+heading*20+(match?hits*4:0),match:full>0||(heading>0&&heading+hits>=Math.max(1,Math.ceil(words.length*.7)))||match};
+    }).filter(x=>x.match).sort((a,b)=>b.score-a.score||a.row[3].localeCompare(b.row[3])).map(x=>x.row);
+  }
+  window.PsychDeskTopics=Object.freeze({
+    search:searchTopics,bookName:id=>books[id]||id,
+    href(id,part,topic=''){
+      if(!own(id)||![part,topic].every(v=>/^[\w.-]*$/.test(v)))return '';
+      return '#companion/'+id+'/'+encodeURIComponent('read='+part+(topic?'&topic='+topic:''));
+    },
+    open(id,part,topic){
+      const href=this.href(id,part,topic);
+      if(href)navigate(id,decodeURIComponent(href.split('/').pop()));
+      return Boolean(href);
+    }
+  });
   function navigate(id, anchor) {
     const next = '#companion/' + id + (anchor ? '/' + encodeURIComponent(anchor) : '');
     if (location.hash !== next) history.pushState(history.state, '', next);
@@ -391,10 +454,7 @@
     // Explicit bookshelf navigation must not walk the iframe's chapter history.
     history.pushState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
     hide();
-    if (!main.querySelector('.desktop-bookshelf')) {
-      scroll = 0;
-      window.PsychDeskCore?.setTab('today');
-    }
+    if (!main.querySelector('.desktop-bookshelf')) { scroll = 0; window.PsychDeskCore?.setTab('today'); } // The Today strip refreshes itself on psychdesk:reader-returned.
   }
   back.addEventListener('click', exitToShelf);
   focus.addEventListener('click', () => setFocus(!focused));
@@ -439,14 +499,19 @@
     const next = core()?.getStorageKey();
     if (noteScope !== next) {
       noteScope = next;
+      if(active&&frame)createFrame(active);
       note.value = '';
       noteStatus.textContent = '';
       lookup.value = '';
     }
+    if(active&&frame&&!host.hidden)try{frame.contentWindow.PsychDeskPlace?.refresh();}catch{}
     if (toolsOpen) { renderLookup(); renderNotes(); }
   }
+  window.addEventListener('psychdesk:other-tab',refreshAccount);
+  window.addEventListener('psychdesk:reader-account', refreshAccount);
   window.addEventListener('psychdesk:data-replaced', refreshAccount);
   window.addEventListener('psychdesk:account-ready', refreshAccount);
   window.addEventListener('psychdesk:changed', () => { if (toolsOpen) renderNotes(); });
   readRoute();
+  if (route()) core()?.routed?.(); // the Bookshelf waits behind the open book
 })();

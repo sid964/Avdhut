@@ -9,6 +9,8 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
   await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  // Screens other than the first are saved in the background, just after the first visit.
+  await page.evaluate(async()=>{for(const end=Date.now()+60000;Date.now()<end;await new Promise(r=>setTimeout(r,300)))if((await Promise.all(['world/index.html','world/world.js','world/world-ui.js','world/world.css'].map(p=>caches.match(new URL(p,location.href).href)))).every(Boolean))return;throw Error('The World was not saved for offline use');});
   await context.setOffline(true);
   await page.goto(base+'world/index.html',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('.world-places [data-visit]').count(),6);

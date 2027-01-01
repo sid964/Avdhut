@@ -41,6 +41,21 @@
   end.append(make('pd-search-all','Search all books',icon(ICON.search)+'<span>All books</span>',()=>desk.searchAll()));
   const split=document.createElement('span');split.className='pd-split';
   end.append(split,make('pd-tools','Dictionary and sticky notes',icon(ICON.tools),()=>{desk.tools();sync();}),make('pd-focus','Focus mode',icon(ICON.focus),()=>{desk.focus();sync();}));
+  const more=make('pd-more','Reader menu','Menu',()=>{
+   const modal=document.createElement('dialog');modal.className='pd-options';modal.setAttribute('aria-label','Reader menu');
+   function option(text,go){
+    const b=document.createElement('button');b.textContent=text;
+    b.onclick=()=>{modal.close();go();};modal.append(b);
+   }
+   for(const [selector,label] of WORDS.slice(2).filter(([,word])=>word!=='All books')){
+    const b=head.querySelector(selector);
+    if(b&&!b.disabled)option(label==='Save'?'Bookmark':label,()=>b.click());
+   }
+   option('Search all books',()=>desk.searchAll());
+   option('Close',()=>more.focus());
+   document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal();
+  });
+  end.append(more);
   for(const b of head.querySelectorAll('button:not([title])'))if(b.id!=='bookmarkBtn'&&b.id!=='toggleContents')b.title=b.textContent.trim();
   if(caption&&home){caption.title='Book overview';caption.addEventListener('click',()=>document.getElementById('homeBtn')?.click());}
   sync();
@@ -58,7 +73,7 @@
  const filtered=()=>!native().length&&!!$('.classroom-topic')&&!!$('.self-check-item');
  const mode=()=>native().length?nameOf(native().find(b=>b.getAttribute('aria-pressed')==='true')||native()[0]):own;
  // The page of notes labels its controls in words, like the edge of a proof sheet.
- const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-tools','Tools'],['.pd-focus','Focus']];
+ const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-search-all','All books'],['.pd-tools','Tools'],['.pd-focus','Focus']];
  function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q)){const say=b.dataset.says||word;if(b.dataset.word!==say)b.dataset.word=say;}}
  function setMode(next){
   const now=mode();if(next===now)return;
@@ -66,10 +81,61 @@
   if(filtered()){own=next;const recap=$('.pd-revision');if(recap)recap.open=next==='revise';}else native().find(b=>nameOf(b)===next)?.click();
   dress();scrollTo({top:spots[next]||0,behavior:'instant'});
  }
+ function cardActions(){
+  const items=$$('#viewport .self-check-item,#viewport details.q');
+  if(!items.length||items[0].querySelector('.pd-add'))return;
+  const part=typeof currentPart==='undefined'?current:currentPart;
+  if(!part)return;
+  const book=root.dataset.book;
+  function cards(p){
+   const checks=p.selfCheck||p.recall||[],notes=p.classroomNotes||[];
+   return checks.map((q,i)=>{
+    const note=notes.find(t=>t.headingId===q.topicId||t.recall?.question===q.question&&t.recall?.answer===q.answer)||(notes.length===1&&typeof currentPart==='undefined'?notes[0]:null);
+    // A module-wide question has no single heading. Link to that exact question.
+    const topic=note?.headingId||'question-'+i;
+    const source=parent.PsychDeskTopics.href(book,p.id,topic);
+    return {question:q.question,answer:q.answer,source,questionKey:book+'/'+p.id+'/'+i};
+   });
+  }
+  const rows=cards(part);
+  function add(button,records){
+   const core=parent.PsychDeskCore;
+   let count=0;
+   if(!core.commitChange(data=>{
+    const known=new Set(data.cards.map(c=>c.questionKey));
+    const pairs=new Set(data.cards.map(c=>JSON.stringify([c.question,c.answer])));
+    for(const row of records){
+     const pair=JSON.stringify([row.question,row.answer]);
+     if(!row.question||!row.answer||known.has(row.questionKey)||pairs.has(pair))continue;
+     data.cards.push({...row,id:core.id(),subjectId:'',due:core.today(),interval:0,reps:0});
+     known.add(row.questionKey);pairs.add(pair);count++;
+    }
+   }))return;
+   button.textContent=count?'Added '+count+' to My cards':'Already in My cards';
+   const status=$('#pd-card-status');if(status)status.textContent=button.textContent;
+  }
+  function control(label,records){
+   const b=document.createElement('button');b.type='button';b.className='pd-add';b.textContent=label;
+   b.onclick=()=>add(b,records);return b;
+  }
+  items.forEach((item,i)=>{
+   item.id='question-'+i;
+   if(rows[i])item.append(control('Add to My cards',[rows[i]]));
+  });
+  const status=document.createElement('span');status.id='pd-card-status';status.setAttribute('role','status');status.className='pd-card-status';
+  const bulk=control("Add this chapter’s questions",PARTS.filter(p=>p.chapterId===part.chapterId).flatMap(cards));bulk.classList.add('pd-add-chapter');
+  items[0].before(bulk,status);
+ }
  // reader-place.js reopens a chapter in the mode it was left in. Two books have their modes here.
  window.PsychDeskReaderFrame={mode:next=>{if(!reading()||!filtered()||!MODES.some(m=>m.toLowerCase()===next))return false;setMode(next);return true;}};
  function dress(){
   join();words();
+  const start=$("#continueBtn");
+  if(start){
+   const begun=window.PsychDeskPlace?.begun();
+   start.textContent=begun?"Continue":"Start";
+   const hint=$(".featured .note-hint");if(hint)hint.hidden=!begun;
+  }
   const on=reading(),key=location.hash,has=on&&(native().length>0||filtered());
   desk.reading?.(on&&wide.matches);
   if(key!==part){part=key;own='learn';spots={};shelf(false);}
@@ -77,7 +143,7 @@
   if(on&&filtered())root.dataset.pdMode=own;else delete root.dataset.pdMode;
   for(const b of $$('.pd-modes button')){b.disabled=!has;b.setAttribute('aria-pressed',String(has&&b.dataset.pdMode===mode()));}
   const bar=$('.pd-modes');if(bar)bar.hidden=!has;
-  if(on)page();
+  if(on){page();cardActions();}
   contents();footer();passed=null;spied=null;track();
   dispatchEvent(new Event('psychdesk:page'));
  }
@@ -128,7 +194,7 @@
   const foot=$('#footer');if(!foot)return;
   if(!foot.querySelector('.pd-spot')){const spot=document.createElement('span');spot.className='pd-spot';foot.prepend(spot);const line=document.createElement('div');line.className='progress-track';line.innerHTML='<span></span>';foot.prepend(line);}
   const search=$('#searchInput'),list=$$('#toc .topic');
-  if(search&&!search.value&&list.length){const at=list.findIndex(b=>b.getAttribute('aria-current')==='true');foot.querySelector('.pd-spot').textContent=at<0?'':'Notes '+(at+1)+'/'+list.length;}
+  if(search&&!search.value&&list.length){const at=list.findIndex(b=>b.getAttribute('aria-current')==='true');foot.querySelector('.pd-spot').textContent=at<0?'':'Chapter '+(at+1)+'/'+list.length;}
  }
  // The title moves into the header once it has scrolled away, and the contents follow the reader.
  function track(){
@@ -169,6 +235,47 @@
  // DSM-5 highlights from a button; it appears when there is something to highlight.
  if($('#footer'))document.addEventListener('selectionchange',()=>{const s=getSelection(),node=s.rangeCount&&!s.isCollapsed&&s.toString().trim()?s.anchorNode?.parentElement:null;root.classList.toggle('pd-selecting',!!node?.closest('p[data-para]'));});
  dress();
+ function selectionActions(){
+  let menu=$('#selectionMenu'),draft='';
+  const dsm=!menu;
+  if(dsm){
+   menu=document.createElement('div');menu.className='selection-menu';menu.id='selectionMenu';menu.hidden=true;document.body.append(menu);
+  }
+  function action(label,run,id){
+   const b=document.createElement('button');b.type='button';b.textContent=label;if(id)b.id=id;
+   b.onmousedown=e=>e.preventDefault();
+   b.onclick=()=>{
+    const quote=dsm?draft:selectionDraft?.quote;
+    if(!quote)return;
+    run(quote);menu.hidden=true;getSelection().removeAllRanges();
+   };
+   menu.append(b);
+  }
+  if(dsm){
+   action('Highlight',()=>highlight(),'highlightAction');
+   action('Quote to notes',quote=>{
+    const id=current.id;
+    state.notes[id]=[state.notes[id],'“'+quote+'”'].filter(Boolean).join('\n\n');
+    save();notes();
+   },'quoteToNotes');
+  }
+  action('Look up',quote=>desk.lookup(quote));
+  action('Make a card',quote=>{
+   const p=typeof currentPart==='undefined'?current:currentPart;
+   const topic=getSelection()?.anchorNode?.parentElement?.closest('.classroom-topic')?.id?.replace(/^classroom-topic-/,'')||p.classroomNotes?.[0]?.headingId||'';
+   parent.PsychDeskCore.cardForm({id:'',question:'',answer:quote,subjectId:'',source:parent.PsychDeskTopics.href(root.dataset.book,p.id,topic)});
+  });
+  document.addEventListener('selectionchange',()=>{
+   const s=getSelection();
+   if(menu.contains(document.activeElement)&&s.isCollapsed)return;
+   if(!dsm){inspectSelection();return;}
+   const para=s.anchorNode?.parentElement?.closest('p[data-para]');
+   draft=para&&para.contains(s.focusNode)?s.toString().trim():'';
+   menu.hidden=!draft;
+  });
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+ }
+ selectionActions();
  const watch=new MutationObserver(dress);for(const node of [bar(),view,$('#footerbar'),$('#studySidebar'),$('#toc')])if(node)watch.observe(node,{childList:true});
  addEventListener('psychdesk:reader-sync',sync);
  addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&!event.altKey&&!event.shiftKey&&event.key==='\\'){event.preventDefault();desk.rail();}});

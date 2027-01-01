@@ -136,3 +136,13 @@ body[data-screen=reader] .classroom-topic>summary .classroom-page {padding-right
  .is-embedded:not(.pd-reading) :is(.study-topic,.topic)[aria-current=true] {background:var(--study-active,var(--soft));color:var(--warm);font-weight:600!important}
 }
 @media (min-width:900px) and (max-width:1300px) {.is-embedded .top-caption small {display:none!important}}
+@media(max-width:649px){
+ html body #viewport .library .featured{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;padding:16px!important}
+ html body .featured .book-cover{align-self:center;width:min(60vw,190px)!important;max-width:100%;min-height:0!important}
+ html body #viewport .featured :is(.feature-copy,.feature-actions,.controls,button){width:100%!important;min-width:0;box-sizing:border-box}
+ html body #viewport .featured :is(.feature-actions,.controls){display:grid!important;grid-template-columns:1fr!important;gap:8px}
+}
+@media(max-width:649px){
+ html.is-embedded body #viewport .featured>div:not(.book-cover){min-width:0;width:100%}
+ html.is-embedded body #viewport .featured .book-cover{flex:none}
+}

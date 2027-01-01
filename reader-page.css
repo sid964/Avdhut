@@ -257,3 +257,84 @@ body[data-theme=dark] ::highlight(pd-blur-4) {color:transparent;text-shadow:0 0 
 body[data-theme=dark] ::highlight(pd-blur-5) {color:transparent;text-shadow:0 0 3.5px rgb(227 226 220/0.78)}
 body[data-theme=dark] ::highlight(pd-blur-6) {color:transparent;text-shadow:0 0 2px rgb(227 226 220/0.88)}
 body[data-theme=dark] ::highlight(pd-blur-7) {color:transparent;text-shadow:0 0 1px rgb(227 226 220/0.95)}
+.is-embedded #highlightBtn{display:none!important}
+.is-embedded body #selectionMenu:not([hidden]){display:flex!important;flex-wrap:wrap;justify-content:center;max-width:94vw;width:max-content;height:auto;z-index:150}
+.is-embedded body #selectionMenu button{min-height:42px;padding:6px 9px}
+/* Keep practice material in the first viewport. */
+html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:78px!important}
+html.pd-reading:not(.pd-learn) body #viewport :is(.reader-title,.reader>h1){font-size:clamp(20px,2.2vw,30px)!important;line-height:1.12!important;margin:6px 0!important;max-width:none!important;letter-spacing:-.02em!important}
+html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta,.reader-copy,article:not(.reader-shell),.self-check,.pd-revision ol,#coreyRevision,.revision-panel,.revision-panel>h3,#coreyRevision>h3){margin:0!important;padding-top:4px!important;padding-bottom:4px!important}
+html.pd-reading:not(.pd-learn) #viewport :is(.self-check>p,.self-check>h2,.self-check>.study-eyebrow,.reader-subtitle,.reader article>p.subtle){display:none!important}
+@media(max-width:899px){
+ html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:6px!important}
+ html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta) :is(.source-pill,.kicker,.pill){display:none!important}
+}
+html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
+.pd-options{width:min(88vw,310px);background:var(--paper,#121211);color:var(--ink,#fff);padding:8px;border:1px solid var(--hair,#333);border-radius:16px}
+.pd-options::backdrop{background:#0009}
+.pd-options button{display:block;width:100%;min-height:46px;padding:0 14px;text-align:left;color:inherit;background:none;border:0;border-radius:10px;font:500 16px/1.3 var(--pd-ui,system-ui)}
+.pd-options button:is(:hover,:focus-visible){background:var(--soft,#1e1d1b)}
+.pd-options button:last-child{margin-top:6px;border-top:1px solid var(--hair,#333);border-radius:0 0 10px 10px;color:var(--muted,#aaa)}
+html.is-embedded body :is(#topbar,header) button.pd-search-all{width:auto!important;padding:0 10px!important;gap:6px!important;white-space:nowrap!important}
+html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{padding:0!important}
+/* Beside the open Tools panel there is no room for it, and Tools searches the other books as well. */
+@media(min-width:900px) and (max-width:1120px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{display:none!important}}
+@media(max-width:899px){
+ html.is-embedded body :is(#topbar,header) :is(#bookmarkBtn,[data-open=notes],#notesBtn,#settingsBtn,#pdfBtn,.pd-search-all,.pd-tools,.pd-focus,.pd-split,.pd-rail),
+ html.is-embedded body #viewport .pd-fold,
+ html.pd-reading:not(.pd-learn) body #viewport .reader-meta-row.pd-dressed{display:none!important}
+ html.is-embedded body :is(#topbar,header) button.pd-more{display:inline-flex!important;align-items:center;width:auto!important;padding:0 12px!important}
+}
+@media(min-width:900px){
+ html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding:82px 0 0!important}
+}
+html.is-embedded body #viewport button.pd-add{display:inline-flex;padding:10px 14px;min-height:44px;border:1px solid currentColor;border-radius:10px;color:inherit;background:transparent;margin:12px 0;font:500 14px/1.4 system-ui}
+@media(min-width:900px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-bar.pd-more{display:none!important}}
+/* A book beside the open Tools panel is often narrow enough for this toolbar. The word stays while the panel is open, so the same press closes it. */
+@media(min-width:560px) and (max-width:899px){
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true]:not(#x){display:inline-flex!important;align-items:center;width:auto!important;min-height:44px!important;padding:0 7px!important;font-size:0!important}
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true] svg{display:none!important}
+ html.is-embedded body :is(#topbar,body>header) button.pd-tools[aria-pressed=true]::after{content:attr(data-word);font:600 12px/1 var(--pd-ui);text-decoration:underline;text-underline-offset:6px}
+}
+/* Shared mobile reading controls: one named toolbar, one mode row. */
+@media(max-width:899px){
+ html.is-embedded body :is(#topbar,body>header){grid-template-columns:1fr 1fr!important;gap:0!important;padding:0 8px!important;overflow:visible!important}
+ html.is-embedded body :is(#topbar,body>header) .top-caption{display:none!important}
+ html.is-embedded body :is(#topbar,body>header) :is(.top-start,div:first-child){grid-column:1;grid-row:1;min-width:0}
+ html.is-embedded body :is(#topbar,body>header) :is(.top-end,div:last-child){grid-column:2;grid-row:1;min-width:0}
+ html.is-embedded body :is(#topbar,body>header) :is(.pd-back,[data-word=Contents],[data-word=Search],.pd-more){min-width:0!important;min-height:44px!important;padding:0 7px!important;gap:4px!important;font-size:12px!important}
+ html.is-embedded body :is(#topbar,body>header) :is(.pd-back,[data-word=Contents],[data-word=Search]) svg{display:none!important}
+ html.is-embedded body :is(#topbar,body>header) :is([data-word=Contents],[data-word=Search]){font-size:0!important}
+ html.is-embedded body :is(#topbar,body>header) :is([data-word=Contents],[data-word=Search])::after{content:attr(data-word);font:600 12px/1 var(--pd-ui)}
+ html.is-embedded body :is(#topbar,body>header) #toggleContents::before{display:none!important}
+ html.is-embedded body :is(#topbar,body>header) .pd-back::after{content:'Back'}
+ html.is-embedded body :is(#topbar,body>header) .pd-back span{display:none!important}
+ html.is-embedded.pd-reading body :is(#topbar,body>header){height:96px!important;min-height:96px!important;grid-template-rows:48px 48px!important}
+ html.is-embedded.pd-reading body :is(#topbar,body>header) .pd-modes:not([hidden]){display:flex!important;grid-column:1/-1;grid-row:2;justify-content:center;gap:8px}
+ html.is-embedded.pd-reading .pd-modes button{min-height:44px!important;padding:0 16px!important}
+ html.is-embedded.pd-reading .pd-modes button[aria-pressed=true]{color:var(--ink)!important;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+ html.is-embedded.pd-reading :is(#coreyModes,#learningModes,.modebar [data-mode]){display:none!important}
+ html.is-embedded.pd-reading :is(.study-sidebar,.workspace>aside){top:96px!important;height:calc(100dvh - 96px)!important}
+ html.pd-reading:not(.pd-learn) body #viewport :is(.reader-shell,.reader){padding-top:8px!important}
+ html.pd-reading:not(.pd-learn) #viewport :is(.reader>.meta,.reader>.modebar,.reader>.pd-note,.classroom-toolbar){display:none!important}
+}
+html.pd-reading:not(.pd-learn)[data-book=dsm5-2013] #viewport :is(.reader>.meta,.reader>.modebar,.reader>.pd-note){display:none!important}
+html.pd-reading:not(.pd-learn)[data-book=dsm5-2013] #viewport .reader article{margin:0!important;padding-top:4px!important}
+html.pd-reading:not(.pd-learn) #viewport .pd-add-chapter{margin:4px 0!important;min-height:40px!important}
+html.is-embedded .pd-card-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.is-embedded body #selectionMenu button{min-height:44px}
+/* Practice filtering must work on a phone as well as on the desktop layout. */
+html[data-pd-mode=recall] #viewport .reader-copy,
+html[data-pd-mode=revise] #viewport :is(.self-check,.reader-opening,.module-diagrams,.classroom-source-extra,.module-objectives,.glossary-deep,.module-recap:not(.pd-revision),.classroom-research,.topic-study-figures,.classroom-source:not(.pd-revision *),.classroom-label,.classroom-map),
+html[data-pd-mode=revise] #viewport :is(.classroom-topic-body>p,.has-revision .classroom-module,.pd-revision>summary),
+html.pd-reading:not(.pd-learn) #viewport :is(.pd-note,.pd-act,.reader-subtitle,.reader>article>h2){display:none!important}
+html[data-pd-mode=revise] #viewport .classroom-topic[data-depth]{margin:8px 0!important;padding:0!important}
+html[data-pd-mode=revise] #viewport .classroom-topic[data-depth]>summary{padding:8px 0!important;margin:0!important;font-size:clamp(18px,2vw,24px)!important;gap:8px!important}
+html[data-pd-mode=revise] #viewport .topic-study-grid{margin:0!important;display:block!important}
+html[data-pd-mode=revise] #viewport .pd-revision ol{margin:0!important;padding-top:0!important}
+html[data-pd-mode=revise] #viewport .pd-revision li:first-child{padding-top:8px!important}
+/* The selected mode already identifies Revision; go straight to its first topic. */
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h2{display:none!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h3:first-of-type{margin:0 0 6px!important;padding:0!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>p:first-of-type{margin-top:0!important}
+html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>ul:first-of-type{margin-top:4px!important}

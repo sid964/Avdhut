@@ -22,7 +22,7 @@
    }
    chapters.push({id,number:i+1,title:c.title,...span(c.pages),modules:[{id:module,number:(i+1)+'.1',title:c.title,...span(c.pages),headings,readingPartId:module}]});
    studyParts.push({id:module,chapterId:id,moduleId:module,moduleNumber:(i+1)+'.1',title:c.title,...span(c.pages),content:[{type:'paragraph',text:c.intro}],
-    studySections:[],deepContentStart:1,deepTopics:[],topicNotes:[],selfCheck:c.topics.map(t=>({question:t.ask[0],answer:t.ask[1]})),classroomNotes:notes,classroomParagraphs:paragraphs,
+    studySections:[],deepContentStart:1,deepTopics:[],topicNotes:[],selfCheck:c.topics.map((t,j)=>({topicId:notes[j].headingId,question:t.ask[0],answer:t.ask[1]})),classroomNotes:notes,classroomParagraphs:paragraphs,
     classroomFigures:figures,keyVocabulary:[],learningObjectives:[],chapterSummary:[],coverageSummary:{factNotes:c.topics.reduce((n,t)=>n+t.points.length,0)}});
   });
   return {slug:book.id,storageKey:'psychdesk-reader:'+book.id,metadata:{title:book.title,authors:book.authors},pageMapping:{viewerPages:9999},chapters,appendices:[],backMatter:[],studyParts,

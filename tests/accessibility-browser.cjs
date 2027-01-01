@@ -30,7 +30,7 @@ const books=['social-psychology-branscombe-baron-14e','counseling-psychotherapy-
   await Promise.all(['dark','light'].map(async theme=>{
    const page=await open(theme,1280);
    for(const book of books){
-    await page.goto(base+book+'.html');await page.waitForFunction(()=>document.body.innerText.length>1000,null,{timeout:30000});
+    await page.goto(base+book+'.html');await page.waitForFunction(()=>document.body?.innerText.length>1000,null,{timeout:30000});
     await page.waitForTimeout(700);await check(page,book+' ('+theme+')');
    }
   }));

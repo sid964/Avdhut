@@ -90,13 +90,17 @@
   held.waiting=!state.studyMode&&!setMode(place.mode); // Research Methods keeps its mode for the whole book.
   put();
  }
+ // The book, chapter and moment of the last reading, for "Continue reading" and for choosing between two devices.
+ const BOOK=location.pathname.split('/').pop().replace('.html','');
+ function mark(at){state.readAt=at;state.bookId=BOOK;state.lastTitle=part()?.title||state.lastTitle;}
+ const begun=()=>!!(state.readAt||state.done?.length||state.resume?.percent||Object.keys(state.places||{}).length||Object.values(state.positions||{}).some(v=>v>0));
  function flush(){
   clearTimeout(timer);if(!unsaved||!here)return;unsaved=false;
   const at=Date.now();
   if(!state.places||typeof state.places!=='object')state.places={};
   state.places[here.id]={topic:here.topic,into:+here.into.toFixed(5),mode:here.mode,at};
   state.resume={...state.resume,partId:here.id,percent:0,at};
-  save();
+  mark(at);save();
  }
  function note(){
   const now=where();if(!now)return;
@@ -107,7 +111,7 @@
  function open(fresh=true){
   const p=part();if(!p)return;
   flush();
-  if(state.resume?.partId!==p.id){state.resume={...state.resume,partId:p.id,percent:0,at:Date.now()};save();}
+  if(state.resume?.partId!==p.id||!state.readAt){const at=Date.now();state.resume={...state.resume,partId:p.id,percent:0,at};mark(at);save();}
   const link=/^#read=[^&]+&topic=(.+)$/.exec(location.hash);
   if(link){
    try{wanted=decodeURIComponent(link[1]);}catch{wanted='';}
@@ -115,6 +119,7 @@
    history.replaceState(history.state,'',location.href.replace(/&topic=.*$/,''));
   }
   const topic=wanted,again=here?.id===p.id;wanted='';
+  if(/^question-\d+$/.test(topic))return hold({id:p.id,topic,start:true,mode:'recall'}); // reader-frame.js numbers the questions.
   if(topic&&!dsm&&find(topic))return jump(topic);
   if(dsm&&again){
    if(here.mode!==mode()){moved=true;note();} // Revise or Recall was just chosen.
@@ -132,7 +137,7 @@
  // To a topic of any chapter. The chapter that is already open is not drawn again.
  function go(id,topic){
   if(topic&&!dsm&&part()?.id===id&&find(topic))return jump(topic);
-  const route='read='+encodeURIComponent(id)+(topic&&!dsm?'&topic='+encodeURIComponent(topic):'');
+  const route='read='+encodeURIComponent(id)+(topic&&(!dsm||/^question-/.test(topic))?'&topic='+encodeURIComponent(topic):'');
   if(location.hash.slice(1)===route)renderRoute();else location.hash=route;
  }
  // The window changed its width, or the book is on the screen again.
@@ -170,6 +175,16 @@
   const link=event.target.closest?.('a[href^="#classroom-topic-"]');
   if(link){event.preventDefault();jump(decodeURIComponent(link.getAttribute('href').slice(17)));}
  },true);
- window.PsychDeskPlace={open,go,flush,find,mode,setMode,current:()=>where()||here};
+ // Another tab or device changed this book's marks: show them, without moving someone who is reading or writing.
+ const marked=s=>JSON.stringify([s.done,s.bookmarks,s.highlights,s.notes].map(x=>x||[]));
+ function refresh(){
+  const fresh=typeof readerStore==='undefined'?null:readerStore?.read?.();
+  if(!fresh||!Object.keys(fresh).length||marked(fresh)===marked(state))return;
+  if(document.activeElement?.closest('input,textarea,[contenteditable],dialog,#drawer'))return; // Their next save merges the other copy.
+  Object.assign(state,fresh);readerStore.adopt?.(fresh);
+  if(!part())dsm?library():renderLibrary();
+  else if(!hidden())dsm?reader(current,true):renderReader(currentPart,false);
+ }
+ window.PsychDeskPlace={open,go,flush,find,mode,setMode,begun,refresh,current:()=>where()||here};
  if(part())open();
 })();

@@ -234,7 +234,8 @@
   if(root.dataset.page==='home'&&!index)loadIndex().then(()=>{
    if(root.isConnected&&state.view==='home'){
     const focused=document.activeElement===root.querySelector('#clabSearch');
-    core.render();if(focused)main.querySelector('#clabSearch')?.focus({preventScroll:true});
+    const titled=document.activeElement===root.querySelector('h1');
+    core.render();if(focused)main.querySelector('#clabSearch')?.focus({preventScroll:true});else if(titled){const h=main.querySelector('.clab h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
    }
   }).catch(e=>{const status=root.querySelector('#clabSearchStatus');if(status)status.textContent=e.message+'. Check your connection and reopen Concept Lab.';});
  }

@@ -48,7 +48,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  .app-shell.academic-rail-collapsed {--rail:76px}
  .app-shell.companion-focused {--rail:0px}
  .app-shell.companion-open {height:100dvh!important;overflow:hidden!important}
- .app-shell .desktop-rail {grid-area:1/1!important;z-index:11!important;position:sticky!important;top:0!important;display:flex!important;flex-direction:column!important;width:var(--rail)!important;height:100dvh!important;margin:0!important;padding:20px 14px 88px!important;overflow:hidden auto!important;background:var(--nav)!important;border:0!important;border-right:1px solid var(--line)!important;scrollbar-width:none}
+ .app-shell .desktop-rail {grid-area:1/1!important;z-index:11!important;position:sticky!important;top:0!important;display:flex!important;flex-direction:column!important;width:var(--rail)!important;height:100dvh!important;margin:0!important;padding:20px 14px 136px!important;overflow:hidden auto!important;background:var(--nav)!important;border:0!important;border-right:1px solid var(--line)!important;scrollbar-width:none}
  .app-shell .rail-brand {background:none!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:10px!important;min-height:44px;margin:0 0 24px!important;padding:0 0 0 6px!important}
  .app-shell .rail-brand strong {flex:1;font:600 18px/1 var(--font-ui)!important;letter-spacing:-.03em!important;color:var(--ink)!important}
  .app-shell .rail-brand .brand-mark {display:grid!important;place-items:center;width:32px!important;height:32px!important;border-radius:9px!important;background:var(--ink)!important;color:var(--bg)!important;font:400 20px/1 var(--font-display)!important;box-shadow:none!important}
@@ -64,15 +64,16 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  .app-shell.academic-rail-collapsed .desktop-rail .rail-link {justify-content:center;padding:0!important}
  .academic-rail-collapsed .rail-group+.rail-group {border-top:1px solid var(--line);padding-top:18px}
  /* Account, Drive, theme and settings live at the foot of the sidebar. */
- .app-shell .topbar {grid-area:auto!important;position:fixed!important;z-index:13!important;left:0!important;bottom:0!important;top:auto!important;display:flex!important;align-items:center!important;gap:4px!important;width:calc(var(--rail) - 1px)!important;height:auto!important;margin:0!important;padding:12px 14px!important;background:var(--nav)!important;border:0!important;border-top:1px solid var(--line)!important}
+ .app-shell .topbar {grid-area:auto!important;position:fixed!important;z-index:13!important;left:0!important;bottom:0!important;top:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;align-items:center!important;gap:8px 4px!important;width:calc(var(--rail) - 1px)!important;height:auto!important;margin:0!important;padding:12px 14px!important;background:var(--nav)!important;border:0!important;border-top:1px solid var(--line)!important}
  .app-shell .topbar :is(.brand,.desktop-crumb) {display:none!important}
  .app-shell .topbar :is(.icon-btn,.account-chip,.drive-status-chip) {display:grid!important;place-items:center;flex:none;width:40px!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:10px!important;background:none!important;color:var(--muted)!important;box-shadow:none!important;font:600 13px/1.2 var(--font-ui)!important}
- .app-shell .topbar .account-chip {flex:1 1 0!important;order:-1;width:auto!important;padding:0 10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+ /* A row of its own: beside four icons, "Sign in" and "Sync conflict" were cut off. */
+ .app-shell .topbar .account-chip {flex:1 0 100%!important;order:-1;width:auto!important;padding:0 10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
  .app-shell .topbar .drive-status-chip {position:relative!important}
  .app-shell .topbar .drive-chip-label {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
  .app-shell .topbar .drive-status-dot {position:absolute!important;right:7px!important;bottom:8px!important;width:8px!important;height:8px!important;margin:0!important;border:2px solid var(--nav)}
  .academic-rail-collapsed .desktop-rail {padding-bottom:210px!important}
- .app-shell.academic-rail-collapsed .topbar {flex-direction:column!important;padding:12px 8px!important}
+ .app-shell.academic-rail-collapsed .topbar {flex-direction:column!important;flex-wrap:nowrap!important;padding:12px 8px!important}
  .app-shell.academic-rail-collapsed .topbar .account-chip {flex:none!important;width:60px!important;height:44px!important;padding:0!important;font-size:12px!important;line-height:1.2!important;white-space:normal!important;text-align:center}
  .app-shell.companion-focused :is(.desktop-rail,.topbar) {display:none!important}
  .app-shell #main {grid-area:1/2!important;display:grid!important;grid-template-columns:repeat(var(--columns),minmax(0,1fr))!important;column-gap:var(--gutter)!important;align-content:start!important;width:100%!important;max-width:1480px!important;margin:0 auto!important;padding:56px var(--edge) 96px!important}
@@ -220,8 +221,6 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main .shelf3d .shelf3d-about {display:block!important;position:static;width:auto;max-width:44ch!important;font:400 15px/1.5 var(--font-ui)!important;color:var(--muted)!important}
 .shelf3d-go {display:flex;gap:8px;margin-top:18px;pointer-events:auto}
 #main .shelf3d-go button {min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:600 14px/1 var(--font-ui)}
-.desktop-bookshelf .shelf3d canvas {transition:opacity .5s ease}
-.desktop-bookshelf.is-arriving .shelf3d canvas {opacity:0}
 
 /* 10. Phones and tablets: the same system, one column -------------------------- */
 @media (max-width:899px) {
@@ -240,7 +239,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  #main .psy-top-tools {grid-template-columns:1fr 1fr!important}
  #main .psy-top-tools .psy-input-label {grid-column:1/-1}
  #main .psy-detail {padding:24px!important}
- #main .shelf3d .shelf3d-about,.shelf3d-go {display:none!important}
+ #main .shelf3d .shelf3d-about {display:none!important}
  #main :is(.sticky-compose,.sticky-live,.focus-room-panel,.ref-quick-add) {padding:20px!important}
 }
 }
@@ -272,6 +271,8 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #companionWorkspace .companion-tools {background:var(--nav)!important}
 #companionWorkspace .companion-tool-content {padding:24px 20px!important;font:400 14px/1.55 var(--font-ui)!important}
 #companionWorkspace .companion-tool-content h2 {font:600 16px/1.3 var(--font-ui)!important}
+#companionWorkspace .companion-tool-content .companion-tools-close {float:right;margin:-12px -10px 0 12px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--muted)!important;font:600 13px/1 var(--font-ui)!important}
+#companionWorkspace .companion-tool-content .companion-tools-close:is(:hover,:focus-visible) {color:var(--ink)!important}
 #companionWorkspace .companion-tool-content :is(input,textarea,button) {border-radius:10px!important;min-height:44px}
 }
 @layer polish {
@@ -315,7 +316,7 @@ html[data-theme=dark] .app-shell .desktop-rail .rail-link.active {background:#1d
 #psychdeskTour .tour-progress-head,#psychdeskTour .tour-welcome-meta {letter-spacing:0!important;font-weight:600!important}
 /* The welcome card sits in the empty part of the sidebar, so it covers nothing */
 @media (min-width:900px) and (min-height:760px) {
- body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {top:auto!important;right:auto!important;left:12px!important;bottom:84px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:14px!important;box-shadow:0 8px 24px #0002!important}
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {top:auto!important;right:auto!important;left:12px!important;bottom:132px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:14px!important;box-shadow:0 8px 24px #0002!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-symbol {display:none!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:36px}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important;width:100%}
@@ -332,8 +333,8 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
 }
 @layer polish {
 #psychdeskTour h2 {font-family:var(--font-display)!important;font-weight:300!important;letter-spacing:-.035em!important}
-@media (min-width:900px) and (min-height:680px) and (max-height:759px) {
- body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {top:auto!important;right:auto!important;left:12px!important;bottom:76px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
+@media (min-width:900px) and (min-height:736px) and (max-height:759px) {
+ body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {top:auto!important;right:auto!important;left:12px!important;bottom:124px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span) {display:none!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:36px}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite button[data-tour-invite=start] {grid-column:1/-1!important;grid-row:auto!important}
@@ -399,9 +400,6 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
 #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-cover :is(.book3d-back,.book3d-spine,.book3d-head,.book3d-tail,.book3d-pages,.book3d-paper,.book3d-endpaper) {display:none!important}
 #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy {padding:0!important}
 
-/* The label waits until the books have left the shelf. */
-@media (prefers-reduced-motion:no-preference) {#main .shelf3d-tag {animation:shelf-tag .3s .55s ease-out backwards!important}}
-@keyframes shelf-tag {from {opacity:0}}
 /* On a short window the title gives way to the books. */
 @media (min-width:900px) {#main .desk-bookshelf-header h1 {font-size:clamp(72px,min(14.5vw,18.5svh),210px)!important}}
 @media (min-width:900px) and (max-height:860px) {
@@ -436,8 +434,29 @@ html:has(#main .clab) {background-color:var(--bg)}
 #main .desk-today-stat strong,#main .desk-today-stat span {display:block}
 #main .desk-today-stat span {color:var(--muted);font-size:13px}
 
-[data-syllabus-nav][hidden] {display:none!important}
+/* In the same layer as the rail's own display rule: an unlayered !important loses to a layered one. */
+@layer polish {#main .hero:not(.page-head)>h1+p {margin-top:12px!important}}
+@layer polish {:is(.app-shell .desktop-rail .rail-link,.bottom-nav .nav-item,[data-syllabus-nav])[hidden] {display:none!important}}
 .syllabus-course progress {display:block;width:100%;margin:12px 0;accent-color:var(--accent)}
 .syllabus-links {padding:6px 0 6px 20px;list-style:disc}
 .syllabus-links li {display:list-item!important}
 .syllabus-course input[type=checkbox] {margin-inline-end:6px;accent-color:var(--accent)}
+@media(max-width:899px){#main .shelf3d-info .shelf3d-go{display:flex!important;margin-top:8px}#main .shelf3d .shelf3d-info{bottom:78px}}
+body.companion-open #modalRoot .modal-overlay{z-index:2147483640!important}
+#companionLookupResults>section{display:grid;gap:8px;margin-block:12px}
+#companionLookupResults>section>h3{margin:0;color:var(--muted);font-size:13px}
+#companionLookupResults .lookup-more{min-height:44px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:899px){
+ #main .shelf3d-go .shelf3d-open{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+ #main .shelf3d-go{flex-wrap:wrap}
+}
+/* Reduced-motion/no-WebGL mobile fallback: keep the first study action above navigation. */
+@media(max-width:899px){
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-bookshelf-header{margin-bottom:18px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-books-grid{gap:24px 14px!important}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy{display:flex;flex-direction:column;gap:3px}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy h3{order:0}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-read{order:1;min-height:44px;display:flex;align-items:center}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy span{order:2}
+ #main .desktop-bookshelf:not(.has-shelf3d) .desk-book-copy p{order:3}
+}
