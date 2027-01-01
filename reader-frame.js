@@ -229,6 +229,13 @@
   // DSM-5 searches inside its contents, so the two open together.
   else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&$('#sidebar')&&wide.matches&&reading())shelf(true);
  },true);
+ // The arrows turn to the next or the last notes, unless a control, a field or a selection wants them.
+ document.addEventListener('keydown',event=>{
+  const turn={ArrowLeft:'#prevBtn',ArrowRight:'#nextBtn'}[event.key];
+  if(!turn||event.defaultPrevented||event.repeat||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||!reading()||$('dialog[open]')||root.classList.contains('pd-contents'))return;
+  if(event.target.closest?.('input,textarea,select,button,a,summary,audio,video,table,[contenteditable],[role]:not(main):not([role=main])')||!getSelection().isCollapsed)return;
+  const button=$(turn);if(button&&!button.disabled){event.preventDefault();button.click();}
+ });
  wide.addEventListener('change',()=>{shelf(false);dress();});
  // The page has a typeface of its own, so the reader's first font choice is named after it.
  new MutationObserver(()=>{const o=$('dialog[open] #fontChoice option[value=Georgia]');if(o&&o.textContent!=='Instrument Sans'&&reading()&&wide.matches)o.textContent='Instrument Sans';}).observe(document.body,{subtree:true,childList:true});
