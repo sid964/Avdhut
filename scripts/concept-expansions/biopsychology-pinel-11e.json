@@ -1491,37 +1491,49 @@
    0,
    0,
    "Neuroanatomy",
-   "Studies the organisation and structure of the nervous system across regions, pathways and cells."
+   "Studies the organisation and structure of the nervous system across regions, pathways and cells.",
+   null,
+   "neuroanatomy"
   ],
   [
    0,
    0,
    "Neurochemistry",
-   "Investigates the chemical processes and molecules involved in nervous system function."
+   "Investigates the chemical processes and molecules involved in nervous system function.",
+   null,
+   "neurochemistry"
   ],
   [
    0,
    0,
    "Neuroendocrinology",
-   "Studies communication and mutual regulation between nervous activity and hormone systems."
+   "Studies communication and mutual regulation between nervous activity and hormone systems.",
+   null,
+   "neuroendocrinology"
   ],
   [
    0,
    0,
    "Neuropathology",
-   "Investigates structural and functional changes associated with disease or injury of nervous tissue."
+   "Investigates structural and functional changes associated with disease or injury of nervous tissue.",
+   null,
+   "neuropathology"
   ],
   [
    0,
    0,
    "Neurophysiology",
-   "Examines electrical and other functional processes in neurons and neural circuits."
+   "Examines electrical and other functional processes in neurons and neural circuits.",
+   null,
+   "neurophysiology"
   ],
   [
    0,
    1,
    "Between-subjects design",
-   "Different participants receive the different experimental conditions, avoiding repeated exposure to every condition."
+   "Different participants receive the different experimental conditions, avoiding repeated exposure to every condition.",
+   null,
+   "between-subjects design"
   ],
   [
    0,
@@ -1531,67 +1543,88 @@
    [
     "compare",
     "Between subjects = different participants per condition ; Within subjects = same participants across conditions"
-   ]
+   ],
+   "within-subjects"
   ],
   [
    0,
    1,
    "Translational research",
-   "Links findings from basic research with investigations of their practical or clinical application."
+   "Links findings from basic research with investigations of their practical or clinical application.",
+   null,
+   "translational research"
   ],
   [
    1,
    0,
    "Cartesian dualism",
-   "A historical view treats mind and physical body as separate kinds of entities; biopsychology examines behaviour through their biological relationships."
+   "A historical view treats mind and physical body as separate kinds of entities; biopsychology examines behaviour through their biological relationships.",
+   null,
+   "cartesian dualism"
   ],
   [
    1,
    1,
    "Natural selection",
-   "Inherited variations that influence reproductive success can become more or less prevalent across generations."
+   "Inherited variations that influence reproductive success can become more or less prevalent across generations.",
+   null,
+   "natural selection"
   ],
   [
    1,
    1,
    "Homologous structures",
-   "Corresponding structures in species may reflect common evolutionary ancestry even when their present functions differ."
+   "Corresponding structures in species may reflect common evolutionary ancestry even when their present functions differ.",
+   null,
+   "homologous"
   ],
   [
    1,
    3,
    "Allele",
-   "One of the possible alternative forms of a gene."
+   "One of the possible alternative forms of a gene.",
+   null,
+   "alleles"
   ],
   [
    1,
    3,
    "Homozygous",
-   "For a particular gene locus, the inherited copies represent the same allele."
+   "For a particular gene locus, the inherited copies represent the same allele.",
+   null,
+   "homozygous"
   ],
   [
    1,
    3,
    "Heterozygous",
-   "For a particular gene locus, the copies inherited from the two parents differ."
+   "For a particular gene locus, the copies inherited from the two parents differ.",
+   null,
+   "heterozygous"
   ],
   [
    1,
    3,
    "Meiosis",
-   "Cell division produces reproductive cells with a reduced chromosome complement and enables genetic recombination."
+   "Cell division produces reproductive cells with a reduced chromosome complement and enables genetic recombination.",
+   null,
+   "meiosis"
   ],
   [
    1,
    3,
    "Mitosis",
-   "Cell division normally produces daughter cells with matching sets of chromosomes."
+   "Cell division normally produces daughter cells with matching sets of chromosomes.",
+   null,
+   "mitosis"
   ],
   [
    1,
    3,
    "Transcription",
-   "Genetic information in DNA is used to synthesise an RNA molecule."
+   "Genetic information in DNA is used to synthesise an RNA molecule.",
+   null,
+   "transcription"
   ],
   [
    1,
@@ -1601,55 +1634,72 @@
    [
     "flow",
     "DNA information > Transcription into RNA > Translation into protein"
-   ]
+   ],
+   "translation"
   ],
   [
    1,
    3,
    "DNA methylation",
-   "Chemical methyl groups on DNA can influence regulation of gene expression without changing the base sequence."
+   "Chemical methyl groups on DNA can influence regulation of gene expression without changing the base sequence.",
+   null,
+   "DNA methylation"
   ],
   [
    1,
    3,
    "Histone remodeling",
-   "Changes to DNA-associated histone proteins can alter accessibility of genes to the transcriptional machinery."
+   "Changes to DNA-associated histone proteins can alter accessibility of genes to the transcriptional machinery.",
+   null,
+   "histone remodeling"
   ],
   [
    2,
    0,
    "Central nervous system",
-   "Consists of brain and spinal cord, where information is integrated and many neural responses are organised."
+   "Consists of brain and spinal cord, where information is integrated and many neural responses are organised.",
+   null,
+   "central nervous system"
   ],
   [
    2,
    0,
    "Peripheral nervous system",
-   "Nerves outside the central nervous system connect it with sensory structures, muscles and organs."
+   "Nerves outside the central nervous system connect it with sensory structures, muscles and organs.",
+   null,
+   "peripheral nervous system"
   ],
   [
    2,
    0,
    "Sympathetic nervous system",
-   "This autonomic division coordinates many bodily changes associated with mobilisation and action."
+   "This autonomic division coordinates many bodily changes associated with mobilisation and action.",
+   null,
+   "sympathetic nervous system"
   ],
   [
    2,
    0,
    "Parasympathetic nervous system",
-   "This autonomic division contributes to functions such as digestion and restoration when active mobilisation is not required."
+   "This autonomic division contributes to functions such as digestion and restoration when active mobilisation is not required.",
+   null,
+   "parasympathetic nervous system"
   ],
   [
    2,
    2,
    "Axonal myelin",
-   "Insulating material around many axons increases conduction efficiency, with interruptions at nodes of Ranvier."
+   "Insulating material around many axons increases conduction efficiency, with interruptions at nodes of Ranvier.",
+   null,
+   "myelin"
   ],
   [
    2,
    2,
    "Oligodendrocytes",
-   "Glial cells form insulating myelin around axons in the central nervous system."
+   "Glial cells form insulating myelin around axons in the central nervous system.",
+   null,
+   "oligodendrocytes"
   ],
   [
    2,
@@ -1659,85 +1709,112 @@
    [
     "compare",
     "Oligodendrocytes = central myelin ; Schwann cells = peripheral myelin"
-   ]
+   ],
+   "Schwann cells"
   ],
   [
    2,
    2,
    "Dendritic spines",
-   "Small protrusions of dendrites frequently contain postsynaptic sites where neurons receive input."
+   "Small protrusions of dendrites frequently contain postsynaptic sites where neurons receive input.",
+   null,
+   "dendritic spines"
   ],
   [
    2,
    4,
    "Medulla",
-   "Lower brainstem structure containing circuits involved in essential autonomic functions."
+   "Lower brainstem structure containing circuits involved in essential autonomic functions.",
+   null,
+   "medulla"
   ],
   [
    2,
    4,
    "Pons",
-   "A brainstem structure participating in communication with the cerebellum and regulation of numerous functions."
+   "A brainstem structure participating in communication with the cerebellum and regulation of numerous functions.",
+   null,
+   "pons"
   ],
   [
    2,
    4,
    "Diencephalon",
-   "Forebrain region housing structures including the thalamus and hypothalamus."
+   "Forebrain region housing structures including the thalamus and hypothalamus.",
+   null,
+   "diencephalon"
   ],
   [
    2,
    4,
    "Hippocampus",
-   "A medial temporal structure important in several forms of memory and spatial processing."
+   "A medial temporal structure important in several forms of memory and spatial processing.",
+   null,
+   "hippocampus"
   ],
   [
    2,
    4,
    "Corpus callosum",
-   "Large bundle of fibres that connects cortical regions of the two cerebral hemispheres."
+   "Large bundle of fibres that connects cortical regions of the two cerebral hemispheres.",
+   null,
+   "corpus callosum"
   ],
   [
    3,
    0,
    "Sodium-potassium pump",
-   "Uses energy to move sodium and potassium across the neuronal membrane, maintaining concentration gradients."
+   "Uses energy to move sodium and potassium across the neuronal membrane, maintaining concentration gradients.",
+   null,
+   "sodium-potassium"
   ],
   [
    3,
    1,
    "Inhibitory postsynaptic potential (IPSP)",
-   "A postsynaptic electrical change that makes action potential generation less likely under typical conditions."
+   "A postsynaptic electrical change that makes action potential generation less likely under typical conditions.",
+   null,
+   "inhibitory postsynaptic"
   ],
   [
    3,
    1,
    "Depolarization",
-   "A decrease in the difference between membrane potential and zero can bring a neuron toward its firing threshold."
+   "A decrease in the difference between membrane potential and zero can bring a neuron toward its firing threshold.",
+   null,
+   "depolarize"
   ],
   [
    3,
    1,
    "Hyperpolarization",
-   "The intracellular voltage becomes more negative relative to the outside of the membrane."
+   "The intracellular voltage becomes more negative relative to the outside of the membrane.",
+   null,
+   "hyperpolarize"
   ],
   [
    3,
    2,
    "Voltage-gated ion channels",
-   "Changes in membrane voltage affect the opening of these channels, permitting ions to cross the membrane."
+   "Changes in membrane voltage affect the opening of these channels, permitting ions to cross the membrane.",
+   null,
+   "voltage-gated ion channels"
   ],
   [
    3,
    2,
    "Absolute refractory period",
-   "Following action potential initiation, another action potential cannot be triggered until the relevant channels recover."
+   "Following action potential initiation, another action potential cannot be triggered until the relevant channels recover.",
+   null,
+   "absolute refractory period"
   ],
   [
    3,
    2,
    "Relative refractory period",
-   "A stronger-than-usual stimulus may initiate a second action potential while the membrane has not fully recovered."
+   "A stronger-than-usual stimulus may initiate a second action potential while the membrane has not fully recovered.",
+   null,
+   "relative refractory period"
   ],
   [
    3,
@@ -1747,55 +1824,72 @@
    [
     "flow",
     "Myelinated segment = fast passive spread > Node = regenerate action potential > Next myelinated segment"
-   ]
+   ],
+   "nodes of ranvier"
   ],
   [
    3,
    3,
    "Ligand",
-   "A chemical molecule that binds to a particular receptor, potentially altering its activity."
+   "A chemical molecule that binds to a particular receptor, potentially altering its activity.",
+   null,
+   "ligand"
   ],
   [
    3,
    3,
    "Second messenger",
-   "Intracellular signalling molecules relay or amplify signals initiated at a membrane receptor."
+   "Intracellular signalling molecules relay or amplify signals initiated at a membrane receptor.",
+   null,
+   "second messenger"
   ],
   [
    3,
    3,
    "Reuptake",
-   "Transporters remove released transmitter from the synaptic space by moving it into cells."
+   "Transporters remove released transmitter from the synaptic space by moving it into cells.",
+   null,
+   "reuptake"
   ],
   [
    3,
    3,
    "Enzymatic degradation",
-   "Enzymes break down certain neurotransmitters, reducing their continuing action in the synapse."
+   "Enzymes break down certain neurotransmitters, reducing their continuing action in the synapse.",
+   null,
+   "enzymatic degradation"
   ],
   [
    3,
    4,
    "Glutamate",
-   "A major excitatory signalling molecule in the central nervous system, also important in synaptic plasticity."
+   "A major excitatory signalling molecule in the central nervous system, also important in synaptic plasticity.",
+   null,
+   "glutamate"
   ],
   [
    3,
    4,
    "GABA",
-   "A major inhibitory neurotransmitter in the adult central nervous system; its actions help regulate neuronal excitability."
+   "A major inhibitory neurotransmitter in the adult central nervous system; its actions help regulate neuronal excitability.",
+   null,
+   "GABA"
   ],
   [
    3,
    4,
    "Monoamine neurotransmitters",
-   "This group includes dopamine, serotonin and noradrenaline, with widely distributed modulatory effects."
+   "This group includes dopamine, serotonin and noradrenaline, with widely distributed modulatory effects.",
+   null,
+   "monoamine neurotransmitters"
   ],
   [
    4,
    0,
    "Spatial resolution",
-   "Describes the detail with which a brain measurement can distinguish activity or anatomy at different locations."
+   "Describes the detail with which a brain measurement can distinguish activity or anatomy at different locations.",
+   null,
+   "spatial resolution"
   ],
   [
    4,
@@ -1805,121 +1899,160 @@
    [
     "compare",
     "Spatial resolution = where activity is located ; Temporal resolution = when activity occurs"
-   ]
+   ],
+   "temporal resolution"
   ],
   [
    4,
    0,
    "BOLD signal",
-   "An indirect fMRI signal depends on changes in the oxygenation of blood accompanying neural activity."
+   "An indirect fMRI signal depends on changes in the oxygenation of blood accompanying neural activity.",
+   null,
+   "BOLD"
   ],
   [
    4,
    1,
    "Magnetoencephalography (MEG)",
-   "Detects magnetic fields associated with neuronal electrical activity to study their timing and distribution."
+   "Detects magnetic fields associated with neuronal electrical activity to study their timing and distribution.",
+   null,
+   "magnetoencephalography"
   ],
   [
    4,
    1,
    "Electromyography (EMG)",
-   "Electrodes record electrical activity produced by skeletal muscles."
+   "Electrodes record electrical activity produced by skeletal muscles.",
+   null,
+   "electromyography"
   ],
   [
    4,
    1,
    "Electrooculography (EOG)",
-   "Records changes in electrical potential related to movements of the eyes."
+   "Records changes in electrical potential related to movements of the eyes.",
+   null,
+   "electrooculography"
   ],
   [
    4,
    1,
    "P300",
-   "A positive event-related electrical component associated with processing a noteworthy stimulus, commonly occurring hundreds of milliseconds later."
+   "A positive event-related electrical component associated with processing a noteworthy stimulus, commonly occurring hundreds of milliseconds later.",
+   null,
+   "P300"
   ],
   [
    4,
    2,
    "Stereotaxic atlas",
-   "An anatomical coordinate system helps researchers localise particular neural structures consistently in experimental work."
+   "An anatomical coordinate system helps researchers localise particular neural structures consistently in experimental work.",
+   null,
+   "stereotaxic atlas"
   ],
   [
    4,
    3,
    "Gene knockout",
-   "Research animals can be engineered with a selected gene disabled to investigate its contribution to a phenotype."
+   "Research animals can be engineered with a selected gene disabled to investigate its contribution to a phenotype.",
+   null,
+   "knockout"
   ],
   [
    4,
    3,
    "Green fluorescent protein",
-   "A fluorescent marker used to make labelled cells or patterns of gene expression visible in research."
+   "A fluorescent marker used to make labelled cells or patterns of gene expression visible in research.",
+   null,
+   "green fluorescent protein"
   ],
   [
    5,
    0,
    "Accommodation",
-   "The lens changes shape to focus objects at different distances onto the retina."
+   "The lens changes shape to focus objects at different distances onto the retina.",
+   null,
+   "accommodation"
   ],
   [
    5,
    1,
    "Rhodopsin",
-   "A light-sensitive pigment in rods changes molecular state when struck by light, beginning the transduction process."
+   "A light-sensitive pigment in rods changes molecular state when struck by light, beginning the transduction process.",
+   null,
+   "rhodopsin"
   ],
   [
    5,
    1,
    "Purkinje effect",
-   "As light decreases, relative visual sensitivity shifts toward shorter wavelengths because rods contribute more strongly."
+   "As light decreases, relative visual sensitivity shifts toward shorter wavelengths because rods contribute more strongly.",
+   null,
+   "purkinje effect"
   ],
   [
    5,
    1,
    "Retinal ganglion cells",
-   "Receive input from retinal circuits and send axons that collectively form the optic nerve."
+   "Receive input from retinal circuits and send axons that collectively form the optic nerve.",
+   null,
+   "retinal ganglion cells"
   ],
   [
    5,
    2,
    "Lateral geniculate nucleus",
-   "A thalamic visual relay receives retinal signals and sends organised projections toward primary visual cortex."
+   "A thalamic visual relay receives retinal signals and sends organised projections toward primary visual cortex.",
+   null,
+   "lateral geniculate"
   ],
   [
    5,
    2,
    "Parvocellular layers",
-   "Visual relay layers especially associated with fine spatial detail and colour processing."
+   "Visual relay layers especially associated with fine spatial detail and colour processing.",
+   null,
+   "parvocellular"
   ],
   [
    5,
    2,
    "Magnocellular layers",
-   "Visual relay layers especially associated with rapidly changing stimuli and motion-related information."
+   "Visual relay layers especially associated with rapidly changing stimuli and motion-related information.",
+   null,
+   "magnocellular"
   ],
   [
    5,
    3,
    "Receptive field",
-   "The region of sensory space in which stimulation can influence the firing of a particular neuron."
+   "The region of sensory space in which stimulation can influence the firing of a particular neuron.",
+   null,
+   "receptive field"
   ],
   [
    5,
    3,
    "On-center cell",
-   "Light in the central receptive-field zone increases firing relative to illumination of the surrounding zone."
+   "Light in the central receptive-field zone increases firing relative to illumination of the surrounding zone.",
+   null,
+   "on-center"
   ],
   [
    5,
    3,
    "Off-center cell",
-   "Responds preferentially to reduced illumination in the centre of the receptive field, relative to its surround."
+   "Responds preferentially to reduced illumination in the centre of the receptive field, relative to its surround.",
+   null,
+   "off-center"
   ],
   [
    5,
    5,
    "Dorsal visual stream",
-   "Visual cortical pathway important for spatial processing and guiding visually directed action."
+   "Visual cortical pathway important for spatial processing and guiding visually directed action.",
+   null,
+   "dorsal"
   ],
   [
    5,
@@ -1929,493 +2062,656 @@
    [
     "compare",
     "Dorsal stream = spatial guidance and action ; Ventral stream = object identification"
-   ]
+   ],
+   "ventral"
   ],
   [
    6,
    0,
    "Primary sensory cortex",
-   "The first major cortical area reached by the information from a particular sensory system through its principal pathway."
+   "The first major cortical area reached by the information from a particular sensory system through its principal pathway.",
+   null,
+   "primary sensory cortex"
   ],
   [
    6,
    0,
    "Association cortex",
-   "Integrates information across cortical regions and can contribute to multimodal processing."
+   "Integrates information across cortical regions and can contribute to multimodal processing.",
+   null,
+   "association cortex"
   ],
   [
    6,
    1,
    "Basilar membrane",
-   "Vibration patterns at different cochlear positions contribute to the separation of sound frequencies."
+   "Vibration patterns at different cochlear positions contribute to the separation of sound frequencies.",
+   null,
+   "basilar membrane"
   ],
   [
    6,
    1,
    "Hair cells",
-   "Mechanical movement in the cochlea changes hair-cell signalling and thereby influences auditory nerve activity."
+   "Mechanical movement in the cochlea changes hair-cell signalling and thereby influences auditory nerve activity.",
+   null,
+   "hair cells"
   ],
   [
    6,
    1,
    "Medial geniculate nucleus",
-   "Thalamic relay participating in the auditory pathway to cerebral cortex."
+   "Thalamic relay participating in the auditory pathway to cerebral cortex.",
+   null,
+   "medial geniculate"
   ],
   [
    6,
    1,
    "Tinnitus",
-   "The experience of sound in the absence of a matching external acoustic stimulus."
+   "The experience of sound in the absence of a matching external acoustic stimulus.",
+   null,
+   "tinnitus"
   ],
   [
    6,
    2,
    "Stereognosis",
-   "The ability to identify an object by touch using information about its form, texture and other properties."
+   "The ability to identify an object by touch using information about its form, texture and other properties.",
+   null,
+   "stereognosis"
   ],
   [
    6,
    2,
    "Anterolateral system",
-   "A major ascending pathway carries information including pain and temperature signals."
+   "A major ascending pathway carries information including pain and temperature signals.",
+   null,
+   "anterolateral system"
   ],
   [
    6,
    2,
    "Dorsal-column medial-lemniscus pathway",
-   "A major ascending somatosensory pathway carries information related to discriminative touch and body position."
+   "A major ascending somatosensory pathway carries information related to discriminative touch and body position.",
+   null,
+   "dorsal-column"
   ],
   [
    6,
    4,
    "Olfactory bulbs",
-   "Receive signals from olfactory receptor neurons before processing and transmission to other brain regions."
+   "Receive signals from olfactory receptor neurons before processing and transmission to other brain regions.",
+   null,
+   "olfactory bulbs"
   ],
   [
    6,
    4,
    "Anosmia",
-   "A loss of the ability to detect odours that can arise from damage to peripheral or central olfactory systems."
+   "A loss of the ability to detect odours that can arise from damage to peripheral or central olfactory systems.",
+   null,
+   "anosmia"
   ],
   [
    6,
    4,
    "Ageusia",
-   "Loss of gustatory sensation, distinguished from impaired perception of flavour due to reduced smell."
+   "Loss of gustatory sensation, distinguished from impaired perception of flavour due to reduced smell.",
+   null,
+   "ageusia"
   ],
   [
    7,
    1,
    "Supplementary motor area",
-   "Secondary motor cortex participates in preparing and organising internally guided movement sequences."
+   "Secondary motor cortex participates in preparing and organising internally guided movement sequences.",
+   null,
+   "supplementary motor area"
   ],
   [
    7,
    1,
    "Premotor cortex",
-   "Secondary motor cortex contributes to selecting and preparing movements using cues and context."
+   "Secondary motor cortex contributes to selecting and preparing movements using cues and context.",
+   null,
+   "premotor cortex"
   ],
   [
    7,
    1,
    "Apraxia",
-   "Difficulty carrying out skilled purposeful actions is not adequately explained by simple weakness or sensory loss."
+   "Difficulty carrying out skilled purposeful actions is not adequately explained by simple weakness or sensory loss.",
+   null,
+   "apraxia"
   ],
   [
    7,
    4,
    "Muscle spindle",
-   "Sensory receptors respond to muscle length and changes in length, supplying feedback for movement control."
+   "Sensory receptors respond to muscle length and changes in length, supplying feedback for movement control.",
+   null,
+   "muscle spindles"
   ],
   [
    7,
    4,
    "Golgi tendon organ",
-   "Receptors associated with tendons provide information about muscle tension."
+   "Receptors associated with tendons provide information about muscle tension.",
+   null,
+   "golgi tendon"
   ],
   [
    8,
    0,
    "Neural plate",
-   "A sheet of developing embryonic cells folds to form the neural tube."
+   "A sheet of developing embryonic cells folds to form the neural tube.",
+   null,
+   "neural plate"
   ],
   [
    8,
    0,
    "Neural tube",
-   "The early embryonic structure from which the brain and spinal cord develop."
+   "The early embryonic structure from which the brain and spinal cord develop.",
+   null,
+   "neural tube"
   ],
   [
    8,
    0,
    "Radial migration",
-   "Many developing neurons travel along radial glial scaffolds to reach their eventual positions."
+   "Many developing neurons travel along radial glial scaffolds to reach their eventual positions.",
+   null,
+   "radial migration"
   ],
   [
    8,
    0,
    "Tangential migration",
-   "Developing cells may migrate along routes oriented across rather than radially outward from proliferative zones."
+   "Developing cells may migrate along routes oriented across rather than radially outward from proliferative zones.",
+   null,
+   "tangential migration"
   ],
   [
    8,
    0,
    "Growth cone",
-   "At the tip of a developing axon, specialised structures respond to guidance signals and direct extension."
+   "At the tip of a developing axon, specialised structures respond to guidance signals and direct extension.",
+   null,
+   "growth cone"
   ],
   [
    8,
    1,
    "Brain-derived neurotrophic factor",
-   "A neurotrophin influences survival, development and plasticity of certain neurons."
+   "A neurotrophin influences survival, development and plasticity of certain neurons.",
+   null,
+   "brain-derived"
   ],
   [
    8,
    1,
    "Necrosis",
-   "Cell death after severe damage differs mechanistically from regulated programmed cell death."
+   "Cell death after severe damage differs mechanistically from regulated programmed cell death.",
+   null,
+   "necrosis"
   ],
   [
    8,
    3,
    "Critical period",
-   "The development of a specific neural or behavioural function depends strongly on experience during a restricted interval."
+   "The development of a specific neural or behavioural function depends strongly on experience during a restricted interval.",
+   null,
+   "critical period"
   ],
   [
    8,
    3,
    "Sensitive period",
-   "Experience has an especially strong developmental effect during an interval, although change may still be possible afterward."
+   "Experience has an especially strong developmental effect during an interval, although change may still be possible afterward.",
+   null,
+   "sensitive period"
   ],
   [
    9,
    0,
    "Thrombosis",
-   "A blood clot forming within a vessel can interrupt brain perfusion and cause ischemic injury."
+   "A blood clot forming within a vessel can interrupt brain perfusion and cause ischemic injury.",
+   null,
+   "thrombosis"
   ],
   [
    9,
    0,
    "Embolism",
-   "Material carried through the circulation may lodge in a cerebral vessel and obstruct blood flow."
+   "Material carried through the circulation may lodge in a cerebral vessel and obstruct blood flow.",
+   null,
+   "embolism"
   ],
   [
    9,
    0,
    "Ischemic penumbra",
-   "Tissue surrounding a severely deprived region may be impaired yet still potentially viable for a period."
+   "Tissue surrounding a severely deprived region may be impaired yet still potentially viable for a period.",
+   null,
+   "penumbra"
   ],
   [
    9,
    1,
    "Contrecoup injury",
-   "Brain damage can occur opposite the impact site when the brain moves within the skull."
+   "Brain damage can occur opposite the impact site when the brain moves within the skull.",
+   null,
+   "contrecoup"
   ],
   [
    9,
    2,
    "Focal seizure",
-   "Abnormal seizure activity begins within a limited network in one cerebral hemisphere."
+   "Abnormal seizure activity begins within a limited network in one cerebral hemisphere.",
+   null,
+   "focal seizures"
   ],
   [
    9,
    2,
    "Generalized seizure",
-   "Seizure activity rapidly involves bilateral networks rather than remaining confined to a focal area."
+   "Seizure activity rapidly involves bilateral networks rather than remaining confined to a focal area.",
+   null,
+   "generalized seizure"
   ],
   [
    9,
    2,
    "Absence seizure",
-   "Brief interruption of awareness can occur with characteristic widespread electrical activity."
+   "Brief interruption of awareness can occur with characteristic widespread electrical activity.",
+   null,
+   "absence seizures"
   ],
   [
    9,
    3,
    "Lewy bodies",
-   "Abnormal intracellular protein inclusions are associated with Parkinson's disease and some neurocognitive disorders."
+   "Abnormal intracellular protein inclusions are associated with Parkinson's disease and some neurocognitive disorders.",
+   null,
+   "lewy"
   ],
   [
    10,
    0,
    "Bilateral medial temporal lobectomy",
-   "The historical surgical case of H.M. showed that removing medial temporal structures seriously impaired new lasting explicit memories."
+   "The historical surgical case of H.M. showed that removing medial temporal structures seriously impaired new lasting explicit memories.",
+   null,
+   "medial temporal"
   ],
   [
    10,
    1,
    "Semantic memory",
-   "Explicit knowledge about facts and meanings can be distinguished from recall of personal episodes."
+   "Explicit knowledge about facts and meanings can be distinguished from recall of personal episodes.",
+   null,
+   "semantic memories"
   ],
   [
    10,
    1,
    "Repetition priming",
-   "Prior exposure to an item improves certain later responses to it even without deliberate recollection."
+   "Prior exposure to an item improves certain later responses to it even without deliberate recollection.",
+   null,
+   "repetition priming"
   ],
   [
    10,
    2,
    "Engram",
-   "A proposed physical change or trace in neural tissue that represents learned information."
+   "A proposed physical change or trace in neural tissue that represents learned information.",
+   null,
+   "engram"
   ],
   [
    10,
    2,
    "Dual-trace theory",
-   "The persistence of hippocampal involvement in memory can differ depending on the kind of retrieval and its detailed contextual content."
+   "The persistence of hippocampal involvement in memory can differ depending on the kind of retrieval and its detailed contextual content.",
+   null,
+   "dual-trace"
   ],
   [
    10,
    3,
    "Entorhinal cortex",
-   "Provides important interfaces between hippocampus and neocortex and contains spatially responsive cell populations."
+   "Provides important interfaces between hippocampus and neocortex and contains spatially responsive cell populations.",
+   null,
+   "entorhinal cortex"
   ],
   [
    10,
    3,
    "Reference memory",
-   "In a repeatedly performed task, the information that remains relevant across trials is distinguished from trial-specific content."
+   "In a repeatedly performed task, the information that remains relevant across trials is distinguished from trial-specific content.",
+   null,
+   "reference memory"
   ],
   [
    11,
    0,
    "Insulin",
-   "A pancreatic hormone that helps regulate circulating glucose and energy storage, particularly after nutrient absorption."
+   "A pancreatic hormone that helps regulate circulating glucose and energy storage, particularly after nutrient absorption.",
+   null,
+   "insulin"
   ],
   [
    11,
    0,
    "Glucagon",
-   "A pancreatic hormone involved in mobilising stored energy and supporting circulating glucose availability."
+   "A pancreatic hormone involved in mobilising stored energy and supporting circulating glucose availability.",
+   null,
+   "glucagon"
   ],
   [
    11,
    1,
    "Homeostasis",
-   "Regulatory processes counter disturbances and help maintain physiological variables within functional ranges."
+   "Regulatory processes counter disturbances and help maintain physiological variables within functional ranges.",
+   null,
+   "homeostasis"
   ],
   [
    11,
    2,
    "Sensory-specific satiety",
-   "The attractiveness of a recently eaten food may decline relative to foods with different sensory properties."
+   "The attractiveness of a recently eaten food may decline relative to foods with different sensory properties.",
+   null,
+   "sensory-specific"
   ],
   [
    12,
    0,
    "Endocrine glands",
-   "Release hormonal signals into circulation, allowing communication with responsive tissues at a distance."
+   "Release hormonal signals into circulation, allowing communication with responsive tissues at a distance.",
+   null,
+   "endocrine glands"
   ],
   [
    12,
    0,
    "Exocrine glands",
-   "Release substances through ducts onto body surfaces or into body cavities rather than principally acting via blood-borne signalling."
+   "Release substances through ducts onto body surfaces or into body cavities rather than principally acting via blood-borne signalling.",
+   null,
+   "exocrine glands"
   ],
   [
    12,
    0,
    "Pulsatile hormone release",
-   "Hormonal output may occur in repeated bursts rather than at a constant concentration."
+   "Hormonal output may occur in repeated bursts rather than at a constant concentration.",
+   null,
+   "pulsatile"
   ],
   [
    12,
    1,
    "Wolffian ducts",
-   "Embryonic duct structures can develop into internal reproductive passages under appropriate androgenic signalling."
+   "Embryonic duct structures can develop into internal reproductive passages under appropriate androgenic signalling.",
+   null,
+   "wolffian"
   ],
   [
    12,
    1,
    "Müllerian ducts",
-   "Embryonic structures contribute to development of internal reproductive organs when not suppressed by specific developmental signals."
+   "Embryonic structures contribute to development of internal reproductive organs when not suppressed by specific developmental signals.",
+   null,
+   "mullerian"
   ],
   [
    12,
    2,
    "Aromatase",
-   "An enzyme converts certain androgen molecules into estrogens in tissues including the brain."
+   "An enzyme converts certain androgen molecules into estrogens in tissues including the brain.",
+   null,
+   "aromatase"
   ],
   [
    13,
    0,
    "Alpha waves",
-   "Rhythmic EEG activity often observed during relaxed wakefulness, especially when the eyes are closed."
+   "Rhythmic EEG activity often observed during relaxed wakefulness, especially when the eyes are closed.",
+   null,
+   "alpha waves"
   ],
   [
    13,
    0,
    "Delta waves",
-   "Slow, large-amplitude EEG rhythms characteristic of deeper non-REM sleep."
+   "Slow, large-amplitude EEG rhythms characteristic of deeper non-REM sleep.",
+   null,
+   "delta waves"
   ],
   [
    13,
    1,
    "Lucid dreaming",
-   "The dreamer is aware during the dream that they are dreaming."
+   "The dreamer is aware during the dream that they are dreaming.",
+   null,
+   "lucid dreaming"
   ],
   [
    13,
    3,
    "Melanopsin",
-   "A photopigment in specialised retinal cells contributes to signalling environmental light information to the circadian system."
+   "A photopigment in specialised retinal cells contributes to signalling environmental light information to the circadian system.",
+   null,
+   "melanopsin"
   ],
   [
    13,
    3,
    "Internal desynchronization",
-   "After a time-zone shift or other schedule disruption, internal biological rhythms can temporarily fall out of alignment with one another."
+   "After a time-zone shift or other schedule disruption, internal biological rhythms can temporarily fall out of alignment with one another.",
+   null,
+   "desynchronization"
   ],
   [
    13,
    4,
    "Reticular activating system",
-   "Brainstem networks contribute to cortical arousal and regulation of sleep-wake states."
+   "Brainstem networks contribute to cortical arousal and regulation of sleep-wake states.",
+   null,
+   "reticular activating system"
   ],
   [
    14,
    0,
    "Cross tolerance",
-   "Tolerance to one substance can reduce responsiveness to another substance that produces some similar physiological effects."
+   "Tolerance to one substance can reduce responsiveness to another substance that produces some similar physiological effects.",
+   null,
+   "cross"
   ],
   [
    14,
    0,
    "Metabolic tolerance",
-   "Changes in processing a substance alter the amount reaching its sites of action."
+   "Changes in processing a substance alter the amount reaching its sites of action.",
+   null,
+   "metabolic tolerance"
   ],
   [
    14,
    0,
    "Functional tolerance",
-   "Neural or other physiological adaptations reduce responsiveness at the sites where a substance acts."
+   "Neural or other physiological adaptations reduce responsiveness at the sites where a substance acts.",
+   null,
+   "functional tolerance"
   ],
   [
    14,
    1,
    "Conditioned compensatory responses",
-   "Cues associated with prior substance exposure can evoke physiological responses that oppose some substance effects."
+   "Cues associated with prior substance exposure can evoke physiological responses that oppose some substance effects.",
+   null,
+   "conditioned compensatory"
   ],
   [
    14,
    4,
    "Nucleus accumbens",
-   "Part of the ventral striatum linked with reinforcement learning and motivated behaviour through interactions with dopamine pathways."
+   "Part of the ventral striatum linked with reinforcement learning and motivated behaviour through interactions with dopamine pathways.",
+   null,
+   "nucleus accumbens"
   ],
   [
    15,
    0,
    "Cerebral commissures",
-   "Fibre pathways link structures across the two cerebral hemispheres, allowing interhemispheric communication."
+   "Fibre pathways link structures across the two cerebral hemispheres, allowing interhemispheric communication.",
+   null,
+   "cerebral commissures"
   ],
   [
    15,
    0,
    "Lateralization of function",
-   "Some operations are supported more strongly by one hemisphere, although both hemispheres participate in many activities."
+   "Some operations are supported more strongly by one hemisphere, although both hemispheres participate in many activities.",
+   null,
+   "lateralization"
   ],
   [
    15,
    1,
    "Commissurotomy",
-   "A historical surgical approach disconnected selected commissural pathways and made some interhemispheric functions experimentally distinguishable."
+   "A historical surgical approach disconnected selected commissural pathways and made some interhemispheric functions experimentally distinguishable.",
+   null,
+   "commissurotomy"
   ],
   [
    15,
    1,
    "Chimeric figures",
-   "Stimuli made from two differing visual halves allow studies of how separated hemispheres process and report visual information."
+   "Stimuli made from two differing visual halves allow studies of how separated hemispheres process and report visual information.",
+   null,
+   "chimeric"
   ],
   [
    15,
    3,
    "Broca's area",
-   "A left frontal cortical region associated with language production within a distributed language network."
+   "A left frontal cortical region associated with language production within a distributed language network.",
+   null,
+   "broca's area"
   ],
   [
    15,
    3,
    "Wernicke's area",
-   "A posterior temporal region traditionally associated with language comprehension, though modern views involve broader networks."
+   "A posterior temporal region traditionally associated with language comprehension, though modern views involve broader networks.",
+   null,
+   "wernicke's area"
   ],
   [
    15,
    4,
    "Surface dyslexia",
-   "Reading difficulty is especially apparent for irregularly spelled words when relying on spelling-to-sound patterns."
+   "Reading difficulty is especially apparent for irregularly spelled words when relying on spelling-to-sound patterns.",
+   null,
+   "surface dyslexia"
   ],
   [
    15,
    4,
    "Deep dyslexia",
-   "Acquired reading impairment can include semantic reading errors and particular difficulty reading unfamiliar words."
+   "Acquired reading impairment can include semantic reading errors and particular difficulty reading unfamiliar words.",
+   null,
+   "deep dyslexia"
   ],
   [
    16,
    0,
    "Sham rage",
-   "Historical observations of intense defensive-like behaviour in animals after certain brain manipulations informed research on emotion circuits."
+   "Historical observations of intense defensive-like behaviour in animals after certain brain manipulations informed research on emotion circuits.",
+   null,
+   "sham"
   ],
   [
    16,
    2,
    "Klüver-Bucy syndrome",
-   "A set of behavioural changes observed after temporal-lobe damage helped highlight the importance of limbic circuitry."
+   "A set of behavioural changes observed after temporal-lobe damage helped highlight the importance of limbic circuitry.",
+   null,
+   "kluver"
   ],
   [
    16,
    4,
    "Antibody",
-   "An immune protein binds specific molecular features of an antigen as part of adaptive immune responses."
+   "An immune protein binds specific molecular features of an antigen as part of adaptive immune responses.",
+   null,
+   "antibodies"
   ],
   [
    17,
    0,
    "Positive symptoms of schizophrenia",
-   "Experiences or behaviours added to typical functioning, such as hallucinations or delusional interpretations."
+   "Experiences or behaviours added to typical functioning, such as hallucinations or delusional interpretations.",
+   null,
+   "positive symptoms"
   ],
   [
    17,
    0,
    "Negative symptoms of schizophrenia",
-   "Reductions in ordinary capacities such as motivated activity, emotional expression or spontaneous speech."
+   "Reductions in ordinary capacities such as motivated activity, emotional expression or spontaneous speech.",
+   null,
+   "negative symptoms"
   ],
   [
    17,
    1,
    "Anhedonia",
-   "A reduced ability or tendency to experience pleasure is a feature of several psychiatric conditions."
+   "A reduced ability or tendency to experience pleasure is a feature of several psychiatric conditions.",
+   null,
+   "anhedonia"
   ],
   [
    17,
    1,
    "Selective serotonin reuptake inhibitors",
-   "A class of antidepressant medications affects serotonin signalling by inhibiting its transporter."
+   "A class of antidepressant medications affects serotonin signalling by inhibiting its transporter.",
+   null,
+   "SSRIs"
   ],
   [
    17,
    1,
    "Monoamine oxidase inhibitors",
-   "These medications inhibit enzymes that metabolise monoamine neurotransmitters."
+   "These medications inhibit enzymes that metabolise monoamine neurotransmitters.",
+   null,
+   "MAO inhibitors"
   ],
   [
    17,
    2,
    "Euthymia",
-   "A relatively stable mood state without a current marked manic or depressive episode."
+   "A relatively stable mood state without a current marked manic or depressive episode.",
+   null,
+   "euthymic"
   ],
   [
    17,
    4,
    "Tic",
-   "Sudden recurrent motor movement or vocalisation, often experienced with a preceding urge."
+   "Sudden recurrent motor movement or vocalisation, often experienced with a preceding urge.",
+   null,
+   "tics"
   ],
   [
    17,
    5,
    "Clinical trial phases",
-   "Drug research progresses through successive stages examining safety and therapeutic evidence before broader evaluation."
+   "Drug research progresses through successive stages examining safety and therapeutic evidence before broader evaluation.",
+   null,
+   "clinical trials"
   ]
  ]
 }

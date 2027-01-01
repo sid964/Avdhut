@@ -1162,7 +1162,9 @@
    0,
    2,
    "Epidemiology",
-   "Studies how often disorders appear and how their distribution varies across populations."
+   "Studies how often disorders appear and how their distribution varies across populations.",
+   null,
+   "epidemiology"
   ],
   [
    0,
@@ -1172,7 +1174,8 @@
    [
     "compare",
     "Point prevalence = current cases ; Lifetime prevalence = anyone who has had the disorder"
-   ]
+   ],
+   "lifetime prevalence"
   ],
   [
    0,
@@ -1182,55 +1185,72 @@
    [
     "flow",
     "A = baseline > B = intervention > A = withdrawal > B = reintroduction"
-   ]
+   ],
+   "ABAB design"
   ],
   [
    0,
    4,
    "Effect size",
-   "Quantifies how large a difference or association is, rather than just whether a statistical test is significant."
+   "Quantifies how large a difference or association is, rather than just whether a statistical test is significant.",
+   null,
+   "effect size"
   ],
   [
    0,
    4,
    "External validity",
-   "Concerns whether research findings extend beyond the particular people and conditions studied."
+   "Concerns whether research findings extend beyond the particular people and conditions studied.",
+   null,
+   "external validity"
   ],
   [
    0,
    4,
    "Internal validity",
-   "Concerns whether a design supports the claimed causal explanation instead of competing explanations."
+   "Concerns whether a design supports the claimed causal explanation instead of competing explanations.",
+   null,
+   "internal validity"
   ],
   [
    0,
    4,
    "Direction of effect problem",
-   "When variables covary, the association alone does not identify which variable changes the other."
+   "When variables covary, the association alone does not identify which variable changes the other.",
+   null,
+   "direction of effect problem"
   ],
   [
    0,
    4,
    "Analogue studies",
-   "Researchers model a phenomenon under more accessible or controlled circumstances rather than studying the full clinical condition directly."
+   "Researchers model a phenomenon under more accessible or controlled circumstances rather than studying the full clinical condition directly.",
+   null,
+   "analogue studies"
   ],
   [
    1,
    4,
    "Catharsis",
-   "In early psychodynamic accounts, recovering and expressing blocked emotion was thought to relieve distress."
+   "In early psychodynamic accounts, recovering and expressing blocked emotion was thought to relieve distress.",
+   null,
+   "catharsis"
   ],
   [
    1,
    4,
    "Free association",
-   "In psychoanalytic work, the client follows thoughts as they emerge instead of editing them for relevance or acceptability."
+   "In psychoanalytic work, the client follows thoughts as they emerge instead of editing them for relevance or acceptability.",
+   null,
+   "free association"
   ],
   [
    1,
    2,
    "Mental hygiene movement",
-   "Historical reform sought humane mental health care and prevention rather than punishment or neglect."
+   "Historical reform sought humane mental health care and prevention rather than punishment or neglect.",
+   null,
+   "mental hygiene movement"
   ],
   [
    2,
@@ -1240,85 +1260,112 @@
    [
     "compare",
     "Same predisposition = one environment may increase risk ; Different environment = risk may be reduced"
-   ]
+   ],
+   "genotype-environment interaction"
   ],
   [
    2,
    1,
    "Concordance rate",
-   "Describes how often both members of a related pair share the studied characteristic when one has it."
+   "Describes how often both members of a related pair share the studied characteristic when one has it.",
+   null,
+   "concordance rate"
   ],
   [
    2,
    1,
    "Adoption method",
-   "Compares resemblance to biological and adoptive relatives to investigate inherited and environmental influences."
+   "Compares resemblance to biological and adoptive relatives to investigate inherited and environmental influences.",
+   null,
+   "adoption method"
   ],
   [
    2,
    1,
    "Genotype",
-   "An individual's inherited genetic makeup, distinguished from its observable expression."
+   "An individual's inherited genetic makeup, distinguished from its observable expression.",
+   null,
+   "genotype"
   ],
   [
    2,
    4,
    "Attachment theory",
-   "Early relationships with caregivers can help shape expectations about safety and later interpersonal relationships."
+   "Early relationships with caregivers can help shape expectations about safety and later interpersonal relationships.",
+   null,
+   "attachment theory"
   ],
   [
    2,
    3,
    "Stimulus discrimination",
-   "Learned responding becomes selective when similar cues predict different outcomes."
+   "Learned responding becomes selective when similar cues predict different outcomes.",
+   null,
+   "discrimination"
   ],
   [
    2,
    3,
    "Extinction",
-   "In conditioning, a learned response can weaken when the expected consequence no longer follows."
+   "In conditioning, a learned response can weaken when the expected consequence no longer follows.",
+   null,
+   "extinction"
   ],
   [
    2,
    3,
    "Stimulus generalization",
-   "Learning about one cue can influence responses to other similar cues."
+   "Learning about one cue can influence responses to other similar cues.",
+   null,
+   "generalization"
   ],
   [
    3,
    0,
    "Cultural competence",
-   "Assessment should interpret behaviour in its cultural context instead of assuming the examiner's own norms apply universally."
+   "Assessment should interpret behaviour in its cultural context instead of assuming the examiner's own norms apply universally.",
+   null,
+   "cultural competence"
   ],
   [
    3,
    1,
    "Aphasia",
-   "Brain dysfunction can impair the use or understanding of language even when other abilities remain."
+   "Brain dysfunction can impair the use or understanding of language even when other abilities remain.",
+   null,
+   "aphasia"
   ],
   [
    3,
    2,
    "Brief Psychiatric Rating Scale",
-   "A clinician-rated instrument used to record and compare the severity of psychiatric symptoms."
+   "A clinician-rated instrument used to record and compare the severity of psychiatric symptoms.",
+   null,
+   "Brief Psychiatric Rating Scale"
   ],
   [
    3,
    3,
    "Projective tests",
-   "Ambiguous material is presented for interpretation; the examiner evaluates the responses rather than asking only fixed-choice questions."
+   "Ambiguous material is presented for interpretation; the examiner evaluates the responses rather than asking only fixed-choice questions.",
+   null,
+   "projective tests"
   ],
   [
    3,
    4,
    "Actuarial procedures",
-   "Assessment data are combined according to empirical rules rather than relying solely on a clinician's intuition."
+   "Assessment data are combined according to empirical rules rather than relying solely on a clinician's intuition.",
+   null,
+   "actuarial procedures"
   ],
   [
    4,
    0,
    "Coping strategies",
-   "Responses to stress may modify the stressful circumstances, change how the person responds emotionally, or do both."
+   "Responses to stress may modify the stressful circumstances, change how the person responds emotionally, or do both.",
+   null,
+   "coping strategies"
   ],
   [
    4,
@@ -1328,61 +1375,80 @@
    [
     "flow",
     "Appraised stressor > Hypothalamus and pituitary signals > Adrenal cortex = cortisol release"
-   ]
+   ],
+   "cortisol"
   ],
   [
    4,
    1,
    "B cells",
-   "Immune cells involved in making antibodies that recognise particular antigens."
+   "Immune cells involved in making antibodies that recognise particular antigens.",
+   null,
+   "B-cell"
   ],
   [
    4,
    1,
    "Antigens",
-   "Molecular features that can be recognised by the immune system, prompting specific immune reactions."
+   "Molecular features that can be recognised by the immune system, prompting specific immune reactions.",
+   null,
+   "antigens"
   ],
   [
    4,
    2,
    "Essential hypertension",
-   "Persistently elevated blood pressure not attributed to a single identifiable underlying medical cause."
+   "Persistently elevated blood pressure not attributed to a single identifiable underlying medical cause.",
+   null,
+   "essential hypertension"
   ],
   [
    5,
    1,
    "Blood-injection-injury phobia",
-   "Fear of blood or medical procedures can involve a distinctive fainting response, unlike many other phobic patterns."
+   "Fear of blood or medical procedures can involve a distinctive fainting response, unlike many other phobic patterns.",
+   null,
+   "blood-injection-injury"
   ],
   [
    5,
    0,
    "Anxiety sensitivity",
-   "Fearful interpretation of anxiety sensations, such as expecting that a racing heart has dangerous consequences."
+   "Fearful interpretation of anxiety sensations, such as expecting that a racing heart has dangerous consequences.",
+   null,
+   "anxiety sensitivity"
   ],
   [
    5,
    2,
    "Interoceptive conditioning",
-   "Internal bodily sensations can become cues that predict panic or other feared experiences."
+   "Internal bodily sensations can become cues that predict panic or other feared experiences.",
+   null,
+   "interoceptive conditioning"
   ],
   [
    5,
    2,
    "Exteroceptive conditioning",
-   "External cues linked with fear may themselves begin to evoke an anxiety response."
+   "External cues linked with fear may themselves begin to evoke an anxiety response.",
+   null,
+   "exteroceptive conditioning"
   ],
   [
    5,
    4,
    "Compulsions",
-   "Repetitive acts or mental rituals are performed in response to distress or rigid rules; relief can reinforce repetition."
+   "Repetitive acts or mental rituals are performed in response to distress or rigid rules; relief can reinforce repetition.",
+   null,
+   "compulsions"
   ],
   [
    5,
    4,
    "Obsessions",
-   "Intrusive unwanted thoughts, images or urges that repeatedly enter awareness and cause distress."
+   "Intrusive unwanted thoughts, images or urges that repeatedly enter awareness and cause distress.",
+   null,
+   "obsessions"
   ],
   [
    5,
@@ -1392,25 +1458,32 @@
    [
     "flow",
     "Feared cue > Anxiety rises > Ritual is not performed > New learning about the feared cue"
-   ]
+   ],
+   "response prevention"
   ],
   [
    5,
    4,
    "Body dysmorphic disorder",
-   "Distress centres on perceived defects in appearance and may involve repeated checking or comparison."
+   "Distress centres on perceived defects in appearance and may involve repeated checking or comparison.",
+   null,
+   "body dysmorphic disorder"
   ],
   [
    5,
    4,
    "Trichotillomania",
-   "Repeated hair pulling associated with hair loss and difficulty stopping, rather than ordinary grooming."
+   "Repeated hair pulling associated with hair loss and difficulty stopping, rather than ordinary grooming.",
+   null,
+   "trichotillomania"
   ],
   [
    6,
    0,
    "Double depression",
-   "An older descriptive term for a major depressive episode occurring against a background of persistent depressive symptoms."
+   "An older descriptive term for a major depressive episode occurring against a background of persistent depressive symptoms.",
+   null,
+   "double depression"
   ],
   [
    6,
@@ -1420,121 +1493,160 @@
    [
     "tree",
     "Depressive thinking :: Self ; World ; Future"
-   ]
+   ],
+   "cognitive triad"
   ],
   [
    6,
    1,
    "Learned helplessness",
-   "Repeated experience of uncontrollable outcomes may foster expectations that later efforts will also be ineffective."
+   "Repeated experience of uncontrollable outcomes may foster expectations that later efforts will also be ineffective.",
+   null,
+   "learned helplessness"
   ],
   [
    6,
    1,
    "Depressogenic schemas",
-   "Relatively enduring patterns of interpretation may make negative views easier to activate during stressful events."
+   "Relatively enduring patterns of interpretation may make negative views easier to activate during stressful events.",
+   null,
+   "depressogenic"
   ],
   [
    6,
    3,
    "Behavioural activation",
-   "Focuses on increasing involvement in meaningful or reinforcing activities to counter patterns of inactivity and avoidance."
+   "Focuses on increasing involvement in meaningful or reinforcing activities to counter patterns of inactivity and avoidance.",
+   null,
+   "behavioral activation"
   ],
   [
    6,
    3,
    "Interpersonal therapy",
-   "A structured approach to depression that concentrates on current relationship difficulties and major changes in social roles."
+   "A structured approach to depression that concentrates on current relationship difficulties and major changes in social roles.",
+   null,
+   "interpersonal therapy"
   ],
   [
    6,
    3,
    "Recurrence",
-   "A later depressive episode after a period of recovery, distinct from symptoms returning before the earlier episode has resolved."
+   "A later depressive episode after a period of recovery, distinct from symptoms returning before the earlier episode has resolved.",
+   null,
+   "recurrence"
   ],
   [
    8,
    1,
    "Compensatory behaviours",
-   "Behaviours intended to offset the effects of eating are characteristic of bulimia nervosa and distinguish it from binge-eating disorder."
+   "Behaviours intended to offset the effects of eating are characteristic of bulimia nervosa and distinguish it from binge-eating disorder.",
+   null,
+   "compensatory"
   ],
   [
    9,
    2,
    "Histrionic personality disorder",
-   "A pattern of excessive attention seeking and heightened emotional expression, conceptualised here within the DSM personality disorder framework."
+   "A pattern of excessive attention seeking and heightened emotional expression, conceptualised here within the DSM personality disorder framework.",
+   null,
+   "histrionic personality disorder"
   ],
   [
    9,
    5,
    "Psychopathy",
-   "The construct emphasises interpersonal, emotional and behavioural characteristics such as manipulation, limited remorse and persistent antisocial behaviour."
+   "The construct emphasises interpersonal, emotional and behavioural characteristics such as manipulation, limited remorse and persistent antisocial behaviour.",
+   null,
+   "psychopathy"
   ],
   [
    10,
    1,
    "Mesocorticolimbic dopamine pathway",
-   "A dopamine projection system involved in reward-related learning and reinforcement; substance effects can alter signalling within it."
+   "A dopamine projection system involved in reward-related learning and reinforcement; substance effects can alter signalling within it.",
+   null,
+   "mesocorticolimbic"
   ],
   [
    10,
    4,
    "Hallucinogens",
-   "Substances that may markedly alter perception and conscious experience."
+   "Substances that may markedly alter perception and conscious experience.",
+   null,
+   "hallucinogens"
   ],
   [
    10,
    0,
    "Psychoactive substances",
-   "Substances that affect mental processes through effects on the nervous system."
+   "Substances that affect mental processes through effects on the nervous system.",
+   null,
+   "psychoactive substances"
   ],
   [
    11,
    5,
    "Sexual dysfunction",
-   "A persistent difficulty in sexual response or experience, considered clinically in relation to distress and relevant context."
+   "A persistent difficulty in sexual response or experience, considered clinically in relation to distress and relevant context.",
+   null,
+   "sexual dysfunction"
   ],
   [
    12,
    0,
    "Alogia",
-   "Reduced production or richness of speech is a negative symptom rather than an unusual belief or perception."
+   "Reduced production or richness of speech is a negative symptom rather than an unusual belief or perception.",
+   null,
+   "alogia"
   ],
   [
    12,
    0,
    "Avolition",
-   "A decrease in initiating or continuing purposeful activity."
+   "A decrease in initiating or continuing purposeful activity.",
+   null,
+   "avolition"
   ],
   [
    12,
    0,
    "Flat affect",
-   "Visible emotional expression is markedly limited even though internal experience cannot be inferred from appearance alone."
+   "Visible emotional expression is markedly limited even though internal experience cannot be inferred from appearance alone.",
+   null,
+   "flat affect"
   ],
   [
    12,
    3,
    "Endophenotypes",
-   "Measurable intermediate characteristics are studied as possible links between inherited vulnerability and a complex disorder."
+   "Measurable intermediate characteristics are studied as possible links between inherited vulnerability and a complex disorder.",
+   null,
+   "endophenotypes"
   ],
   [
    12,
    3,
    "Candidate genes",
-   "Research examines selected genes as possible contributors to susceptibility, without implying that a single gene determines the disorder."
+   "Research examines selected genes as possible contributors to susceptibility, without implying that a single gene determines the disorder.",
+   null,
+   "candidate genes"
   ],
   [
    12,
    5,
    "Cognitive remediation",
-   "Structured practice targets difficulties in mental skills and functioning in people with schizophrenia."
+   "Structured practice targets difficulties in mental skills and functioning in people with schizophrenia.",
+   null,
+   "cognitive remediation"
   ],
   [
    13,
    3,
    "Amyloid plaques",
-   "Deposits of beta-amyloid outside neurons are one characteristic pathological feature of Alzheimer's disease."
+   "Deposits of beta-amyloid outside neurons are one characteristic pathological feature of Alzheimer's disease.",
+   null,
+   "amyloid plaques"
   ],
   [
    13,
@@ -1544,73 +1656,96 @@
    [
     "compare",
     "Amyloid plaques = extracellular deposits ; Neurofibrillary tangles = intracellular tau pathology"
-   ]
+   ],
+   "neurofibrillary tangles"
   ],
   [
    13,
    4,
    "Anterograde amnesia",
-   "A person has pronounced difficulty forming lasting new memories after the causative event."
+   "A person has pronounced difficulty forming lasting new memories after the causative event.",
+   null,
+   "anterograde amnesia"
   ],
   [
    13,
    4,
    "Retrograde amnesia",
-   "Access to memories formed before an injury or illness is impaired."
+   "Access to memories formed before an injury or illness is impaired.",
+   null,
+   "retrograde amnesia"
   ],
   [
    14,
    0,
    "Developmental psychopathology",
-   "Studies how patterns of adjustment and disorder change across development through interacting risk and protective influences."
+   "Studies how patterns of adjustment and disorder change across development through interacting risk and protective influences.",
+   null,
+   "developmental psychopathology"
   ],
   [
    14,
    5,
    "Down syndrome",
-   "A chromosomal condition associated with characteristic developmental and cognitive differences."
+   "A chromosomal condition associated with characteristic developmental and cognitive differences.",
+   null,
+   "Down syndrome"
   ],
   [
    14,
    4,
    "Echolalia",
-   "The repetition of another person's speech, which can occur in several developmental and clinical contexts."
+   "The repetition of another person's speech, which can occur in several developmental and clinical contexts.",
+   null,
+   "echolalia"
   ],
   [
    14,
    5,
    "Enuresis",
-   "Repeated urination in inappropriate places at a developmental stage when continence is expected."
+   "Repeated urination in inappropriate places at a developmental stage when continence is expected.",
+   null,
+   "enuresis"
   ],
   [
    14,
    5,
    "Encopresis",
-   "Recurrent passage of stool in inappropriate places after the developmental period in which toileting is normally acquired."
+   "Recurrent passage of stool in inappropriate places after the developmental period in which toileting is normally acquired.",
+   null,
+   "encopresis"
   ],
   [
    15,
    1,
    "Randomized clinical trials",
-   "Participants are assigned by chance to treatment conditions to compare outcomes while reducing selection bias."
+   "Participants are assigned by chance to treatment conditions to compare outcomes while reducing selection bias.",
+   null,
+   "randomized clinical trials"
   ],
   [
    15,
    1,
    "Manualized therapy",
-   "A written treatment protocol specifies major procedures, supporting consistency when therapies are evaluated."
+   "A written treatment protocol specifies major procedures, supporting consistency when therapies are evaluated.",
+   null,
+   "manualized"
   ],
   [
    15,
    4,
    "In vivo exposure",
-   "Exposure occurs in a real-world setting rather than only in imagination."
+   "Exposure occurs in a real-world setting rather than only in imagination.",
+   null,
+   "in vivo exposure"
   ],
   [
    15,
    4,
    "Imaginal exposure",
-   "The feared situation or memory is approached mentally rather than encountered in the actual setting."
+   "The feared situation or memory is approached mentally rather than encountered in the actual setting.",
+   null,
+   "imaginal exposure"
   ],
   [
    15,
@@ -1620,37 +1755,48 @@
    [
     "flow",
     "Target behaviour occurs > Token earned > Token exchanged for a valued outcome"
-   ]
+   ],
+   "token economy"
   ],
   [
    15,
    4,
    "Transference",
-   "Feelings and expectations linked to significant earlier relationships may become apparent in the therapeutic relationship."
+   "Feelings and expectations linked to significant earlier relationships may become apparent in the therapeutic relationship.",
+   null,
+   "transference"
   ],
   [
    15,
    4,
    "Countertransference",
-   "The therapist's reactions to the client may include personal patterns that require awareness and reflection."
+   "The therapist's reactions to the client may include personal patterns that require awareness and reflection.",
+   null,
+   "countertransference"
   ],
   [
    15,
    4,
    "Motivational interviewing",
-   "A collaborative conversational approach explores ambivalence and supports a client's own reasons for change."
+   "A collaborative conversational approach explores ambivalence and supports a client's own reasons for change.",
+   null,
+   "motivational interviewing"
   ],
   [
    16,
    2,
    "Civil commitment",
-   "A legal process that may allow treatment or hospitalisation without consent under jurisdiction-specific requirements."
+   "A legal process that may allow treatment or hospitalisation without consent under jurisdiction-specific requirements.",
+   null,
+   "civil commitment"
   ],
   [
    16,
    4,
    "Insanity defence",
-   "A legal doctrine concerned with criminal responsibility at the time of an offence; it is distinct from clinical diagnosis."
+   "A legal doctrine concerned with criminal responsibility at the time of an offence; it is distinct from clinical diagnosis.",
+   null,
+   "insanity defense"
   ]
  ]
 }

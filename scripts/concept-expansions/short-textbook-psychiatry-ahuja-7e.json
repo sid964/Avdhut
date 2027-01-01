@@ -882,73 +882,97 @@
    0,
    0,
    "Statistical model of normality",
-   "Normality is defined relative to the distribution of an attribute; rarity alone does not establish mental disorder."
+   "Normality is defined relative to the distribution of an attribute; rarity alone does not establish mental disorder.",
+   null,
+   "statistical"
   ],
   [
    0,
    0,
    "Utopian model of normality",
-   "An ideal of optimal functioning provides the reference point rather than simply what is common in a population."
+   "An ideal of optimal functioning provides the reference point rather than simply what is common in a population.",
+   null,
+   "utopian"
   ],
   [
    0,
    0,
    "Subjective model of normality",
-   "The individual's own experience of well-being or distress is emphasised, though it does not settle every clinical question."
+   "The individual's own experience of well-being or distress is emphasised, though it does not settle every clinical question.",
+   null,
+   "subjective"
   ],
   [
    0,
    0,
    "Social model of normality",
-   "The expectations of a social or cultural setting shape judgments about what is considered normal behaviour."
+   "The expectations of a social or cultural setting shape judgments about what is considered normal behaviour.",
+   null,
+   "social"
   ],
   [
    0,
    0,
    "Process model of normality",
-   "Mental health is understood through changes and functioning over time, not as a single static state."
+   "Mental health is understood through changes and functioning over time, not as a single static state.",
+   null,
+   "process"
   ],
   [
    0,
    3,
    "DSM-IV-TR Axis I",
-   "Historical diagnostic axis for principal clinical psychiatric disorders; DSM-5 subsequently removed the multiaxial format."
+   "Historical diagnostic axis for principal clinical psychiatric disorders; DSM-5 subsequently removed the multiaxial format.",
+   null,
+   "axis i"
   ],
   [
    0,
    3,
    "DSM-IV-TR Axis V",
-   "Historical axis recording an overall rating of psychological, social and occupational functioning."
+   "Historical axis recording an overall rating of psychological, social and occupational functioning.",
+   null,
+   "axis v"
   ],
   [
    0,
    3,
    "Global assessment of functioning (GAF)",
-   "An older DSM-IV-TR scale summarised overall functioning on a single continuum; it is not part of the current DSM-5 multiaxial system."
+   "An older DSM-IV-TR scale summarised overall functioning on a single continuum; it is not part of the current DSM-5 multiaxial system.",
+   null,
+   "global assessment"
   ],
   [
    1,
    0,
    "Open-ended interview questions",
-   "Questions with room for an extended response allow the patient to describe experiences before the clinician clarifies details."
+   "Questions with room for an extended response allow the patient to describe experiences before the clinician clarifies details.",
+   null,
+   "open-ended"
   ],
   [
    1,
    1,
    "Psychiatric formulation",
-   "Information from the history and examination is integrated into a tentative account of problems, contributing factors and relevant context."
+   "Information from the history and examination is integrated into a tentative account of problems, contributing factors and relevant context.",
+   null,
+   "formulation"
   ],
   [
    1,
    1,
    "Predisposing factors",
-   "Characteristics or experiences present before a problem can increase its likelihood without necessarily determining the outcome."
+   "Characteristics or experiences present before a problem can increase its likelihood without necessarily determining the outcome.",
+   null,
+   "predisposing"
   ],
   [
    1,
    1,
    "Precipitating factors",
-   "Events or changes closely related to the emergence or worsening of a clinical problem."
+   "Events or changes closely related to the emergence or worsening of a clinical problem.",
+   null,
+   "precipitating"
   ],
   [
    1,
@@ -958,115 +982,152 @@
    [
     "tree",
     "Clinical formulation :: Predisposing = increases prior vulnerability ; Precipitating = associated with onset ; Perpetuating = maintains the difficulty"
-   ]
+   ],
+   "perpetuating"
   ],
   [
    1,
    2,
    "Rapport",
-   "A cooperative therapeutic interview relationship supports communication, comfort and useful assessment."
+   "A cooperative therapeutic interview relationship supports communication, comfort and useful assessment.",
+   null,
+   "rapport"
   ],
   [
    1,
    2,
    "Abstract thinking",
-   "Examination explores the ability to grasp meaning and relationships beyond immediate concrete examples."
+   "Examination explores the ability to grasp meaning and relationships beyond immediate concrete examples.",
+   null,
+   "abstract thinking"
   ],
   [
    1,
    2,
    "Blunted affect",
-   "Emotional expression is noticeably reduced compared with expected intensity or range."
+   "Emotional expression is noticeably reduced compared with expected intensity or range.",
+   null,
+   "blunted"
   ],
   [
    1,
    2,
    "Labile affect",
-   "Observable emotional expression changes rapidly or markedly, sometimes with little apparent provocation."
+   "Observable emotional expression changes rapidly or markedly, sometimes with little apparent provocation.",
+   null,
+   "labile"
   ],
   [
    1,
    2,
    "Anxiety",
-   "An unpleasant emotional state involving apprehension and often bodily arousal, assessed in relation to triggers and context."
+   "An unpleasant emotional state involving apprehension and often bodily arousal, assessed in relation to triggers and context.",
+   null,
+   "anxiety"
   ],
   [
    1,
    2,
    "Agitation",
-   "Increased motor or mental restlessness may accompany anxiety, mood disturbance, psychosis or medical conditions."
+   "Increased motor or mental restlessness may accompany anxiety, mood disturbance, psychosis or medical conditions.",
+   null,
+   "agitation"
   ],
   [
    1,
    2,
    "Anergia",
-   "Reduced energy or initiative can be reported in psychiatric or medical presentations."
+   "Reduced energy or initiative can be reported in psychiatric or medical presentations.",
+   null,
+   "anergia"
   ],
   [
    1,
    2,
    "Alexithymia",
-   "Difficulty identifying and describing feelings may affect the person's ability to communicate emotional experience."
+   "Difficulty identifying and describing feelings may affect the person's ability to communicate emotional experience.",
+   null,
+   "alexithymia"
   ],
   [
    1,
    2,
    "Elation",
-   "Markedly elevated or expansive mood is differentiated from ordinary pleasure by its nature, context and persistence."
+   "Markedly elevated or expansive mood is differentiated from ordinary pleasure by its nature, context and persistence.",
+   null,
+   "elation"
   ],
   [
    1,
    2,
    "Flight of ideas",
-   "Rapid flow of thoughts with shifting associations is commonly described when evaluating manic states."
+   "Rapid flow of thoughts with shifting associations is commonly described when evaluating manic states.",
+   null,
+   "flight"
   ],
   [
    1,
    2,
    "Loosening of associations",
-   "Connections between expressed ideas become difficult to follow because ordinary logical relationships are weakened."
+   "Connections between expressed ideas become difficult to follow because ordinary logical relationships are weakened.",
+   null,
+   "loosening"
   ],
   [
    1,
    2,
    "Tangentiality",
-   "Replies move away from the question or subject without returning to the requested information."
+   "Replies move away from the question or subject without returning to the requested information.",
+   null,
+   "tangentiality"
   ],
   [
    1,
    2,
    "Neologism",
-   "A newly created word or idiosyncratic use of language may be observed during examination of thought and speech."
+   "A newly created word or idiosyncratic use of language may be observed during examination of thought and speech.",
+   null,
+   "neologisms"
   ],
   [
    1,
    2,
    "Perseveration",
-   "A previously relevant response or action persists inappropriately after the context or question has changed."
+   "A previously relevant response or action persists inappropriately after the context or question has changed.",
+   null,
+   "perseveration"
   ],
   [
    1,
    2,
    "Verbigeration",
-   "Stereotyped repetition of words or phrases may occur without a meaningful communicative purpose."
+   "Stereotyped repetition of words or phrases may occur without a meaningful communicative purpose.",
+   null,
+   "verbigeration"
   ],
   [
    1,
    2,
    "Confabulation",
-   "Incorrect accounts may fill memory gaps without intentional deception."
+   "Incorrect accounts may fill memory gaps without intentional deception.",
+   null,
+   "confabulation"
   ],
   [
    1,
    2,
    "Delusion",
-   "A fixed belief that persists in the face of conflicting evidence must be assessed in its cultural and clinical context."
+   "A fixed belief that persists in the face of conflicting evidence must be assessed in its cultural and clinical context.",
+   null,
+   "delusion"
   ],
   [
    1,
    2,
    "Hallucination",
-   "A perceptual experience occurs without a corresponding external stimulus."
+   "A perceptual experience occurs without a corresponding external stimulus.",
+   null,
+   "hallucination"
   ],
   [
    1,
@@ -1076,229 +1137,304 @@
    [
     "compare",
     "Hallucination = no corresponding external stimulus ; Illusion = misperception of a present stimulus"
-   ]
+   ],
+   "illusion"
   ],
   [
    1,
    2,
    "Formication",
-   "A sensation resembling insects moving on or under the skin can occur in various medical or psychiatric circumstances."
+   "A sensation resembling insects moving on or under the skin can occur in various medical or psychiatric circumstances.",
+   null,
+   "formication"
   ],
   [
    1,
    2,
    "Depersonalisation",
-   "An individual's sense of their own body, thoughts or actions may feel unfamiliar or detached."
+   "An individual's sense of their own body, thoughts or actions may feel unfamiliar or detached.",
+   null,
+   "depersonalisation"
   ],
   [
    1,
    2,
    "Derealisation",
-   "The surrounding environment is experienced as unreal or altered, not necessarily with loss of reality testing."
+   "The surrounding environment is experienced as unreal or altered, not necessarily with loss of reality testing.",
+   null,
+   "derealisation"
   ],
   [
    1,
    2,
    "Echolalia",
-   "Repeating another person's words or utterances can be a clinical speech finding."
+   "Repeating another person's words or utterances can be a clinical speech finding.",
+   null,
+   "echolalia"
   ],
   [
    1,
    2,
    "Echopraxia",
-   "Repetition or imitation of another person's observed movements may be involuntary."
+   "Repetition or imitation of another person's observed movements may be involuntary.",
+   null,
+   "echopraxia"
   ],
   [
    1,
    2,
    "Catalepsy",
-   "Sustained maintenance of a body position, often after it has been imposed by an examiner, is a motor finding."
+   "Sustained maintenance of a body position, often after it has been imposed by an examiner, is a motor finding.",
+   null,
+   "catalepsy"
   ],
   [
    1,
    2,
    "Waxy flexibility",
-   "Limbs may remain in imposed positions and show characteristic resistance when moved."
+   "Limbs may remain in imposed positions and show characteristic resistance when moved.",
+   null,
+   "waxy flexibility"
   ],
   [
    1,
    2,
    "Ambitendency",
-   "Competing impulses to perform opposing actions can produce hesitation or interrupted movement."
+   "Competing impulses to perform opposing actions can produce hesitation or interrupted movement.",
+   null,
+   "ambitendency"
   ],
   [
    1,
    2,
    "Mutism",
-   "Little or no speech is produced despite assessment of whether the person has the physical capacity to speak."
+   "Little or no speech is produced despite assessment of whether the person has the physical capacity to speak.",
+   null,
+   "mutism"
   ],
   [
    1,
    2,
    "Negativism",
-   "Resistance to requests or attempts at external guidance may appear as a symptom in catatonic and other presentations."
+   "Resistance to requests or attempts at external guidance may appear as a symptom in catatonic and other presentations.",
+   null,
+   "negativism"
   ],
   [
    1,
    3,
    "Orientation",
-   "Assessment establishes awareness of time, place and relevant person or situational information."
+   "Assessment establishes awareness of time, place and relevant person or situational information.",
+   null,
+   "orientation"
   ],
   [
    1,
    3,
    "Attention and concentration",
-   "Ability to focus and sustain mental effort is assessed separately from long-term knowledge or reasoning."
+   "Ability to focus and sustain mental effort is assessed separately from long-term knowledge or reasoning.",
+   null,
+   "attention"
   ],
   [
    1,
    3,
    "Immediate memory",
-   "Information can be registered and reproduced over a short interval without requiring long-term recall."
+   "Information can be registered and reproduced over a short interval without requiring long-term recall.",
+   null,
+   "immediate"
   ],
   [
    1,
    3,
    "Recent memory",
-   "Assessment examines ability to retrieve information from relatively recent events or learning."
+   "Assessment examines ability to retrieve information from relatively recent events or learning.",
+   null,
+   "recent memory"
   ],
   [
    1,
    3,
    "Remote memory",
-   "Assessment examines recall of information and experiences from the more distant past."
+   "Assessment examines recall of information and experiences from the more distant past.",
+   null,
+   "remote memory"
   ],
   [
    2,
    1,
    "Asterixis",
-   "Brief lapses of sustained posture produce a characteristic flapping movement and can suggest a metabolic encephalopathy."
+   "Brief lapses of sustained posture produce a characteristic flapping movement and can suggest a metabolic encephalopathy.",
+   null,
+   "asterixis"
   ],
   [
    2,
    1,
    "Hypoactive delirium",
-   "A delirious patient can appear quiet or slowed rather than agitated; reduced arousal does not rule out acute cognitive disturbance."
+   "A delirious patient can appear quiet or slowed rather than agitated; reduced arousal does not rule out acute cognitive disturbance.",
+   null,
+   "hypoactive"
   ],
   [
    2,
    2,
    "Cortical dementia",
-   "Historical clinical descriptions emphasise disturbances such as aphasia, amnesia, agnosia and apraxia in dementias with prominent cortical involvement."
+   "Historical clinical descriptions emphasise disturbances such as aphasia, amnesia, agnosia and apraxia in dementias with prominent cortical involvement.",
+   null,
+   "cortical"
   ],
   [
    2,
    2,
    "Subcortical dementia",
-   "Historical descriptions place greater emphasis on slowed processing, attention, executive or motivational changes in subcortical involvement."
+   "Historical descriptions place greater emphasis on slowed processing, attention, executive or motivational changes in subcortical involvement.",
+   null,
+   "subcortical"
   ],
   [
    2,
    2,
    "Aphasia",
-   "Impairment of comprehension or expression of language arises from brain dysfunction rather than solely speech muscle weakness."
+   "Impairment of comprehension or expression of language arises from brain dysfunction rather than solely speech muscle weakness.",
+   null,
+   "aphasia"
   ],
   [
    2,
    2,
    "Agnosia",
-   "Recognition of familiar stimuli is impaired despite sensory capacity sufficient for the task."
+   "Recognition of familiar stimuli is impaired despite sensory capacity sufficient for the task.",
+   null,
+   "agnosia"
   ],
   [
    2,
    2,
    "Apraxia",
-   "Performance of previously learned purposeful actions is impaired in a way not fully explained by simple weakness."
+   "Performance of previously learned purposeful actions is impaired in a way not fully explained by simple weakness.",
+   null,
+   "apraxia"
   ],
   [
    2,
    2,
    "Acalculia",
-   "Acquired impairment of mathematical calculation or numerical operations can be a neuropsychological finding."
+   "Acquired impairment of mathematical calculation or numerical operations can be a neuropsychological finding.",
+   null,
+   "acalculia"
   ],
   [
    2,
    2,
    "Bradyphrenia",
-   "Slowed cognitive processing can accompany neurological disorders, including some historically described subcortical dementias."
+   "Slowed cognitive processing can accompany neurological disorders, including some historically described subcortical dementias.",
+   null,
+   "bradyphrenia"
   ],
   [
    2,
    3,
    "Hypothyroid dementia",
-   "Hypothyroidism can contribute to cognitive impairment; historical classifications emphasise evaluating reversible medical contributors."
+   "Hypothyroidism can contribute to cognitive impairment; historical classifications emphasise evaluating reversible medical contributors.",
+   null,
+   "hypothyroid dementia"
   ],
   [
    2,
    4,
    "Transient global amnesia",
-   "A sudden temporary inability to retain new memories, often with repetitive questioning, requires differentiation from other acute conditions."
+   "A sudden temporary inability to retain new memories, often with repetitive questioning, requires differentiation from other acute conditions.",
+   null,
+   "transient global amnesia"
   ],
   [
    2,
    4,
    "Organic hallucinosis",
-   "Historical ICD-10 category describes prominent hallucinations attributable to an underlying medical or neurological condition."
+   "Historical ICD-10 category describes prominent hallucinations attributable to an underlying medical or neurological condition.",
+   null,
+   "organic hallucinosis"
   ],
   [
    2,
    4,
    "Organic catatonic disorder",
-   "The older classification identifies catatonic features associated with physical disease or brain dysfunction."
+   "The older classification identifies catatonic features associated with physical disease or brain dysfunction.",
+   null,
+   "organic catatonic disorder"
   ],
   [
    2,
    4,
    "Organic personality disorder",
-   "The historical category describes significant enduring change in behaviour or personality due to brain disease, damage or dysfunction."
+   "The historical category describes significant enduring change in behaviour or personality due to brain disease, damage or dysfunction.",
+   null,
+   "organic personality disorder"
   ],
   [
    3,
    0,
    "Tolerance",
-   "Repeated substance exposure can reduce responsiveness to its effects; this feature alone does not necessarily establish a dependence syndrome."
+   "Repeated substance exposure can reduce responsiveness to its effects; this feature alone does not necessarily establish a dependence syndrome.",
+   null,
+   "tolerance"
   ],
   [
    3,
    0,
    "Craving",
-   "A strong desire or urge to use a substance is one of the processes assessed in dependence."
+   "A strong desire or urge to use a substance is one of the processes assessed in dependence.",
+   null,
+   "craving"
   ],
   [
    3,
    0,
    "Physiological dependence",
-   "Adaptation to repeated substance exposure may be manifested through tolerance or withdrawal."
+   "Adaptation to repeated substance exposure may be manifested through tolerance or withdrawal.",
+   null,
+   "physical dependence"
   ],
   [
    3,
    1,
    "CAGE screening",
-   "CAGE is a brief historical screening questionnaire about aspects of alcohol-related concerns; screening does not establish a diagnosis."
+   "CAGE is a brief historical screening questionnaire about aspects of alcohol-related concerns; screening does not establish a diagnosis.",
+   null,
+   "CAGE"
   ],
   [
    3,
    2,
    "Alcoholic hallucinosis",
-   "Perception-like experiences related to alcohol use may occur without the global attentional disturbance defining delirium."
+   "Perception-like experiences related to alcohol use may occur without the global attentional disturbance defining delirium.",
+   null,
+   "hallucinosis"
   ],
   [
    3,
    2,
    "Korsakoff syndrome",
-   "A persistent memory disorder associated with severe thiamine deficiency, often discussed in association with chronic alcohol-related illness."
+   "A persistent memory disorder associated with severe thiamine deficiency, often discussed in association with chronic alcohol-related illness.",
+   null,
+   "korsakoff"
   ],
   [
    3,
    3,
    "Maintenance therapy",
-   "In substance dependence treatment, ongoing clinical support may use a therapeutic medication regimen and psychosocial measures; this is not acute detoxification."
+   "In substance dependence treatment, ongoing clinical support may use a therapeutic medication regimen and psychosocial measures; this is not acute detoxification.",
+   null,
+   "maintenance therapy"
   ],
   [
    3,
    5,
    "Phencyclidine use disorder",
-   "A historical substance-related diagnostic discussion concerns clinically impairing use and complications arising from phencyclidine exposure."
+   "A historical substance-related diagnostic discussion concerns clinically impairing use and complications arising from phencyclidine exposure.",
+   null,
+   "phencyclidine"
   ],
   [
    4,
@@ -1308,439 +1444,584 @@
    [
     "tree",
     "Bleuler's historical four As :: Association ; Affect ; Ambivalence ; Autism (historical meaning)"
-   ]
+   ],
+   "ambivalence"
   ],
   [
    4,
    1,
    "Thought insertion",
-   "Thoughts are experienced as having been placed into one's mind by an outside agent or influence."
+   "Thoughts are experienced as having been placed into one's mind by an outside agent or influence.",
+   null,
+   "thought insertion"
   ],
   [
    4,
    1,
    "Thought withdrawal",
-   "The person experiences thoughts as having been removed from their mind by an outside influence."
+   "The person experiences thoughts as having been removed from their mind by an outside influence.",
+   null,
+   "thought withdrawal"
   ],
   [
    4,
    1,
    "Somatic passivity",
-   "Bodily sensations are experienced as imposed by an external force rather than arising naturally within oneself."
+   "Bodily sensations are experienced as imposed by an external force rather than arising naturally within oneself.",
+   null,
+   "somatic passivity"
   ],
   [
    4,
    2,
    "Paranoid schizophrenia",
-   "The older subtype emphasised delusions or hallucinations; current DSM and ICD systems no longer use these traditional schizophrenia subtypes."
+   "The older subtype emphasised delusions or hallucinations; current DSM and ICD systems no longer use these traditional schizophrenia subtypes.",
+   null,
+   "paranoid schizophrenia"
   ],
   [
    4,
    2,
    "Disorganised schizophrenia (hebephrenic subtype)",
-   "The older subtype emphasised disorganised speech, affect and behaviour. It is not a separate subtype in contemporary classifications."
+   "The older subtype emphasised disorganised speech, affect and behaviour. It is not a separate subtype in contemporary classifications.",
+   null,
+   "hebephrenic"
   ],
   [
    4,
    2,
    "Catatonic schizophrenia (historical subtype)",
-   "The older schizophrenia subtype emphasised marked psychomotor changes; current systems evaluate catatonia across multiple conditions."
+   "The older schizophrenia subtype emphasised marked psychomotor changes; current systems evaluate catatonia across multiple conditions.",
+   null,
+   "catatonic schizophrenia"
   ],
   [
    4,
    2,
    "Residual schizophrenia",
-   "The older ICD-10 description emphasised enduring symptoms following active schizophrenia; contemporary systems use different course frameworks."
+   "The older ICD-10 description emphasised enduring symptoms following active schizophrenia; contemporary systems use different course frameworks.",
+   null,
+   "residual"
   ],
   [
    4,
    2,
    "Anhedonia",
-   "Reduced interest or pleasure is one of several negative symptom dimensions considered in psychiatric assessment."
+   "Reduced interest or pleasure is one of several negative symptom dimensions considered in psychiatric assessment.",
+   null,
+   "anhedonia"
   ],
   [
    4,
    2,
    "Avolition",
-   "Diminished initiation and persistence of purposeful activity may occur within negative symptom patterns."
+   "Diminished initiation and persistence of purposeful activity may occur within negative symptom patterns.",
+   null,
+   "avolition"
   ],
   [
    4,
    4,
    "Expressed emotion",
-   "The level of criticism, hostility or emotional overinvolvement in family interaction has been studied in relation to schizophrenia relapse."
+   "The level of criticism, hostility or emotional overinvolvement in family interaction has been studied in relation to schizophrenia relapse.",
+   null,
+   "expressed emotions"
   ],
   [
    4,
    4,
    "Stress vulnerability hypothesis",
-   "Psychological and physiological vulnerabilities interact with environmental demands in an account of illness onset and course."
+   "Psychological and physiological vulnerabilities interact with environmental demands in an account of illness onset and course.",
+   null,
+   "stress vulnerability"
   ],
   [
    5,
    0,
    "Pressured speech",
-   "Speech may be unusually rapid, difficult to interrupt and driven by a marked need to continue talking during elevated mood states."
+   "Speech may be unusually rapid, difficult to interrupt and driven by a marked need to continue talking during elevated mood states.",
+   null,
+   "pressure"
   ],
   [
    5,
    0,
    "Grandiosity",
-   "Unrealistically elevated self-appraisal or beliefs about special personal significance can be a feature of mania or psychosis."
+   "Unrealistically elevated self-appraisal or beliefs about special personal significance can be a feature of mania or psychosis.",
+   null,
+   "grandiosity"
   ],
   [
    5,
    1,
    "Diurnal variation of mood",
-   "A mood pattern may vary systematically across the day, an observation considered in describing depressive presentations."
+   "A mood pattern may vary systematically across the day, an observation considered in describing depressive presentations.",
+   null,
+   "diurnal variation"
   ],
   [
    5,
    2,
    "Dysthymia",
-   "Historical term describing a persistent depressive presentation, distinguished from a discrete, more severe depressive episode."
+   "Historical term describing a persistent depressive presentation, distinguished from a discrete, more severe depressive episode.",
+   null,
+   "dysthymia"
   ],
   [
    5,
    2,
    "Cyclothymia",
-   "Persistent fluctuations in mood involve elevated and depressive symptoms that do not meet the full episode patterns in the historical classification."
+   "Persistent fluctuations in mood involve elevated and depressive symptoms that do not meet the full episode patterns in the historical classification.",
+   null,
+   "cyclothymia"
   ],
   [
    5,
    2,
    "Rapid cycling",
-   "The bipolar illness course may include frequent distinct mood episodes within a specified period."
+   "The bipolar illness course may include frequent distinct mood episodes within a specified period.",
+   null,
+   "rapid cycling"
   ],
   [
    6,
    0,
    "Persecutory delusions",
-   "A person holds fixed beliefs of being harmed, watched or treated maliciously, requiring contextual clinical evaluation."
+   "A person holds fixed beliefs of being harmed, watched or treated maliciously, requiring contextual clinical evaluation.",
+   null,
+   "persecutory"
   ],
   [
    6,
    0,
    "Delusional jealousy",
-   "A fixed, unsupported conviction about a partner's infidelity may be a particular delusional theme."
+   "A fixed, unsupported conviction about a partner's infidelity may be a particular delusional theme.",
+   null,
+   "jealousy"
   ],
   [
    6,
    0,
    "Erotomanic delusions",
-   "A fixed belief that another person is romantically interested despite incompatible evidence is a delusional theme."
+   "A fixed belief that another person is romantically interested despite incompatible evidence is a delusional theme.",
+   null,
+   "erotomania"
   ],
   [
    6,
    2,
    "Folie à deux",
-   "An older term for shared delusional presentation among closely related individuals; contemporary classification differs."
+   "An older term for shared delusional presentation among closely related individuals; contemporary classification differs.",
+   null,
+   "folie"
   ],
   [
    6,
    3,
    "Fregoli syndrome",
-   "A delusional misidentification involves believing that different people are actually the same familiar individual in disguise."
+   "A delusional misidentification involves believing that different people are actually the same familiar individual in disguise.",
+   null,
+   "fregoli"
   ],
   [
    7,
    0,
    "Free-floating anxiety",
-   "Anxious apprehension is not limited to one particular feared object or situation."
+   "Anxious apprehension is not limited to one particular feared object or situation.",
+   null,
+   "free-floating"
   ],
   [
    7,
    2,
    "Obsession",
-   "An unwanted recurrent thought, image or impulse enters awareness despite efforts to resist or dismiss it."
+   "An unwanted recurrent thought, image or impulse enters awareness despite efforts to resist or dismiss it.",
+   null,
+   "obsessions"
   ],
   [
    7,
    2,
    "Compulsion",
-   "A recurring overt or mental act is performed under pressure to reduce distress or according to rigid rules."
+   "A recurring overt or mental act is performed under pressure to reduce distress or according to rigid rules.",
+   null,
+   "compulsions"
   ],
   [
    7,
    3,
    "Dissociative fugue",
-   "Historical descriptions involve autobiographical amnesia associated with travel or wandering beyond ordinary routines."
+   "Historical descriptions involve autobiographical amnesia associated with travel or wandering beyond ordinary routines.",
+   null,
+   "fugue"
   ],
   [
    7,
    4,
    "Persistent somatoform pain disorder",
-   "Historical ICD-10 category classified persistent distressing pain with important psychological associations; current ICD-11 uses a different framework."
+   "Historical ICD-10 category classified persistent distressing pain with important psychological associations; current ICD-11 uses a different framework.",
+   null,
+   "pain disorder"
   ],
   [
    8,
    2,
    "Dissocial personality disorder",
-   "In the older categorical system, a pervasive pattern included disregard for others and violations of social obligations."
+   "In the older categorical system, a pervasive pattern included disregard for others and violations of social obligations.",
+   null,
+   "dissocial personality disorder"
   ],
   [
    8,
    2,
    "Emotionally unstable personality disorder",
-   "Historical ICD-10 category described substantial instability in emotional regulation and impulse control."
+   "Historical ICD-10 category described substantial instability in emotional regulation and impulse control.",
+   null,
+   "emotionally unstable"
   ],
   [
    8,
    3,
    "Anankastic personality disorder",
-   "Historical category emphasised rigidity, perfectionism and preoccupation with rules; current ICD-11 uses trait domains and severity."
+   "Historical category emphasised rigidity, perfectionism and preoccupation with rules; current ICD-11 uses trait domains and severity.",
+   null,
+   "anankastic"
   ],
   [
    8,
    4,
    "Pyromania",
-   "A disorder involving recurrent difficulty controlling fire-setting impulses is distinguished from other motivations or disorders."
+   "A disorder involving recurrent difficulty controlling fire-setting impulses is distinguished from other motivations or disorders.",
+   null,
+   "pyromania"
   ],
   [
    8,
    4,
    "Kleptomania",
-   "Recurrent difficulty controlling impulses to steal is not explained merely by obtaining wanted items or financial benefit."
+   "Recurrent difficulty controlling impulses to steal is not explained merely by obtaining wanted items or financial benefit.",
+   null,
+   "kleptomania"
   ],
   [
    8,
    4,
    "Trichotillomania",
-   "The repeated pulling out of hair causes clinically significant difficulty and is associated with efforts to resist or reduce the behaviour."
+   "The repeated pulling out of hair causes clinically significant difficulty and is associated with efforts to resist or reduce the behaviour.",
+   null,
+   "trichotillomania"
   ],
   [
    9,
    0,
    "Gender identity disorder (historical terminology)",
-   "This older chapter uses an ICD-10 psychiatric classification; current ICD-11 places gender incongruence in a different health chapter and gender diversity is not itself a mental disorder."
+   "This older chapter uses an ICD-10 psychiatric classification; current ICD-11 places gender incongruence in a different health chapter and gender diversity is not itself a mental disorder.",
+   null,
+   "gender identity disorders"
   ],
   [
    9,
    1,
    "Egodystonic sexual orientation (historical category)",
-   "An older ICD-10 category discussed distress related to sexual orientation; orientation itself is not a disorder and this diagnostic category is obsolete."
+   "An older ICD-10 category discussed distress related to sexual orientation; orientation itself is not a disorder and this diagnostic category is obsolete.",
+   null,
+   "egodystonic sexual orientation"
   ],
   [
    9,
    2,
    "Fetishistic disorder terminology",
-   "In the historical classification, particular arousal interests were categorised differently from modern consent- and distress-focused diagnostic frameworks."
+   "In the historical classification, particular arousal interests were categorised differently from modern consent- and distress-focused diagnostic frameworks.",
+   null,
+   "fetishism"
   ],
   [
    9,
    3,
    "Sexual response phases",
-   "Historical models distinguish desire, excitement, orgasm and resolution, while recognising the variation in actual human experiences."
+   "Historical models distinguish desire, excitement, orgasm and resolution, while recognising the variation in actual human experiences.",
+   null,
+   "orgasmic phase"
   ],
   [
    10,
    1,
    "Difficulty initiating sleep",
-   "Problems falling asleep are distinguished from repeated awakenings or early morning awakening in clinical sleep histories."
+   "Problems falling asleep are distinguished from repeated awakenings or early morning awakening in clinical sleep histories.",
+   null,
+   "sleep"
   ],
   [
    10,
    1,
    "Terminal insomnia",
-   "Waking earlier than intended with difficulty resuming sleep is one historically described pattern of insomnia."
+   "Waking earlier than intended with difficulty resuming sleep is one historically described pattern of insomnia.",
+   null,
+   "early morning"
   ],
   [
    10,
    2,
    "Dyssomnias",
-   "An older grouping for difficulties involving sleep amount, timing or quality, distinct from abnormal events during sleep."
+   "An older grouping for difficulties involving sleep amount, timing or quality, distinct from abnormal events during sleep.",
+   null,
+   "dyssomnias"
   ],
   [
    10,
    3,
    "Somnambulism",
-   "Sleepwalking involves movement during sleep with limited awareness and is commonly associated with deeper non-REM sleep."
+   "Sleepwalking involves movement during sleep with limited awareness and is commonly associated with deeper non-REM sleep.",
+   null,
+   "somnambulism"
   ],
   [
    11,
    0,
    "Binge eating episodes",
-   "Eating is accompanied by a subjective loss of control during an episode; assessment distinguishes episodes from ordinary variation in intake."
+   "Eating is accompanied by a subjective loss of control during an episode; assessment distinguishes episodes from ordinary variation in intake.",
+   null,
+   "binge eating"
   ],
   [
    11,
    4,
    "Complicated grief reaction",
-   "Historical descriptions consider persistent distress and disruption after bereavement rather than judging every intense grief response as illness."
+   "Historical descriptions consider persistent distress and disruption after bereavement rather than judging every intense grief response as illness.",
+   null,
+   "complicated grief"
   ],
   [
    12,
    0,
    "Sensorimotor development",
-   "Piaget's early developmental stage involves learning through perception, movement and action, with increasingly stable representations."
+   "Piaget's early developmental stage involves learning through perception, movement and action, with increasingly stable representations.",
+   null,
+   "sensori-motor"
   ],
   [
    12,
    0,
    "Concrete thinking stage",
-   "Logical reasoning becomes more systematic for concrete objects and circumstances within the historical developmental framework."
+   "Logical reasoning becomes more systematic for concrete objects and circumstances within the historical developmental framework.",
+   null,
+   "concrete thinking"
   ],
   [
    12,
    0,
    "Formal operational thinking",
-   "Ability to reason using abstract ideas and hypothetical possibilities develops in Piaget's later-stage model."
+   "Ability to reason using abstract ideas and hypothetical possibilities develops in Piaget's later-stage model.",
+   null,
+   "formal"
   ],
   [
    12,
    1,
    "Adaptive functioning",
-   "Day-to-day conceptual, social and practical capabilities matter in evaluating intellectual disability in addition to intellectual test scores."
+   "Day-to-day conceptual, social and practical capabilities matter in evaluating intellectual disability in addition to intellectual test scores.",
+   null,
+   "adaptive"
   ],
   [
    12,
    2,
    "Phenylketonuria",
-   "An inherited metabolic disorder can affect neurological development if not appropriately detected and managed."
+   "An inherited metabolic disorder can affect neurological development if not appropriately detected and managed.",
+   null,
+   "phenylketonuria"
   ],
   [
    12,
    2,
    "Fragile X syndrome",
-   "A genetic condition associated with variable intellectual and developmental differences."
+   "A genetic condition associated with variable intellectual and developmental differences.",
+   null,
+   "fragile-x syndrome"
   ],
   [
    12,
    2,
    "Tuberous sclerosis",
-   "A genetic condition can involve neurological and developmental manifestations, including epilepsy in some individuals."
+   "A genetic condition can involve neurological and developmental manifestations, including epilepsy in some individuals.",
+   null,
+   "tuberous sclerosis"
   ],
   [
    12,
    2,
    "Cerebral palsy",
-   "A group of movement and posture impairments associated with early developmental injury or disturbance of the brain."
+   "A group of movement and posture impairments associated with early developmental injury or disturbance of the brain.",
+   null,
+   "cerebral palsy"
   ],
   [
    12,
    3,
    "Primary prevention of intellectual disability",
-   "Reducing preventable risks before a developmental problem emerges is the goal of primary prevention."
+   "Reducing preventable risks before a developmental problem emerges is the goal of primary prevention.",
+   null,
+   "primary prevention"
   ],
   [
    12,
    3,
    "Secondary prevention of intellectual disability",
-   "Early recognition and appropriate intervention seek to reduce effects of an emerging developmental problem."
+   "Early recognition and appropriate intervention seek to reduce effects of an emerging developmental problem.",
+   null,
+   "secondary prevention"
   ],
   [
    12,
    3,
    "Tertiary prevention of intellectual disability",
-   "Support and rehabilitation aim to reduce disability and improve participation after an impairment is established."
+   "Support and rehabilitation aim to reduce disability and improve participation after an impairment is established.",
+   null,
+   "tertiary prevention"
   ],
   [
    13,
    0,
    "Specific arithmetic disorder (historical classification)",
-   "A developmental difficulty affects mathematical learning despite suitable educational opportunity; current terminology has changed."
+   "A developmental difficulty affects mathematical learning despite suitable educational opportunity; current terminology has changed.",
+   null,
+   "specific arithmetic disorder"
   ],
   [
    13,
    1,
    "Pervasive developmental disorders (historical grouping)",
-   "An older ICD-10 grouping included autism-related clinical presentations; contemporary systems organise autism within neurodevelopmental disorders."
+   "An older ICD-10 grouping included autism-related clinical presentations; contemporary systems organise autism within neurodevelopmental disorders.",
+   null,
+   "pervasive developmental"
   ],
   [
    13,
    3,
    "Motor tics",
-   "Brief recurring involuntary or partly suppressible movements may change in frequency with context."
+   "Brief recurring involuntary or partly suppressible movements may change in frequency with context.",
+   null,
+   "motor tics"
   ],
   [
    13,
    3,
    "Vocal tics",
-   "Recurring sounds or vocalisations are distinguished from motor tics in clinical description."
+   "Recurring sounds or vocalisations are distinguished from motor tics in clinical description.",
+   null,
+   "vocal tics"
   ],
   [
    13,
    4,
    "Selective mutism",
-   "The child speaks in some settings but persistently fails to speak in other specified social settings despite capacity for speech."
+   "The child speaks in some settings but persistently fails to speak in other specified social settings despite capacity for speech.",
+   null,
+   "selective"
   ],
   [
    14,
    0,
    "First-generation antipsychotics",
-   "Historical antipsychotic classes commonly have substantial dopamine receptor effects and differing adverse-effect profiles."
+   "Historical antipsychotic classes commonly have substantial dopamine receptor effects and differing adverse-effect profiles.",
+   null,
+   "first generation"
   ],
   [
    14,
    0,
    "Second-generation antipsychotics",
-   "A later broad grouping differs in receptor profiles and some risks from first-generation agents; individual agents are not interchangeable."
+   "A later broad grouping differs in receptor profiles and some risks from first-generation agents; individual agents are not interchangeable.",
+   null,
+   "second generation antipsychotics"
   ],
   [
    14,
    0,
    "Depot antipsychotic preparations",
-   "Long-acting preparations release a medication over time and are differentiated from short-acting formulations."
+   "Long-acting preparations release a medication over time and are differentiated from short-acting formulations.",
+   null,
+   "depot"
   ],
   [
    14,
    1,
    "Acute dystonia",
-   "An antipsychotic-related movement adverse effect may involve sustained involuntary muscle contractions or abnormal postures."
+   "An antipsychotic-related movement adverse effect may involve sustained involuntary muscle contractions or abnormal postures.",
+   null,
+   "dystonia"
   ],
   [
    14,
    1,
    "Drug-induced parkinsonism",
-   "A medication-related pattern can include movement slowness, rigidity or tremor; it is distinguished from primary Parkinson disease."
+   "A medication-related pattern can include movement slowness, rigidity or tremor; it is distinguished from primary Parkinson disease.",
+   null,
+   "parkinsonism"
   ],
   [
    14,
    1,
    "Extrapyramidal adverse effects",
-   "A group of medication-related movement disturbances includes dystonia, akathisia and parkinsonian features."
+   "A group of medication-related movement disturbances includes dystonia, akathisia and parkinsonian features.",
+   null,
+   "extrapyramidal"
   ],
   [
    14,
    1,
    "Hyperprolactinaemia",
-   "Some antipsychotics can raise prolactin through effects on dopamine-related regulation of pituitary hormone release."
+   "Some antipsychotics can raise prolactin through effects on dopamine-related regulation of pituitary hormone release.",
+   null,
+   "prolactin"
   ],
   [
    14,
    2,
    "Antidepressant pharmacokinetics",
-   "Absorption, distribution, metabolism and elimination influence the time course and concentration of a medication in the body."
+   "Absorption, distribution, metabolism and elimination influence the time course and concentration of a medication in the body.",
+   null,
+   "pharmacokinetics"
   ],
   [
    14,
    3,
    "Lithium monitoring",
-   "Lithium is a narrow-therapeutic-range medication for which clinical and laboratory monitoring is important."
+   "Lithium is a narrow-therapeutic-range medication for which clinical and laboratory monitoring is important.",
+   null,
+   "lithium"
   ],
   [
    14,
    5,
    "Benzodiazepines",
-   "These medications enhance inhibitory GABA-related signalling and differ in duration and other properties; dependence and sedation are relevant risks."
+   "These medications enhance inhibitory GABA-related signalling and differ in duration and other properties; dependence and sedation are relevant risks.",
+   null,
+   "benzodiazepines"
   ],
   [
    15,
    0,
    "Modified ECT",
-   "Modern clinical ECT uses anaesthesia and muscle relaxation with controlled stimulation and medical monitoring."
+   "Modern clinical ECT uses anaesthesia and muscle relaxation with controlled stimulation and medical monitoring.",
+   null,
+   "modified ECT"
   ],
   [
    15,
    2,
    "ECT-related memory effects",
-   "Memory difficulties may occur around a course of electroconvulsive therapy and form part of the risk assessment and consent discussion."
+   "Memory difficulties may occur around a course of electroconvulsive therapy and form part of the risk assessment and consent discussion.",
+   null,
+   "memory"
   ],
   [
    15,
    3,
    "Psychosurgery",
-   "Historical and contemporary procedures involving selected neural pathways are distinguished from routine psychotherapy or medication treatment."
+   "Historical and contemporary procedures involving selected neural pathways are distinguished from routine psychotherapy or medication treatment.",
+   null,
+   "psychosurgery"
   ],
   [
    16,
@@ -1750,259 +2031,344 @@
    [
     "tree",
     "Topographic model :: Conscious ; Preconscious ; Unconscious"
-   ]
+   ],
+   "topographic theory"
   ],
   [
    16,
    1,
    "Superego",
-   "Freud's structural model describes internalised standards and ideals as a component distinct from impulses and practical mediation."
+   "Freud's structural model describes internalised standards and ideals as a component distinct from impulses and practical mediation.",
+   null,
+   "super-ego"
   ],
   [
    16,
    2,
    "Suppression",
-   "A person deliberately sets aside distressing material, unlike the unconscious defensive exclusion described as repression."
+   "A person deliberately sets aside distressing material, unlike the unconscious defensive exclusion described as repression.",
+   null,
+   "suppression"
   ],
   [
    16,
    2,
    "Repression",
-   "In a psychodynamic account, distressing material is excluded from awareness without conscious intention."
+   "In a psychodynamic account, distressing material is excluded from awareness without conscious intention.",
+   null,
+   "repression"
   ],
   [
    16,
    2,
    "Projection",
-   "Unacceptable personal feelings or impulses are attributed to another person in the defensive account."
+   "Unacceptable personal feelings or impulses are attributed to another person in the defensive account.",
+   null,
+   "projection"
   ],
   [
    16,
    2,
    "Reaction formation",
-   "An unacceptable impulse is defended against through an exaggerated opposing attitude or action."
+   "An unacceptable impulse is defended against through an exaggerated opposing attitude or action.",
+   null,
+   "reaction formation"
   ],
   [
    16,
    2,
    "Regression",
-   "A person may revert to earlier patterns of functioning under psychological stress."
+   "A person may revert to earlier patterns of functioning under psychological stress.",
+   null,
+   "regression"
   ],
   [
    16,
    2,
    "Sublimation",
-   "An impulse is redirected into an activity experienced as acceptable or constructive within Freud's framework."
+   "An impulse is redirected into an activity experienced as acceptable or constructive within Freud's framework.",
+   null,
+   "sublimation"
   ],
   [
    16,
    2,
    "Rationalisation",
-   "A seemingly reasonable explanation conceals less acceptable motives or meanings in the psychodynamic account."
+   "A seemingly reasonable explanation conceals less acceptable motives or meanings in the psychodynamic account.",
+   null,
+   "rationalisation"
   ],
   [
    16,
    2,
    "Isolation of affect",
-   "The emotional experience linked to an idea is separated from the idea itself."
+   "The emotional experience linked to an idea is separated from the idea itself.",
+   null,
+   "isolation"
   ],
   [
    16,
    2,
    "Undoing",
-   "A subsequent act or thought symbolically attempts to cancel a previously unacceptable one."
+   "A subsequent act or thought symbolically attempts to cancel a previously unacceptable one.",
+   null,
+   "undoing"
   ],
   [
    16,
    2,
    "Identification",
-   "Characteristics or standards of another person are incorporated into one's own psychological functioning."
+   "Characteristics or standards of another person are incorporated into one's own psychological functioning.",
+   null,
+   "identification"
   ],
   [
    16,
    2,
    "Introjection",
-   "In psychodynamic language, aspects of an external relationship or object are experienced as part of internal psychological life."
+   "In psychodynamic language, aspects of an external relationship or object are experienced as part of internal psychological life.",
+   null,
+   "introjection"
   ],
   [
    16,
    3,
    "Latency stage",
-   "Freud's developmental theory describes a period of relatively reduced overt sexual focus between early development and puberty."
+   "Freud's developmental theory describes a period of relatively reduced overt sexual focus between early development and puberty.",
+   null,
+   "latency"
   ],
   [
    16,
    3,
    "Genital stage",
-   "Freud's final psychosexual stage describes development of mature sexuality and relationships, as a historical theory."
+   "Freud's final psychosexual stage describes development of mature sexuality and relationships, as a historical theory.",
+   null,
+   "genital"
   ],
   [
    16,
    4,
    "Manifest dream content",
-   "The dream's consciously remembered storyline or imagery is distinguished from the theorised latent meaning."
+   "The dream's consciously remembered storyline or imagery is distinguished from the theorised latent meaning.",
+   null,
+   "manifest"
   ],
   [
    16,
    4,
    "Latent dream content",
-   "In Freud's account, the interpreted wishes or conflicts underlying a dream differ from its recalled appearance."
+   "In Freud's account, the interpreted wishes or conflicts underlying a dream differ from its recalled appearance.",
+   null,
+   "latent"
   ],
   [
    16,
    4,
    "Condensation in dream work",
-   "Multiple meanings or thoughts are represented through a single dream element in Freud's theory."
+   "Multiple meanings or thoughts are represented through a single dream element in Freud's theory.",
+   null,
+   "condensation"
   ],
   [
    16,
    4,
    "Displacement in dream work",
-   "Emotional significance is shifted from a more important idea to another element in the dream account."
+   "Emotional significance is shifted from a more important idea to another element in the dream account.",
+   null,
+   "displacement"
   ],
   [
    17,
    0,
    "Free association",
-   "The patient verbalises thoughts as they emerge, allowing exploration of associations rather than selecting only acceptable material."
+   "The patient verbalises thoughts as they emerge, allowing exploration of associations rather than selecting only acceptable material.",
+   null,
+   "free association"
   ],
   [
    17,
    0,
    "Transference",
-   "Earlier interpersonal expectations and feelings may appear within the therapeutic relationship and become an object of reflection."
+   "Earlier interpersonal expectations and feelings may appear within the therapeutic relationship and become an object of reflection.",
+   null,
+   "transference"
   ],
   [
    17,
    0,
    "Resistance",
-   "Psychodynamic work considers difficulties or reluctance in approaching psychologically uncomfortable material."
+   "Psychodynamic work considers difficulties or reluctance in approaching psychologically uncomfortable material.",
+   null,
+   "resistance"
   ],
   [
    17,
    1,
    "Positive reinforcement",
-   "A consequence increases the likelihood of a response when a valued stimulus is added."
+   "A consequence increases the likelihood of a response when a valued stimulus is added.",
+   null,
+   "positive reinforcement"
   ],
   [
    17,
    1,
    "Negative reinforcement",
-   "A response becomes more likely when it results in removal or avoidance of an aversive stimulus."
+   "A response becomes more likely when it results in removal or avoidance of an aversive stimulus.",
+   null,
+   "negative reinforcement"
   ],
   [
    17,
    1,
    "Token economy",
-   "Selected behaviours earn exchangeable symbolic rewards within a structured behavioural programme."
+   "Selected behaviours earn exchangeable symbolic rewards within a structured behavioural programme.",
+   null,
+   "token economy"
   ],
   [
    17,
    1,
    "Behavioural modelling",
-   "Observation of appropriate actions by another person can support acquisition of behavioural skills."
+   "Observation of appropriate actions by another person can support acquisition of behavioural skills.",
+   null,
+   "modelling"
   ],
   [
    17,
    2,
    "Automatic thoughts",
-   "Brief situation-linked interpretations arise with relatively little deliberate reflection and can influence emotion and action."
+   "Brief situation-linked interpretations arise with relatively little deliberate reflection and can influence emotion and action.",
+   null,
+   "automatic thoughts"
   ],
   [
    17,
    2,
    "Cognitive distortion",
-   "Recurrent inaccurate or unhelpful interpretation patterns can be examined and evaluated in cognitive therapy."
+   "Recurrent inaccurate or unhelpful interpretation patterns can be examined and evaluated in cognitive therapy.",
+   null,
+   "cognitive"
   ],
   [
    17,
    3,
    "Marital therapy",
-   "Relationship-focused work addresses patterns of interaction and communication between partners."
+   "Relationship-focused work addresses patterns of interaction and communication between partners.",
+   null,
+   "marital therapy"
   ],
   [
    17,
    3,
    "Supportive therapy",
-   "An approach emphasises strengthening adaptive functioning, coping and therapeutic support rather than intensive exploration of unconscious conflict."
+   "An approach emphasises strengthening adaptive functioning, coping and therapeutic support rather than intensive exploration of unconscious conflict.",
+   null,
+   "supportive psychotherapy"
   ],
   [
    17,
    4,
    "Progressive muscular relaxation",
-   "A behavioural relaxation method concerns noticing and reducing muscular tension through structured practice."
+   "A behavioural relaxation method concerns noticing and reducing muscular tension through structured practice.",
+   null,
+   "jacobson"
   ],
   [
    18,
    0,
    "Psychiatric emergency assessment",
-   "Clinical assessment establishes immediate safety, identifies urgent medical contributors and evaluates mental state before planning subsequent care."
+   "Clinical assessment establishes immediate safety, identifies urgent medical contributors and evaluates mental state before planning subsequent care.",
+   null,
+   "emergency"
   ],
   [
    18,
    1,
    "Suicide risk assessment",
-   "A professional evaluation considers current thoughts and intent, relevant history, distress, protective factors and available support without assuming a single factor predicts outcome."
+   "A professional evaluation considers current thoughts and intent, relevant history, distress, protective factors and available support without assuming a single factor predicts outcome.",
+   null,
+   "suicide"
   ],
   [
    18,
    3,
    "Stupor assessment",
-   "Markedly reduced responsiveness requires evaluation of medical, neurological and psychiatric explanations rather than immediate assumption of a psychological cause."
+   "Markedly reduced responsiveness requires evaluation of medical, neurological and psychiatric explanations rather than immediate assumption of a psychological cause.",
+   null,
+   "stupor"
   ],
   [
    19,
    1,
    "Testamentary capacity",
-   "A legal concept concerns the mental abilities relevant to making a valid will, not psychiatric diagnosis alone."
+   "A legal concept concerns the mental abilities relevant to making a valid will, not psychiatric diagnosis alone.",
+   null,
+   "testamentary capacity"
   ],
   [
    19,
    1,
    "Capacity to consent",
-   "Decision-specific understanding and ability to make a choice are important to assessing consent; diagnosis alone does not determine capacity."
+   "Decision-specific understanding and ability to make a choice are important to assessing consent; diagnosis alone does not determine capacity.",
+   null,
+   "consent"
   ],
   [
    19,
    2,
    "Mental health legislation (historical Indian context)",
-   "The 2011 edition describes the Mental Health Act of 1987, which has since been replaced by India's Mental Healthcare Act, 2017; it should not be used as current legal guidance."
+   "The 2011 edition describes the Mental Health Act of 1987, which has since been replaced by India's Mental Healthcare Act, 2017; it should not be used as current legal guidance.",
+   null,
+   "mental health act"
   ],
   [
    19,
    4,
    "Confidentiality in psychiatry",
-   "Clinical information should be handled with respect for privacy, while recognised legal and ethical exceptions depend on the circumstances."
+   "Clinical information should be handled with respect for privacy, while recognised legal and ethical exceptions depend on the circumstances.",
+   null,
+   "confidentiality"
   ],
   [
    19,
    4,
    "Professional boundaries",
-   "Therapeutic roles and limits support the patient's welfare and guard against exploitation or conflicts of interest."
+   "Therapeutic roles and limits support the patient's welfare and guard against exploitation or conflicts of interest.",
+   null,
+   "professional"
   ],
   [
    20,
    0,
    "Community psychiatry",
-   "The care framework emphasises accessible, community-based services, prevention and rehabilitation rather than relying solely on institutions."
+   "The care framework emphasises accessible, community-based services, prevention and rehabilitation rather than relying solely on institutions.",
+   null,
+   "community psychiatry"
   ],
   [
    20,
    1,
    "National Mental Health Programme (historical account)",
-   "The textbook describes India's programme to extend mental health care and integrate it with broader health services; details reflect the edition's publication era."
+   "The textbook describes India's programme to extend mental health care and integrate it with broader health services; details reflect the edition's publication era.",
+   null,
+   "national mental health programme"
   ],
   [
    20,
    2,
    "Primary prevention in community psychiatry",
-   "Population-level and targeted efforts may reduce risk before mental health problems appear."
+   "Population-level and targeted efforts may reduce risk before mental health problems appear.",
+   null,
+   "primary prevention"
   ],
   [
    20,
    2,
    "Secondary prevention in community psychiatry",
-   "Early identification and timely clinical intervention aim to reduce the persistence or severity of emerging problems."
+   "Early identification and timely clinical intervention aim to reduce the persistence or severity of emerging problems.",
+   null,
+   "secondary prevention"
   ],
   [
    20,
@@ -2012,7 +2378,8 @@
    [
     "tree",
     "Prevention :: Primary = before onset ; Secondary = early detection and intervention ; Tertiary = reduce disability and support recovery"
-   ]
+   ],
+   "tertiary prevention"
   ]
  ]
 }

@@ -1190,97 +1190,129 @@
    0,
    0,
    "Structuralism",
-   "Historical approach that attempted to analyse conscious experience into constituent elements using introspective reports."
+   "Historical approach that attempted to analyse conscious experience into constituent elements using introspective reports.",
+   null,
+   "structuralism"
   ],
   [
    0,
    0,
    "Functionalism",
-   "Emphasised what mental activity accomplishes and how behavioural processes support adaptation."
+   "Emphasised what mental activity accomplishes and how behavioural processes support adaptation.",
+   null,
+   "functionalism"
   ],
   [
    0,
    0,
    "Objective introspection",
-   "Early experimental participants attempted to describe immediate conscious experiences under controlled conditions."
+   "Early experimental participants attempted to describe immediate conscious experiences under controlled conditions.",
+   null,
+   "objective introspection"
   ],
   [
    0,
    1,
    "Behaviourism",
-   "An approach that made observable behaviour and its environmental influences central to psychological investigation."
+   "An approach that made observable behaviour and its environmental influences central to psychological investigation.",
+   null,
+   "behaviorism"
   ],
   [
    0,
    1,
    "Cognitive perspective",
-   "Investigates mental activities including perception, thought, memory and language."
+   "Investigates mental activities including perception, thought, memory and language.",
+   null,
+   "cognitive perspective"
   ],
   [
    0,
    1,
    "Humanistic perspective",
-   "Emphasises agency, meaning and personal growth rather than treating people only as products of external forces."
+   "Emphasises agency, meaning and personal growth rather than treating people only as products of external forces.",
+   null,
+   "humanistic perspective"
   ],
   [
    0,
    1,
    "Biopsychological perspective",
-   "Explains psychological processes in relation to the brain, nervous system, hormones and other biological mechanisms."
+   "Explains psychological processes in relation to the brain, nervous system, hormones and other biological mechanisms.",
+   null,
+   "biopsychological perspective"
   ],
   [
    0,
    1,
    "Evolutionary perspective",
-   "Examines psychological tendencies in relation to inherited adaptations and ancestral selection pressures."
+   "Examines psychological tendencies in relation to inherited adaptations and ancestral selection pressures.",
+   null,
+   "evolutionary perspective"
   ],
   [
    0,
    2,
    "Basic research",
-   "Research primarily aimed at improving understanding rather than immediately solving a specific practical problem."
+   "Research primarily aimed at improving understanding rather than immediately solving a specific practical problem.",
+   null,
+   "basic research"
   ],
   [
    0,
    2,
    "Applied research",
-   "Uses systematic investigation to address a particular practical question or problem."
+   "Uses systematic investigation to address a particular practical question or problem.",
+   null,
+   "applied research"
   ],
   [
    0,
    4,
    "Independent variable",
-   "The experimental factor deliberately changed to examine its effect on a measurable outcome."
+   "The experimental factor deliberately changed to examine its effect on a measurable outcome.",
+   null,
+   "independent variable"
   ],
   [
    0,
    4,
    "Dependent variable",
-   "The observed or recorded outcome that may change in response to the manipulation."
+   "The observed or recorded outcome that may change in response to the manipulation.",
+   null,
+   "dependent variable"
   ],
   [
    0,
    4,
    "Control group",
-   "A comparison condition helps interpret whether effects are linked to the experimental manipulation rather than other influences."
+   "A comparison condition helps interpret whether effects are linked to the experimental manipulation rather than other influences.",
+   null,
+   "control group"
   ],
   [
    0,
    4,
    "Experimental group",
-   "Participants receiving the manipulation being investigated are compared with an appropriate control condition."
+   "Participants receiving the manipulation being investigated are compared with an appropriate control condition.",
+   null,
+   "experimental group"
   ],
   [
    0,
    4,
    "Random assignment",
-   "Chance allocation to experimental conditions reduces the likelihood that pre-existing differences explain outcomes."
+   "Chance allocation to experimental conditions reduces the likelihood that pre-existing differences explain outcomes.",
+   null,
+   "random assignment"
   ],
   [
    0,
    4,
    "Placebo effect",
-   "Expectations about an intervention can influence outcomes even when the intervention lacks the active component under study."
+   "Expectations about an intervention can influence outcomes even when the intervention lacks the active component under study.",
+   null,
+   "placebo effect"
   ],
   [
    0,
@@ -1290,61 +1322,80 @@
    [
     "compare",
     "Single blind = participants unaware ; Double blind = participants and relevant researchers unaware"
-   ]
+   ],
+   "double-blind study"
   ],
   [
    1,
    0,
    "Dendrites",
-   "Branching neuronal processes receive signals from other cells and contribute to changes in membrane potential."
+   "Branching neuronal processes receive signals from other cells and contribute to changes in membrane potential.",
+   null,
+   "dendrites"
   ],
   [
    1,
    0,
    "Axon",
-   "The extension of a neuron carries electrical signals toward terminals that communicate with other cells."
+   "The extension of a neuron carries electrical signals toward terminals that communicate with other cells.",
+   null,
+   "axon"
   ],
   [
    1,
    0,
    "Myelin",
-   "Insulating sheath around many axons helps signals propagate efficiently; gaps allow regeneration of action potentials."
+   "Insulating sheath around many axons helps signals propagate efficiently; gaps allow regeneration of action potentials.",
+   null,
+   "myelin"
   ],
   [
    1,
    0,
    "Glial cells",
-   "Cells in the nervous system support, regulate and protect neural networks and help maintain conditions for signalling."
+   "Cells in the nervous system support, regulate and protect neural networks and help maintain conditions for signalling.",
+   null,
+   "glial cells"
   ],
   [
    1,
    1,
    "Excitatory synapse",
-   "Postsynaptic effects tend to increase the likelihood that the receiving neuron will fire."
+   "Postsynaptic effects tend to increase the likelihood that the receiving neuron will fire.",
+   null,
+   "excitatory synapse"
   ],
   [
    1,
    1,
    "Inhibitory synapse",
-   "Postsynaptic effects tend to reduce the likelihood that the receiving neuron will fire."
+   "Postsynaptic effects tend to reduce the likelihood that the receiving neuron will fire.",
+   null,
+   "inhibitory synapse"
   ],
   [
    1,
    1,
    "Reuptake",
-   "Transporters clear certain neurotransmitters from extracellular space by moving them back into cells."
+   "Transporters clear certain neurotransmitters from extracellular space by moving them back into cells.",
+   null,
+   "reuptake"
   ],
   [
    1,
    1,
    "Enzymatic degradation",
-   "Enzymes break down neurotransmitters, helping terminate their action at the synapse."
+   "Enzymes break down neurotransmitters, helping terminate their action at the synapse.",
+   null,
+   "enzymatic degradation"
   ],
   [
    1,
    1,
    "Agonist",
-   "A substance activates a receptor or otherwise mimics or enhances the action of a neurotransmitter."
+   "A substance activates a receptor or otherwise mimics or enhances the action of a neurotransmitter.",
+   null,
+   "agonist"
   ],
   [
    1,
@@ -1354,313 +1405,416 @@
    [
     "compare",
     "Agonist = increases or mimics signalling ; Antagonist = blocks or reduces signalling"
-   ]
+   ],
+   "antagonist"
   ],
   [
    1,
    2,
    "Interneuron",
-   "A neuron that connects and integrates signals from other neurons, especially within the central nervous system."
+   "A neuron that connects and integrates signals from other neurons, especially within the central nervous system.",
+   null,
+   "interneuron"
   ],
   [
    1,
    2,
    "Efferent neuron",
-   "Carries signals from central processing structures toward muscles or other effectors."
+   "Carries signals from central processing structures toward muscles or other effectors.",
+   null,
+   "efferent"
   ],
   [
    1,
    2,
    "Afferent neuron",
-   "Carries sensory information toward the central nervous system."
+   "Carries sensory information toward the central nervous system.",
+   null,
+   "afferent"
   ],
   [
    1,
    2,
    "Somatic nervous system",
-   "Peripheral pathways involved in skeletal muscle control and sensory information from the body."
+   "Peripheral pathways involved in skeletal muscle control and sensory information from the body.",
+   null,
+   "somatic nervous system"
   ],
   [
    1,
    2,
    "Autonomic nervous system",
-   "Regulates many involuntary functions of organs and glands through interacting divisions."
+   "Regulates many involuntary functions of organs and glands through interacting divisions.",
+   null,
+   "autonomic nervous system"
   ],
   [
    1,
    2,
    "Sympathetic division",
-   "Autonomic activity supports mobilisation during challenging conditions, for example changes in heart rate."
+   "Autonomic activity supports mobilisation during challenging conditions, for example changes in heart rate.",
+   null,
+   "sympathetic"
   ],
   [
    1,
    2,
    "Parasympathetic division",
-   "Autonomic activity participates in restoration and routine functions such as digestion."
+   "Autonomic activity participates in restoration and routine functions such as digestion.",
+   null,
+   "parasympathetic"
   ],
   [
    1,
    3,
    "Computed tomography (CT)",
-   "Multiple X-ray measurements are reconstructed into cross-sectional structural images."
+   "Multiple X-ray measurements are reconstructed into cross-sectional structural images.",
+   null,
+   "computed tomography"
   ],
   [
    1,
    3,
    "Functional MRI",
-   "Blood oxygenation changes are measured indirectly to identify regions active during a task."
+   "Blood oxygenation changes are measured indirectly to identify regions active during a task.",
+   null,
+   "functional magnetic resonance imaging"
   ],
   [
    1,
    4,
    "Medulla",
-   "Brainstem region involved in vital autonomic activities, including cardiovascular and respiratory regulation."
+   "Brainstem region involved in vital autonomic activities, including cardiovascular and respiratory regulation.",
+   null,
+   "medulla"
   ],
   [
    1,
    4,
    "Thalamus",
-   "Forebrain structures relay and regulate much sensory information travelling toward cortex."
+   "Forebrain structures relay and regulate much sensory information travelling toward cortex.",
+   null,
+   "thalamus"
   ],
   [
    1,
    4,
    "Amygdala",
-   "Interconnected nuclei contribute to emotional learning, evaluation of significance and stress responses."
+   "Interconnected nuclei contribute to emotional learning, evaluation of significance and stress responses.",
+   null,
+   "amygdala"
   ],
   [
    1,
    4,
    "Hypothalamus",
-   "Coordinates regulatory functions involving hormones, autonomic activity, temperature, hunger and other processes."
+   "Coordinates regulatory functions involving hormones, autonomic activity, temperature, hunger and other processes.",
+   null,
+   "hypothalamus"
   ],
   [
    1,
    4,
    "Cerebellum",
-   "Participates in coordinated movement, timing and learning, through extensive connections with other brain regions."
+   "Participates in coordinated movement, timing and learning, through extensive connections with other brain regions.",
+   null,
+   "cerebellum"
   ],
   [
    1,
    4,
    "Motor cortex",
-   "Cortical regions participate in planning and directing voluntary movement."
+   "Cortical regions participate in planning and directing voluntary movement.",
+   null,
+   "motor cortex"
   ],
   [
    1,
    5,
    "Corpus callosum",
-   "Large interhemispheric fibre tract permits communication between many cortical regions of the two hemispheres."
+   "Large interhemispheric fibre tract permits communication between many cortical regions of the two hemispheres.",
+   null,
+   "corpus callosum"
   ],
   [
    2,
    0,
    "Difference threshold",
-   "The smallest detectable difference between two stimuli under specified testing conditions."
+   "The smallest detectable difference between two stimuli under specified testing conditions.",
+   null,
+   "difference threshold"
   ],
   [
    2,
    0,
    "Sensory adaptation",
-   "Responsiveness to prolonged, unchanging stimulation may decrease at sensory receptors or associated systems."
+   "Responsiveness to prolonged, unchanging stimulation may decrease at sensory receptors or associated systems.",
+   null,
+   "sensory adaptation"
   ],
   [
    2,
    1,
    "Rods",
-   "Retinal receptors specialised for sensitivity at low light levels, rather than fine colour discrimination."
+   "Retinal receptors specialised for sensitivity at low light levels, rather than fine colour discrimination.",
+   null,
+   "rods"
   ],
   [
    2,
    1,
    "Cones",
-   "Retinal receptors important to colour discrimination and fine spatial acuity in bright light."
+   "Retinal receptors important to colour discrimination and fine spatial acuity in bright light.",
+   null,
+   "cones"
   ],
   [
    2,
    1,
    "Blind spot",
-   "The location where optic nerve fibres leave the retina lacks the light receptors needed to respond to an image at that location."
+   "The location where optic nerve fibres leave the retina lacks the light receptors needed to respond to an image at that location.",
+   null,
+   "blind spot"
   ],
   [
    2,
    1,
    "Trichromatic colour vision",
-   "Three classes of cones have differing spectral sensitivities; their combined signals support colour discrimination."
+   "Three classes of cones have differing spectral sensitivities; their combined signals support colour discrimination.",
+   null,
+   "trichromatic"
   ],
   [
    2,
    1,
    "Dark adaptation",
-   "Visual sensitivity gradually increases when moving from a bright environment to darkness."
+   "Visual sensitivity gradually increases when moving from a bright environment to darkness.",
+   null,
+   "dark adaptation"
   ],
   [
    2,
    1,
    "Light adaptation",
-   "Sensitivity adjusts downward after exposure to brighter surroundings, helping the visual system operate across illumination levels."
+   "Sensitivity adjusts downward after exposure to brighter surroundings, helping the visual system operate across illumination levels.",
+   null,
+   "light adaptation"
   ],
   [
    2,
    2,
    "Cochlea",
-   "The fluid-filled inner-ear structure contains sensory cells that transform mechanical vibration into neural signalling."
+   "The fluid-filled inner-ear structure contains sensory cells that transform mechanical vibration into neural signalling.",
+   null,
+   "cochlea"
   ],
   [
    2,
    2,
    "Place theory",
-   "Different locations along the cochlea respond preferentially to different sound frequencies."
+   "Different locations along the cochlea respond preferentially to different sound frequencies.",
+   null,
+   "place theory"
   ],
   [
    2,
    2,
    "Frequency theory",
-   "The timing of auditory neural activity contributes to coding some sound frequencies."
+   "The timing of auditory neural activity contributes to coding some sound frequencies.",
+   null,
+   "frequency theory"
   ],
   [
    2,
    3,
    "Kinesthesia",
-   "Information about body movement and limb position helps coordinate activity without constant visual monitoring."
+   "Information about body movement and limb position helps coordinate activity without constant visual monitoring.",
+   null,
+   "kinesthesia"
   ],
   [
    2,
    3,
    "Vestibular sense",
-   "Inner-ear sensory structures signal head movement and orientation, supporting balance."
+   "Inner-ear sensory structures signal head movement and orientation, supporting balance.",
+   null,
+   "vestibular"
   ],
   [
    2,
    4,
    "Figure-ground perception",
-   "An object can be perceptually distinguished from the remaining background despite ambiguity in visual input."
+   "An object can be perceptually distinguished from the remaining background despite ambiguity in visual input.",
+   null,
+   "figure-ground"
   ],
   [
    2,
    4,
    "Closure",
-   "Perceptual organisation can complete missing portions of a pattern so it is experienced as a whole."
+   "Perceptual organisation can complete missing portions of a pattern so it is experienced as a whole.",
+   null,
+   "closure"
   ],
   [
    2,
    4,
    "Proximity",
-   "Elements located near one another are often organised into the same perceptual group."
+   "Elements located near one another are often organised into the same perceptual group.",
+   null,
+   "proximity"
   ],
   [
    2,
    4,
    "Continuity",
-   "Smoothly aligned parts tend to be perceived as belonging to a continuing contour or pattern."
+   "Smoothly aligned parts tend to be perceived as belonging to a continuing contour or pattern.",
+   null,
+   "continuity"
   ],
   [
    2,
    4,
    "Size constancy",
-   "Perceived object size remains relatively stable despite changes in its retinal size as distance varies."
+   "Perceived object size remains relatively stable despite changes in its retinal size as distance varies.",
+   null,
+   "size constancy"
   ],
   [
    2,
    4,
    "Brightness constancy",
-   "Perceived reflectance or brightness may remain relatively stable despite changes in overall illumination."
+   "Perceived reflectance or brightness may remain relatively stable despite changes in overall illumination.",
+   null,
+   "brightness constancy"
   ],
   [
    2,
    4,
    "Linear perspective",
-   "Parallel edges appear to converge with distance, providing a pictorial cue to depth."
+   "Parallel edges appear to converge with distance, providing a pictorial cue to depth.",
+   null,
+   "linear perspective"
   ],
   [
    2,
    4,
    "Motion parallax",
-   "When the observer moves, nearby objects ordinarily move across the visual field faster than more distant objects."
+   "When the observer moves, nearby objects ordinarily move across the visual field faster than more distant objects.",
+   null,
+   "motion parallax"
   ],
   [
    2,
    4,
    "Binocular disparity",
-   "Each eye receives a slightly different view; the brain uses their differences as a depth cue."
+   "Each eye receives a slightly different view; the brain uses their differences as a depth cue.",
+   null,
+   "binocular disparity"
   ],
   [
    2,
    5,
    "Top-down processing",
-   "Knowledge, expectation and experience shape the interpretation of incoming sensory information."
+   "Knowledge, expectation and experience shape the interpretation of incoming sensory information.",
+   null,
+   "top-down processing"
   ],
   [
    2,
    5,
    "Bottom-up processing",
-   "Perceptual interpretation develops from information registered by the sense organs."
+   "Perceptual interpretation develops from information registered by the sense organs.",
+   null,
+   "bottom-up processing"
   ],
   [
    3,
    0,
    "Consciousness",
-   "Awareness of experiences, thoughts and surroundings varies across waking and altered states."
+   "Awareness of experiences, thoughts and surroundings varies across waking and altered states.",
+   null,
+   "consciousness"
   ],
   [
    3,
    1,
    "Alpha waves",
-   "Relatively rhythmic brain electrical activity associated with relaxed waking conditions."
+   "Relatively rhythmic brain electrical activity associated with relaxed waking conditions.",
+   null,
+   "alpha waves"
   ],
   [
    3,
    1,
    "Delta waves",
-   "Slow EEG waves are prominent in deep non-REM sleep."
+   "Slow EEG waves are prominent in deep non-REM sleep.",
+   null,
+   "delta waves"
   ],
   [
    3,
    1,
    "Sleep spindles",
-   "Brief bursts of characteristic rhythmic activity occur during a stage of non-REM sleep."
+   "Brief bursts of characteristic rhythmic activity occur during a stage of non-REM sleep.",
+   null,
+   "sleep spindles"
   ],
   [
    3,
    2,
    "Night terrors",
-   "Incomplete arousals from deep sleep can involve marked distress with limited later recollection, unlike typical remembered nightmares."
+   "Incomplete arousals from deep sleep can involve marked distress with limited later recollection, unlike typical remembered nightmares.",
+   null,
+   "night terrors"
   ],
   [
    3,
    3,
    "Manifest content",
-   "The experiences or narrative recalled from a dream are its apparent content in Freud's theory."
+   "The experiences or narrative recalled from a dream are its apparent content in Freud's theory.",
+   null,
+   "manifest content"
   ],
   [
    3,
    3,
    "Latent content",
-   "In Freud's account, interpreted underlying meanings differ from the recalled storyline of the dream."
+   "In Freud's account, interpreted underlying meanings differ from the recalled storyline of the dream.",
+   null,
+   "latent content"
   ],
   [
    3,
    4,
    "Hypnotic suggestibility",
-   "People differ in their responsiveness to suggestions made in a hypnotic context."
+   "People differ in their responsiveness to suggestions made in a hypnotic context.",
+   null,
+   "suggestibility"
   ],
   [
    4,
    0,
    "Unconditioned stimulus (UCS)",
-   "A stimulus that evokes the response of interest without the particular association having first been learned."
+   "A stimulus that evokes the response of interest without the particular association having first been learned.",
+   null,
+   "unconditioned stimulus"
   ],
   [
    4,
    0,
    "Unconditioned response (UCR)",
-   "The response evoked by the unconditioned stimulus before conditioning."
+   "The response evoked by the unconditioned stimulus before conditioning.",
+   null,
+   "unconditioned response"
   ],
   [
    4,
    0,
    "Conditioned stimulus (CS)",
-   "A formerly neutral cue comes to evoke a response after being associated with another stimulus."
+   "A formerly neutral cue comes to evoke a response after being associated with another stimulus.",
+   null,
+   "conditioned stimulus"
   ],
   [
    4,
@@ -1670,85 +1824,112 @@
    [
     "flow",
     "Before = UCS evokes UCR > Pair neutral cue with UCS > After = CS evokes learned CR"
-   ]
+   ],
+   "conditioned response"
   ],
   [
    4,
    0,
    "Stimulus generalization",
-   "A cue resembling the trained conditioned stimulus can evoke a similar learned response."
+   "A cue resembling the trained conditioned stimulus can evoke a similar learned response.",
+   null,
+   "stimulus generalization"
   ],
   [
    4,
    0,
    "Stimulus discrimination",
-   "Learning can restrict a conditioned response to cues that reliably predict the outcome."
+   "Learning can restrict a conditioned response to cues that reliably predict the outcome.",
+   null,
+   "stimulus discrimination"
   ],
   [
    4,
    0,
    "Extinction",
-   "The conditioned response declines when the conditioned cue is repeatedly presented without its expected consequence."
+   "The conditioned response declines when the conditioned cue is repeatedly presented without its expected consequence.",
+   null,
+   "extinction"
   ],
   [
    4,
    0,
    "Spontaneous recovery",
-   "A previously extinguished conditioned response can reappear following a period without exposure."
+   "A previously extinguished conditioned response can reappear following a period without exposure.",
+   null,
+   "spontaneous recovery"
   ],
   [
    4,
    1,
    "Biological preparedness",
-   "Some associations are acquired more readily because the organism's biological characteristics favour particular kinds of learning."
+   "Some associations are acquired more readily because the organism's biological characteristics favour particular kinds of learning.",
+   null,
+   "biological preparedness"
   ],
   [
    4,
    2,
    "Law of effect",
-   "Responses followed by satisfying outcomes become more likely in similar circumstances."
+   "Responses followed by satisfying outcomes become more likely in similar circumstances.",
+   null,
+   "law of effect"
   ],
   [
    4,
    2,
    "Positive reinforcement",
-   "A consequence increases behaviour by adding a stimulus valued in that situation."
+   "A consequence increases behaviour by adding a stimulus valued in that situation.",
+   null,
+   "positive reinforcement"
   ],
   [
    4,
    2,
    "Negative reinforcement",
-   "A consequence increases behaviour because an aversive situation is reduced or removed."
+   "A consequence increases behaviour because an aversive situation is reduced or removed.",
+   null,
+   "negative reinforcement"
   ],
   [
    4,
    2,
    "Shaping",
-   "Successive approximations of a target behaviour are reinforced until the desired behaviour is established."
+   "Successive approximations of a target behaviour are reinforced until the desired behaviour is established.",
+   null,
+   "shaping"
   ],
   [
    4,
    2,
    "Discriminative stimulus",
-   "A cue signals that a particular response is likely to be followed by reinforcement in the present situation."
+   "A cue signals that a particular response is likely to be followed by reinforcement in the present situation.",
+   null,
+   "discriminative stimulus"
   ],
   [
    4,
    3,
    "Fixed ratio schedule",
-   "Reinforcement follows a predetermined number of responses."
+   "Reinforcement follows a predetermined number of responses.",
+   null,
+   "fixed ratio schedule"
   ],
   [
    4,
    3,
    "Variable ratio schedule",
-   "The number of responses needed for reinforcement varies around an average."
+   "The number of responses needed for reinforcement varies around an average.",
+   null,
+   "variable ratio schedule"
   ],
   [
    4,
    3,
    "Fixed interval schedule",
-   "After a constant time interval, the next appropriate response produces reinforcement."
+   "After a constant time interval, the next appropriate response produces reinforcement.",
+   null,
+   "fixed interval schedule"
   ],
   [
    4,
@@ -1758,427 +1939,568 @@
    [
     "compare",
     "Ratio schedules = response count ; Interval schedules = elapsed time"
-   ]
+   ],
+   "variable interval schedule"
   ],
   [
    4,
    3,
    "Continuous reinforcement",
-   "Every occurrence of the target response produces reinforcement during the schedule."
+   "Every occurrence of the target response produces reinforcement during the schedule.",
+   null,
+   "continuous reinforcement"
   ],
   [
    4,
    4,
    "Biofeedback",
-   "Information about physiological functioning provides feedback that can support learning to modify aspects of that functioning."
+   "Information about physiological functioning provides feedback that can support learning to modify aspects of that functioning.",
+   null,
+   "biofeedback"
   ],
   [
    4,
    5,
    "Latent learning",
-   "Learning acquired through experience may become apparent only when conditions provide a reason to express it."
+   "Learning acquired through experience may become apparent only when conditions provide a reason to express it.",
+   null,
+   "latent learning"
   ],
   [
    4,
    5,
    "Learned helplessness",
-   "After repeated uncontrollable experiences, an individual may fail to attempt escape even when control later becomes possible."
+   "After repeated uncontrollable experiences, an individual may fail to attempt escape even when control later becomes possible.",
+   null,
+   "learned helplessness"
   ],
   [
    4,
    5,
    "Observational learning",
-   "An individual acquires a pattern of behaviour by observing a model and can demonstrate it when conditions permit."
+   "An individual acquires a pattern of behaviour by observing a model and can demonstrate it when conditions permit.",
+   null,
+   "observational learning"
   ],
   [
    5,
    0,
    "Encoding",
-   "Incoming information is converted into a form that can enter memory systems."
+   "Incoming information is converted into a form that can enter memory systems.",
+   null,
+   "encoding"
   ],
   [
    5,
    0,
    "Storage",
-   "Encoded information is maintained across time in a memory system."
+   "Encoded information is maintained across time in a memory system.",
+   null,
+   "storage"
   ],
   [
    5,
    2,
    "Episodic memory",
-   "Conscious memory for personally experienced events, often involving contextual details about when and where they occurred."
+   "Conscious memory for personally experienced events, often involving contextual details about when and where they occurred.",
+   null,
+   "episodic memory"
   ],
   [
    5,
    2,
    "Semantic memory",
-   "Knowledge about facts, concepts and meanings is distinguished from memory for a particular occasion of learning."
+   "Knowledge about facts, concepts and meanings is distinguished from memory for a particular occasion of learning.",
+   null,
+   "semantic memory"
   ],
   [
    5,
    3,
    "Recall",
-   "Retrieving information that is not fully supplied in the test situation."
+   "Retrieving information that is not fully supplied in the test situation.",
+   null,
+   "recall"
   ],
   [
    5,
    3,
    "Recognition",
-   "Identifying previously encountered material when it is presented among alternatives or other material."
+   "Identifying previously encountered material when it is presented among alternatives or other material.",
+   null,
+   "recognition"
   ],
   [
    5,
    3,
    "Primacy effect",
-   "Earlier items in a sequence often have a recall advantage because of their opportunity for rehearsal."
+   "Earlier items in a sequence often have a recall advantage because of their opportunity for rehearsal.",
+   null,
+   "primacy effect"
   ],
   [
    5,
    3,
    "Recency effect",
-   "Items encountered shortly before an immediate test may remain particularly accessible."
+   "Items encountered shortly before an immediate test may remain particularly accessible.",
+   null,
+   "recency effect"
   ],
   [
    5,
    4,
    "Encoding failure",
-   "Forgetting may occur because relevant details were never adequately encoded, rather than because a stored memory was lost."
+   "Forgetting may occur because relevant details were never adequately encoded, rather than because a stored memory was lost.",
+   null,
+   "encoding failure"
   ],
   [
    5,
    4,
    "Proactive interference",
-   "Earlier learning makes newer material more difficult to retrieve."
+   "Earlier learning makes newer material more difficult to retrieve.",
+   null,
+   "proactive interference"
   ],
   [
    5,
    4,
    "Retroactive interference",
-   "Newer learning makes earlier material more difficult to retrieve."
+   "Newer learning makes earlier material more difficult to retrieve.",
+   null,
+   "retroactive interference"
   ],
   [
    5,
    4,
    "Distributed practice",
-   "Spreading study across multiple sessions can improve long-term retention compared with the same practice compressed into one session."
+   "Spreading study across multiple sessions can improve long-term retention compared with the same practice compressed into one session.",
+   null,
+   "distributed practice"
   ],
   [
    5,
    5,
    "Anterograde amnesia",
-   "Memory for new information is seriously impaired after the onset of the condition."
+   "Memory for new information is seriously impaired after the onset of the condition.",
+   null,
+   "anterograde amnesia"
   ],
   [
    5,
    5,
    "Retrograde amnesia",
-   "Memory formed before the onset of the condition is impaired."
+   "Memory formed before the onset of the condition is impaired.",
+   null,
+   "retrograde amnesia"
   ],
   [
    6,
    1,
    "Functional fixedness",
-   "An object's customary purpose can prevent a problem solver from seeing a useful alternative function."
+   "An object's customary purpose can prevent a problem solver from seeing a useful alternative function.",
+   null,
+   "functional fixedness"
   ],
   [
    6,
    1,
    "Mental set",
-   "Past success with a strategy can lead someone to continue using it even when a different approach would be better."
+   "Past success with a strategy can lead someone to continue using it even when a different approach would be better.",
+   null,
+   "mental set"
   ],
   [
    6,
    1,
    "Confirmation bias",
-   "Searching for supporting rather than disconfirming evidence can reinforce an existing belief."
+   "Searching for supporting rather than disconfirming evidence can reinforce an existing belief.",
+   null,
+   "confirmation bias"
   ],
   [
    6,
    1,
    "Availability heuristic",
-   "Judging frequency or likelihood partly by how readily examples can be recalled."
+   "Judging frequency or likelihood partly by how readily examples can be recalled.",
+   null,
+   "availability heuristic"
   ],
   [
    6,
    1,
    "Representativeness heuristic",
-   "Judging category membership by similarity to a typical example can overlook statistical base rates."
+   "Judging category membership by similarity to a typical example can overlook statistical base rates.",
+   null,
+   "representativeness"
   ],
   [
    6,
    1,
    "Divergent thinking",
-   "Generating numerous plausible approaches or ideas before selecting a solution."
+   "Generating numerous plausible approaches or ideas before selecting a solution.",
+   null,
+   "divergent thinking"
   ],
   [
    6,
    1,
    "Convergent thinking",
-   "Narrowing possible options toward an answer that meets the conditions of the problem."
+   "Narrowing possible options toward an answer that meets the conditions of the problem.",
+   null,
+   "convergent thinking"
   ],
   [
    6,
    2,
    "G factor",
-   "Spearman proposed that a shared general cognitive ability contributes to performance across different mental tests."
+   "Spearman proposed that a shared general cognitive ability contributes to performance across different mental tests.",
+   null,
+   "g factor"
   ],
   [
    6,
    2,
    "Creative intelligence",
-   "In Sternberg's theory, adaptation to novelty involves generating and applying new ideas."
+   "In Sternberg's theory, adaptation to novelty involves generating and applying new ideas.",
+   null,
+   "creative intelligence"
   ],
   [
    6,
    2,
    "Analytical intelligence",
-   "A component of Sternberg's model involving evaluating, analysing and comparing information."
+   "A component of Sternberg's model involving evaluating, analysing and comparing information.",
+   null,
+   "analytical intelligence"
   ],
   [
    6,
    2,
    "Practical intelligence",
-   "A component of Sternberg's model involving applying knowledge to everyday demands."
+   "A component of Sternberg's model involving applying knowledge to everyday demands.",
+   null,
+   "practical intelligence"
   ],
   [
    6,
    3,
    "Intelligence quotient (IQ)",
-   "A standardised score interprets performance relative to relevant age norms rather than representing a literal quantity of intelligence."
+   "A standardised score interprets performance relative to relevant age norms rather than representing a literal quantity of intelligence.",
+   null,
+   "intelligence quotient"
   ],
   [
    6,
    5,
    "Phonemes",
-   "Smallest contrastive sound units within a language distinguish words without necessarily carrying meaning themselves."
+   "Smallest contrastive sound units within a language distinguish words without necessarily carrying meaning themselves.",
+   null,
+   "phonemes"
   ],
   [
    6,
    5,
    "Morphemes",
-   "Meaning-bearing components can consist of a word or a smaller unit such as an affix."
+   "Meaning-bearing components can consist of a word or a smaller unit such as an affix.",
+   null,
+   "morphemes"
   ],
   [
    6,
    5,
    "Syntax",
-   "Language rules organise words and phrases into grammatical relationships."
+   "Language rules organise words and phrases into grammatical relationships.",
+   null,
+   "syntax"
   ],
   [
    7,
    0,
    "Cohort effect",
-   "Differences between age groups may reflect distinct historical or environmental experiences rather than ageing itself."
+   "Differences between age groups may reflect distinct historical or environmental experiences rather than ageing itself.",
+   null,
+   "cohort effect"
   ],
   [
    7,
    0,
    "Cross-sequential design",
-   "Combines observation across age groups with repeated follow-up to help separate cohort and developmental effects."
+   "Combines observation across age groups with repeated follow-up to help separate cohort and developmental effects.",
+   null,
+   "cross-sequential design"
   ],
   [
    7,
    1,
    "Germinal period",
-   "The earliest prenatal phase involves fertilisation, cell division and implantation before subsequent embryonic development."
+   "The earliest prenatal phase involves fertilisation, cell division and implantation before subsequent embryonic development.",
+   null,
+   "germinal period"
   ],
   [
    7,
    1,
    "Embryonic period",
-   "Major organ systems begin developing during this especially important prenatal stage."
+   "Major organ systems begin developing during this especially important prenatal stage.",
+   null,
+   "embryonic period"
   ],
   [
    7,
    1,
    "Fetal period",
-   "Later prenatal development involves growth and substantial maturation of already developing structures."
+   "Later prenatal development involves growth and substantial maturation of already developing structures.",
+   null,
+   "fetal period"
   ],
   [
    7,
    1,
    "Monozygotic twins",
-   "Develop from one fertilised egg that separates, resulting in very similar inherited genetic material."
+   "Develop from one fertilised egg that separates, resulting in very similar inherited genetic material.",
+   null,
+   "monozygotic twins"
   ],
   [
    7,
    1,
    "Dizygotic twins",
-   "Develop from two separately fertilised eggs and generally share genetic similarities comparable to siblings."
+   "Develop from two separately fertilised eggs and generally share genetic similarities comparable to siblings.",
+   null,
+   "dizygotic twins"
   ],
   [
    7,
    2,
    "Sensorimotor stage",
-   "In Piaget's account, infants develop understanding largely through sensing, movement and action on objects."
+   "In Piaget's account, infants develop understanding largely through sensing, movement and action on objects.",
+   null,
+   "sensorimotor"
   ],
   [
    7,
    2,
    "Preoperational stage",
-   "Symbolic thought develops, but reasoning is often limited by centration and difficulty reversing transformations mentally."
+   "Symbolic thought develops, but reasoning is often limited by centration and difficulty reversing transformations mentally.",
+   null,
+   "preoperational"
   ],
   [
    7,
    2,
    "Concrete operations stage",
-   "Logical mental operations become more consistent when applied to concrete and familiar objects or situations."
+   "Logical mental operations become more consistent when applied to concrete and familiar objects or situations.",
+   null,
+   "concrete operations stage"
   ],
   [
    7,
    2,
    "Formal operations stage",
-   "Piaget described more systematic reasoning about abstract possibilities and hypothetical situations."
+   "Piaget described more systematic reasoning about abstract possibilities and hypothetical situations.",
+   null,
+   "formal operations stage"
   ],
   [
    7,
    2,
    "Centration",
-   "Focusing on one prominent feature makes it difficult to take other relevant features into account."
+   "Focusing on one prominent feature makes it difficult to take other relevant features into account.",
+   null,
+   "centration"
   ],
   [
    7,
    2,
    "Irreversibility",
-   "Difficulty mentally reversing a transformation limits some forms of early reasoning."
+   "Difficulty mentally reversing a transformation limits some forms of early reasoning.",
+   null,
+   "irreversibility"
   ],
   [
    7,
    3,
    "Authoritative parenting",
-   "Combines responsive warmth with clear expectations and explanations."
+   "Combines responsive warmth with clear expectations and explanations.",
+   null,
+   "authoritative parenting"
   ],
   [
    7,
    3,
    "Authoritarian parenting",
-   "Emphasises obedience and high control with comparatively less responsiveness to the child's perspective."
+   "Emphasises obedience and high control with comparatively less responsiveness to the child's perspective.",
+   null,
+   "authoritarian parenting"
   ],
   [
    7,
    3,
    "Permissive parenting",
-   "High responsiveness can be combined with relatively limited demands or consistent behavioural boundaries."
+   "High responsiveness can be combined with relatively limited demands or consistent behavioural boundaries.",
+   null,
+   "permissive"
   ],
   [
    7,
    4,
    "Imaginary audience",
-   "An adolescent may feel that peers are continuously observing and evaluating even ordinary aspects of their behaviour."
+   "An adolescent may feel that peers are continuously observing and evaluating even ordinary aspects of their behaviour.",
+   null,
+   "imaginary audience"
   ],
   [
    7,
    5,
    "Generativity",
-   "Erikson's adult developmental concept involves investing in work, relationships or activities benefiting future generations."
+   "Erikson's adult developmental concept involves investing in work, relationships or activities benefiting future generations.",
+   null,
+   "generativity"
   ],
   [
    7,
    5,
    "Ego integrity",
-   "Satisfaction with and acceptance of one's life history is contrasted with despair in Erikson's late-life stage."
+   "Satisfaction with and acceptance of one's life history is contrasted with despair in Erikson's late-life stage.",
+   null,
+   "ego integrity"
   ],
   [
    8,
    0,
    "Intrinsic motivation",
-   "The activity itself is experienced as interesting or satisfying, rather than being performed solely for external rewards."
+   "The activity itself is experienced as interesting or satisfying, rather than being performed solely for external rewards.",
+   null,
+   "intrinsic motivation"
   ],
   [
    8,
    0,
    "Extrinsic motivation",
-   "Behaviour is directed toward an external consequence, evaluation or incentive."
+   "Behaviour is directed toward an external consequence, evaluation or incentive.",
+   null,
+   "extrinsic motivation"
   ],
   [
    8,
    1,
    "Need for achievement",
-   "Motivation to pursue standards of accomplishment and to demonstrate competence."
+   "Motivation to pursue standards of accomplishment and to demonstrate competence.",
+   null,
+   "need for achievement"
   ],
   [
    8,
    1,
    "Need for affiliation",
-   "Motivation for social connection, acceptance and supportive relationships."
+   "Motivation for social connection, acceptance and supportive relationships.",
+   null,
+   "need for affiliation"
   ],
   [
    8,
    1,
    "Need for power",
-   "Motivation to influence other people or events."
+   "Motivation to influence other people or events.",
+   null,
+   "need for power"
   ],
   [
    8,
    1,
    "Yerkes-Dodson law",
-   "The relation between arousal and performance can depend on task difficulty, with intermediate arousal often beneficial."
+   "The relation between arousal and performance can depend on task difficulty, with intermediate arousal often beneficial.",
+   null,
+   "yerkes"
   ],
   [
    8,
    3,
    "Homeostasis",
-   "Bodily processes regulate variables within functional ranges as conditions change."
+   "Bodily processes regulate variables within functional ranges as conditions change.",
+   null,
+   "homeostasis"
   ],
   [
    8,
    4,
    "Facial feedback hypothesis",
-   "Changes in facial muscle expression may influence the subjective experience of emotion as well as reflect it."
+   "Changes in facial muscle expression may influence the subjective experience of emotion as well as reflect it.",
+   null,
+   "facial feedback hypothesis"
   ],
   [
    8,
    5,
    "Cognitive-mediational theory",
-   "Appraisal of a situation influences the emotional response to it."
+   "Appraisal of a situation influences the emotional response to it.",
+   null,
+   "cognitive-mediational"
   ],
   [
    9,
    1,
    "Gender identity",
-   "A person's experienced identity in relation to gender is distinct from externally assigned roles and expectations."
+   "A person's experienced identity in relation to gender is distinct from externally assigned roles and expectations.",
+   null,
+   "gender identity"
   ],
   [
    9,
    1,
    "Gender typing",
-   "Learning socially patterned expectations about behaviours and attributes associated with gender categories."
+   "Learning socially patterned expectations about behaviours and attributes associated with gender categories.",
+   null,
+   "gender typing"
   ],
   [
    9,
    2,
    "Benevolent sexism",
-   "Apparently favourable attitudes can maintain unequal gender expectations by framing women as needing protection or special treatment."
+   "Apparently favourable attitudes can maintain unequal gender expectations by framing women as needing protection or special treatment.",
+   null,
+   "benevolent sexism"
   ],
   [
    10,
    0,
    "Eustress",
-   "Stress can accompany demanding but positively valued or manageable challenges; it is not always experienced as harmful."
+   "Stress can accompany demanding but positively valued or manageable challenges; it is not always experienced as harmful.",
+   null,
+   "eustress"
   ],
   [
    10,
    0,
    "Distress",
-   "Stress experienced as aversive or overwhelming can interfere with functioning and well-being."
+   "Stress experienced as aversive or overwhelming can interfere with functioning and well-being.",
+   null,
+   "distress"
   ],
   [
    10,
    1,
    "Approach-approach conflict",
-   "A decision involves selecting between two attractive alternatives."
+   "A decision involves selecting between two attractive alternatives.",
+   null,
+   "approach-approach conflict"
   ],
   [
    10,
    1,
    "Avoidance-avoidance conflict",
-   "A person must choose between alternatives that are both aversive."
+   "A person must choose between alternatives that are both aversive.",
+   null,
+   "avoidance-avoidance conflict"
   ],
   [
    10,
    1,
    "Approach-avoidance conflict",
-   "A single option has both attractive and unattractive features, creating competing motivations."
+   "A single option has both attractive and unattractive features, creating competing motivations.",
+   null,
+   "approach-avoidance conflict"
   ],
   [
    10,
@@ -2188,157 +2510,208 @@
    [
     "flow",
     "Alarm = initial response > Resistance = continued adaptation > Exhaustion = depleted capacity under prolonged challenge"
-   ]
+   ],
+   "general adaptation syndrome"
   ],
   [
    10,
    3,
    "Hardy personality",
-   "A pattern of commitment, perceived control and viewing change as a challenge is associated with coping under stress."
+   "A pattern of commitment, perceived control and viewing change as a challenge is associated with coping under stress.",
+   null,
+   "hardy personality"
   ],
   [
    10,
    4,
    "Burnout",
-   "Prolonged occupational stress may be associated with emotional exhaustion, disengagement and diminished sense of accomplishment."
+   "Prolonged occupational stress may be associated with emotional exhaustion, disengagement and diminished sense of accomplishment.",
+   null,
+   "burnout"
   ],
   [
    11,
    0,
    "Conformity",
-   "Changing a judgment or behaviour toward an expressed group norm or pattern."
+   "Changing a judgment or behaviour toward an expressed group norm or pattern.",
+   null,
+   "conformity"
   ],
   [
    11,
    0,
    "Social facilitation",
-   "The presence of others can enhance dominant or well-practised responses, sometimes at the expense of performance on difficult tasks."
+   "The presence of others can enhance dominant or well-practised responses, sometimes at the expense of performance on difficult tasks.",
+   null,
+   "social facilitation"
   ],
   [
    11,
    0,
    "Social loafing",
-   "Individual effort can decrease when contributions to a shared task become less identifiable."
+   "Individual effort can decrease when contributions to a shared task become less identifiable.",
+   null,
+   "social loafing"
   ],
   [
    11,
    1,
    "Foot-in-the-door technique",
-   "Agreement with a small request can increase the likelihood of agreement with a later, larger request."
+   "Agreement with a small request can increase the likelihood of agreement with a later, larger request.",
+   null,
+   "foot-in-the-door technique"
   ],
   [
    11,
    1,
    "Door-in-the-face technique",
-   "A comparatively moderate request follows an earlier larger request that the recipient has refused."
+   "A comparatively moderate request follows an earlier larger request that the recipient has refused.",
+   null,
+   "door-in-the-face technique"
   ],
   [
    11,
    2,
    "Central-route processing",
-   "Persuasion may follow sustained consideration of the quality and implications of arguments."
+   "Persuasion may follow sustained consideration of the quality and implications of arguments.",
+   null,
+   "central-route processing"
   ],
   [
    11,
    2,
    "Peripheral-route processing",
-   "Persuasion sometimes depends more on accessible cues than careful analysis of the reasoning presented."
+   "Persuasion sometimes depends more on accessible cues than careful analysis of the reasoning presented.",
+   null,
+   "peripheral-route"
   ],
   [
    11,
    3,
    "Halo effect",
-   "A favourable overall impression can influence evaluations of other attributes without corresponding evidence about them."
+   "A favourable overall impression can influence evaluations of other attributes without corresponding evidence about them.",
+   null,
+   "halo effect"
   ],
   [
    11,
    4,
    "Ingroup bias",
-   "People may evaluate or treat members of their own social groups more favourably than members of other groups."
+   "People may evaluate or treat members of their own social groups more favourably than members of other groups.",
+   null,
+   "in-groups"
   ],
   [
    11,
    4,
    "Jigsaw classroom",
-   "Cooperative learning arranges interdependent contributions from students so that each person's participation helps the group succeed."
+   "Cooperative learning arranges interdependent contributions from students so that each person's participation helps the group succeed.",
+   null,
+   "jigsaw classroom"
   ],
   [
    11,
    5,
    "Diffusion of responsibility",
-   "The presence of other potential helpers may reduce each person's sense of personal obligation to intervene."
+   "The presence of other potential helpers may reduce each person's sense of personal obligation to intervene.",
+   null,
+   "diffusion of responsibility"
   ],
   [
    12,
    0,
    "Id",
-   "In Freud's structural model, instinctual impulses seek immediate satisfaction without necessarily respecting practical constraints."
+   "In Freud's structural model, instinctual impulses seek immediate satisfaction without necessarily respecting practical constraints.",
+   null,
+   "id"
   ],
   [
    12,
    0,
    "Ego",
-   "In Freud's model, this system mediates between impulses, external circumstances and internal standards."
+   "In Freud's model, this system mediates between impulses, external circumstances and internal standards.",
+   null,
+   "ego"
   ],
   [
    12,
    0,
    "Superego",
-   "Freud's model locates internalised prohibitions and ideals within this component of personality."
+   "Freud's model locates internalised prohibitions and ideals within this component of personality.",
+   null,
+   "superego"
   ],
   [
    12,
    0,
    "Denial",
-   "An uncomfortable reality may be excluded from acknowledgement as a defensive process."
+   "An uncomfortable reality may be excluded from acknowledgement as a defensive process.",
+   null,
+   "denial"
   ],
   [
    12,
    0,
    "Displacement",
-   "An impulse or emotion is redirected from its original target toward another target."
+   "An impulse or emotion is redirected from its original target toward another target.",
+   null,
+   "displacement"
   ],
   [
    12,
    0,
    "Projection",
-   "A person may attribute their own unacceptable impulses or feelings to someone else."
+   "A person may attribute their own unacceptable impulses or feelings to someone else.",
+   null,
+   "projection"
   ],
   [
    12,
    0,
    "Rationalization",
-   "A plausible explanation can serve to conceal less acceptable reasons for a behaviour from awareness."
+   "A plausible explanation can serve to conceal less acceptable reasons for a behaviour from awareness.",
+   null,
+   "rationalization"
   ],
   [
    12,
    0,
    "Repression",
-   "Distressing thoughts or memories are kept from awareness within Freud's account of defensive processes."
+   "Distressing thoughts or memories are kept from awareness within Freud's account of defensive processes.",
+   null,
+   "repression"
   ],
   [
    12,
    1,
    "Collective unconscious",
-   "Jung proposed inherited structures of psychological experience that he distinguished from an individual's personal unconscious."
+   "Jung proposed inherited structures of psychological experience that he distinguished from an individual's personal unconscious.",
+   null,
+   "collective unconscious"
   ],
   [
    12,
    1,
    "Archetypes",
-   "In Jung's theory, recurring symbolic patterns reflect the proposed collective unconscious."
+   "In Jung's theory, recurring symbolic patterns reflect the proposed collective unconscious.",
+   null,
+   "archetypes"
   ],
   [
    12,
    1,
    "Basic anxiety",
-   "Horney described insecurity rooted in early relationships as an influence on later interpersonal strategies."
+   "Horney described insecurity rooted in early relationships as an influence on later interpersonal strategies.",
+   null,
+   "basic anxiety"
   ],
   [
    12,
    2,
    "Locus of control",
-   "Rotter distinguished expectations that outcomes depend on one's own actions from expectations that outside forces determine them."
+   "Rotter distinguished expectations that outcomes depend on one's own actions from expectations that outside forces determine them.",
+   null,
+   "locus of control"
   ],
   [
    12,
@@ -2348,145 +2721,192 @@
    [
     "tree",
     "Reciprocal influences :: Personal factors ; Behaviour ; Environment"
-   ]
+   ],
+   "reciprocal determinism"
   ],
   [
    12,
    3,
    "Conditional positive regard",
-   "Acceptance or approval is experienced as depending on meeting another person's conditions or expectations."
+   "Acceptance or approval is experienced as depending on meeting another person's conditions or expectations.",
+   null,
+   "conditional positive regard"
   ],
   [
    12,
    3,
    "Unconditional positive regard",
-   "Acceptance of the person is not contingent on satisfying particular behavioural or performance requirements."
+   "Acceptance of the person is not contingent on satisfying particular behavioural or performance requirements.",
+   null,
+   "unconditional positive regard"
   ],
   [
    12,
    4,
    "Extraversion",
-   "A broad personality dimension concerned with patterns such as sociability, assertiveness and responsiveness to stimulation."
+   "A broad personality dimension concerned with patterns such as sociability, assertiveness and responsiveness to stimulation.",
+   null,
+   "extraversion"
   ],
   [
    12,
    4,
    "Conscientiousness",
-   "A broad trait dimension concerning organisation, persistence and dependable goal-directed behaviour."
+   "A broad trait dimension concerning organisation, persistence and dependable goal-directed behaviour.",
+   null,
+   "conscientiousness"
   ],
   [
    13,
    0,
    "Biopsychosocial model",
-   "Biological vulnerability, psychological functioning and social circumstances can interact in the development and maintenance of disorders."
+   "Biological vulnerability, psychological functioning and social circumstances can interact in the development and maintenance of disorders.",
+   null,
+   "biopsychosocial model"
   ],
   [
    13,
    1,
    "Free-floating anxiety",
-   "Persistent anxious apprehension need not be restricted to a specific object or situation."
+   "Persistent anxious apprehension need not be restricted to a specific object or situation.",
+   null,
+   "free-floating anxiety"
   ],
   [
    13,
    1,
    "Phobic avoidance",
-   "Avoiding feared situations can reduce distress temporarily while maintaining the learned fear pattern."
+   "Avoiding feared situations can reduce distress temporarily while maintaining the learned fear pattern.",
+   null,
+   "phobia"
   ],
   [
    13,
    2,
    "Manic episode",
-   "A clinically significant episode of elevated or irritable mood and altered energy or activity is distinct from ordinary good mood."
+   "A clinically significant episode of elevated or irritable mood and altered energy or activity is distinct from ordinary good mood.",
+   null,
+   "manic"
   ],
   [
    13,
    3,
    "Binge-eating disorder",
-   "Recurring episodes of uncontrolled eating are accompanied by distress without the recurrent compensatory pattern associated with bulimia."
+   "Recurring episodes of uncontrolled eating are accompanied by distress without the recurrent compensatory pattern associated with bulimia.",
+   null,
+   "binge-eating disorder"
   ],
   [
    13,
    4,
    "Delusion",
-   "A strongly held belief may persist despite contrary evidence; clinical assessment considers culture and context."
+   "A strongly held belief may persist despite contrary evidence; clinical assessment considers culture and context.",
+   null,
+   "delusions"
   ],
   [
    13,
    4,
    "Hallucination",
-   "A perception-like experience occurs without a corresponding external stimulus."
+   "A perception-like experience occurs without a corresponding external stimulus.",
+   null,
+   "hallucinations"
   ],
   [
    13,
    4,
    "Flat affect",
-   "Observable emotional expression is greatly reduced, which does not establish absence of internal emotion."
+   "Observable emotional expression is greatly reduced, which does not establish absence of internal emotion.",
+   null,
+   "flat affect"
   ],
   [
    13,
    4,
    "Catatonia",
-   "A syndrome involving marked changes in movement, responsiveness or behavioural activity can accompany various conditions."
+   "A syndrome involving marked changes in movement, responsiveness or behavioural activity can accompany various conditions.",
+   null,
+   "catatonia"
   ],
   [
    14,
    0,
    "Insight therapies",
-   "Approaches seek change partly through increased understanding of personal conflicts, feelings or patterns."
+   "Approaches seek change partly through increased understanding of personal conflicts, feelings or patterns.",
+   null,
+   "insight therapies"
   ],
   [
    14,
    1,
    "Free association",
-   "The person verbalises thoughts as they arise rather than censoring them for coherence or acceptability."
+   "The person verbalises thoughts as they arise rather than censoring them for coherence or acceptability.",
+   null,
+   "free association"
   ],
   [
    14,
    1,
    "Empathy",
-   "Therapeutic understanding involves attempting to grasp the client's perspective and communicating that understanding."
+   "Therapeutic understanding involves attempting to grasp the client's perspective and communicating that understanding.",
+   null,
+   "empathy"
   ],
   [
    14,
    1,
    "Authenticity",
-   "The therapist strives to relate genuinely rather than maintaining a false professional persona."
+   "The therapist strives to relate genuinely rather than maintaining a false professional persona.",
+   null,
+   "authenticity"
   ],
   [
    14,
    2,
    "Flooding",
-   "Historically described exposure approach involves sustained contact with a strongly feared stimulus in a therapeutic setting."
+   "Historically described exposure approach involves sustained contact with a strongly feared stimulus in a therapeutic setting.",
+   null,
+   "flooding"
   ],
   [
    14,
    2,
    "Contingency contract",
-   "An agreed arrangement specifies the behaviour and the consequences associated with it."
+   "An agreed arrangement specifies the behaviour and the consequences associated with it.",
+   null,
+   "contingency contract"
   ],
   [
    14,
    3,
    "Arbitrary inference",
-   "A conclusion is drawn despite insufficient evidence supporting it."
+   "A conclusion is drawn despite insufficient evidence supporting it.",
+   null,
+   "arbitrary inference"
   ],
   [
    14,
    3,
    "Magnification",
-   "A cognitive distortion involves assigning disproportional importance to a negative event or threat."
+   "A cognitive distortion involves assigning disproportional importance to a negative event or threat.",
+   null,
+   "magnification"
   ],
   [
    14,
    3,
    "Minimization",
-   "A positive outcome or meaningful strength is assigned less importance than the evidence warrants."
+   "A positive outcome or meaningful strength is assigned less importance than the evidence warrants.",
+   null,
+   "minimization"
   ],
   [
    14,
    4,
    "Evidence-based treatment",
-   "Clinical approaches are evaluated using research evidence alongside professional expertise and relevant individual characteristics."
+   "Clinical approaches are evaluated using research evidence alongside professional expertise and relevant individual characteristics.",
+   null,
+   "evidence-based treatment"
   ]
  ]
 }

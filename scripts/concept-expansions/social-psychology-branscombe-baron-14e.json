@@ -1092,13 +1092,17 @@
    0,
    0,
    "Social cognition",
-   "The mental activities through which we interpret and remember information about people and social situations."
+   "The mental activities through which we interpret and remember information about people and social situations.",
+   null,
+   "social cognition"
   ],
   [
    0,
    4,
    "Independent variable",
-   "In a controlled experiment this is the factor the researcher changes to test its effect."
+   "In a controlled experiment this is the factor the researcher changes to test its effect.",
+   null,
+   "independent variable"
   ],
   [
    0,
@@ -1108,19 +1112,24 @@
    [
     "flow",
     "Manipulated independent variable > Observed dependent variable"
-   ]
+   ],
+   "dependent variable"
   ],
   [
    0,
    4,
    "Experimental method",
-   "By varying a factor and controlling other differences, an experiment can test evidence for a causal relationship."
+   "By varying a factor and controlling other differences, an experiment can test evidence for a causal relationship.",
+   null,
+   "experimental method"
   ],
   [
    0,
    3,
    "Systematic observation",
-   "Researchers record behaviour using a consistent plan rather than selecting only memorable events."
+   "Researchers record behaviour using a consistent plan rather than selecting only memorable events.",
+   null,
+   "systematic observation"
   ],
   [
    1,
@@ -1130,7 +1139,8 @@
    [
     "flow",
     "Starting estimate > Adjust for new information > Result may remain near the anchor"
-   ]
+   ],
+   "anchoring and adjustment heuristic"
   ],
   [
    1,
@@ -1140,37 +1150,48 @@
    [
     "compare",
     "Low-level identification = pressing a key ; High-level identification = communicating a message"
-   ]
+   ],
+   "action identification"
   ],
   [
    1,
    3,
    "Overconfidence bias",
-   "Accuracy and confidence may diverge, with people sometimes trusting their judgments more than performance warrants."
+   "Accuracy and confidence may diverge, with people sometimes trusting their judgments more than performance warrants.",
+   null,
+   "overconfidence bias"
   ],
   [
    1,
    4,
    "Affect",
-   "The feeling tone or mood present at a given moment can influence social thought and action."
+   "The feeling tone or mood present at a given moment can influence social thought and action.",
+   null,
+   "affect"
   ],
   [
    2,
    3,
    "Attribution",
-   "An inference about the causes of conduct, including personal dispositions and circumstances."
+   "An inference about the causes of conduct, including personal dispositions and circumstances.",
+   null,
+   "attribution"
   ],
   [
    2,
    3,
    "Consensus information",
-   "Observing whether other people respond similarly in the same situation helps distinguish an individual cause from a situational cause."
+   "Observing whether other people respond similarly in the same situation helps distinguish an individual cause from a situational cause.",
+   null,
+   "consensus"
   ],
   [
    2,
    3,
    "Distinctiveness information",
-   "Examines whether a person's response occurs only for this target or also for other targets."
+   "Examines whether a person's response occurs only for this target or also for other targets.",
+   null,
+   "distinctiveness"
   ],
   [
    2,
@@ -1180,103 +1201,136 @@
    [
     "compare",
     "Consensus = do other people respond similarly? ; Distinctiveness = does this person respond this way elsewhere? ; Consistency = does it happen repeatedly?"
-   ]
+   ],
+   "consistency"
   ],
   [
    2,
    4,
    "Fundamental attribution error",
-   "Others' behaviour is often interpreted as reflecting personality while the circumstances influencing it receive too little weight."
+   "Others' behaviour is often interpreted as reflecting personality while the circumstances influencing it receive too little weight.",
+   null,
+   "fundamental attribution error"
   ],
   [
    2,
    5,
    "Impression formation",
-   "Information about another person is integrated into an overall judgment that can influence interpretation of later details."
+   "Information about another person is integrated into an overall judgment that can influence interpretation of later details.",
+   null,
+   "impression formation"
   ],
   [
    2,
    5,
    "Ingratiation",
-   "An impression-management approach attempts to increase liking by aligning oneself with another person or conveying approval."
+   "An impression-management approach attempts to increase liking by aligning oneself with another person or conveying approval.",
+   null,
+   "ingratiation"
   ],
   [
    3,
    1,
    "Introspection illusion",
-   "People may give their own inner explanations special weight even though they cannot directly inspect many influences on their decisions."
+   "People may give their own inner explanations special weight even though they cannot directly inspect many influences on their decisions.",
+   null,
+   "introspection illusion"
   ],
   [
    3,
    2,
    "Individualism",
-   "A cultural orientation in which personal goals and independent identity receive particular emphasis."
+   "A cultural orientation in which personal goals and independent identity receive particular emphasis.",
+   null,
+   "individualism"
   ],
   [
    3,
    2,
    "Collectivism",
-   "A cultural orientation giving relatively more weight to group ties and interdependent identity."
+   "A cultural orientation giving relatively more weight to group ties and interdependent identity.",
+   null,
+   "collectivism"
   ],
   [
    3,
    4,
    "Downward social comparison",
-   "Comparing oneself with someone doing less well can affect how the person evaluates their own circumstances."
+   "Comparing oneself with someone doing less well can affect how the person evaluates their own circumstances.",
+   null,
+   "downward social comparison"
   ],
   [
    3,
    4,
    "Upward social comparison",
-   "Looking at someone who seems better off or more capable may supply a standard or an aspiration."
+   "Looking at someone who seems better off or more capable may supply a standard or an aspiration.",
+   null,
+   "upward social comparison"
   ],
   [
    3,
    5,
    "Self-esteem",
-   "An evaluative aspect of self-knowledge reflecting how positively or negatively someone regards themselves."
+   "An evaluative aspect of self-knowledge reflecting how positively or negatively someone regards themselves.",
+   null,
+   "self-esteem"
   ],
   [
    3,
    2,
    "Identity fusion",
-   "Personal and group identity can become so connected that the group's interests feel personally important."
+   "Personal and group identity can become so connected that the group's interests feel personally important.",
+   null,
+   "identity fusion"
   ],
   [
    4,
    0,
    "Conditioned stimulus",
-   "A previously neutral cue gains the ability to evoke a response through pairing with another stimulus."
+   "A previously neutral cue gains the ability to evoke a response through pairing with another stimulus.",
+   null,
+   "conditioned stimulus"
   ],
   [
    4,
    0,
    "Unconditioned stimulus",
-   "A stimulus that evokes a response before the association under study is learned."
+   "A stimulus that evokes a response before the association under study is learned.",
+   null,
+   "unconditioned stimulus"
   ],
   [
    4,
    1,
    "Attitude clarity",
-   "The person experiences their evaluation as relatively unambiguous rather than being pulled in opposite directions."
+   "The person experiences their evaluation as relatively unambiguous rather than being pulled in opposite directions.",
+   null,
+   "attitude clarity"
   ],
   [
    4,
    1,
    "Attitude correctness",
-   "A person's confidence that their own evaluation is appropriate or valid for the issue."
+   "A person's confidence that their own evaluation is appropriate or valid for the issue.",
+   null,
+   "attitude correctness"
   ],
   [
    4,
    2,
    "Theory of reasoned action",
-   "Intentions reflect evaluations of the behaviour and perceived social expectations; intentions in turn predict actions."
+   "Intentions reflect evaluations of the behaviour and perceived social expectations; intentions in turn predict actions.",
+   null,
+   "theory of reasoned action"
   ],
   [
    4,
    3,
    "Systematic processing",
-   "The receiver considers the arguments carefully instead of making a judgment primarily from quick cues."
+   "The receiver considers the arguments carefully instead of making a judgment primarily from quick cues.",
+   null,
+   "systematic processing"
   ],
   [
    4,
@@ -1286,37 +1340,48 @@
    [
     "compare",
     "Systematic route = examine argument quality ; Heuristic route = rely on shortcuts"
-   ]
+   ],
+   "heuristic processing"
   ],
   [
    4,
    5,
    "Cognitive dissonance reduction",
-   "Changing beliefs, behaviour or the interpretation of a conflict can reduce tension created by incompatible cognitions."
+   "Changing beliefs, behaviour or the interpretation of a conflict can reduce tension created by incompatible cognitions.",
+   null,
+   "dissonance"
   ],
   [
    5,
    1,
    "Glass cliff",
-   "Women may be appointed to leadership positions disproportionately when an organisation faces especially precarious conditions."
+   "Women may be appointed to leadership positions disproportionately when an organisation faces especially precarious conditions.",
+   null,
+   "glass cliff"
   ],
   [
    5,
    2,
    "Minimal groups",
-   "Categories formed on trivial distinctions can be sufficient to produce preferences for one's own group."
+   "Categories formed on trivial distinctions can be sufficient to produce preferences for one's own group.",
+   null,
+   "minimal groups"
   ],
   [
    5,
    3,
    "Social learning view of prejudice",
-   "Group evaluations can be acquired through observation, reinforcement and transmission of norms."
+   "Group evaluations can be acquired through observation, reinforcement and transmission of norms.",
+   null,
+   "social learning view"
   ],
   [
    5,
    4,
    "Bona fide pipeline",
-   "An automatic-judgment procedure uses response performance to investigate associations that may not be expressed in self-reports."
+   "An automatic-judgment procedure uses response performance to investigate associations that may not be expressed in self-reports.",
+   null,
+   "bona fide pipeline"
   ],
   [
    5,
@@ -1326,43 +1391,56 @@
    [
     "flow",
     "Separate us and them categories > Shared higher-level identity > Former outgroup included within us"
-   ]
+   ],
+   "common ingroup identity model"
   ],
   [
    5,
    5,
    "Collective guilt",
-   "Guilt about wrongdoing associated with one's group can motivate support for efforts to address the resulting harm."
+   "Guilt about wrongdoing associated with one's group can motivate support for efforts to address the resulting harm.",
+   null,
+   "collective guilt"
   ],
   [
    6,
    0,
    "Need for affiliation",
-   "Motivation to establish and maintain contact with others varies with personal and situational factors."
+   "Motivation to establish and maintain contact with others varies with personal and situational factors.",
+   null,
+   "need for affiliation"
   ],
   [
    6,
    2,
    "Proportion of similarity",
-   "Liking may depend on how many of the relevant attitudes two people share relative to the attitudes compared."
+   "Liking may depend on how many of the relevant attitudes two people share relative to the attitudes compared.",
+   null,
+   "proportion of similarity"
   ],
   [
    6,
    2,
    "Matching hypothesis",
-   "People often form relationships with partners of roughly comparable physical attractiveness."
+   "People often form relationships with partners of roughly comparable physical attractiveness.",
+   null,
+   "matching hypothesis"
   ],
   [
    6,
    3,
    "Intimacy",
-   "Within the triangular account of love, closeness and mutual understanding form one component."
+   "Within the triangular account of love, closeness and mutual understanding form one component.",
+   null,
+   "intimacy"
   ],
   [
    6,
    3,
    "Passion",
-   "The motivational and arousal component of the triangular model of love."
+   "The motivational and arousal component of the triangular model of love.",
+   null,
+   "passion"
   ],
   [
    6,
@@ -1372,37 +1450,48 @@
    [
     "tree",
     "Consummate love :: Intimacy = closeness ; Passion = attraction ; Commitment = decision to maintain the relationship"
-   ]
+   ],
+   "consummate love"
   ],
   [
    6,
    5,
    "Preoccupied attachment style",
-   "The person desires closeness but worries that acceptance or affection will not be reliably available."
+   "The person desires closeness but worries that acceptance or affection will not be reliably available.",
+   null,
+   "preoccupied attachment style"
   ],
   [
    6,
    5,
    "Dismissing attachment style",
-   "Independence is emphasised and close emotional dependence may be avoided."
+   "Independence is emphasised and close emotional dependence may be avoided.",
+   null,
+   "dismissing attachment style"
   ],
   [
    6,
    5,
    "Fearful-avoidant attachment style",
-   "A desire for close relationships can coexist with fear of rejection and avoidance of intimacy."
+   "A desire for close relationships can coexist with fear of rejection and avoidance of intimacy.",
+   null,
+   "fearful-avoidant attachment style"
   ],
   [
    7,
    0,
    "Autokinetic phenomenon",
-   "In a dark setting, a stationary light can appear to move; the ambiguous perception was used in research on norm formation."
+   "In a dark setting, a stationary light can appear to move; the ambiguous perception was used in research on norm formation.",
+   null,
+   "autokinetic phenomenon"
   ],
   [
    7,
    0,
    "Informational social influence",
-   "People adjust judgments when they treat others' reactions as information about what is correct."
+   "People adjust judgments when they treat others' reactions as information about what is correct.",
+   null,
+   "informational social influence"
   ],
   [
    7,
@@ -1412,109 +1501,144 @@
    [
     "compare",
     "Informational influence = seek accuracy ; Normative influence = seek social approval"
-   ]
+   ],
+   "normative social influence"
   ],
   [
    7,
    1,
    "Normative focus theory",
-   "Norms influence action especially when attention is directed to the relevant social rule."
+   "Norms influence action especially when attention is directed to the relevant social rule.",
+   null,
+   "normative focus theory"
   ],
   [
    7,
    1,
    "Descriptive norms",
-   "Describe what members of a group actually tend to do, rather than what they say should be done."
+   "Describe what members of a group actually tend to do, rather than what they say should be done.",
+   null,
+   "descriptive norms"
   ],
   [
    7,
    1,
    "Injunctive norms",
-   "Express what the group approves or disapproves, whether or not most members behave accordingly."
+   "Express what the group approves or disapproves, whether or not most members behave accordingly.",
+   null,
+   "injunctive norms"
   ],
   [
    8,
    1,
    "Pluralistic ignorance",
-   "In an ambiguous emergency, looking to other people's apparently calm behaviour can make each observer mistakenly decide that help is unnecessary."
+   "In an ambiguous emergency, looking to other people's apparently calm behaviour can make each observer mistakenly decide that help is unnecessary.",
+   null,
+   "pluralistic ignorance"
   ],
   [
    8,
    2,
    "Emergency interpretation",
-   "Recognising that the situation requires help is a distinct step between noticing the event and deciding to act."
+   "Recognising that the situation requires help is a distinct step between noticing the event and deciding to act.",
+   null,
+   "emergency"
   ],
   [
    8,
    3,
    "Prosocial modelling",
-   "Seeing others provide help can make assistance more likely by supplying a behavioural example and a social norm."
+   "Seeing others provide help can make assistance more likely by supplying a behavioural example and a social norm.",
+   null,
+   "prosocial models"
   ],
   [
    9,
    0,
    "Excitation transfer theory",
-   "Arousal remaining from an earlier event can intensify emotion during a subsequent situation when it is attributed to that situation."
+   "Arousal remaining from an earlier event can intensify emotion during a subsequent situation when it is attributed to that situation.",
+   null,
+   "excitation transfer theory"
   ],
   [
    9,
    1,
    "Hostile attribution bias",
-   "An ambiguous action is interpreted as intentionally hostile, increasing the likelihood of an aggressive response."
+   "An ambiguous action is interpreted as intentionally hostile, increasing the likelihood of an aggressive response.",
+   null,
+   "hostile attribution bias"
   ],
   [
    9,
    5,
    "Catharsis hypothesis",
-   "The idea that expressing aggression should reduce later aggression is not well supported by the research reviewed in this chapter."
+   "The idea that expressing aggression should reduce later aggression is not well supported by the research reviewed in this chapter.",
+   null,
+   "catharsis hypothesis"
   ],
   [
    10,
    0,
    "Entitativity",
-   "The extent to which a collection of individuals is perceived as a coherent group rather than unrelated people."
+   "The extent to which a collection of individuals is perceived as a coherent group rather than unrelated people.",
+   null,
+   "entitativity"
   ],
   [
    10,
    0,
    "Common-bond groups",
-   "A group's attraction rests on interpersonal connections among its members."
+   "A group's attraction rests on interpersonal connections among its members.",
+   null,
+   "common-bond groups"
   ],
   [
    10,
    2,
    "Distraction conflict theory",
-   "An audience can divide attention between the task and the other people present, increasing arousal and changing performance."
+   "An audience can divide attention between the task and the other people present, increasing arousal and changing performance.",
+   null,
+   "distraction conflict theory"
   ],
   [
    10,
    4,
    "Bargaining",
-   "Parties communicate proposed terms and concessions in attempts to resolve their competing interests."
+   "Parties communicate proposed terms and concessions in attempts to resolve their competing interests.",
+   null,
+   "bargaining"
   ],
   [
    10,
    3,
    "Interpersonal trust",
-   "The expectation that another person will cooperate or act reliably is important in situations involving mutual dependence."
+   "The expectation that another person will cooperate or act reliably is important in situations involving mutual dependence.",
+   null,
+   "interpersonal trust"
   ],
   [
    10,
    4,
    "Additive tasks",
-   "Group output combines contributions from individual members rather than depending on only the best or weakest member."
+   "Group output combines contributions from individual members rather than depending on only the best or weakest member.",
+   null,
+   "additive tasks"
   ],
   [
    11,
    1,
    "Intergroup sensitivity effect",
-   "People often respond more defensively to criticism of their group when the critic is an outsider rather than a fellow member."
+   "People often respond more defensively to criticism of their group when the critic is an outsider rather than a fellow member.",
+   null,
+   "intergroup sensitivity effect"
   ],
   [
    11,
    4,
    "Optimum level of well-being theory",
-   "The benefits of positive well-being may differ by goal; the highest reported happiness need not maximise every type of achievement."
+   "The benefits of positive well-being may differ by goal; the highest reported happiness need not maximise every type of achievement.",
+   null,
+   "optimum level of well-being theory"
   ]
  ]
 }

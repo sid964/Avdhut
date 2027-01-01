@@ -3,7 +3,7 @@
  'use strict';
  const groups={
   dictionary:['psychology-data.js?v=right-1','psychology-expanded-data.js?v=right-1','psychology-knowledge.js?v=1ca7f744','psychology-imports.js?v=087b84a8','psychology-online.js?v=9dca322f'],
-  concepts:['concept-icons.js?v=light-2','concept-experiments.js?v=light-2','practice-test.js?v=3','concepts.js?v=lab-depth-1'],
+  concepts:['concept-icons.js?v=light-2','concept-experiments.js?v=light-2','practice-test.js?v=3','concepts.js?v=lab-depth-2'],
   syllabus:['syllabus-links.js?v=1','syllabus-data.js?v=semester1-1'],
   research:['reference-manager.js?v=desk-20261230'],
   board:['study-boards.js?v=calm-20261102-1']

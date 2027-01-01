@@ -1057,31 +1057,41 @@
    0,
    0,
    "Cognitive psychology",
-   "The scientific investigation of mental operations such as perception, memory, language, reasoning and problem solving."
+   "The scientific investigation of mental operations such as perception, memory, language, reasoning and problem solving.",
+   null,
+   "cognitive psychology"
   ],
   [
    0,
    4,
    "Ecological validity",
-   "Concerns whether tasks and results meaningfully represent cognitive activity outside the laboratory."
+   "Concerns whether tasks and results meaningfully represent cognitive activity outside the laboratory.",
+   null,
+   "ecological validity"
   ],
   [
    0,
    4,
    "Verbal protocols",
-   "Participants describe their ongoing thought processes, providing evidence about strategies while not necessarily revealing all unconscious operations."
+   "Participants describe their ongoing thought processes, providing evidence about strategies while not necessarily revealing all unconscious operations.",
+   null,
+   "verbal protocols"
   ],
   [
    0,
    4,
    "Confounding variable",
-   "An uncontrolled difference linked to the experimental manipulation can make the outcome difficult to interpret causally."
+   "An uncontrolled difference linked to the experimental manipulation can make the outcome difficult to interpret causally.",
+   null,
+   "confounding"
   ],
   [
    0,
    3,
    "Fluid intelligence",
-   "The ability to reason through unfamiliar problems draws less directly on previously acquired factual knowledge than crystallised intelligence."
+   "The ability to reason through unfamiliar problems draws less directly on previously acquired factual knowledge than crystallised intelligence.",
+   null,
+   "fluid intelligence"
   ],
   [
    0,
@@ -1091,7 +1101,8 @@
    [
     "compare",
     "Fluid = novel problem-solving ; Crystallized = accumulated knowledge and expertise"
-   ]
+   ],
+   "crystallized intelligence"
   ],
   [
    0,
@@ -1101,79 +1112,104 @@
    [
     "tree",
     "Intelligence :: Analytical = evaluate ; Creative = generate new approaches ; Practical = apply to real situations"
-   ]
+   ],
+   "triarchic"
   ],
   [
    1,
    0,
    "Cerebellum",
-   "In addition to movement coordination, cerebellar activity is discussed in connection with aspects of cognitive processing."
+   "In addition to movement coordination, cerebellar activity is discussed in connection with aspects of cognitive processing.",
+   null,
+   "cerebellum"
   ],
   [
    1,
    0,
    "Basal ganglia",
-   "Interconnected subcortical structures contribute to movement selection and aspects of learned behaviour."
+   "Interconnected subcortical structures contribute to movement selection and aspects of learned behaviour.",
+   null,
+   "basal ganglia"
   ],
   [
    1,
    1,
    "Contralateral organization",
-   "Many sensory and motor pathways link each cerebral hemisphere primarily with the opposite side of the body."
+   "Many sensory and motor pathways link each cerebral hemisphere primarily with the opposite side of the body.",
+   null,
+   "contralateral"
   ],
   [
    1,
    2,
    "Dendrites",
-   "Branched processes through which a neuron receives many of its incoming signals."
+   "Branched processes through which a neuron receives many of its incoming signals.",
+   null,
+   "dendrites"
   ],
   [
    1,
    2,
    "Axon",
-   "A neuronal extension carries signals away from the cell body toward connections with other cells."
+   "A neuronal extension carries signals away from the cell body toward connections with other cells.",
+   null,
+   "axon"
   ],
   [
    1,
    3,
    "Event-related potentials",
-   "EEG signals are averaged relative to specific events to examine when the brain reacts during a task."
+   "EEG signals are averaged relative to specific events to examine when the brain reacts during a task.",
+   null,
+   "event-related potentials"
   ],
   [
    1,
    3,
    "Positron emission tomography",
-   "A tracer-based imaging approach provides information about physiological activity within regions of the living brain."
+   "A tracer-based imaging approach provides information about physiological activity within regions of the living brain.",
+   null,
+   "positron emission tomography"
   ],
   [
    2,
    1,
    "Photoreceptors",
-   "Light-sensitive retinal cells convert light into neural signals; rods and cones have different sensitivity characteristics."
+   "Light-sensitive retinal cells convert light into neural signals; rods and cones have different sensitivity characteristics.",
+   null,
+   "photoreceptors"
   ],
   [
    2,
    1,
    "Cones",
-   "Retinal receptors important for detailed vision in relatively bright light and for distinguishing colour."
+   "Retinal receptors important for detailed vision in relatively bright light and for distinguishing colour.",
+   null,
+   "cones"
   ],
   [
    2,
    1,
    "Rods",
-   "Light-sensitive receptors that support vision at lower illumination, with limited colour discrimination."
+   "Light-sensitive receptors that support vision at lower illumination, with limited colour discrimination.",
+   null,
+   "rods"
   ],
   [
    2,
    1,
    "Fovea",
-   "A central retinal region with relatively dense cones that supports fine visual detail."
+   "A central retinal region with relatively dense cones that supports fine visual detail.",
+   null,
+   "fovea"
   ],
   [
    2,
    2,
    "Geons",
-   "Simple three-dimensional component shapes used to explain how objects may be recognised by their structure."
+   "Simple three-dimensional component shapes used to explain how objects may be recognised by their structure.",
+   null,
+   "geons"
   ],
   [
    2,
@@ -1183,55 +1219,72 @@
    [
     "compare",
     "Bottom-up = builds interpretation from input ; Top-down = expectations help guide interpretation"
-   ]
+   ],
+   "top-down"
   ],
   [
    2,
    4,
    "Viewer-centered representation",
-   "An object's description depends on the particular viewpoint from which the observer sees it."
+   "An object's description depends on the particular viewpoint from which the observer sees it.",
+   null,
+   "viewer-centered"
   ],
   [
    2,
    4,
    "Object-centered representation",
-   "The structure of an object is represented more independently of the observer's current viewpoint."
+   "The structure of an object is represented more independently of the observer's current viewpoint.",
+   null,
+   "object-centered"
   ],
   [
    2,
    4,
    "Figure-ground organization",
-   "Visual perception distinguishes a foreground object from the background against which it appears."
+   "Visual perception distinguishes a foreground object from the background against which it appears.",
+   null,
+   "figure-ground"
   ],
   [
    2,
    4,
    "Law of Prägnanz",
-   "Gestalt organisation favours coherent, relatively simple interpretations of visual arrangements."
+   "Gestalt organisation favours coherent, relatively simple interpretations of visual arrangements.",
+   null,
+   "Pragnanz"
   ],
   [
    2,
    5,
    "Monocular depth cues",
-   "Depth can be inferred from information available to one eye, such as occlusion and relative size."
+   "Depth can be inferred from information available to one eye, such as occlusion and relative size.",
+   null,
+   "monocular depth"
   ],
   [
    2,
    5,
    "Binocular disparity",
-   "Differences between the images received by the two eyes supply information about depth."
+   "Differences between the images received by the two eyes supply information about depth.",
+   null,
+   "binocular disparity"
   ],
   [
    2,
    5,
    "Prosopagnosia",
-   "Difficulties recognising familiar faces can arise despite the ability to see individual facial features."
+   "Difficulties recognising familiar faces can arise despite the ability to see individual facial features.",
+   null,
+   "prosopagnosia"
   ],
   [
    2,
    5,
    "Blindsight",
-   "Some people with visual cortical injury respond above chance to stimuli they report being unable to see consciously."
+   "Some people with visual cortical injury respond above chance to stimuli they report being unable to see consciously.",
+   null,
+   "blindsight"
   ],
   [
    3,
@@ -1241,145 +1294,192 @@
    [
     "matrix",
     "Signal present, Signal absent ; Report yes, Report no ; Hit ; False alarm ; Miss ; Correct rejection"
-   ]
+   ],
+   "signal detection theory"
   ],
   [
    3,
    1,
    "Vigilance",
-   "Sustaining attention over time supports detection of infrequent or unpredictable targets."
+   "Sustaining attention over time supports detection of infrequent or unpredictable targets.",
+   null,
+   "vigilance"
   ],
   [
    3,
    3,
    "Dichotic listening",
-   "Different auditory streams are presented to the two ears so that selective listening and unattended information can be studied."
+   "Different auditory streams are presented to the two ears so that selective listening and unattended information can be studied.",
+   null,
+   "dichotic listening"
   ],
   [
    3,
    3,
    "Cocktail party phenomenon",
-   "A listener can focus on one stream of speech among many, while particularly relevant information may still capture attention."
+   "A listener can focus on one stream of speech among many, while particularly relevant information may still capture attention.",
+   null,
+   "cocktail party"
   ],
   [
    3,
    3,
    "Attenuation theory",
-   "Unattended messages are weakened rather than completely blocked, allowing sufficiently significant information to reach awareness."
+   "Unattended messages are weakened rather than completely blocked, allowing sufficiently significant information to reach awareness.",
+   null,
+   "attenuation"
   ],
   [
    3,
    4,
    "Divided-attention tasks",
-   "Concurrent tasks compete for processing resources to varying degrees, depending partly on task demands and practice."
+   "Concurrent tasks compete for processing resources to varying degrees, depending partly on task demands and practice.",
+   null,
+   "divided attention"
   ],
   [
    3,
    6,
    "Dishabituation",
-   "A noticeable change can restore responding after repeated exposure has reduced attention to an earlier stimulus."
+   "A noticeable change can restore responding after repeated exposure has reduced attention to an earlier stimulus.",
+   null,
+   "dishabituation"
   ],
   [
    3,
    6,
    "Implicit learning",
-   "Regularities are acquired through experience without the learner necessarily being able to state the rules learned."
+   "Regularities are acquired through experience without the learner necessarily being able to state the rules learned.",
+   null,
+   "implicit learning"
   ],
   [
    4,
    0,
    "Free recall",
-   "Remembered items are produced without requiring the original presentation order."
+   "Remembered items are produced without requiring the original presentation order.",
+   null,
+   "free recall"
   ],
   [
    4,
    0,
    "Serial recall",
-   "Items must be recalled in their original presentation sequence."
+   "Items must be recalled in their original presentation sequence.",
+   null,
+   "serial recall"
   ],
   [
    4,
    0,
    "Cued recall",
-   "A prompt associated with the learned material is provided to support retrieval."
+   "A prompt associated with the learned material is provided to support retrieval.",
+   null,
+   "cued recall"
   ],
   [
    4,
    0,
    "Explicit memory",
-   "Remembering involves conscious access to previously acquired events or knowledge."
+   "Remembering involves conscious access to previously acquired events or knowledge.",
+   null,
+   "explicit memory"
   ],
   [
    4,
    1,
    "Iconic memory",
-   "Brief retention of visual information after a stimulus disappears makes more information temporarily available than can be reported at once."
+   "Brief retention of visual information after a stimulus disappears makes more information temporarily available than can be reported at once.",
+   null,
+   "iconic memory"
   ],
   [
    4,
    3,
    "Visuospatial sketchpad",
-   "A working-memory subsystem temporarily maintains and manipulates visual and spatial information."
+   "A working-memory subsystem temporarily maintains and manipulates visual and spatial information.",
+   null,
+   "visuospatial sketchpad"
   ],
   [
    4,
    4,
    "Semantic memory",
-   "Knowledge of meanings, facts and relationships can be accessed without recalling a particular learning episode."
+   "Knowledge of meanings, facts and relationships can be accessed without recalling a particular learning episode.",
+   null,
+   "semantic memory"
   ],
   [
    4,
    4,
    "Episodic memory",
-   "Memory for experienced events includes features of their context and sequence."
+   "Memory for experienced events includes features of their context and sequence.",
+   null,
+   "episodic memory"
   ],
   [
    4,
    4,
    "Procedural memory",
-   "Acquired skills or know-how may be expressed in performance without an explicit description of what was learned."
+   "Acquired skills or know-how may be expressed in performance without an explicit description of what was learned.",
+   null,
+   "procedural memory"
   ],
   [
    4,
    5,
    "Hypermnesia",
-   "Across repeated recall attempts, the amount of material recovered can sometimes increase without new presentation."
+   "Across repeated recall attempts, the amount of material recovered can sometimes increase without new presentation.",
+   null,
+   "hypermnesia"
   ],
   [
    4,
    5,
    "Retrograde amnesia",
-   "Memory for information acquired before the onset of an impairment is disrupted."
+   "Memory for information acquired before the onset of an impairment is disrupted.",
+   null,
+   "retrograde amnesia"
   ],
   [
    5,
    1,
    "Consolidation",
-   "Processes occurring after acquisition can stabilise a memory and affect its later availability."
+   "Processes occurring after acquisition can stabilise a memory and affect its later availability.",
+   null,
+   "consolidation"
   ],
   [
    5,
    1,
    "Pegword system",
-   "Items are mentally associated with familiar ordered cues, allowing the cues to support sequential retrieval."
+   "Items are mentally associated with familiar ordered cues, allowing the cues to support sequential retrieval.",
+   null,
+   "pegword system"
   ],
   [
    5,
    1,
    "Keyword method",
-   "A familiar sound-alike cue is linked with the meaning of unfamiliar material to provide a retrieval route."
+   "A familiar sound-alike cue is linked with the meaning of unfamiliar material to provide a retrieval route.",
+   null,
+   "keyword"
   ],
   [
    5,
    1,
    "Method of loci",
-   "Items are imagined at familiar spatial positions and recovered by mentally revisiting those positions."
+   "Items are imagined at familiar spatial positions and recovered by mentally revisiting those positions.",
+   null,
+   "loci"
   ],
   [
    5,
    2,
    "Exhaustive search",
-   "A memory search continues through all relevant items even when a match has already been encountered."
+   "A memory search continues through all relevant items even when a match has already been encountered.",
+   null,
+   "exhaustive"
   ],
   [
    5,
@@ -1389,13 +1489,16 @@
    [
     "compare",
     "Exhaustive = inspect every item ; Self-terminating = stop when the target is found"
-   ]
+   ],
+   "self-terminating"
   ],
   [
    5,
    4,
    "Proactive interference",
-   "Previously learned material disrupts the retrieval or learning of newer material."
+   "Previously learned material disrupts the retrieval or learning of newer material.",
+   null,
+   "proactive interference"
   ],
   [
    5,
@@ -1405,37 +1508,48 @@
    [
     "compare",
     "Proactive = earlier learning interferes with later learning ; Retroactive = later learning interferes with earlier memory"
-   ]
+   ],
+   "retroactive interference"
   ],
   [
    5,
    4,
    "Primacy effect",
-   "Items near the beginning of a list are often recalled especially well, partly because of rehearsal and encoding."
+   "Items near the beginning of a list are often recalled especially well, partly because of rehearsal and encoding.",
+   null,
+   "primacy effect"
   ],
   [
    5,
    4,
    "Recency effect",
-   "Items near the end of a just-presented list are often particularly accessible at immediate recall."
+   "Items near the end of a just-presented list are often particularly accessible at immediate recall.",
+   null,
+   "recency effect"
   ],
   [
    5,
    5,
    "Context-dependent memory",
-   "Retrieval can benefit when information available in the learning context is reinstated."
+   "Retrieval can benefit when information available in the learning context is reinstated.",
+   null,
+   "context-dependent"
   ],
   [
    5,
    5,
    "Source monitoring",
-   "Rememberers infer where a piece of information originated; errors can misattribute imagined or suggested details to actual experience."
+   "Rememberers infer where a piece of information originated; errors can misattribute imagined or suggested details to actual experience.",
+   null,
+   "source monitoring"
   ],
   [
    6,
    1,
    "Analogical representation",
-   "An internal representation preserves some structural or spatial relationships of the thing it depicts."
+   "An internal representation preserves some structural or spatial relationships of the thing it depicts.",
+   null,
+   "analogical"
   ],
   [
    6,
@@ -1445,31 +1559,40 @@
    [
     "compare",
     "Analogical = preserves spatial structure ; Propositional = expresses relationships abstractly"
-   ]
+   ],
+   "propositional"
   ],
   [
    6,
    4,
    "Functional equivalence",
-   "Imagining and perceiving objects can involve partly overlapping processes, without being identical in every respect."
+   "Imagining and perceiving objects can involve partly overlapping processes, without being identical in every respect.",
+   null,
+   "functional equivalence"
   ],
   [
    6,
    5,
    "Cognitive map",
-   "An internal representation of spatial relationships helps an individual navigate or infer routes."
+   "An internal representation of spatial relationships helps an individual navigate or infer routes.",
+   null,
+   "cognitive maps"
   ],
   [
    7,
    0,
    "Prototype theory",
-   "A category may be represented through its characteristic or most typical features, rather than strict necessary and sufficient conditions."
+   "A category may be represented through its characteristic or most typical features, rather than strict necessary and sufficient conditions.",
+   null,
+   "prototype"
   ],
   [
    7,
    1,
    "Semantic networks",
-   "Knowledge is represented as connected concepts with links encoding relationships; activation may extend across related nodes."
+   "Knowledge is represented as connected concepts with links encoding relationships; activation may extend across related nodes.",
+   null,
+   "semantic network"
   ],
   [
    7,
@@ -1479,67 +1602,88 @@
    [
     "flow",
     "Initial concept activated > Related nodes receive activation > Related concepts become easier to retrieve"
-   ]
+   ],
+   "spreading activation"
   ],
   [
    7,
    2,
    "Schema",
-   "A knowledge structure summarises information about a familiar situation and guides interpretation of new instances."
+   "A knowledge structure summarises information about a familiar situation and guides interpretation of new instances.",
+   null,
+   "schema"
   ],
   [
    7,
    4,
    "Parallel distributed processing",
-   "Many interconnected processing units contribute simultaneously to a representation, rather than using a single unit for every complex concept."
+   "Many interconnected processing units contribute simultaneously to a representation, rather than using a single unit for every complex concept.",
+   null,
+   "parallel distributed processing"
   ],
   [
    8,
    1,
    "Denotation",
-   "A word's direct referential meaning can be distinguished from its additional emotional or associative meanings."
+   "A word's direct referential meaning can be distinguished from its additional emotional or associative meanings.",
+   null,
+   "denotation"
   ],
   [
    8,
    1,
    "Connotation",
-   "A word may evoke associations or evaluations beyond its direct referential meaning."
+   "A word may evoke associations or evaluations beyond its direct referential meaning.",
+   null,
+   "connotation"
   ],
   [
    8,
    4,
    "Lexical decision task",
-   "Participants classify letter strings as words or nonwords; response patterns reveal influences on access to word knowledge."
+   "Participants classify letter strings as words or nonwords; response patterns reveal influences on access to word knowledge.",
+   null,
+   "lexical decision"
   ],
   [
    8,
    4,
    "Phonological route",
-   "Reading can involve mapping letters and letter patterns to sounds before identifying a word."
+   "Reading can involve mapping letters and letter patterns to sounds before identifying a word.",
+   null,
+   "phonological"
   ],
   [
    8,
    4,
    "Direct lexical route",
-   "Familiar written words may be accessed through stored word representations without assembling their pronunciation sound by sound."
+   "Familiar written words may be accessed through stored word representations without assembling their pronunciation sound by sound.",
+   null,
+   "direct route"
   ],
   [
    9,
    2,
    "Conceptual metaphors",
-   "Familiar domains provide structures for organising and understanding more abstract experiences."
+   "Familiar domains provide structures for organising and understanding more abstract experiences.",
+   null,
+   "metaphor"
   ],
   [
    9,
    3,
    "Pragmatics",
-   "The interpretation and production of language depend on intentions, context and assumptions shared by conversational partners."
+   "The interpretation and production of language depend on intentions, context and assumptions shared by conversational partners.",
+   null,
+   "pragmatics"
   ],
   [
    9,
    3,
    "Conversational maxims",
-   "Cooperative communication generally calls for relevant, informative, truthful and sufficiently clear contributions."
+   "Cooperative communication generally calls for relevant, informative, truthful and sufficiently clear contributions.",
+   null,
+   "maxims"
   ],
   [
    10,
@@ -1549,73 +1693,96 @@
    [
     "flow",
     "Current state > Identify a gap > Select a subgoal or operation > Reassess the remaining gap"
-   ]
+   ],
+   "means-ends"
   ],
   [
    10,
    1,
    "Working backward",
-   "Start at the desired goal and identify preceding conditions that could lead to it, tracing back toward the initial state."
+   "Start at the desired goal and identify preceding conditions that could lead to it, tracing back toward the initial state.",
+   null,
+   "working backward"
   ],
   [
    10,
    1,
    "Well-structured problem",
-   "The initial state, desired result and permitted operations can be stated relatively clearly."
+   "The initial state, desired result and permitted operations can be stated relatively clearly.",
+   null,
+   "well-structured"
   ],
   [
    10,
    2,
    "Ill-structured problem",
-   "The goal, available information or allowable operations may be unclear and require redefinition."
+   "The goal, available information or allowable operations may be unclear and require redefinition.",
+   null,
+   "ill-structured"
   ],
   [
    10,
    3,
    "Negative transfer",
-   "Prior learning interferes with solving a new problem when an established strategy is inappropriate."
+   "Prior learning interferes with solving a new problem when an established strategy is inappropriate.",
+   null,
+   "negative transfer"
   ],
   [
    10,
    3,
    "Positive transfer",
-   "Relevant earlier knowledge or strategies facilitate solving a new problem."
+   "Relevant earlier knowledge or strategies facilitate solving a new problem.",
+   null,
+   "positive transfer"
   ],
   [
    10,
    5,
    "Divergent thinking",
-   "Producing multiple possible solutions or approaches is especially useful when there is no single predetermined answer."
+   "Producing multiple possible solutions or approaches is especially useful when there is no single predetermined answer.",
+   null,
+   "divergent"
   ],
   [
    10,
    5,
    "Convergent thinking",
-   "Reasoning narrows alternatives toward a solution that satisfies a particular problem's requirements."
+   "Reasoning narrows alternatives toward a solution that satisfies a particular problem's requirements.",
+   null,
+   "convergent"
   ],
   [
    11,
    0,
    "Utility",
-   "The subjective value of an outcome helps explain why decisions may differ even when objective consequences are similar."
+   "The subjective value of an outcome helps explain why decisions may differ even when objective consequences are similar.",
+   null,
+   "utility"
   ],
   [
    11,
    1,
    "Hindsight bias",
-   "After learning an outcome, people may overestimate how predictable it was beforehand."
+   "After learning an outcome, people may overestimate how predictable it was beforehand.",
+   null,
+   "hindsight bias"
   ],
   [
    11,
    1,
    "Anchoring heuristic",
-   "An initially available value can exert undue influence over a later estimate or judgment."
+   "An initially available value can exert undue influence over a later estimate or judgment.",
+   null,
+   "anchoring"
   ],
   [
    11,
    4,
    "Modus ponens",
-   "From if P then Q and the assertion that P holds, Q can be inferred validly."
+   "From if P then Q and the assertion that P holds, Q can be inferred validly.",
+   null,
+   "modus ponens"
   ],
   [
    11,
@@ -1625,25 +1792,32 @@
    [
     "compare",
     "Modus ponens = P implies Q, P, therefore Q ; Modus tollens = P implies Q, not Q, therefore not P"
-   ]
+   ],
+   "modus tollens"
   ],
   [
    11,
    4,
    "Affirming the consequent",
-   "Inferring P merely because Q follows from P and Q is true is not generally logically valid."
+   "Inferring P merely because Q follows from P and Q is true is not generally logically valid.",
+   null,
+   "affirming the consequent"
   ],
   [
    11,
    4,
    "Denying the antecedent",
-   "Inferring that Q is false merely because P is false and P implies Q is not generally valid."
+   "Inferring that Q is false merely because P is false and P implies Q is not generally valid.",
+   null,
+   "denying the antecedent"
   ],
   [
    11,
    5,
    "Confirmation bias",
-   "People may seek information consistent with an existing hypothesis rather than testing evidence that could disprove it."
+   "People may seek information consistent with an existing hypothesis rather than testing evidence that could disprove it.",
+   null,
+   "confirmation bias"
   ]
  ]
 }

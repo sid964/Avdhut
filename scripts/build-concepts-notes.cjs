@@ -26,7 +26,7 @@ function add(id){
    const key=termForm(title);if(seen.has(key))throw Error('Repeated concept: '+title);seen.add(key);
    const c={k:'exp-'+key,t:title,c:ci,p:base.p,e:explanation,b:[],topicId:base.k,sourceTopic:base.t,sourceType:origin};
    if(origin==='notes-point')c.n=base.n;
-   else c.reference=m.edition;
+   c.reference=m.edition;
    // Only attach a drawing if the term itself is identified in the original
    // illustration. A general parent illustration is not a new concept diagram.
    const pictureIndexes=(topic.pictures||[]).map((p,i)=>[termForm(p.title+' '+(p.says||'')),i]).filter(([s])=>('-'+s+'-').includes('-'+key+'-')).map(([,i])=>i);
@@ -42,7 +42,7 @@ function add(id){
    const point=b.chapters[ci]?.topics[ti]?.points[pi];if(!point||point[0]!==label)throw Error('Source point changed: '+title);
    addOne(ci,ti,title,point[1],'notes-point');
   }
-  for(const [ci,ti,title,explanation,diagram] of m.additional)addOne(ci,ti,title,explanation,'source-reviewed',diagram);
+  for(const [ci,ti,title,explanation,diagram,sourceTerm] of m.additional){if(!sourceTerm)throw Error('Missing source search term: '+title);addOne(ci,ti,title,explanation,'source-reviewed',diagram);}
  }
  const book={chapters:b.chapters.map(c=>c.title),concepts,notesBook:id};
  write('concepts/'+id+'.json',book);

@@ -49,7 +49,7 @@
  function teach(c){
   const first=c.e.split(/(?<=[.!?])\s+(?=[A-Z“"(])/)[0],twice=t=>c.b.some(p=>p[1]===t),lead=c.s&&c.s.length>40&&!twice(c.s)?c.s:first,rest=c.e.startsWith(lead)?c.e.slice(lead.length).trim():c.e;
   const said=[lead,rest,c.f||''],points=c.b.filter((p,n)=>!said.includes(p[1])&&p[1]!==c.e&&c.b.findIndex(q=>q[1]===p[1])===n);
-  return {lead,rest,points,checks:(c.r&&c.r.length?c.r:points.filter(p=>!VAGUE.test(p[0])).map(([l,t])=>['What does the note say about “'+l+'”?',t]).slice(0,4)).concat(c.r?[]:[['Explain “'+c.t+'” in your own words.',lead]])};
+  return {lead,rest,points,checks:(c.r&&c.r.length?c.r:points.filter(p=>!VAGUE.test(p[0])).map(([l,t])=>['What does the note say about “'+l+'”?',t]).slice(0,4)).concat(c.r?[]:[['Explain “'+c.t+'” in your own words.',c.topicId?c.e:lead]])};
  }
  function lessonPage(){
   const {b,i,data,e}=state.lesson,c=data.concepts[i],book=BOOKS[b],title=e?e.name:c.t,route='./'+book.id+'.html#read='+encodeURIComponent(c.p)+'&topic='+encodeURIComponent(c.topicId||c.k),{lead,rest,points,checks}=teach(c),shown=pictures(c,e);
@@ -58,7 +58,7 @@
    e.actions.length?'<div class="clab-actions">'+e.actions.map(([id,l])=>'<button type="button" data-act="'+id+'">'+esc(l)+'</button>').join('')+'</div>':'',
    e.keypad?'<div class="clab-keys" role="group" aria-label="Digits">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-act="'+n+'">'+n+'</button>').join('')+'</div>':''].join(''):'';
   const heading='<header class="clab-title"><p>'+esc(book.name)+' · '+esc(data.chapters[c.c])+(c.n?' · p. '+c.n:'')+'</p><h1'+(title.length>58?' class="is-long"':'')+'>'+esc(title)+'</h1></header>';
-  const words='<h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(c.reference?'<p class="clab-model-note"><b>Source:</b> '+esc(c.reference)+' · '+esc(data.chapters[c.c])+'.</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'');
+  const words='<h2 class="clab-lead">'+esc(lead)+'</h2>'+(rest?'<p class="clab-body">'+esc(rest)+'</p>':'')+(c.f?'<p class="clab-body">'+esc(c.f)+'</p>':'')+(c.reference?'<p class="clab-model-note"><b>'+ (c.sourceType==='notes-point'?'From reviewed study notes:':'Source:')+'</b> '+esc(c.reference)+' · '+esc(data.chapters[c.c])+'.</p>':'')+(e?'<p class="clab-model-note"><b>About this model.</b> '+esc(e.about)+'</p>':'');
   const keys=points.length?'<section class="clab-points"><h2>'+plural(points.length,'key point')+'</h2><ol>'+points.map(([l,t],n)=>'<li><b aria-hidden="true">'+(n+1)+'</b><div>'+(VAGUE.test(l)?'':'<h3>'+esc(l)+'</h3>')+'<p>'+esc(t)+'</p></div></li>').join('')+'</ol>'+(c.x?'<p class="clab-example"><b>For example</b> '+esc(typeof c.x==='string'?c.x:c.x.text||'')+'</p>':'')+'</section>':'';
   return '<article class="clab clab-lesson" data-page="lesson"><div class="clab-bar"><button type="button" class="clab-back" data-home>← Concept Lab</button></div>'+
    (e?'<section class="clab-bay"><canvas class="clab-solid" aria-hidden="true"></canvas><canvas class="clab-model" role="img" aria-label="'+esc(e.invite)+'"></canvas><div class="clab-hero">'+heading+'<aside class="clab-panel" aria-label="Controls and readings"><h2>'+esc(e.invite)+'</h2><dl></dl>'+controls+'<p class="clab-say" role="status"></p></aside></div></section>':'')+
