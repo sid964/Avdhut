@@ -47,7 +47,7 @@
     const b=document.createElement('button');b.textContent=text;
     b.onclick=()=>{modal.close();go();};modal.append(b);
    }
-   for(const [selector,label] of WORDS.slice(2)){
+   for(const [selector,label] of WORDS.slice(2).filter(([,word])=>word!=='All books')){
     const b=head.querySelector(selector);
     if(b&&!b.disabled)option(label==='Save'?'Bookmark':label,()=>b.click());
    }
@@ -73,7 +73,7 @@
  const filtered=()=>!native().length&&!!$('.classroom-topic')&&!!$('.self-check-item');
  const mode=()=>native().length?nameOf(native().find(b=>b.getAttribute('aria-pressed')==='true')||native()[0]):own;
  // The page of notes labels its controls in words, like the edge of a proof sheet.
- const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-tools','Tools'],['.pd-focus','Focus']];
+ const WORDS=[['[data-open=contents],#toggleContents','Contents'],['[data-open=search],.pd-search','Search'],['#bookmarkBtn','Save'],['[data-open=notes],#notesBtn','Notes'],['#settingsBtn','Text'],['#pdfBtn','PDF'],['.pd-search-all','All books'],['.pd-tools','Tools'],['.pd-focus','Focus']];
  function words(){const head=bar();if(head)for(const [q,word] of WORDS)for(const b of head.querySelectorAll(q)){const say=b.dataset.says||word;if(b.dataset.word!==say)b.dataset.word=say;}}
  function setMode(next){
   const now=mode();if(next===now)return;

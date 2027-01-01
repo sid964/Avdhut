@@ -19,3 +19,11 @@ Short records: what, why, and what was not chosen.
 **8. Sidebar: the account button has its own row.** Its text changes ("Saving…", "✓ Synced", "Sync conflict"). Sharing a row would either cut it off or move the icons each time.
 
 **9. What was left alone on purpose.** 52 stylesheets with many overrides and about 45 start-up scripts. Both are untidy, but neither causes a visible problem now: start-up work outside the 3D shelf is well under 100 ms on a desktop. Merging them would be a large change with no gain a reader would notice.
+
+**10. Reading work lives in the account's own record.** One more part of the record, instead of a second thing to sync. Cost: it counts towards the 750,000 bytes; PsychDesk says so when the limit is reached and keeps saving on the device.
+
+**11. "Again" comes back in the same session.** A new card: Again now, Hard tomorrow, Good in 2 days, Easy in 4. Later gaps grow by 1.2, 2.2 and 3. The card's fields are the old ones.
+
+**12. A finished Focus session is logged by itself.** It has a run id, so two tabs log it once, and Undo takes it back. Notifications stay off until asked for.
+
+**13. The offline copy is made after the first visit, not during it.** Screens first, then the books. Installing everything at once would make the first visit wait for 42 MB.

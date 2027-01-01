@@ -23,7 +23,7 @@
  "drive-indicator.js?v=audit-1": "551eff7412ea718b",
  "drive-persistence.js?v=calm-20261102-1": "f5d8e9b7519735d5",
  "fast-pdf-reader.js?v=desk-20261230": "d308fbcf00f50ada",
- "feature-loader.js?v=student-3": "c129e97468de1699",
+ "feature-loader.js?v=student-5": "efce6a59f2abce0d",
  "firebase-config.js?v=calm-20261102-1": "cdcca7f17a162bfa",
  "firebase-sync.js?v=student-1": "de92c07c3576e699",
  "fonts.css?v=2": "23b2cf0477ee2393",
@@ -41,7 +41,7 @@
  "phase6-next-step.js?v=release-1": "95bb6f8e9cde61c0",
  "phase7-weak-concepts.js?v=release-1": "fafe3b0403945b55",
  "phase8-reflection.js?v=release-1": "6968b6bfac326e43",
- "practice-test.js?v=3": "d0fe2d732a789dac",
+ "practice-test.js?v=student-5": "5cc13f45b68eaa78",
  "psychology-academic.js?v=desk-20261230": "7902221f2a3452a0",
  "psychology-connections.js?v=calm-20261102-1": "1678d3458c4c336d",
  "psychology-data.js?v=right-1": "5d9817abe430b9f8",
@@ -50,8 +50,8 @@
  "psychology-knowledge.js?v=student-3": "3bf6d97c7d7905e3",
  "psychology-online.js?v=9dca322f": "9dca322f087776b1",
  "quick-note.js?v=audit-1": "5f9cde1892bae2ac",
- "reader-frame.js?v=student-2": "5683720a0ed55fab",
- "reader-page.css?v=student-3b": "a45825eaa4c3243b",
+ "reader-frame.js?v=student-5": "f0b3749723ebfa31",
+ "reader-page.css?v=student-5": "c9b536ac13933e5f",
  "reader-place.js?v=student-1": "fd439faab2385423",
  "reader-start.js?v=student-1": "0308e2368649de64",
  "reader-theme.css?v=student-1": "18225d359cdedcd6",
@@ -81,5 +81,5 @@
  "vendor/gsap/gsap.min.js?v=3.15.1": "3d1bea374ab1b703",
  "vendor/motion/spring.min.js?v=15.0.3": "f2482d9cffb76220",
  "vendor/three/three.subset.min.js?v=0.160.0-3": "331f55b72f052170",
- "world/world-bridge.js?v=start-1": "71d0821e903e6599"
+ "world/world-bridge.js?v=student-5": "bce00c378f458f43"
 }

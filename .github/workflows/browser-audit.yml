@@ -22,7 +22,7 @@ concurrency:
 jobs:
   chromium-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +43,12 @@ jobs:
           done
       - name: Opening PsychDesk, from the first paint
         run: node tests/startup-browser.cjs
+      - name: Reading places, look-up, cards and the timer in all twelve books
+        run: node tests/student-part1-browser.cjs
+      - name: What a student does, with data from the earlier release
+        run: node tests/student-desk-browser.cjs
+      - name: All twelve books without a connection
+        run: node tests/student-part1-offline-browser.cjs
       - name: Desktop bookshelf, dictionary, Focus and native PDF smoke
         run: node tests/desktop-bookshelf-browser.cjs
       - name: Transitions, closing dialogs and the shelf without 3D
@@ -64,6 +70,7 @@ jobs:
           node tests/repair-browser.cjs
           node tests/world-navigation-browser.cjs
           node tests/biological-companion-browser.cjs
+          node tests/companion-reading-browser.cjs
       - name: Chapter reader and document reader
         run: |
           node tests/book-reader-browser.cjs

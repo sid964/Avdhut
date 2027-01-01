@@ -45,4 +45,4 @@ To refresh generated files: `node scripts/build-notes.cjs`, `node scripts/build-
 - Verify soft Focus completion sound with system audio enabled and notifications after explicit opt-in. Browsers may block sound before a user gesture, and OS notification permissions apply.
 - Verify hardware-accelerated Shelf/Wave/Index controls and real touch swipes on the phone. The fallback is still usable without 3D. Check screen-reader operation on your device.
 - Open a book from the main app or use Open separately for the account-aware companion. Old raw reader URLs still open the legacy standalone reader for compatibility; they do not establish a Google account session on their own.
-- The first offline visit now warms all twelve readers before activating the new worker. Wait for the worker to become active on a clean install before going offline.
+- The offline copy (about 42 MB) is made in the background after the first visit, screens first and then the books. On a new device leave PsychDesk open for a few minutes before going offline. On Data Saver or 2G it waits for a better connection.

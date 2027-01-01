@@ -20,6 +20,10 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 14 | Settings opens with the cursor in the Syllabus checkbox instead of at the top | Low | The field lacked `data-quiet` | Added | `transitions-browser` |
 | 15 | White flash before the dark page | Low | Nothing told the browser the page was dark until the stylesheet arrived | `color-scheme` and the page colour are in the first bytes | recordings |
 | 16 | `favicon.ico` 404 on every book page | Low | The written-in page had no icon link | Added with the head | console |
+| 17 | Phone: typing a word exactly and then tapping it in the Dictionary closes its meaning | Medium | The search had already opened it, and a second tap closes | The first tap after an automatic opening keeps it open | `study-safety-browser` |
+| 18 | Desktop: a book shown again is narrower, so the text reflows under the reader | Medium | The page of notes did not get the whole window back | `setReading()` when the book is shown again | `student-part1-browser` |
+| 19 | Phone: DSM-5 shows its whole contents list above the text | High | The list is open by default and stands above the page on a phone | Closed on phones, without changing the saved choice | `student-part1-browser` |
+| 20 | Reloading inside the World drops the reader on the page behind it | Medium | That page's files arrive after `restore()` has finished, and its `tab-changed` was written to the history as a new visit | `behind` names the page being fetched; its arrival no longer counts as a visit | `world-navigation-browser` |
 
 ## Known and open
 

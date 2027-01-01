@@ -276,6 +276,7 @@ html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
 .pd-options button:is(:hover,:focus-visible){background:var(--soft,#1e1d1b)}
 .pd-options button:last-child{margin-top:6px;border-top:1px solid var(--hair,#333);border-radius:0 0 10px 10px;color:var(--muted,#aaa)}
 html.is-embedded body :is(#topbar,header) button.pd-search-all{width:auto!important;padding:0 10px!important;gap:6px!important;white-space:nowrap!important}
+html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{padding:0!important}
 /* Beside the open Tools panel there is no room for it, and Tools searches the other books as well. */
 @media(min-width:900px) and (max-width:1120px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{display:none!important}}
 @media(max-width:899px){

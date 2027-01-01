@@ -44,7 +44,7 @@ async function read(browser, id) {
   assert.equal(look.modes, 'Learntrue,Revisefalse,Recallfalse');
   assert.ok(look.title < 300 && look.size >= 26 && look.dim >= 4.5, JSON.stringify(look));
   assert.ok(look.off <= 2 && look.over <= 0, JSON.stringify(look));
-  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',Tools,Focus');
+  assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',All books,Tools,Focus');
 
   // Learn, Revise and Recall show different things, and Learn comes back where it was left.
   const shows = () => frame().evaluate(() => document.querySelector('.reader-shell,.reader').innerText);
@@ -69,9 +69,10 @@ async function read(browser, id) {
   await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 76); await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 0);
   if (!dsm) {
     // The list follows the reader, and a chapter with one module opens straight to its topics.
-    await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); });
-    await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000});
+    const third = async () => { await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}); };
+    await third();
     await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic[open]').count(), 0); await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic:not([open])').count(), 0);
+    await third(); // folding goes to the top of the page, where a book may have a figure before its first topic
     await toggle.click(); await list.waitFor(); await book.locator('.study-chapter:nth-of-type(2)>summary').click(); assert.ok(await book.locator('.study-chapter:nth-of-type(2) :is(.study-topic,.study-module>summary):visible').count());
     await book.locator('.study-topic[aria-current]').click(); await gone();
   }

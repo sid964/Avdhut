@@ -103,7 +103,7 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
     const form=t.page.locator('#cardForm');await form.waitFor();assert.equal((await form.locator('[name=answer]').inputValue()).trim(),quote);
     await form.locator('[name=question]').fill('My question?');await form.locator('[name=answer]').fill('My edited answer');await form.locator('button[type=submit]').click();
     const card=await t.data(()=>PsychDeskCore.getData().cards.at(-1));assert.equal(card.answer,'My edited answer');assert.match(card.source,new RegExp('^#companion/'+id+'/read%3D'));
-    await t.page.evaluate(()=>{PsychDeskCompanion.exit();PsychDeskCore.setTab('cards');});await t.page.locator('a',{hasText:'Open in book'}).first().click();
+    await t.page.evaluate(()=>{PsychDeskCompanion.exit();PsychDeskCore.setTab('cards');});await t.page.locator('[data-action=beginReview]').click();await t.page.locator('#reviewRoom a',{hasText:'Open in book'}).click();
     await t.page.waitForFunction(id=>location.hash.startsWith('#companion/'+id+'/read'),id);await t.close();
    }
   });
@@ -178,6 +178,34 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
    await frame.evaluate(()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true})));
    assert.equal(await t.page.locator('#companionWorkspace').isVisible(),true);
    await frame.evaluate(()=>document.querySelector('.pd-search-all').click());await t.page.locator('#studySearchInput').waitFor();await t.close();
+  });
+  await section('19 A practice test with a score, and wrong answers into My cards',async()=>{
+   const t=await desk('desktop');await t.go('#pd-concepts');const quiz=t.page.locator('#clabQuiz');await quiz.locator('button',{hasText:'Set up practice test'}).click();
+   const books=quiz.locator('details');await books.first().waitFor();assert.equal(await books.count(),12);
+   const book=books.filter({hasText:'Biopsychology'});await book.locator('summary').click();await book.locator('[name=chapter]').first().check();
+   await quiz.locator('[name=count]').fill('3');await quiz.locator('[name=timer]').fill('10');await quiz.locator('button[type=submit]').click();
+   for(const grade of ['right','wrong','right']){await quiz.locator('[data-practice-time]').waitFor();await quiz.locator('[data-reveal]').click();await quiz.locator('[data-grade='+grade+']').click();}
+   assert.match(await quiz.innerText(),/2 \/ 3 · 67%/);await quiz.locator('[data-save-wrong]').click();await quiz.locator('[data-practice-status]',{hasText:'1 cards added'}).waitFor();
+   const card=await t.data(()=>PsychDeskCore.getData().cards.at(-1));assert.equal(card.sourceInfo.bookId,'biopsychology-pinel-11e');
+   await quiz.locator('[data-save-wrong]').click();await quiz.locator('[data-practice-status]',{hasText:'already'}).waitFor();await t.close();
+  });
+
+  await section('20 The syllabus appears when it is asked for, and remembers',async()=>{
+   const t=await desk('desktop');await t.go();const link=t.page.locator('.rail-link[data-tab=syllabus]');assert.equal(await link.isVisible(),false);
+   await t.page.evaluate(()=>PsychDeskCore.settings());await t.page.locator('#syllabusEnabled').check();await t.page.keyboard.press('Escape');await link.click();
+   const courses=t.page.locator('.syllabus-course');await courses.first().waitFor();assert.equal(await courses.count(),5);
+   const first=courses.first();await first.locator('summary').click();await first.locator('[data-syllabus-done]').first().check();await first.locator('[data-syllabus-date]').fill('2027-03-15');
+   await t.page.reload();await t.page.waitForFunction(()=>document.querySelector('.syllabus-course'));await first.locator('summary').click();
+   assert.equal(await first.locator('[data-syllabus-done]').first().isChecked(),true);assert.equal(await first.locator('[data-syllabus-date]').inputValue(),'2027-03-15');
+   const topic=first.locator('.syllabus-links a').first(),name=(await topic.textContent()).trim();await topic.click();
+   await t.page.waitForFunction(()=>document.querySelector('#companionWorkspace.has-reader-bar:not(.is-opening)'));const frame=t.page.frames().find(f=>f!==t.page.mainFrame()&&/\.html/.test(f.url()));
+   await frame.waitForFunction(name=>[...document.querySelectorAll('.classroom-topic')].some(e=>{const r=e.getBoundingClientRect();return e.textContent.includes(name)&&r.top>-20&&r.top<innerHeight/2;}),name);await t.close();
+  });
+
+  await section('21 All twelve books are in Concept Lab',async()=>{
+   const t=await desk('desktop');await t.go('#pd-concepts');await t.page.locator('.clab-find [data-book]').first().waitFor();assert.equal(await t.page.locator('.clab-find [data-book]').count(),12);
+   const found=await t.data(async()=>{const list=await (await fetch('concepts/index.json?v=7')).json(),out=[];for(let b=0;b<list.length;b++){await PsychDeskConcepts.open(b,0);for(let i=0;i<60&&!document.querySelector('.clab-lesson');i++)await new Promise(r=>setTimeout(r,50));out.push([list[b].name,document.querySelector('.clab-lesson h1')?.textContent===list[b].concepts[0][0]]);}return out;});
+   assert.equal(found.length,12);for(const [name,right] of found)assert.ok(right,name);await t.close();
   });
   console.log('STUDENT_DESK_OK');
  }finally{await browser.close();}

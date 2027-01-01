@@ -4,7 +4,7 @@
  const core=window.PsychDeskCore,h=core.esc;
  let pool=null,refs=[],loading=null,box=null,session=null,ticker=0;
  const sourceParts=new Map();
- const label=id=>id.replace(/-\d+e$|-2013$/,'').replaceAll('-',' ').replace(/^./,x=>x.toUpperCase());
+ const label=id=>window.PsychDeskTopics?.bookName(id)||id.replace(/-\d+e$|-2013$/,'').replaceAll('-',' ').replace(/^./,x=>x.toUpperCase());
  const groupBy=(rows,key)=>rows.reduce((groups,row)=>{const id=key(row);(groups[id]||=[]).push(row);return groups;},Object.create(null));
  const normalize=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
  const source=x=>'./'+x.book+'.html#read='+encodeURIComponent(x.part)+(x.key?'&topic='+encodeURIComponent(x.key):'');

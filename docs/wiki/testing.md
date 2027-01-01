@@ -15,7 +15,8 @@ node tests/startup-browser.cjs                                             # one
 | Start-up, routing, `index.html`, `sw.js` | `startup`, `site-screens`, `release-upgrade`, `service-worker-routing` |
 | The 3D shelf | `startup`, `shelf-3d`, `desktop-bookshelf` |
 | Saving, sync | `data-safety`, `study-safety`, `persistence`, `audit-regressions` |
-| A reader | `startup`, `book-reader`, `companion-reading`, `biological-companion` |
+| A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |
+| Cards, timer, look-up, search, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
 | Styles | `site-screens`, `accessibility`, `transitions` |
 
 Writing one
@@ -24,3 +25,7 @@ Writing one
 - Wait for a state, never for a time. Screens load their code when first opened, so `await PsychDeskCore.setTab(...)`.
 - Google is always mocked. Real sign-in, sync between two devices and Drive can only be checked by hand.
 - Software 3D in a test machine takes about 80 ms a frame, so long tasks measured there say nothing about a real computer.
+
+`tests/fixtures/before-student-desk.json` was made by the release before books joined the record: what a browser had saved, and a backup it exported. Keep it. If the way data is saved changes again, make a new one with the **old** code first and test both.
+
+`page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.

@@ -79,7 +79,7 @@ const {chromium}=require('playwright');
   assert.equal(await page.locator('#main').isVisible(),false);
   await page.locator('.companion-tools-toggle').click();
   await page.locator('#companionLookup').fill('Neurons');
-  await page.locator('#companionLookupResults').getByText('From Biological Psychology').waitFor();
+  await page.locator('#companionLookupResults').getByText(/^This book · \d+$/).waitFor();
   await page.locator('.companion-resizer').focus();
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.locator('.companion-resizer').getAttribute('aria-valuenow'),'340');

@@ -9,7 +9,7 @@ const moved={notes:'files',recall:'concepts'};
 const KEY='psychdeskViewV1';
 const isCompanionRoute=()=>/^#companion\/[a-z0-9-]+(?:\/|$)/.test(location.hash);
 const isBookRoute=()=>/^#books(?:\/|$)/.test(location.hash);
-let active=null,previousFocus=null,tab='today',restoring=false,background=[];
+let active=null,previousFocus=null,tab='today',restoring=false,behind='',background=[]; // behind: the page being fetched to stand behind the World
 function validView(view){
  if(!view||typeof view!=='object')return null;
  if(view.kind==='world')return {kind:'world',from:allowed.has(view.from)?view.from:'today',returnToPrevious:view.returnToPrevious===true};
@@ -134,7 +134,8 @@ function restore(view){
   if(view.kind==='world'){
    window.PsychDeskCore?.closeModal?.();
    const load=tab!==view.from?window.PsychDeskCore?.setTab?.(view.from):null;
-   if(load?.then)load.then(()=>{if(validView(history.state?.[KEY])?.kind==='world')openWorld(true);});else openWorld(true);
+   // That page may have to be fetched first. Arriving late, it must not take the World's place in the history.
+   if(load?.then){behind=view.from;load.then(()=>{behind='';if(validView(history.state?.[KEY])?.kind==='world')openWorld(true);},()=>{behind='';});}else openWorld(true);
   }else if(view.kind==='garden'){
    destroyWorld();
    if(tab!=='today')window.PsychDeskCore?.setTab?.('today');
@@ -163,7 +164,7 @@ window.addEventListener('popstate',event=>{
 });
 window.addEventListener('psychdesk:tab-changed',event=>{
  tab=allowed.has(event.tab)?event.tab:'today';
- if(!restoring){
+ if(!restoring&&event.tab!==behind){
   if(active)destroyWorld();
   push({kind:'tab',tab});
  }
