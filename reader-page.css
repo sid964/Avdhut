@@ -270,8 +270,14 @@ html.pd-reading:not(.pd-learn) #viewport :is(.self-check>p,.self-check>h2,.self-
  html.pd-reading:not(.pd-learn) #viewport :is(.reader-meta-row,.reader>.meta) :is(.source-pill,.kicker,.pill){display:none!important}
 }
 html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
-.pd-options{width:min(88vw,310px);background:var(--canvas,#222);color:var(--ink,#fff);padding:14px;border-radius:16px}
-.pd-options button{display:block;width:100%;min-height:46px;text-align:left;color:inherit}
+.pd-options{width:min(88vw,310px);background:var(--paper,#121211);color:var(--ink,#fff);padding:8px;border:1px solid var(--hair,#333);border-radius:16px}
+.pd-options::backdrop{background:#0009}
+.pd-options button{display:block;width:100%;min-height:46px;padding:0 14px;text-align:left;color:inherit;background:none;border:0;border-radius:10px;font:500 16px/1.3 var(--pd-ui,system-ui)}
+.pd-options button:is(:hover,:focus-visible){background:var(--soft,#1e1d1b)}
+.pd-options button:last-child{margin-top:6px;border-top:1px solid var(--hair,#333);border-radius:0 0 10px 10px;color:var(--muted,#aaa)}
+html.is-embedded body :is(#topbar,header) button.pd-search-all{width:auto!important;padding:0 10px!important;gap:6px!important;white-space:nowrap!important}
+/* Beside the open Tools panel there is no room for it, and Tools searches the other books as well. */
+@media(min-width:900px) and (max-width:1120px){html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{display:none!important}}
 @media(max-width:899px){
  html.is-embedded body :is(#topbar,header) :is(#bookmarkBtn,[data-open=notes],#notesBtn,#settingsBtn,#pdfBtn,.pd-search-all,.pd-tools,.pd-focus,.pd-split,.pd-rail),
  html.is-embedded body #viewport .pd-fold,

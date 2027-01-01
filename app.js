@@ -422,7 +422,7 @@ function reviewDialog(c,remaining){
  <header><button data-tab="cards">Exit review</button><span>${remaining} due</span><button data-action="undoRating" ${reviewSession.last?'':'disabled'}>Undo</button></header>
  ${c?`<h1>${esc(c.question)}</h1>${cardOrigin(c)}${flip?`<p class="review-text">${esc(c.answer)}</p>
  <div class="review-btns">${ratings.map((r,i)=>`<button data-action="rate" data-id="${esc(c.id)}" data-rating="${r}">${i+1} · ${r[0].toUpperCase()+r.slice(1)}<small>${whenDue(c,r)}</small></button>`).join('')}</div>
- <p>Swipe left for Again or right for Good.</p>`:'<button class="primary" data-action="flip">Reveal answer · Space</button>'}`:
+ <p class="review-hint review-swipe">Swipe left for Again or right for Good.</p><p class="review-hint review-keys">Keys 1 to 4 rate the card.</p>`:'<button class="primary" data-action="flip">Reveal answer · Space</button>'}`:
  `<h1 tabindex="-1">Session complete</h1><p>${reviewSession.completed} cards reviewed · ${reviewSession.repeated} Again ratings · ${reviewSession.count} total ratings.</p><button data-tab="cards">Back to My cards</button>`}
  </div></dialog>`;
 }
@@ -673,7 +673,8 @@ function showCountdown(){
   badge=document.createElement('span');badge.id='focusCountdown';badge.className='focus-badge';badge.setAttribute('role','timer');host.append(badge);
  }
  if(badge&&badge.parentNode!==host)host.append(badge);
- if(badge){badge.hidden=!timer.running;badge.textContent=clock(timer.remaining);}
+ if(badge){badge.hidden=!timer.running||Boolean($('#clock')&&!main.hidden); // Focus shows the large clock.
+ badge.textContent=clock(timer.remaining);}
  let undo=$('#focusUndo');
  const session=timer.lastLogged&&data.sessions.find(s=>s.id===timer.lastLogged);
  if(session&&!undo){

@@ -1,0 +1,123 @@
+{
+ "about": "Made by the release before this change (ace42cd): what a browser had saved, and a backup file exported by it.",
+ "storage": {
+  "psychdesk-v1": "{\"version\":2,\"subjects\":[{\"id\":\"cog\",\"name\":\"Cognitive Psychology\",\"color\":\"#47796f\"},{\"id\":\"bio\",\"name\":\"Biological Psychology & Biopsychology\",\"color\":\"#c9965d\"},{\"id\":\"dev\",\"name\":\"Developmental Psychology\",\"color\":\"#667da6\"},{\"id\":\"soc\",\"name\":\"Social Psychology\",\"color\":\"#9b75a1\"},{\"id\":\"res\",\"name\":\"Tests, Measurement & Research Methods\",\"color\":\"#b86d6d\"},{\"id\":\"counsel\",\"name\":\"Counseling & Psychotherapy\",\"color\":\"#6a9681\"},{\"id\":\"abnormal\",\"name\":\"Abnormal Psychology & Psychopathology\",\"color\":\"#47796f\"},{\"id\":\"psychiatry\",\"name\":\"Psychiatry\",\"color\":\"#c9965d\"},{\"id\":\"classification\",\"name\":\"DSM & ICD Classification\",\"color\":\"#667da6\"},{\"id\":\"general\",\"name\":\"General Psychology\",\"color\":\"#9b75a1\"}],\"tasks\":[],\"cards\":[{\"id\":\"c1\",\"question\":\"What is reliability?\",\"answer\":\"Consistency of measurement.\",\"subjectId\":\"cog\",\"due\":\"2026-12-20\",\"interval\":5,\"reps\":3}],\"sessions\":[{\"id\":\"s1\",\"day\":\"2026-12-20\",\"minutes\":25,\"subjectId\":\"\",\"completedAt\":\"2026-12-20T10:00:00.000Z\"}],\"reviews\":[{\"day\":\"2026-12-20\",\"cardId\":\"c1\",\"rating\":\"good\"}],\"stickies\":[],\"inkNotes\":[],\"research\":[],\"boardItems\":[],\"mindMaps\":[],\"pdfHighlights\":[],\"pdfReading\":[],\"dictionaryEntries\":[],\"dictionaryBookmarks\":[],\"timelineEvents\":[],\"timelineBookmarks\":[],\"timelineAnnotations\":[],\"preferences\":{\"dailyGoal\":60,\"subjectPackVersion\":1},\"materials\":[],\"notes\":[{\"id\":\"n1\",\"title\":\"Encoding\",\"body\":\"Encoding specificity: cues at recall should match cues at study.\",\"tags\":\"memory\",\"subjectId\":\"cog\",\"createdAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\"}]}",
+  "psychdesk-reader:biological-psychology:kalat:14e:9780357798126": "{\"version\":1,\"done\":[\"bp14-m1-3\"],\"bookmarks\":[\"bp14-m1-3\"],\"notes\":{\"bp14-m1-3\":\"My own words about The Action Potential\"},\"highlights\":[],\"resume\":{\"partId\":\"bp14-m1-3\",\"percent\":0,\"at\":1798823519757},\"positions\":{},\"settings\":{\"theme\":\"sepia\",\"font\":\"Georgia\",\"size\":19,\"leading\":1.78,\"width\":720},\"focus\":false,\"sidebarCollapsed\":false,\"places\":{\"bp14-m1-3\":{\"topic\":\"\",\"into\":0.83875,\"mode\":\"learn\",\"at\":1798823519757}}}",
+  "psychdesk-last-read": "{\"id\":\"biological-psychology-14e\",\"anchor\":\"read=bp14-m1-3\",\"title\":\"The Action Potential\"}",
+  "psychdesk-reader:biopsychology-pinel-11e": "{\"version\":1,\"done\":[\"biopsychology-pinel-11e-ch03-m01\"],\"bookmarks\":[\"biopsychology-pinel-11e-ch03-m01\"],\"notes\":{\"biopsychology-pinel-11e-ch03-m01\":\"My own words about Anatomy of the Nervous System\"},\"highlights\":[],\"resume\":{\"partId\":\"biopsychology-pinel-11e-ch03-m01\",\"percent\":0,\"at\":1798823507538},\"positions\":{},\"settings\":{\"theme\":\"sepia\",\"font\":\"Georgia\",\"size\":19,\"leading\":1.78,\"width\":720},\"focus\":false,\"sidebarCollapsed\":false,\"places\":{\"biopsychology-pinel-11e-ch03-m01\":{\"topic\":\"biopsychology-pinel-11e-ch03-divisions-of-the-nervous-system\",\"into\":0.27912,\"mode\":\"learn\",\"at\":1798823507538}}}",
+  "psychdesk-reader:dsm5:apa:2013:9780890425541:checkpoint": "{\"version\":1,\"done\":[\"dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5\"],\"bookmarks\":[\"dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5\"],\"notes\":{\"dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5\":\"My own words about Cautionary Statement for Forensic Use of DSM-5\"},\"highlights\":[],\"resume\":{\"partId\":\"dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5\",\"percent\":0,\"at\":1798823513603},\"positions\":{},\"settings\":{\"theme\":\"sepia\",\"font\":\"Georgia\",\"size\":19,\"leading\":1.78,\"width\":720},\"focus\":false,\"sidebarCollapsed\":false,\"places\":{\"dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5\":{\"topic\":\"learn-0\",\"into\":0.42006,\"mode\":\"learn\",\"at\":1798823513603}}}",
+  "psychdesk-timer-v2:psychdesk-v1": "{\"duration\":40,\"remaining\":1500,\"startedTotal\":2400,\"endsAt\":0,\"running\":false,\"subjectId\":\"\"}"
+ },
+ "backup": {
+  "version": 2,
+  "subjects": [
+   {
+    "id": "cog",
+    "name": "Cognitive Psychology",
+    "color": "#47796f"
+   },
+   {
+    "id": "bio",
+    "name": "Biological Psychology & Biopsychology",
+    "color": "#c9965d"
+   },
+   {
+    "id": "dev",
+    "name": "Developmental Psychology",
+    "color": "#667da6"
+   },
+   {
+    "id": "soc",
+    "name": "Social Psychology",
+    "color": "#9b75a1"
+   },
+   {
+    "id": "res",
+    "name": "Tests, Measurement & Research Methods",
+    "color": "#b86d6d"
+   },
+   {
+    "id": "counsel",
+    "name": "Counseling & Psychotherapy",
+    "color": "#6a9681"
+   },
+   {
+    "id": "abnormal",
+    "name": "Abnormal Psychology & Psychopathology",
+    "color": "#47796f"
+   },
+   {
+    "id": "psychiatry",
+    "name": "Psychiatry",
+    "color": "#c9965d"
+   },
+   {
+    "id": "classification",
+    "name": "DSM & ICD Classification",
+    "color": "#667da6"
+   },
+   {
+    "id": "general",
+    "name": "General Psychology",
+    "color": "#9b75a1"
+   }
+  ],
+  "tasks": [],
+  "cards": [
+   {
+    "id": "c1",
+    "question": "What is reliability?",
+    "answer": "Consistency of measurement.",
+    "subjectId": "cog",
+    "due": "2026-12-20",
+    "interval": 5,
+    "reps": 3
+   }
+  ],
+  "sessions": [
+   {
+    "id": "s1",
+    "day": "2026-12-20",
+    "minutes": 25,
+    "subjectId": "",
+    "completedAt": "2026-12-20T10:00:00.000Z"
+   }
+  ],
+  "reviews": [
+   {
+    "day": "2026-12-20",
+    "cardId": "c1",
+    "rating": "good"
+   }
+  ],
+  "stickies": [],
+  "inkNotes": [],
+  "research": [],
+  "boardItems": [],
+  "mindMaps": [],
+  "pdfHighlights": [],
+  "pdfReading": [],
+  "dictionaryEntries": [],
+  "dictionaryBookmarks": [],
+  "timelineEvents": [],
+  "timelineBookmarks": [],
+  "timelineAnnotations": [],
+  "preferences": {
+   "dailyGoal": 60,
+   "subjectPackVersion": 1
+  },
+  "materials": [],
+  "notes": [
+   {
+    "id": "n1",
+    "title": "Encoding",
+    "body": "Encoding specificity: cues at recall should match cues at study.",
+    "tags": "memory",
+    "subjectId": "cog",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   }
+  ],
+  "exportedAt": "2027-01-01T17:12:00.629Z"
+ }
+}

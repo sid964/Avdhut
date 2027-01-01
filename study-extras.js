@@ -18,8 +18,9 @@ function loadSearchIndex(){
  indexStatus='Loading book and concept titles…';
  const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
  indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7')]).then(([topics,books])=>{
-  bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter}));
-  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c]})));
+  const names=Object.fromEntries(books.map(b=>[b.id,b.name]));
+   bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter,where:chapter+' · '+(names[book]||book)}));
+  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c],where:b.chapters[c]+' · '+b.name})));
   indexStatus='';
  }).catch(()=>{indexPending=null;indexStatus='Book and concept titles could not load. Open search again to retry.'}).finally(()=>{const el=$('#searchResults');if(el)el.innerHTML=searchResults()});
  return indexPending;
@@ -40,12 +41,14 @@ function searchItems(q=query,type=searchType){
   ['timeline',window.PsychDeskKnowledge?.history?.()||[],v=>v.year+' '+v.title+' '+v.description+' '+(v.people||''),v=>v.year+' · '+v.title,v=>'timeline']
  ];
  return sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
-  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).map(x=>({kind,title:label(x),excerpt:clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
+  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).sort((x,y)=>closeness(label(x),term)-closeness(label(y),term)).map(x=>({kind,title:label(x),excerpt:x.where||clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
 }
+// An exact title first, then titles that begin with the words, then titles that hold them.
+function closeness(title,term){const t=String(title||'').toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:t.includes(term)?2:3;}
 function renderSearch(){
  loadSearchIndex();
  const list=searchItems();
- return '<section class="hero"><div class="eyebrow">FIND ANY IDEA</div><h1>Search your desk.</h1><p>One place for your notebook, stickies, books, research and study cards.</p></section>'+
+ return '<section class="hero"><div class="eyebrow">FIND ANY IDEA</div><h1>Search your desk.</h1><p>Your twelve books, Concept Lab, the dictionary, and your own notes and cards. Searches stay on this device.</p></section>'+
  '<div class="study-search-bar"><span aria-hidden="true">⌕</span><input id="studySearchInput" type="search" autocomplete="off" placeholder="Search theories, researchers, concepts…" value="'+h(query)+'" aria-label="Search PsychDesk" autofocus><span class="study-key-hint">Ctrl K</span></div>'+
  '<div class="study-filter-row">'+[['all','Everything'],...categories].map(([id,label])=>'<button type="button" data-extras="filterSearch" data-value="'+id+'" class="'+(searchType===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+
  '<div id="searchResults" class="study-search-results">'+searchResults(list)+'</div>';
