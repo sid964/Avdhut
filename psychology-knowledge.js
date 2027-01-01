@@ -58,9 +58,13 @@ function findTerms(q=dictQuery,category=dictCategory,bookmarked=dictSavedOnly){
  return glossary().filter(entry=>
   (!bookmarked||isMarked('dictionaryBookmarks',entry.id))&&
   (category==='All'||entry.category===category)&&
-  (!term||[entry.term,entry.definition,entry.example,entry.category].join(' ').toLocaleLowerCase().includes(term))
- ).sort((a,b)=>a.term.localeCompare(b.term));
+  (!term||hasWords([entry.term,entry.definition,entry.example,entry.category].join(' '),term))
+ ).map(entry=>[term?closeness(entry.term,term):0,entry]).sort((a,b)=>a[0]-b[0]||a[1].term.localeCompare(b[1].term)).map(row=>row[1]);
 }
+// The words may come in any order. The term itself is first, then terms that begin with the words, then
+// terms that hold them, and last the definitions that only mention them.
+function hasWords(text,term){const low=text.toLocaleLowerCase();return term.split(/\s+/).every(word=>low.includes(word));}
+function closeness(name,term){const t=String(name).toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:hasWords(t,term)?2:3;}
 function renderDictionary(){
  const entries=findTerms();
  if(!entries.some(x=>x.id===dictSelected))dictSelected=narrow()?'':entries[0]?.id||'';
@@ -77,7 +81,10 @@ function renderDictionary(){
  '<p class="psy-disclaimer">This is a concise study glossary, not a diagnostic resource. Definitions may simplify complex research; check original textbooks and primary sources for academic work.</p>';
 }
 function dictionaryResults(entries=findTerms()){
- if(!entries.length)return '<div class="psy-empty">No matching terms. Try another topic or add your own definition.</div>';
+ if(!entries.length){
+  const wider=dictSavedOnly?'<button type="button" class="secondary" data-psy="toggleSaved">Show all terms</button>':dictCategory!=='All'?'<button type="button" class="secondary" data-psy="category" data-value="All">Search all topics</button>':'';
+  return '<div class="psy-empty"><p>'+(dictSavedOnly&&!dictQuery.trim()?'No bookmarked terms yet. Open a term and bookmark it to find it here.':'No matching terms'+(dictCategory!=='All'?' in '+h(dictCategory):'')+'. Check the spelling, try fewer words, or add your own term.')+'</p>'+wider+'</div>';
+ }
  const one=narrow();
  return entries.map(entry=>'<button type="button" class="psy-entry'+(dictSelected===entry.id?' active':'')+'" data-psy="selectTerm" data-id="'+h(entry.id)+'"'+(one?' aria-expanded="'+(dictSelected===entry.id)+'"':'')+'>'+
  '<span><strong>'+h(entry.term)+'</strong><small>'+h(entry.category)+(entry.personal?' · My entry':'')+'</small></span><span class="psy-chevron">'+'<svg class="pd-icon" aria-hidden="true"><use href="#i-'+(isMarked('dictionaryBookmarks',entry.id)?'bookmark':'next')+'"/></svg>'+'</span></button>'+(one&&dictSelected===entry.id?detailBox('psyDefinitionDetail',dictionaryDetail(entry),true):'')).join('');
@@ -186,7 +193,7 @@ function saveTerm(event){
 function timelineEntries(q=timelineQuery,era=timelineEra,savedOnly=timelineSavedOnly){
  const needle=q.toLocaleLowerCase().trim();
  return history().filter(event=>(!savedOnly||isMarked('timelineBookmarks',event.id))&&(era==='all'||event.era===era)&&
- (!needle||[event.title,event.description,event.people,event.year].join(' ').toLocaleLowerCase().includes(needle)));
+ (!needle||hasWords([event.title,event.description,event.people,event.year].join(' '),needle)));
 }
 function renderTimeline(){
  const events=timelineEntries();
@@ -201,7 +208,7 @@ function renderTimeline(){
  '<p class="psy-disclaimer">This is a selected timeline, not an exhaustive account of global psychology. Movements do not have single start dates, and historical interpretations can vary. Follow the linked source for context.</p>';
 }
 function timelineCards(events=timelineEntries()){
- if(!events.length)return '<div class="psy-empty">No events match. Adjust the filters or add a personal milestone.</div>';
+ if(!events.length)return '<div class="psy-empty"><p>'+(timelineSavedOnly&&!timelineQuery.trim()?'No bookmarked milestones yet. Open one and bookmark it to find it here.':'No milestones match. Try a name, a year or fewer words.')+'</p>'+(timelineSavedOnly?'<button type="button" class="secondary" data-psy="toggleTimelineSaved">Show all milestones</button>':timelineEra!=='all'?'<button type="button" class="secondary" data-psy="era" data-value="all">Search all themes</button>':'')+'</div>';
  let previous=-1;const one=narrow();
  return events.map(event=>{
   const decade=Math.floor(event.year/10)*10;const head=decade!==previous?'<div class="psy-decade-label">'+decade+'s</div>':'';
