@@ -537,6 +537,7 @@ function dismissModal(){
  });
  return true;
 }
+// Escape is handled by the page and kept from the watcher below: one press must not close twice.
 // On a phone, Back closes the open dialog and leaves the page behind it alone. It needs no entry
 // in the history; a browser without CloseWatcher keeps its own Back.
 let backWatch=null;
@@ -998,7 +999,7 @@ window.PsychDeskReading={
  }
 };
 migrateReaders();
-window.PsychDeskCore={removeWithUndo,showCountdown,cardForm,combineReaders,getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,routed,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissModal()});if(ensureSubjectDepartments())save(true);
+window.PsychDeskCore={removeWithUndo,showCountdown,cardForm,combineReaders,getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,routed,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modalRoot .modal'))e.preventDefault?.();dismissModal()});if(ensureSubjectDepartments())save(true);
 // The studio home initializes at the end of the deferred scripts. Avoid
 // drawing the legacy homepage first (it visibly flashes before the new UI).
 const expectsStudio=Array.from(document.scripts||[]).some(s=>s.getAttribute?.('src')?.startsWith('autopilot/studio.js'));

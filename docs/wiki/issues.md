@@ -39,6 +39,7 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 33 | Phone: "Neurodevelopmental" and other long words run out of their chapter card; two books move sideways at 320 px | Medium | Two columns of cards, and words were not divided | `hyphens:auto` on the card's title | `interface-browser` touch |
 | 34 | A page jumps back while the reader is already scrolling; Back after a quick tap lands at the top | High | `studio.js` put an old position back 100 ms after every page change, and the browser put its own on Back | `studio.js` acts only the first time a page is opened in a visit and stops when the reader moves; `motion.js` sets the place again in the next frame | `interface-browser` back |
 | 35 | Phone: Back with a dialog open also leaves the page behind it | Medium | The dialog was unknown to the browser | `CloseWatcher` in `openModal`; browsers without it are as before | `interface-browser` back |
+| 36 | One Escape closes an editor that had just warned its writing is not saved (never released) | High | `CloseWatcher` from row 35 takes Escape too, so the dialog was closed twice | The page's own Escape prevents the default | `study-safety-browser` |
 
 ## Known and open
 
