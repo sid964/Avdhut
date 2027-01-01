@@ -51,7 +51,7 @@ python3 -m http.server 8765      # then open http://127.0.0.1:8765
 
 - **Styles:** edit the source stylesheets, never `app.css`. Then run `node scripts/build-styles.cjs`; `--check` reports a stale bundle. Their order is in `styles.order.json`.
 - **Study notes:** see [BOOKS.md](BOOKS.md).
-- **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, and change the `?v=` of each changed file in `index.html`.
+- **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, change the `?v=` of each changed file wherever it is loaded, and run `node scripts/lock-versions.cjs`. The full list is in [release.md](docs/wiki/release.md).
 - **Deployment:** GitHub Pages publishes the root of `main`. `verify-live-release.yml` then compares the live files with the repository.
 
 ### Tests
@@ -66,6 +66,7 @@ node --test tests/site-consistency.test.cjs     # one file
 Browser tests need the local server above, and `playwright` (some also need `axe-core`):
 
 ```sh
+node tests/startup-browser.cjs         # what is on screen from the first paint onwards
 node tests/study-safety-browser.cjs    # full storage, slow hosts, dictionary privacy, card review
 node tests/site-screens-browser.cjs    # every screen at six widths
 node tests/shelf-3d-browser.cjs        # 3D bookshelf
@@ -76,6 +77,7 @@ node tests/concept-lab-browser.cjs     # Concept Lab
 
 ## More
 
+- [How PsychDesk works, and what has gone wrong before](docs/wiki/index.md)
 - [Google and Firebase setup](docs/google-setup.md)
 - [Third-party software, fonts, models and text](docs/ATTRIBUTION.md)
 - [Earlier release notes](docs/release-notes-2026.md)
