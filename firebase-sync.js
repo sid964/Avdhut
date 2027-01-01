@@ -132,7 +132,7 @@ async function signIn(button){
   };
   console.error('PsychDesk Google sign-in failed',code,e);
   updateBadge();
-  if(window.PsychDeskSetup?.fail) window.PsychDeskSetup.fail('Google sign-in failed: '+lastError, code); else alert('Google sign-in failed.\n\nError: '+lastError+'\n\n'+(hints[code]||'Try Chrome and share the exact error code.')+'\n\nWebsite: https://sid964.github.io/psychdesk/');
+  if(window.PsychDeskSetup?.fail) window.PsychDeskSetup.fail('Google sign-in failed: '+lastError, code); else alert('Google sign-in failed.\n\nError: '+lastError+'\n\n'+(hints[code]||'Try Chrome and share the exact error code.')+'\n\nWebsite: https://sid964.github.io/Avdhut/');
  }finally{loginInProgress=false;}
 }
 async function accountChanged(next){

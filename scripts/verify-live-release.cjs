@@ -15,7 +15,8 @@ const CRITICAL_FILES=Object.freeze([
  'cloud.js','note-history.js',
  // The 3D bookshelf and Concept Lab load these by themselves, so a stale one would go unnoticed.
  'book-motion.js','shelf-3d.js','shelf-3d.css','vendor/three/three.subset.min.js',
- 'concepts.js','concepts.css','concept-scene.js','concept-experiments.js','concept-icons.js','concepts/index.json',
+ 'concepts.js','concepts.css','concept-scene.js','concept-experiments.js','concept-icons.js','concepts/index.json','concept-search.js','feature-loader.js','offline-assets.js',
+ ...require('node:fs').readdirSync(path.resolve(__dirname,'../concepts')).filter(name=>name.endsWith('.json')&&name!=='index.json').sort().map(name=>'concepts/'+name),
  'manifest.webmanifest','sitemap.xml',
  'psychopathology-graph.js','psychopathology-graph.css',
  'world/index.html','world/world.js','world/world.css','world/life.js'
@@ -24,7 +25,7 @@ const ROOT=path.resolve(__dirname,'..');
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function verifyRelease({
- site='https://sid964.github.io/psychdesk/',
+ site='https://sid964.github.io/Avdhut/',
  sha=process.env.GITHUB_SHA,
  attempts=30,
  delayMs=6000,
