@@ -304,7 +304,7 @@ document.addEventListener('click',e=>{
   case 'bookmark':markTerm(b,id);break;
   case 'addTerm':termEditor(null);break;
   case 'editTerm':{const entry=termById(id);if(entry?.personal)termEditor(entry);break;}
-  case 'deleteTerm':if(confirm('Delete this personal glossary entry?')){if(!core.commitChange(()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';core.render();}break;
+  case 'deleteTerm':{if(!core.removeWithUndo('Term deleted',['dictionaryEntries','dictionaryBookmarks'],()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';core.render();}break;
   case 'noteTerm':{const t=termById(id);if(t)addNotebook(t.term,t.definition+(t.example?'\n\nExample: '+t.example:''),'psychology-dictionary');break;}
   case 'stickyTerm':{const t=termById(id);if(t)addSticky(t.term,t.definition+(t.example?'\nExample: '+t.example:''));break;}
   case 'cardTerm':{const t=termById(id);if(t)addFlashcard('Define '+t.term+'.',t.definition);break;}
@@ -317,7 +317,7 @@ document.addEventListener('click',e=>{
   case 'cardEvent':{const event=eventById(id);if(event)addFlashcard('What happened in psychology in '+event.year+' involving '+event.title+'?',event.description);break;}
   case 'addEvent':eventEditor(null);break;
   case 'editEvent':{const event=eventById(id);if(event?.personal)eventEditor(event);break;}
-  case 'deleteEvent':if(confirm('Delete this personal timeline milestone?')){if(!core.commitChange(()=>{data().timelineEvents=list('timelineEvents').filter(x=>x.id!==id);data().timelineBookmarks=list('timelineBookmarks').filter(x=>x!==id);data().timelineAnnotations=list('timelineAnnotations').filter(x=>x.eventId!==id)}))break;timelineSelected='';core.render();}break;
+  case 'deleteEvent':{if(!core.removeWithUndo('Milestone deleted',['timelineEvents','timelineBookmarks','timelineAnnotations'],()=>{data().timelineEvents=list('timelineEvents').filter(x=>x.id!==id);data().timelineBookmarks=list('timelineBookmarks').filter(x=>x!==id);data().timelineAnnotations=list('timelineAnnotations').filter(x=>x.eventId!==id)}))break;timelineSelected='';core.render();}break;
  }
 });
 window.addEventListener('psychdesk:session-reset',()=>{dictQuery='';dictCategory='All';dictSavedOnly=false;dictSelected='';timelineQuery='';timelineEra='all';timelineSelected='';timelineSavedOnly=false;});

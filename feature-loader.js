@@ -2,10 +2,10 @@
 (()=>{
  'use strict';
  const groups={
-  dictionary:['psychology-data.js?v=right-1','psychology-expanded-data.js?v=right-1','psychology-knowledge.js?v=desk-ui-1','psychology-imports.js?v=desk-ui-1','psychology-online.js?v=desk-ui-1'],
+  dictionary:['psychology-data.js?v=right-1','psychology-expanded-data.js?v=right-1','psychology-knowledge.js?v=loop-1','psychology-imports.js?v=desk-ui-1','psychology-online.js?v=desk-ui-1'],
   concepts:['concept-icons.js?v=light-2','concept-experiments.js?v=light-2','practice-test.js?v=loop-1','concept-search.js?v=1','concepts.js?v=loop-1'],
   syllabus:['syllabus-links.js?v=1','syllabus-data.js?v=semester1-1'],
-  research:['reference-manager.js?v=desk-ui-1'],
+  research:['reference-manager.js?v=loop-1'],
   board:['study-boards.js?v=desk-ui-1'],
   lookup:['topic-index.js?v=student-1']
  };

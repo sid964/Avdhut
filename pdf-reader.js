@@ -391,9 +391,10 @@ document.addEventListener('click',e=>{
  case 'note':textToNote(selected.text);break;
  case 'jump':navigate(Number(b.dataset.page));break;
  case 'stickyHighlight':{const item=owned().find(x=>x.id===b.dataset.id);if(item)textToSticky(item.text);break;}
- case 'deleteHighlight':if(confirm('Remove this highlight?')){const before=allHighlights();getData().pdfHighlights=before.filter(x=>x.id!==b.dataset.id);if(core.save()===false){getData().pdfHighlights=before;core.toast('Could not remove highlight. Please retry.');break;}
-  const list=$('#readerHighlights');if(list)list.innerHTML=owned().slice().reverse().map(annotationCard).join('');
-  const count=$('#readerHighlightCount');if(count)count.textContent=String(owned().length);visibleMarks();}break;
+ case 'deleteHighlight':{
+  const shown=()=>{const list=$('#readerHighlights');if(list)list.innerHTML=owned().slice().reverse().map(annotationCard).join('');
+   const count=$('#readerHighlightCount');if(count)count.textContent=String(owned().length);visibleMarks();};
+  if(core.removeWithUndo('Highlight removed',['pdfHighlights'],d=>{d.pdfHighlights=allHighlights().filter(x=>x.id!==b.dataset.id);},shown))shown();break;}
  }
 });
 window.addEventListener('psychdesk:tab-changed',e=>{if(e.tab!=='reader'&&(pdf||loading||fileText))resetReader();});

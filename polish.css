@@ -635,3 +635,17 @@ html[data-theme=dark] {--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 @media (max-width:379px) {.topbar .brand strong {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}}
 @media (max-width:350px) {.topbar :is(.icon-btn,.account-chip,.drive-status-chip) {min-width:40px!important;width:40px!important}}
 }
+/* 23. My cards: one clear start without cards, and a search in a longer deck. */
+@layer polish {
+ [data-deck-row][hidden],#deckNone[hidden] {display:none!important}
+ .cards-first {padding:28px!important}
+ .cards-first h2 {margin:0 0 8px!important}
+ .cards-first p {max-width:60ch;margin:0 0 20px!important}
+ .cards-first button {min-height:44px;margin:0 8px 8px 0!important}
+}
+/* 24. Undo in the message at the foot of the page. */
+@layer polish {
+ #toast button {min-height:44px;margin:-12px -14px -12px 10px;padding:0 14px;border:0;background:none;color:inherit;font:700 14px/1 var(--font-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+ #toast:not(.show) button {visibility:hidden}
+ #toast.show:has(button) {pointer-events:auto!important}
+}

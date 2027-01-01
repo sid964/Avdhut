@@ -135,9 +135,8 @@ function pin(id){
  n.pinned=!n.pinned;if(core.save()===false){n.pinned=!n.pinned;return;}redraw();
 }
 function remove(id){
- if(!bucket(id).length||!confirm('Delete this sticky collection? Your original notebook notes remain unchanged.'))return;
- const before=all();core.getData().stickies=before.filter(n=>(n.groupId||n.id)!==id);if(core.save()===false){core.getData().stickies=before;return;}
- if(groupId===id)newDraft();redraw();core.toast('Sticky removed');
+ if(!bucket(id).length||!core.removeWithUndo('Sticky note deleted',['stickies'],d=>{d.stickies=all().filter(n=>(n.groupId||n.id)!==id);},redraw))return;
+ if(groupId===id)newDraft();redraw();
 }
 function render(){
  const d=core.getData();if(!Array.isArray(d.stickies))d.stickies=[];

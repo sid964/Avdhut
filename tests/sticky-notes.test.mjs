@@ -10,7 +10,8 @@ function harness(){
  const core={
   esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
   id:()=>String(++counter),getData:()=>data,save:()=>{saves++;return saveWorks;},
-  setTab:()=>{},toast:()=>{}
+  setTab:()=>{},toast:()=>{},
+  removeWithUndo:(message,names,change)=>{const before=names.map(n=>[n,data[n]]);change(data);if(core.save()!==false)return true;for(const [n,rows] of before)data[n]=rows;return false;}
  };
  const window={PsychDeskCore:core,addEventListener:(name,fn)=>{events['window:'+name]=fn}};
  const document={addEventListener:(name,fn)=>{events[name]=fn},querySelector:()=>null,visibilityState:'visible'};

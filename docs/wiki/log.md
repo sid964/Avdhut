@@ -8,3 +8,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · Published as #123 (cache v153). GitHub's browser check moved to a current browser, 3D checks last.
 - 2027-01-01 · Audit loop, cycle 1. Repository is called `psychdesk` again, so all old links work; the live check and README follow. Biological Psychology opens with its words and fetches pictures by chapter (slow phone: 30.0 → 8.5 s). 44 px to touch in every bar; World text at least 12 px. #124 brought in.
 - 2027-01-01 · Audit loop, cycle 2. Pages no longer jump back while scrolling, Back closes only the dialog on a phone, long words stay in their chapter card. The 3D shelf check now ends when it fails.
+- 2027-01-01 · Undo after deleting one item; My cards has one clear start and a search. At the owner's wish not tried in a browser before the push.

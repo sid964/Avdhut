@@ -319,7 +319,7 @@ document.addEventListener('click',e=>{
   if(kind==='timeline'){window.PsychDeskKnowledge?.openEvent?.(id);break;}
   applySearchTab(b.dataset.tab);break;}
  case 'lookupDOI':lookup();break;
- case 'removeResearch':if(confirm('Remove this saved research reference?')){const before=items('research');data().research=before.filter(p=>p.id!==b.dataset.id);if(core.save()===false){data().research=before;break;}core.render();}break;
+ case 'removeResearch':if(core.removeWithUndo('Reference deleted',['research'],d=>{d.research=items('research').filter(p=>p.id!==b.dataset.id);}))core.render();break;
  case 'cite':{const p=items('research').find(r=>r.id===b.dataset.id);if(p)navigator.clipboard?.writeText(citation(p)).then(()=>core.toast('Citation copied')).catch(()=>core.toast('Clipboard unavailable.'));break;}
  case 'startVoice':startVoice();break;
  case 'stopVoice':stopVoice();break;
