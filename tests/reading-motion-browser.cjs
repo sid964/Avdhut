@@ -93,16 +93,16 @@ async function reader(browser, id, width) {
   if (width < 650) assert.ok(await page.locator(PASSAGE).first().evaluate(el => el.offsetWidth > innerWidth*.7), id+' uses the phone width');
   // Natural scrolling: nothing on screen is ever left hidden, and nothing replays.
   const step = 260, length = await page.evaluate(() => Math.min(document.documentElement.scrollHeight-innerHeight, 5200));
-  for (let y = 0; y <= length; y += step) { await page.evaluate(y => scrollTo({top:y,behavior:'instant'}), y); await page.waitForTimeout(90); }
+  for (let y = 0; y <= length; y += step) { await page.evaluate(y => { dispatchEvent(new WheelEvent('wheel')); scrollTo({top:y,behavior:'instant'}); }, y); await page.waitForTimeout(90); }
   await calm(page);
   const hidden = () => page.evaluate(q => [...document.querySelectorAll(q)].filter(el => {
     const b = el.getBoundingClientRect(); return b.height && b.bottom > 90 && b.top < innerHeight*.85 && getComputedStyle(el).opacity !== '1';
   }).length, PASSAGE+',.classroom-topic-body li,.reader-copy h2');
   assert.equal(await hidden(), 0);
-  await page.evaluate(() => scrollTo({top:0,behavior:'instant'})); await page.waitForTimeout(150);
+  await page.evaluate(() => { dispatchEvent(new WheelEvent('wheel')); scrollTo({top:0,behavior:'instant'}); }); await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => PsychDeskSilk.active()), 0, id+' plays once');
   // A jump to the end is readable at once.
-  await page.evaluate(() => scrollTo({top:1e7,behavior:'instant'})); await page.waitForTimeout(700);
+  await page.evaluate(() => { dispatchEvent(new WheelEvent('wheel')); scrollTo({top:1e7,behavior:'instant'}); }); await page.waitForTimeout(700);
   assert.equal(await hidden(), 0);
   assert.equal(await page.evaluate(() => document.querySelector('#viewport').textContent), text);
   assert.deepEqual(page.problems, []);
@@ -118,7 +118,7 @@ async function studying(browser) {
   assert.equal(await page.evaluate(() => document.querySelector('#viewport').textContent), text);
   await page.setViewportSize({width:1280,height:900});
   // Selecting during a reveal finishes it, keeps the selection and still highlights.
-  await page.evaluate(() => scrollTo({top:700,behavior:'instant'})); await page.waitForTimeout(120);
+  await page.evaluate(() => { dispatchEvent(new WheelEvent('wheel')); scrollTo({top:700,behavior:'instant'}); }); await page.waitForTimeout(120);
   const passage = page.locator('.classroom-topic-body>p').nth(1);
   await passage.scrollIntoViewIfNeeded();
   const box = await passage.boundingBox();

@@ -41,6 +41,7 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 35 | Phone: Back with a dialog open also leaves the page behind it | Medium | The dialog was unknown to the browser | `CloseWatcher` in `openModal`; browsers without it are as before | `interface-browser` back |
 | 36 | One Escape closes an editor that had just warned its writing is not saved (never released) | High | `CloseWatcher` from row 35 takes Escape too, so the dialog was closed twice | The page's own Escape prevents the default | `study-safety-browser` |
 | 37 | The current topic is not marked in a book's contents until the next scroll (found by reading the code) | Low | `track()` ran only on scroll and trusted its memory after the list was redrawn | It also follows the page's size, and looks for the mark itself | `companion-reading-browser` covers the mark, not this cause |
+| 38 | `companion-reading-browser` stops at a different line each run | Test only | It scrolled by script within 1.5 s of an opening or a width change, when `reader-place.js` still holds the saved place | The test sends a wheel event first, as a reader's scroll does | The test itself |
 
 ## Known and open
 
