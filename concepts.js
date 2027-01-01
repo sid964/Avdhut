@@ -169,7 +169,7 @@
   const wake=()=>{if(!frame&&!gone&&visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}};
   const size=new ResizeObserver(()=>{f=fitCanvas(canvas);head=root.querySelector('.clab-title').getBoundingClientRect().bottom-canvas.getBoundingClientRect().top;paint();}),sight=new IntersectionObserver(([v])=>{visible=v.isIntersecting;wake();});size.observe(canvas);sight.observe(canvas);document.addEventListener('visibilitychange',wake);
   canvas.addEventListener('pointermove',ev=>{const r=canvas.getBoundingClientRect();aim=[(ev.clientX-r.left)/r.width*2-1,(ev.clientY-r.top)/r.height*2-1];});canvas.addEventListener('pointerleave',()=>{aim=[0,0];});
-  panel.addEventListener('input',ev=>{const id=ev.target.dataset.control;if(!id)return;s[id]=+ev.target.value;ui();wake();});
+  panel.addEventListener('input',ev=>{const id=ev.target.dataset.control;if(!id)return;s[id]=+ev.target.value;if(s.goal!=null)s.goal=null;ui();wake();});
   panel.addEventListener('click',ev=>{const a=ev.target.closest('[data-act]');if(a){e.act(s,a.dataset.act,e);ui();wake();}});
   // The number keys of the keyboard answer too.
   const typed=ev=>{if(!e.keypad||s.phase!=='answer'||ev.ctrlKey||ev.metaKey||ev.altKey||!/^[1-9]$/.test(ev.key)||ev.target.closest?.('input:not([type=range]),textarea,[contenteditable]'))return;e.act(s,ev.key,e);ui();wake();};document.addEventListener('keydown',typed);
