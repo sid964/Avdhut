@@ -203,7 +203,7 @@ function renderTimeline(){
  '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the timeline</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
  '<button type="button" data-psy="addEvent" class="primary">Add a milestone</button></div>'+
  '<div class="psy-tabs" role="group" aria-label="Filter timeline by theme">'+eras.map(([id,label])=>'<button type="button" data-psy="era" data-value="'+id+'" aria-pressed="'+(id===timelineEra)+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
- '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+' events</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
+ '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+(events.length===1?' event':' events')+'</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-timeline-layout"><div id="psyTimelineEvents" class="psy-timeline-events">'+timelineCards(events)+'</div><div class="psy-detail-slot">'+(narrow()&&timelineSelected?'':detailBox('psyEventDetail',narrow()?'':eventDetail(eventById(timelineSelected))))+'</div></div>'+
  '<p class="psy-disclaimer">This is a selected timeline, not an exhaustive account of global psychology. Movements do not have single start dates, and historical interpretations can vary. Follow the linked source for context.</p>';
 }
@@ -236,7 +236,7 @@ function refreshTimeline(){
  $('#psyEventDetail')?.remove();
  container.innerHTML=timelineCards(events);
  if(!one||!timelineSelected)$('.psy-timeline-layout .psy-detail-slot')?.insertAdjacentHTML('afterbegin',detailBox('psyEventDetail',one?'':eventDetail(eventById(timelineSelected))));
- if($('#psyEventCount'))$('#psyEventCount').textContent=events.length+' events';
+ if($('#psyEventCount'))$('#psyEventCount').textContent=events.length+(events.length===1?' event':' events');
 }
 function selectEvent(row,id){
  const box=openUnder(row,'psyEventDetail');timelineSelected=box?id:'';
