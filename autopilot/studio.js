@@ -315,7 +315,7 @@ window.addEventListener('psychdesk:data-replaced',()=>{knownNotes=new Map((info(
 window.addEventListener('psychdesk:account-ready',()=>{knownNotes=new Map((info().notes||[]).map(n=>[n.id,rev(n)]));recoverJobs().then(scanSoon)});
 // A page opened for the first time in a visit starts where it was left last time. After that motion.js
 // brings a page back to its place, and the browser does so after a reload.
-const opened=new Set(),reloaded=performance.getEntriesByType?.('navigation')[0]?.type==='reload'?location.hash:'';
+const opened=new Set(),reloaded=window.performance?.getEntriesByType?.('navigation')[0]?.type==='reload'?location.hash:'';
 let stopSettling=()=>{};
 function settle(top){
  const own=new AbortController(),size=new ResizeObserver(place),touch={passive:true,signal:own.signal};
