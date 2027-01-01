@@ -58,14 +58,14 @@
  }
  function finish(){
   stop();const s=session;if(!s.finished){s.finished=Date.now();for(let i=s.marked.length;i<s.rows.length;i++)s.marked.push({x:s.rows[i],right:false,answer:'',unanswered:true})}
-  const wrong=s.marked.filter(m=>!m.right),right=s.marked.length-wrong.length,total=s.rows.length;
-  box.innerHTML='<h3 tabindex="-1">Practice summary</h3><p><strong>'+right+' / '+total+' · '+Math.round(right*100/total)+'%</strong></p><p>'+total+' questions · '+right+' correct · '+wrong.length+' incorrect or unanswered · '+clock(Math.round((s.finished-s.started)/1000))+' elapsed</p>'+wrong.map(({x,answer,unanswered})=>'<details><summary>'+h(x.q)+'</summary><p>'+h(unanswered?'Not answered':answer||'No written answer')+'</p><p><strong>Correct answer:</strong> '+h(x.a)+'</p><a href="'+h(source(x))+'">Return to book topic</a></details>').join('')+'<div class="button-row">'+(wrong.length?'<button class="primary" data-save-wrong>Add incorrect answers to My cards</button>':'')+'<button class="secondary" data-restart>Start another practice session</button></div><p data-practice-status role="status"></p>';
+  const wrong=s.marked.filter(m=>!m.right),right=s.marked.length-wrong.length,total=s.rows.length,skipped=wrong.filter(m=>m.unanswered).length,done=total-skipped;
+  box.innerHTML='<h3 tabindex="-1">Practice summary</h3><p><strong>'+(done?right+' of '+done+' correct · '+Math.round(right*100/done)+'%':'No question answered')+'</strong></p><p>'+(skipped?skipped+' not answered · ':'')+clock(Math.round((s.finished-s.started)/1000))+' elapsed</p>'+wrong.map(({x,answer,unanswered})=>'<details><summary>'+h(x.q)+'</summary><p>'+h(unanswered?'Not answered':answer||'No written answer')+'</p><p><strong>Correct answer:</strong> '+h(x.a)+'</p><a href="'+h(source(x))+'">Return to book topic</a></details>').join('')+'<div class="button-row">'+(wrong.length?'<button class="primary" data-save-wrong>'+(skipped?'Add wrong and unanswered questions to My cards':'Add wrong answers to My cards')+'</button>':'')+'<button class="secondary" data-restart>Start another practice session</button></div><p data-practice-status role="status"></p>';
   box.querySelector('[data-restart]').onclick=setup;
   box.querySelector('[data-save-wrong]')?.addEventListener('click',()=>{
    const cards=core.getData().cards,seen=new Set(cards.map(c=>normalize(c.question)+'|'+normalize(c.answer))),fresh=[];
    for(const {x} of wrong){const key=normalize(x.q)+'|'+normalize(x.a);if(seen.has(key))continue;seen.add(key);fresh.push({id:core.id(),question:x.q,answer:x.a,subjectId:'',due:core.today(),interval:0,reps:0,sourceInfo:{kind:'study-notes',bookId:x.book,partId:x.part,topicId:x.key||''}})}
    const status=box.querySelector('[data-practice-status]');if(!fresh.length){status.textContent='All matching cards already exist.';return;}
-   if(core.commitChange(()=>cards.push(...fresh)))status.textContent=fresh.length+' cards added.';else status.textContent='Could not save cards; your results are unchanged.';
+   if(core.commitChange(()=>cards.push(...fresh)))status.textContent=fresh.length+(fresh.length===1?' card':' cards')+' added to My cards, ready to review.';else status.textContent='Could not save cards; your results are unchanged.';
   });
   box.querySelector('h3').focus();
  }
@@ -73,6 +73,8 @@
   box=target;if(session){if(session.finished)finish();else{question();stop();ticker=setInterval(tick,250);}return;}box.innerHTML='<button type="button" class="primary" data-start-practice>Set up practice test</button>';
   box.querySelector('button').onclick=async()=>{const current=box;current.textContent='Loading existing questions…';try{if(!pool){loading ||= Promise.all(['study-notes/practice-index.json','study-notes/practice-sources.json?v=2'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load questions');return r.json()})));[pool,refs]=await loading}if(current.isConnected){box=current;setup()}}catch(e){loading=null;if(current.isConnected){mount(current);current.append(document.createTextNode(' Could not load questions. Try again.'))}}};
  }
- window.addEventListener('psychdesk:tab-changed',()=>{stop();session=null});
+ // A test that was left waits, its clock running, and goes on when Concept Lab is opened again.
+ window.addEventListener('psychdesk:tab-changed',()=>{if(!box?.isConnected)stop();});
+ window.addEventListener('psychdesk:session-reset',()=>{stop();session=null;});
  window.PsychDeskPractice={mount};
 })();

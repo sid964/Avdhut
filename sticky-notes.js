@@ -67,6 +67,7 @@ function getPreview(){
 function getWall(){
  const notes=all().filter(n=>filter==='all'||n.subjectId===filter).slice();
  notes.sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))||(a.part||0)-(b.part||0));
+ if(!notes.length&&all().length)return '<div class="sticky-empty"><strong>No sticky notes for this subject.</strong><p>Choose All subjects above to see the whole wall.</p></div>';
  return notes.length?notes.map(n=>card(n)).join(''):'<div class="sticky-empty"><span>✳</span><strong>Your wall is waiting.</strong><p>Type a thought above to create your first handwritten sticky note.</p></div>';
 }
 function setStatus(t){const el=$('#stickySaveStatus');if(el)el.textContent=t;}

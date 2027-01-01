@@ -76,7 +76,7 @@ function dedupeKey(raw){return dedupeKeys(raw)[0]||'';}
 function filterRows(){
  const needle=search.toLowerCase().trim();
  return rows().map(normalized).filter(r=>(subjectFilter==='all'||r.subjectId===subjectFilter)&&
- (typeFilter==='all'||r.type===typeFilter)&&(!needle||[r.title,r.authors,r.doi,r.journal,r.tags,r.notes,r.publisher].join(' ').toLowerCase().includes(needle)))
+ (typeFilter==='all'||r.type===typeFilter)&&(!needle||needle.split(/\s+/).every(word=>[r.title,r.authors,r.year,r.doi,r.journal,r.tags,r.notes,r.publisher].join(' ').toLowerCase().includes(word))))
  .sort((a,b)=>{
   if(sort==='title')return a.title.localeCompare(b.title);
   if(sort==='year')return (b.year||0)-(a.year||0)||a.title.localeCompare(b.title);

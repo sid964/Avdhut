@@ -101,7 +101,7 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
     assert.deepEqual((await menu.locator('button').allTextContents()).map(x=>x.trim()),['Highlight','Quote to notes','Look up','Make a card'],id);
     const quote=await select();await menu.waitFor();await menu.locator('button',{hasText:'Make a card'}).click();
     const form=t.page.locator('#cardForm');await form.waitFor();assert.equal((await form.locator('[name=answer]').inputValue()).trim(),quote);
-    await form.locator('[name=question]').fill('My question?');await form.locator('[name=answer]').fill('My edited answer');await form.locator('button[type=submit]').click();
+    await form.locator('[name=question]').fill('My question?');await form.locator('[name=answer]').fill('My edited answer');await form.locator('button.primary[type=submit]').click();
     const card=await t.data(()=>PsychDeskCore.getData().cards.at(-1));assert.equal(card.answer,'My edited answer');assert.match(card.source,new RegExp('^#companion/'+id+'/read%3D'));
     await t.page.evaluate(()=>{PsychDeskCompanion.exit();PsychDeskCore.setTab('cards');});await t.page.locator('[data-action=beginReview]').click();await t.page.locator('#reviewRoom a',{hasText:'Open in book'}).click();
     await t.page.waitForFunction(id=>location.hash.startsWith('#companion/'+id+'/read'),id);await t.close();
@@ -199,7 +199,7 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
    const book=books.filter({hasText:'Biopsychology'});await book.locator('summary').click();await book.locator('[name=chapter]').first().check();
    await quiz.locator('[name=count]').fill('3');await quiz.locator('[name=timer]').fill('10');await quiz.locator('button[type=submit]').click();
    for(const grade of ['right','wrong','right']){await quiz.locator('[data-practice-time]').waitFor();await quiz.locator('[data-reveal]').click();await quiz.locator('[data-grade='+grade+']').click();}
-   assert.match(await quiz.innerText(),/2 \/ 3 · 67%/);await quiz.locator('[data-save-wrong]').click();await quiz.locator('[data-practice-status]',{hasText:'1 cards added'}).waitFor();
+   assert.match(await quiz.innerText(),/2 of 3 correct · 67%/);await quiz.locator('[data-save-wrong]').click();await quiz.locator('[data-practice-status]',{hasText:'1 card added'}).waitFor();
    const card=await t.data(()=>PsychDeskCore.getData().cards.at(-1));assert.equal(card.sourceInfo.bookId,'biopsychology-pinel-11e');
    await quiz.locator('[data-save-wrong]').click();await quiz.locator('[data-practice-status]',{hasText:'already'}).waitFor();await t.close();
   });
