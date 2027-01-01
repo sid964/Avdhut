@@ -36,6 +36,9 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 30 | Phone: search, theme, account and a book's own buttons are 38 to 40 px; words in the World are 8 to 10 px | Medium | Sizes set screen by screen | 44 px in every bar, 12 px at least | `interface-browser` touch |
 | 31 | The live check would fail after the repository got its old name back | Medium | The address is written in `verify-live-release.cjs` | Changed; if the repository is renamed, change it there and in the README | the workflow |
 | 32 | Phones up to 375 px: Settings drops to a second row, under the welcome card | Medium | The name kept its width and the row wrapped | One row; the name gives way, below 380 px only the sign is shown | `interface-browser` touch, `study-safety-browser` |
+| 33 | Phone: "Neurodevelopmental" and other long words run out of their chapter card; two books move sideways at 320 px | Medium | Two columns of cards, and words were not divided | `hyphens:auto` on the card's title | `interface-browser` touch |
+| 34 | A page jumps back while the reader is already scrolling; Back after a quick tap lands at the top | High | `studio.js` put an old position back 100 ms after every page change, and the browser put its own on Back | `studio.js` acts only the first time a page is opened in a visit and stops when the reader moves; `motion.js` sets the place again in the next frame | `interface-browser` back |
+| 35 | Phone: Back with a dialog open also leaves the page behind it | Medium | The dialog was unknown to the browser | `CloseWatcher` in `openModal`; browsers without it are as before | `interface-browser` back |
 
 ## Known and open
 

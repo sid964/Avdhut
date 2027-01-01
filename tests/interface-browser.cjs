@@ -89,8 +89,28 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
    await page.setViewportSize({width:390,height:844});
    await show(page,'dictionary');await page.locator('[data-psy=toggleSaved]').waitFor();assert.deepEqual(await small(page,'[data-psy=category],[data-psy=toggleSaved]'),[]);
    for(const book of ['icd-11-cddr','dsm5-2013']){await page.goto(base+book+'.html');await page.locator('#continueBtn').waitFor();assert.deepEqual(await small(page,'.topbar button,body>header button,.library button'),[],book);}
+   // A long word stays inside its chapter card, also on the narrowest phone.
+   for(const book of ['icd-11-cddr','short-textbook-psychiatry-ahuja-7e']){await page.goto(base+book+'.html');await page.locator('.chapter-card').first().waitFor();
+    for(const width of [320,390]){await page.setViewportSize({width,height:740});
+     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.chapter-card h3')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)),[],book+' at '+width);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),book+' moves sideways at '+width);}}
    await page.goto(base+'world/index.html');
    assert.ok(await page.evaluate(()=>Math.min(...[...document.querySelectorAll('.world-shell *')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize))))>=12,'World text is 12 px or more');
+   await done(page);
+  }),
+  part('back',async()=>{ // Back returns to the place on the page before, a reload stays there, and a phone's Back closes only the dialog.
+   const page=await open(390,844),at=y=>page.waitForFunction(y=>Math.abs(scrollY-y)<3,y,{timeout:5000});
+   for(const tab of ['dictionary','timeline']){await show(page,tab);await page.waitForFunction(()=>document.documentElement.scrollHeight>1800);await page.evaluate(()=>scrollTo(0,700));await page.waitForTimeout(150);
+    await show(page,'tools');await at(0);await page.goBack();await page.waitForFunction(tab=>location.hash==='#pd-'+tab,tab);await page.waitForTimeout(500);await at(700);}
+   for(const tab of ['timeline','dictionary']){await show(page,'tools');await show(page,tab);await page.waitForFunction(()=>document.documentElement.scrollHeight>1800);await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,900);done();}))));await page.waitForTimeout(700);await page.reload();await page.waitForFunction(()=>window.PsychDeskCore?.ready);await at(900);}
+   // Another visit opens the page where it was left, and a reader who scrolls at once is not pulled back.
+   for(const scrolls of [false,true]){await show(page,'today');await page.reload();await page.waitForFunction(()=>window.PsychDeskCore?.ready);await show(page,'dictionary');await at(900);
+    if(scrolls){await page.mouse.move(195,400);await page.mouse.wheel(0,-400);await at(500);await page.waitForTimeout(400);await at(500);}}
+   // The browser turns a phone's Back into a close request; here it is asked for directly.
+   await page.evaluate(()=>{const Real=window.CloseWatcher;window.CloseWatcher=class extends Real{constructor(...a){super(...a);window.__watch=this;}};});
+   await show(page,'cards');const entries=await page.evaluate(()=>history.length);
+   for(let i=0;i<2;i++){await page.evaluate(()=>window.PsychDeskCore.cardForm());await page.locator('#modalRoot .modal').waitFor();await page.evaluate(()=>window.__watch.requestClose());await page.waitForFunction(()=>!document.querySelector('#modalRoot .modal'));}
+   assert.deepEqual(await page.evaluate(()=>[location.hash,history.length]),['#pd-cards',entries]);
    await done(page);
   }),
   part('pictures',async()=>{ // Biological Psychology opens with its words; a chapter's pictures are fetched when one of them is near.

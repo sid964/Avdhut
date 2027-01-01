@@ -250,7 +250,12 @@
  }
  function render(root,tab){
   for(const el of [...active.keys()])if(!el.isConnected)stop(el);
-  if(pending)window.scrollTo({top:positions.get(tab)||0,behavior:'instant'});
+  if(pending){
+   // On Back the browser then puts its own place, which is out of date for a page left right after
+   // scrolling. So the place is set again before the next frame is drawn.
+   const top=positions.get(tab)||0,place=()=>window.scrollTo({top,behavior:'instant'});
+   place();if(lastTab!==null)requestAnimationFrame(()=>{if(lastTab===tab)place();});
+  }
   const initial=lastTab===null;
   const changed=lastTab!==tab;
   if(changed){

@@ -502,6 +502,16 @@ function openModal(title,content){
  });
  window.PsychDeskMotion?.opened($('#modalRoot .modal'));
  const x=$('.modal input:not([type="hidden"],[type="file"],[data-quiet]),.modal textarea,.modal select')||$('.modal');x?.focus();
+ watchBack(true);
+}
+// On a phone, Back closes the open dialog and leaves the page behind it alone. It needs no entry
+// in the history; a browser without CloseWatcher keeps its own Back.
+let backWatch=null;
+function watchBack(on){
+ backWatch?.destroy();backWatch=null;
+ if(!on||!window.CloseWatcher)return;
+ const watch=backWatch=new window.CloseWatcher();
+ watch.onclose=()=>{if(backWatch!==watch)return;backWatch=null;closeModal();if(!backWatch&&$('#modalRoot .modal'))watchBack(true);};
 }
 // Returns false when an editor stays open because its writing could not be stored.
 // `force` is for account changes, where the editor must not outlive its workspace.
@@ -515,8 +525,9 @@ function closeModal(options={}){
  const editor=parked.pop();
  if(editor){
   $('#modalRoot').append(editor);window.PsychDeskMotion?.opened(editor.querySelector('.modal'));
-  editor.querySelector('textarea')?.focus();return true;
+  editor.querySelector('textarea')?.focus();watchBack(true);return true;
  }
+ watchBack(false);
  document.querySelector('.app-shell')?.removeAttribute?.('inert');document.body.classList.remove('modal-open');
  if(wasOpen){if(modalOpener?.isConnected)modalOpener.focus();else main.focus();}modalOpener=null;
  return true;

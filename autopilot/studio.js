@@ -313,10 +313,23 @@ function observeNotes(){
 window.addEventListener('psychdesk:changed',observeNotes);
 window.addEventListener('psychdesk:data-replaced',()=>{knownNotes=new Map((info().notes||[]).map(n=>[n.id,rev(n)]));recoverJobs().then(scanSoon);refreshHome()});
 window.addEventListener('psychdesk:account-ready',()=>{knownNotes=new Map((info().notes||[]).map(n=>[n.id,rev(n)]));recoverJobs().then(scanSoon)});
+// A page opened for the first time in a visit starts where it was left last time. After that motion.js
+// brings a page back to its place, and the browser does so after a reload.
+const opened=new Set(),reloaded=performance.getEntriesByType?.('navigation')[0]?.type==='reload'?location.hash:'';
+let stopSettling=()=>{};
+function settle(top){
+ const own=new AbortController(),size=new ResizeObserver(place),touch={passive:true,signal:own.signal};
+ stopSettling=()=>{own.abort();size.disconnect();};
+ // The page may still be filling. It is followed until it is long enough, or the reader moves.
+ function place(){if(own.signal.aborted||$('#modalRoot .modal'))return;window.scrollTo({top,behavior:'instant'});if(document.documentElement.scrollHeight-innerHeight>=top)stopSettling();}
+ for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,stopSettling,touch);
+ size.observe($('#main'));
+}
 window.addEventListener('psychdesk:tab-changed',e=>{
  const next=e.tab||'today';if(tab==='focus'&&next!=='focus')emit('study.ended',{from:tab});tab=next;emit('study.resumed',{tab});
  const last=read('positions',{}),position=Number(last[tab]||0);
- if(position>80&&tab!=='today')setTimeout(()=>{if(!$('#modalRoot .modal'))window.scrollTo({top:Math.max(0,Math.min(position,document.documentElement.scrollHeight-innerHeight)),behavior:'instant'})},100);
+ const first=!opened.has(tab)&&reloaded!=='#pd-'+tab;opened.add(tab);stopSettling();
+ if(first&&position>80&&tab!=='today')settle(position);
 });
 window.addEventListener('scroll',()=>{
  if(tab==='today'||$('#modalRoot .modal'))return;
