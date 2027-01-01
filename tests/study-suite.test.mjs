@@ -9,7 +9,7 @@ function makeEnv(){
  const callbacks={},ideaInput={value:''},ideaForm={addEventListener:(type,cb)=>{callbacks['idea:'+type]=cb}};
  const core={
   esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
-  getData:()=>storage,commitChange:fn=>{fn(storage);saves++;return true},save:()=>{saves++},render:()=>{},setTab:name=>{tab=name},toast:()=>{},
+  getData:()=>storage,commitChange:fn=>{fn(storage);saves++;return true},removeWithUndo:(message,names,fn)=>{fn(storage);saves++;return true},save:()=>{saves++},render:()=>{},setTab:name=>{tab=name},toast:()=>{},
   id:(()=>{let i=0;return()=>String(++i)})(),today:()=>'2026-10-31',openModal:()=>{},closeModal:()=>{}
  };
  const doc={addEventListener:(type,cb)=>{callbacks['doc:'+type]=cb},querySelector:s=>s==='#studioIdeaForm'?ideaForm:s==='#studioIdeaText'?ideaInput:null,activeElement:{tagName:'BODY'},fullscreenElement:null};

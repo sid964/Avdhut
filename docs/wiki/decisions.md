@@ -31,3 +31,5 @@ Short records: what, why, and what was not chosen.
 **14. One look for shared parts, in one place.** Folds, boxes to tick, selects, panels, numbers and dialogs were styled screen by screen and had drifted apart. They now share one rule each at the end of `polish.css`. Not chosen: rewriting the 52 stylesheets (see 9). Made for computers; phones keep their own layouts and only got what the shared parts need.
 
 **15. Importing a glossary is behind a fold.** It is used once or twice, and stood above every look-up. It opens by itself if an import fails, and stays as it was left.
+
+**16. Deleting one item offers Undo and does not ask first.** `removeWithUndo` in `app.js` is used for cards, notes, stickies, terms, milestones, references, topics and PDF highlights; the message stays for 8 seconds. Whatever replaces or removes much at once (a backup, a subject, a map, a library file) still asks.

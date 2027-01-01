@@ -10,7 +10,7 @@ const noteBook=id=>({studyParts:JSON.parse(read('study-notes/'+id+'.json')).chap
 const notes=JSON.parse(read('study-notes/books.json'));
 const books={
  psychopathology:embedded(joined('psychopathology-assets',23)),
- biological:embedded(joined('biological-psychology-assets/comprehensive-20261122',29)),
+ biological:embedded(joined('biological-psychology-assets/by-chapter-20270101',15)),
  dsm:JSON.parse(joined('dsm5-assets',14).match(/<script id="book-data" type="application\/json">([\s\S]*?)<\/script>/)[1]),
  corey:embedded(read('counseling-psychotherapy-corey-9e.html')),
  ...Object.fromEntries((notes.books||notes).map(b=>[b.id,noteBook(b.id)]))

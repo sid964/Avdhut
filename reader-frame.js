@@ -208,7 +208,7 @@
   const line=$('#footer .progress-track span');if(line){const max=root.scrollHeight-innerHeight;line.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';}
   const topics=$$('.classroom-topic');if(!topics.length)return;
   let now=null;if(topics[0].offsetParent)for(const t of topics){if(t.getBoundingClientRect().top>140)break;now=t;}
-  const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied)return;spied=id;
+  const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied&&(!id||$('.study-topic[aria-current]')))return;spied=id;
   for(const b of $$('.study-topic[aria-current]'))b.removeAttribute('aria-current');
   // Before the first topic, and in Revise and Recall, no single topic is current.
   const row=id&&$('.study-topic[data-study-topic="'+CSS.escape(id)+'"]');if(!row)return;
@@ -218,6 +218,8 @@
  }
  let due=0;const soon=()=>{due||=requestAnimationFrame(()=>{due=0;track();});};
  addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
+ // Text that settles after the last scroll moves the topics without a scroll event.
+ if($('#viewport'))new ResizeObserver(soon).observe($('#viewport'));
  const shade=document.createElement('div');shade.className='pd-shade';shade.addEventListener('click',()=>shelf(false,true));document.body.append(shade);
  document.addEventListener('click',event=>{
   if(!wide.matches||!reading())return;
@@ -229,6 +231,13 @@
   // DSM-5 searches inside its contents, so the two open together.
   else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&$('#sidebar')&&wide.matches&&reading())shelf(true);
  },true);
+ // The arrows turn to the next or the last notes, unless a control, a field or a selection wants them.
+ document.addEventListener('keydown',event=>{
+  const turn={ArrowLeft:'#prevBtn',ArrowRight:'#nextBtn'}[event.key];
+  if(!turn||event.defaultPrevented||event.repeat||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||!reading()||$('dialog[open]')||root.classList.contains('pd-contents'))return;
+  if(event.target.closest?.('input,textarea,select,button,a,summary,audio,video,table,[contenteditable],[role]:not(main):not([role=main])')||!getSelection().isCollapsed)return;
+  const button=$(turn);if(button&&!button.disabled){event.preventDefault();button.click();}
+ });
  wide.addEventListener('change',()=>{shelf(false);dress();});
  // The page has a typeface of its own, so the reader's first font choice is named after it.
  new MutationObserver(()=>{const o=$('dialog[open] #fontChoice option[value=Georgia]');if(o&&o.textContent!=='Instrument Sans'&&reading()&&wide.matches)o.textContent='Instrument Sans';}).observe(document.body,{subtree:true,childList:true});

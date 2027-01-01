@@ -449,12 +449,10 @@ function handle(event){let button=event.target.closest('[data-cloud]');if(!butto
  case 'newNote':noteEditor();break;
  case 'editNote':noteEditor(core.getData().notes.find(n=>n.id===uid));break;
  case 'makeStickyFromNote':window.PsychDeskStickies?.fromNote(core.getData().notes.find(n=>n.id===uid));break;
- case 'deleteNote':if(confirm('Delete this note? The deletion will sync to your account. Previous Drive backups are unchanged.')){
-  const d=core.getData(),original=d.notes;d.notes=d.notes.filter(n=>n.id!==uid);
-  if(core.save()===false){d.notes=original;core.toast('Could not delete this note. Your note and editor are unchanged.');break;}
+ case 'deleteNote':
+  if(!core.removeWithUndo('Note deleted',['notes'],d=>{d.notes=d.notes.filter(n=>n.id!==uid);})){core.toast('Could not delete this note. Your note and editor are unchanged.');break;}
   window.PsychDeskNoteHistory?.clearDraft(uid);
-  core.closeModal({discardNoteId:uid});core.render();core.toast('Note deleted');
- }break;
+  core.closeModal({discardNoteId:uid});core.render();break;
  case 'driveSettings':openSettings();break;
 
  case 'connectDrive':cloudAction('connect',button);break;

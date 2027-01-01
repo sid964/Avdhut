@@ -5,3 +5,21 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Wiki started. Live site recorded frame by frame; 16 problems found and fixed, two left open (see [issues.md](issues.md)). Start-up, service worker, book pages and the 3D shelf's arrival reworked. `versions.lock.json` and `tests/startup-browser.cjs` added; four outdated browser tests brought up to date.
 - 2027-01-01 · Student list, 23 items. Items 3–5 and 7–16 brought in from `work/student-part1` and fitted to the reading-place and topic-link code already on `main`; 1, 2, 6 and 17–22 checked and corrected where needed; 23 waits for the books.
 - 2027-01-01 · Interface pass for computers, all screens: one style each for folds, boxes to tick, selects, panels, numbers and dialogs; Settings regrouped; My cards, Search, References, Library, Dictionary and Syllabus tidied. Six faults found on the way ([issues.md](issues.md), 23 to 28). `tests/interface-browser.cjs` added. Checked by measuring in the browser at 1024 to 1920 px, dark and light, not by eye.
+- 2027-01-02 · Published as #123 (cache v153). GitHub's browser check moved to a current browser, 3D checks last.
+- 2027-01-01 · Audit loop, cycle 1. Repository is called `psychdesk` again, so all old links work; the live check and README follow. Biological Psychology opens with its words and fetches pictures by chapter (slow phone: 30.0 → 8.5 s). 44 px to touch in every bar; World text at least 12 px. #124 brought in.
+- 2027-01-01 · Audit loop, cycle 2. Pages no longer jump back while scrolling, Back closes only the dialog on a phone, long words stay in their chapter card. The 3D shelf check now ends when it fails.
+- 2027-01-01 · Undo after deleting one item; My cards has one clear start and a search. At the owner's wish not tried in a browser before the push.
+- 2027-01-01 · Cycle 3: a half-written form comes back with Undo (`dismissModal`); "Save and add another" and Ctrl+Enter for cards; the Library's subject list shows how much each one holds. Not tried in a browser.
+- 2027-01-01 · Cycle 4: the Dictionary puts the term itself first; every search takes words in any order; an empty result says what to do and offers it. Not tried in a browser.
+- 2027-01-01 · Cycle 5: ← and → turn the notes in every book. Not tried in a browser.
+- 2027-01-01 · Cycle 6: importing a backup can be undone right afterwards, and Settings says when the last backup file was saved. Not tried in a browser.
+- 2027-01-01 · Cycle 7: a Focus session can have any length from 5 to 180 minutes. Not tried in a browser.
+- 2027-01-01 · Cycle 8: a practice test goes on after a visit to another page, and is scored over the questions answered; a subject that cannot be deleted says what it holds. Not tried in a browser.
+- 2027-01-01 · Cycle 9: the PDF reader steps through every page with the searched words, searches whole books instead of 250 pages, and turns pages with ← and →. Not tried in a browser.
+- 2027-01-01 · Cycle 10: deleting a subject or a Library entry happens at once with Undo, like cards and notes. Not tried in a browser. `companion-reading-browser` reads the place at the moment Learn is left.
+- 2027-01-01 · Cycle 11: a book's contents keep the current topic marked when the text settles or the list is redrawn; Today says when the daily goal is reached. Not tried in a browser.
+- 2027-01-01 · Checks that scroll a book by script send a wheel event first, so the book does not put the saved place back (`issues.md` row 38).
+- 2027-01-01 · Cycle 12: "Dispute the belief" in Concept Lab works on fast screens and lets go when the slider is moved (`issues.md` row 39). Not tried in a browser.
+- 2027-01-01 · Cycle 13: an exam date in the Syllabus gives the days left and the pace to finish; the next exam shows under Today. `companion-reading-browser` waits for the book's new width before it scrolls. Not tried in a browser.
+- 2027-01-01 · Cycle 14: a Library file or link can be moved to another subject; links work without typing https://; the Library without subjects offers to add one. Not tried in a browser.
+- 2027-01-01 · Cycle 15: the account window says in plain words how the sync stands; the two actions that replace a whole copy are folded away unless there is a conflict. Not tried in a browser.

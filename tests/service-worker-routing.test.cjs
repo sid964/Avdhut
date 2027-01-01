@@ -60,7 +60,7 @@ test('the offline copy made after the first visit holds every large reader chunk
   caches:{open:async()=>({match:async url=>cached.has(url),add:async req=>cached.add(req.url),addAll:async rows=>rows.forEach(r=>cached.add(r.url))})}});
  let completion;handlers.install({waitUntil:value=>completion=value});await completion;
  handlers.message({data:{type:'psychdesk:cache-secondary'},waitUntil:value=>completion=value});await completion;
- for(const [dir,count] of [['dsm5-assets',14],['psychopathology-assets',23],['biological-psychology-assets/comprehensive-20261122',29]]){
+ for(const [dir,count] of [['dsm5-assets',14],['psychopathology-assets',23],['biological-psychology-assets/by-chapter-20270101',15]]){
   for(let i=0;i<count;i++)assert.ok(cached.has('./'+dir+'/part-'+String(i).padStart(2,'0')+'.txt'));
  }
 });

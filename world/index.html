@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#21333d">
 <meta name="description" content="Explore a peaceful living landscape within PsychDesk, with a notebook cottage, memory garden, research library and other study destinations.">
 <title>PsychDesk — Living World</title>
-<link rel="stylesheet" href="world.css?v=clarity-1">
+<link rel="stylesheet" href="world.css?v=touch-1">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
 </head>
 <body>
 <main class="world-shell">
-  <div id="worldCanvas" class="world-canvas" aria-label="An interactive three-dimensional forest valley with places to study"></div>
+  <div id="worldCanvas" class="world-canvas" role="group" aria-label="An interactive three-dimensional forest valley with places to study"></div>
   <header class="world-header">
     <div class="world-brand"><small>PSYCHDESK / LIVING WORLD</small><strong>A place to think</strong></div>
     <div class="world-header-actions">
@@ -22,7 +22,7 @@
         <button id="qualityToggle" type="button">Quality: Auto</button>
         <button id="worldReset" type="button">Reset camera</button>
       </div></details>
-      <button id="worldTour" type="button" aria-label="Focus on the next study destination">Explore</button>
+      <button id="worldTour" type="button" title="Go to the next study destination">Explore</button>
       <button id="worldClose" type="button" class="world-close" aria-label="Return to PsychDesk">✕</button>
     </div>
   </header>
@@ -32,7 +32,7 @@
     <p>Choose a place to open notes, books, flashcards or focus. Or just explore the landscape.</p>
     <p class="world-hint">Drag to orbit · scroll or pinch to zoom · select a place to approach · W A S D to wander · 1–6 for landmarks</p>
   </aside>
-  <div id="worldPins" class="world-pins" aria-label="Places to explore"></div>
+  <div id="worldPins" class="world-pins" role="group" aria-label="Places to explore"></div>
   <div id="worldMessage" class="world-message" role="status"></div>
   <section id="worldDetail" class="world-detail" aria-label="World discovery" hidden>
     <button type="button" id="worldDetailClose" aria-label="Dismiss discovery">✕</button>

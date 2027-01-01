@@ -135,7 +135,7 @@
  {book:C,key:'corey9-ch10-m01-h-313-ac55af463',deep:true,name:'The A-B-C Framework',invite:'Keep the event, change the belief',
   about:'Built on the note’s own illustration. It teaches the framework and is not therapy.',
   controls:[{id:'rigid',label:'How rigid the belief is',min:0,max:100,value:85,unit:'%'}],actions:[['dispute','Dispute the belief']],
-  start:s=>{s.goal=null;},act:s=>{s.goal=12;},step:(s,dt)=>{if(s.goal!=null){s.rigid=Math.max(s.goal,Math.round(s.rigid-dt*55));if(s.rigid<=s.goal)s.goal=null;return true;}return false;},
+  start:s=>{s.goal=null;},act:s=>{s.goal=Math.min(12,s.rigid);},step:(s,dt)=>{if(s.goal!=null){s.rigid=Math.max(s.goal,s.rigid-dt*55);if(s.rigid<=s.goal)s.goal=null;return true;}return false;},
   draw:(x,w,h,s)=>{const y=h*.4,k=s.rigid/100,r=Math.min(w*.13,h*.2),xs=[w*.17,w*.5,w*.83],heat=k>.5?CORAL:k>.25?GOLD:TEAL;tube(x,[[xs[0],y],[xs[1],y]],r*.16,'#b9b0a2');tube(x,[[xs[1],y],[xs[2],y]],r*(.12+k*.4),k>.5?CORAL:k>.25?GOLD:TEAL);
    [['A','Event','#b9b0a2',0],['B','Belief',heat,k],['C','Consequence',heat,k]].forEach(([l,n,c,g],i)=>{orb(x,xs[i],y,r*(i?1:.92),i?(k>.5?CORAL:k>.25?GOLD:TEAL):c,g*.3,c,true,i*1.3+k*.6);text(x,l,xs[i],y+2,{size:r*.95,serif:true,color:PALE,align:'center',base:'middle'});text(x,n,xs[i],y+r+26,{align:'center',color:PALE,size:14});});
    const say=[['A disappointing','grade'],k>.5?['“This proves I am','worthless”']:k>.25?['“I really should','have done better”']:['“I wish it were better.','I can prepare differently”'],k>.5?['Debilitating','shame']:k>.25?['Strong','upset']:['Disappointment and','constructive action']];say.forEach((t,i)=>t.forEach((q,j)=>text(x,q,xs[i],y+r+52+j*18,{align:'center',size:Math.min(13.5,w*.026)})));},

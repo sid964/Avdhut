@@ -54,6 +54,12 @@ body {font-family:var(--pd-ui)!important;-webkit-font-smoothing:antialiased}
  .reader-title,.reader>h1 {font-size:40px!important}
  body>header button:not(.brand) {padding:0 7px!important;font-size:12px!important}
 }
+/* Fingers need 44 px. */
+@media (max-width:899px) {.topbar .iconbtn,.pd-bar,.topbar .brand,body>header button:not(.x) {min-width:44px!important;height:44px!important}
+ .library :is(button,summary),a.pd-search-all {min-height:44px!important}
+ a.pd-search-all {display:inline-flex!important;align-items:center}}
+/* A word longer than its chapter card is divided, not cut. */
+.chapter-card h3 {hyphens:auto;hyphenate-limit-chars:12 5 4;overflow-wrap:anywhere}
 /* Long book names give way to the buttons. */
 .topbar,body>header {grid-template-columns:auto minmax(0,1fr) auto!important}
 .study-sidebar *,.workspace>aside * {text-transform:none!important;letter-spacing:0!important}

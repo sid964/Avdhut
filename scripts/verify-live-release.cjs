@@ -25,7 +25,7 @@ const ROOT=path.resolve(__dirname,'..');
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function verifyRelease({
- site='https://sid964.github.io/Avdhut/',
+ site='https://sid964.github.io/psychdesk/',
  sha=process.env.GITHUB_SHA,
  attempts=30,
  delayMs=6000,

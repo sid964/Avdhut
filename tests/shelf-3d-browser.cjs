@@ -1,9 +1,9 @@
 'use strict';
 // The 3D shelf with a software renderer. Guest only; serve on 127.0.0.1:8765.
-// Without --ignore-gpu-blocklist: with it the whole page is drawn by the software GPU, and GitHub's machines never finish.
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
  for(const width of[1440,390]){
   const page=await browser.newPage({viewport:{width,height:width===390?844:900},serviceWorkers:'block'});page.setDefaultTimeout(60000);
   const problems=[],at=stage=>console.log('  '+width+' '+stage);page.on('pageerror',e=>problems.push(e.message)); // the last stage printed is the one that did not finish
@@ -37,7 +37,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   at('into the notes');
   await canvas.press('Enter');await still();await page.locator('.shelf3d-bar .shelf3d-read').click();
   await page.locator('#companionWorkspace').waitFor({state:'visible'});assert.match(await page.evaluate(()=>location.hash),/psychopathology/);
-  assert.equal(await page.locator('.shelf3d-detail').isVisible(),false);
+  await page.locator('.shelf3d-detail').waitFor({state:'hidden'});
   at('back from the notes');
   await page.frameLocator('#companionFrame').locator('.pd-back').click();await page.waitForTimeout(500);await still();assert.equal((await state()).active,1,'returns to the same book');
   at('another screen and back');
@@ -47,5 +47,5 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.shelf3d').waitFor({state:'detached'});assert.ok(await page.locator('.desk-book-cover').first().isVisible(),'reduced motion keeps the still shelf');
   assert.deepEqual(problems,[]);console.log('3D shelf',width,'OK');await page.close();
  }
- await browser.close();
+ }finally{await browser.close();} // a browser left open would keep a failed check running until its time limit
 })().catch(e=>{console.error(e);process.exitCode=1;});

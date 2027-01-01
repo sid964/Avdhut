@@ -34,7 +34,7 @@ A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#mai
 | Counseling (Corey) | `counseling-psychotherapy-corey-9e.html` | `node scripts/build-notes.cjs` (it is also the template below) |
 | Seven newer books | `study-notes/source/*.txt`, `books.json`, `pages.json`, diagrams | `node scripts/build-notes.cjs` |
 | Research Methods (Singh) | `singh-research-methods.html` | by hand, same change as Corey |
-| Biological Psychology, Psychopathology, DSM-5 | `*-assets/part-*.txt`, joined in the browser by `<book>.html` | by hand in the parts; keep the part count |
+| Biological Psychology, Psychopathology, DSM-5 | `*-assets/part-*.txt`, joined in the browser by `<book>.html` | by hand in the parts; keep the part count. Biological Psychology's pictures are beside them in `pictures-<chapter>.txt`. After any change to a part: `build-practice.cjs`, and `build-concepts.cjs` if a picture moved |
 
 ## Data
 

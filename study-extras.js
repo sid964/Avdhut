@@ -27,7 +27,7 @@ function loadSearchIndex(){
  return indexPending;
 }
 function searchItems(q=query,type=searchType){
- const term=String(q).toLocaleLowerCase().trim();
+ const term=String(q).toLocaleLowerCase().trim(),words=term.split(/\s+/); // in any order
  const sources=[
   ['bookTopics',bookTopics,v=>v.title+' '+v.chapter+' '+v.book.replaceAll('-',' '),v=>v.title,v=>'bookTopics'],
   ['concepts',conceptRows,v=>v.title+' '+v.chapter,v=>v.title,v=>'concepts'],
@@ -42,10 +42,10 @@ function searchItems(q=query,type=searchType){
   ['timeline',window.PsychDeskKnowledge?.history?.()||[],v=>v.year+' '+v.title+' '+v.description+' '+(v.people||''),v=>v.year+' · '+v.title,v=>'timeline']
  ];
  return sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
-  arr.filter(x=>term&&String(content(x)).toLocaleLowerCase().includes(term)).sort((x,y)=>closeness(label(x),term)-closeness(label(y),term)).map(x=>({kind,title:label(x),excerpt:x.where||clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
+  arr.filter(x=>{if(!term)return false;const text=String(content(x)).toLocaleLowerCase();return words.every(word=>text.includes(word));}).sort((x,y)=>closeness(label(x),term)-closeness(label(y),term)).map(x=>({kind,title:label(x),excerpt:x.where||clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
 }
 // An exact title first, then titles that begin with the words, then titles that hold them.
-function closeness(title,term){const t=String(title||'').toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:t.includes(term)?2:3;}
+function closeness(title,term){const t=String(title||'').toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:term.split(/\s+/).every(word=>t.includes(word))?2:3;}
 function renderSearch(){
  loadSearchIndex();
  const list=searchItems();
@@ -56,7 +56,7 @@ function renderSearch(){
 }
 function searchResults(list=searchItems()){
  if(!query.trim())return '<div class="study-empty">Start typing to search your entire PsychDesk workspace.</div>';
- return (indexStatus?'<p role="status">'+h(indexStatus)+'</p>':'')+(!list.length?'<div class="study-empty">No matching study content. Try a different keyword or filter.</div>':
+ return (indexStatus?'<p role="status">'+h(indexStatus)+'</p>':'')+(!list.length?'<div class="study-empty">Nothing found'+(searchType==='all'?'. Check the spelling or try fewer words.':' here. <button type="button" class="link-btn" data-extras="filterSearch" data-value="all">Search everything</button>')+'</div>':
  categories.map(([kind,label])=>{const rows=list.filter(x=>x.kind===kind);return rows.length?'<section><h2>'+h(label)+'</h2>'+rows.map(x=>
  x.kind==='bookTopics'?'<a class="study-search-hit" href="./'+h(x.book)+'.html#read='+encodeURIComponent(x.part)+'&topic='+encodeURIComponent(x.key)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></a>':
  '<button class="study-search-hit" data-extras="openSearch" data-tab="'+h(x.tab)+'" data-kind="'+h(x.kind)+'" data-id="'+h(x.id)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></button>').join('')+'</section>':''}).join(''));
@@ -319,7 +319,7 @@ document.addEventListener('click',e=>{
   if(kind==='timeline'){window.PsychDeskKnowledge?.openEvent?.(id);break;}
   applySearchTab(b.dataset.tab);break;}
  case 'lookupDOI':lookup();break;
- case 'removeResearch':if(confirm('Remove this saved research reference?')){const before=items('research');data().research=before.filter(p=>p.id!==b.dataset.id);if(core.save()===false){data().research=before;break;}core.render();}break;
+ case 'removeResearch':if(core.removeWithUndo('Reference deleted',['research'],d=>{d.research=items('research').filter(p=>p.id!==b.dataset.id);}))core.render();break;
  case 'cite':{const p=items('research').find(r=>r.id===b.dataset.id);if(p)navigator.clipboard?.writeText(citation(p)).then(()=>core.toast('Citation copied')).catch(()=>core.toast('Clipboard unavailable.'));break;}
  case 'startVoice':startVoice();break;
  case 'stopVoice':stopVoice();break;

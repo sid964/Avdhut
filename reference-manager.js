@@ -76,7 +76,7 @@ function dedupeKey(raw){return dedupeKeys(raw)[0]||'';}
 function filterRows(){
  const needle=search.toLowerCase().trim();
  return rows().map(normalized).filter(r=>(subjectFilter==='all'||r.subjectId===subjectFilter)&&
- (typeFilter==='all'||r.type===typeFilter)&&(!needle||[r.title,r.authors,r.doi,r.journal,r.tags,r.notes,r.publisher].join(' ').toLowerCase().includes(needle)))
+ (typeFilter==='all'||r.type===typeFilter)&&(!needle||needle.split(/\s+/).every(word=>[r.title,r.authors,r.year,r.doi,r.journal,r.tags,r.notes,r.publisher].join(' ').toLowerCase().includes(word))))
  .sort((a,b)=>{
   if(sort==='title')return a.title.localeCompare(b.title);
   if(sort==='year')return (b.year||0)-(a.year||0)||a.title.localeCompare(b.title);
@@ -384,7 +384,7 @@ document.addEventListener('click',e=>{
   case 'add':referenceForm({});break;
   case 'lookup':doiLookup(b);break;
   case 'edit':if(ref)referenceForm(ref);break;
-  case 'remove':if(ref&&confirm('Delete this reference? Imported PDFs and notebook notes are not affected.')){const before=rows();data().research=before.filter(r=>r.id!==id);if(core.save()===false){data().research=before;break;}core.render();}break;
+  case 'remove':if(ref&&core.removeWithUndo('Reference deleted',['research'],d=>{d.research=rows().filter(r=>r.id!==id);}))core.render();break;
   case 'copy':if(ref)copy(apaDraft(ref),b);break;
   case 'import':$('#referenceImportFile')?.click();break;
   case 'exportRIS':if(rows().length)download('psychdesk-references.ris',exportRIS(rows()),'application/x-research-info-systems');else core.toast('No references to export.');break;

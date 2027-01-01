@@ -67,6 +67,7 @@ function getPreview(){
 function getWall(){
  const notes=all().filter(n=>filter==='all'||n.subjectId===filter).slice();
  notes.sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))||(a.part||0)-(b.part||0));
+ if(!notes.length&&all().length)return '<div class="sticky-empty"><strong>No sticky notes for this subject.</strong><p>Choose All subjects above to see the whole wall.</p></div>';
  return notes.length?notes.map(n=>card(n)).join(''):'<div class="sticky-empty"><span>✳</span><strong>Your wall is waiting.</strong><p>Type a thought above to create your first handwritten sticky note.</p></div>';
 }
 function setStatus(t){const el=$('#stickySaveStatus');if(el)el.textContent=t;}
@@ -135,9 +136,8 @@ function pin(id){
  n.pinned=!n.pinned;if(core.save()===false){n.pinned=!n.pinned;return;}redraw();
 }
 function remove(id){
- if(!bucket(id).length||!confirm('Delete this sticky collection? Your original notebook notes remain unchanged.'))return;
- const before=all();core.getData().stickies=before.filter(n=>(n.groupId||n.id)!==id);if(core.save()===false){core.getData().stickies=before;return;}
- if(groupId===id)newDraft();redraw();core.toast('Sticky removed');
+ if(!bucket(id).length||!core.removeWithUndo('Sticky note deleted',['stickies'],d=>{d.stickies=all().filter(n=>(n.groupId||n.id)!==id);},redraw))return;
+ if(groupId===id)newDraft();redraw();
 }
 function render(){
  const d=core.getData();if(!Array.isArray(d.stickies))d.stickies=[];

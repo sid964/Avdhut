@@ -11,7 +11,7 @@ const base=process.env.PSYCHDESK_URL||'http://127.0.0.1:8765/';
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
  // The screens' code is saved first, then the books, in the background. Wait for the whole copy.
  await page.evaluate(async()=>{
-  const wanted=['topic-index.js',...[['dsm5-assets',14],['psychopathology-assets',23],['biological-psychology-assets/comprehensive-20261122',29]].flatMap(([dir,n])=>Array.from({length:n},(_,i)=>dir+'/part-'+String(i).padStart(2,'0')+'.txt'))];
+  const wanted=['topic-index.js',...[['dsm5-assets',14],['psychopathology-assets',23],['biological-psychology-assets/by-chapter-20270101',15]].flatMap(([dir,n])=>Array.from({length:n},(_,i)=>dir+'/part-'+String(i).padStart(2,'0')+'.txt'))];
   for(const end=Date.now()+180000;Date.now()<end;await new Promise(r=>setTimeout(r,500)))if((await Promise.all(wanted.map(p=>caches.match(new URL(p,location.href).href)))).every(Boolean))return;
   throw Error('The offline copy was not finished');
  });

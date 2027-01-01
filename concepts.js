@@ -10,8 +10,8 @@
   {id:'singh-research-methods',name:'Research Methods',by:'A. K. Singh'},{id:'dsm5-2013',name:'DSM-5',by:'American Psychiatric Association'},{id:'counseling-psychotherapy-corey-9e',name:'Counseling and Psychotherapy',by:'Gerald Corey'}];
  const state={view:'home',book:0,query:'',searchBook:-1,shown:24,quiz:0,open:new Set(['0:0']),lesson:null};let index=null,searchIndex=null,indexPending=null,homeAt=0,resumed=false;const files=new Map();
  const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Concept notes unavailable ('+r.status+')');return r.json();};
- const loadIndex=()=>index?Promise.resolve(index):(indexPending||=get('concepts/index.json?v=7').then(v=>{for(const b of v.slice(BOOKS.length))BOOKS.push({id:b.id,name:b.name,by:b.by});searchIndex=searchAPI.create(v,BOOKS);index=v;return index;}).finally(()=>{indexPending=null;}));
- const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=7').then(async data=>{if(data.notesBook){const source=await get('study-notes/'+data.notesBook+'.json');for(const c of data.concepts){const p=c.notesPicture,drawings=p?(source.chapters[p.chapter].topics[p.topic].pictures||[]):[];c.originalDrawings=[...(p?.indexes?drawings.filter((_,i)=>p.indexes.includes(i)):drawings),...(c.extraDrawings||[])];}}return data;}).catch(e=>{files.delete(b);throw e;}));return files.get(b);};
+ const loadIndex=()=>index?Promise.resolve(index):(indexPending||=get('concepts/index.json?v=8').then(v=>{for(const b of v.slice(BOOKS.length))BOOKS.push({id:b.id,name:b.name,by:b.by});searchIndex=searchAPI.create(v,BOOKS);index=v;return index;}).finally(()=>{indexPending=null;}));
+ const loadBook=b=>{if(!files.has(b))files.set(b,get('concepts/'+BOOKS[b].id+'.json?v=8').then(async data=>{if(data.notesBook){const source=await get('study-notes/'+data.notesBook+'.json');for(const c of data.concepts){const p=c.notesPicture,drawings=p?(source.chapters[p.chapter].topics[p.topic].pictures||[]):[];c.originalDrawings=[...(p?.indexes?drawings.filter((_,i)=>p.indexes.includes(i)):drawings),...(c.extraDrawings||[])];}}return data;}).catch(e=>{files.delete(b);throw e;}));return files.get(b);};
  const calm=()=>!engine?.isEnabled()||engine.getMode()!=='gentle';
  const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
  const icon=name=>'<span class="clab-icon" data-figure="'+name+'" aria-hidden="true"><img src="concepts/icons/'+name+'.webp?v=2" alt="" width="96" height="96" loading="lazy" decoding="async"></span>';
@@ -169,7 +169,7 @@
   const wake=()=>{if(!frame&&!gone&&visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}};
   const size=new ResizeObserver(()=>{f=fitCanvas(canvas);head=root.querySelector('.clab-title').getBoundingClientRect().bottom-canvas.getBoundingClientRect().top;paint();}),sight=new IntersectionObserver(([v])=>{visible=v.isIntersecting;wake();});size.observe(canvas);sight.observe(canvas);document.addEventListener('visibilitychange',wake);
   canvas.addEventListener('pointermove',ev=>{const r=canvas.getBoundingClientRect();aim=[(ev.clientX-r.left)/r.width*2-1,(ev.clientY-r.top)/r.height*2-1];});canvas.addEventListener('pointerleave',()=>{aim=[0,0];});
-  panel.addEventListener('input',ev=>{const id=ev.target.dataset.control;if(!id)return;s[id]=+ev.target.value;ui();wake();});
+  panel.addEventListener('input',ev=>{const id=ev.target.dataset.control;if(!id)return;s[id]=+ev.target.value;if(s.goal!=null)s.goal=null;ui();wake();});
   panel.addEventListener('click',ev=>{const a=ev.target.closest('[data-act]');if(a){e.act(s,a.dataset.act,e);ui();wake();}});
   // The number keys of the keyboard answer too.
   const typed=ev=>{if(!e.keypad||s.phase!=='answer'||ev.ctrlKey||ev.metaKey||ev.altKey||!/^[1-9]$/.test(ev.key)||ev.target.closest?.('input:not([type=range]),textarea,[contenteditable]'))return;e.act(s,ev.key,e);ui();wake();};document.addEventListener('keydown',typed);

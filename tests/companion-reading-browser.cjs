@@ -8,6 +8,9 @@ const base = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
 const only = process.env.BOOK;
 const BOOKS = ['counseling-psychotherapy-corey-9e','biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','biopsychology-pinel-11e'].filter(id => !only || id === only);
 
+// When the sidebar folds, the book gets wider and puts the reader's place back for the new width. A test scrolls after that.
+const resized = frame => frame.waitForFunction(() => innerWidth === frameElement.clientWidth).then(() => frame.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done))))));
+
 async function read(browser, id) {
   const ctx = await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
   await ctx.addInitScript(() => localStorage.setItem('psychdesk-tour-v1','done'));
@@ -49,16 +52,18 @@ async function read(browser, id) {
   // Learn, Revise and Recall show different things, and Learn comes back where it was left.
   const shows = () => frame().evaluate(() => document.querySelector('.reader-shell,.reader').innerText);
   const learn = await shows();
-  const mid = await frame().evaluate(() => { scrollTo({top:Math.min(700,document.documentElement.scrollHeight - innerHeight),behavior:'instant'}); return scrollY; });
+  await resized(frame());
+  await frame().evaluate(() => { dispatchEvent(new WheelEvent('wheel')); scrollTo({top:Math.min(700,document.documentElement.scrollHeight - innerHeight),behavior:'instant'}); }); // A reader's scroll comes with a wheel, a finger or a key; without one, reader-place.js takes it for the page settling and puts the place back.
   await frame().waitForFunction(() => document.querySelector('.top-caption strong').textContent === document.querySelector('.reader-title,.reader>h1').textContent.trim(), null, {timeout:3000}); // the title moves into the header
-  await book.locator('.pd-modes [data-pd-mode=revise]').click(); const revise = await shows();
+  // The place is read as Learn is left: a picture that arrives above it may have moved it since.
+  const mid = await frame().evaluate(() => { const at = scrollY; document.querySelector('.pd-modes [data-pd-mode=revise]').click(); return at; }); assert.ok(mid > 300, 'scrolled '+mid); const revise = await shows();
   assert.equal(await frame().evaluate(() => scrollY), 0);
   await book.locator('.pd-modes [data-pd-mode=recall]').click(); const recall = await shows();
   assert.equal(await book.locator('.pd-modes [data-pd-mode=recall]').getAttribute('aria-pressed'), 'true');
   assert.ok(revise.length > 200 && recall.length > 80 && new Set([learn,revise,recall]).size === 3, [learn.length,revise.length,recall.length].join());
   assert.ok(await book.locator('.self-check-item:visible,.q:visible').count(), 'questions to answer');
   await book.locator('.pd-modes [data-pd-mode=learn]').click();
-  assert.ok(Math.abs(await frame().evaluate(() => scrollY) - mid) <= 2); assert.equal((await shows()).length, learn.length);
+  const back = await frame().evaluate(() => scrollY); assert.ok(Math.abs(back - mid) <= 2, 'left at '+mid+', back at '+back); assert.equal((await shows()).length, learn.length);
 
   // Contents lies over the page: it opens from its word, and leaves on Escape or a press beside it.
   const list = book.locator('#studySidebar,#sidebar'), toggle = book.locator('.top-start [data-open=contents],#toggleContents');
@@ -69,7 +74,7 @@ async function read(browser, id) {
   await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 76); await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 0);
   if (!dsm) {
     // The list follows the reader, and a chapter with one module opens straight to its topics.
-    const third = async () => { await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}); };
+    const third = async () => { await resized(frame()); await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; dispatchEvent(new WheelEvent('wheel')); scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}).catch(async error => { throw new Error('no current topic: '+JSON.stringify(await frame().evaluate(() => ({scrollY,height:document.documentElement.scrollHeight,tops:[...document.querySelectorAll('.classroom-topic')].slice(0,4).map(t => Math.round(t.getBoundingClientRect().top)),rows:document.querySelectorAll('.study-topic').length,current:document.querySelectorAll('.study-topic[aria-current]').length})))+' '+error.message); }); };
     await third();
     await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic[open]').count(), 0); await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic:not([open])').count(), 0);
     // Folding takes the reader to the top of the page, where a book may have a figure before its first topic. Go back down once it has.
@@ -120,9 +125,10 @@ async function reveal(browser, id) {
   const start = await frame.evaluate(() => ({waiting:PsychDeskType.pending(),pieces:document.querySelectorAll('#viewport :is(.classroom-topic-body>p,.reader article>p) :not(b,strong,em,i,mark)').length}));
   assert.ok(start.waiting > 2, 'text waits below'); assert.equal(start.pieces, 0, 'no letters wrapped');
   // Selecting while letters are still blurred clears them, and gives the plain text.
-  const picked = await frame.evaluate(() => { const p = [...document.querySelectorAll('.classroom-topic-body>p,.reader article>p')].find(e => !PsychDeskType.lit(e)); scrollTo({top:scrollY + p.getBoundingClientRect().top - innerHeight * .7,behavior:'instant'}); const r = document.createRange(); r.selectNodeContents(p); getSelection().addRange(r); p.dispatchEvent(new Event('selectstart',{bubbles:true})); const out = [getSelection().toString().trim() === p.textContent.trim(),PsychDeskType.lit(p)]; getSelection().removeAllRanges(); return out; });
+  await resized(frame);
+  const picked = await frame.evaluate(() => { const p = [...document.querySelectorAll('.classroom-topic-body>p,.reader article>p')].find(e => !PsychDeskType.lit(e)); dispatchEvent(new WheelEvent('wheel')); scrollTo({top:scrollY + p.getBoundingClientRect().top - innerHeight * .7,behavior:'instant'}); const r = document.createRange(); r.selectNodeContents(p); getSelection().addRange(r); p.dispatchEvent(new Event('selectstart',{bubbles:true})); const out = [getSelection().toString().trim() === p.textContent.trim(),PsychDeskType.lit(p)]; getSelection().removeAllRanges(); return out; });
   assert.deepEqual(picked, [true,true]);
-  await frame.evaluate(async () => { const step = Math.max(160, document.documentElement.scrollHeight / 45); for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo({top:y,behavior:'instant'}); await new Promise(requestAnimationFrame); } });
+  await frame.evaluate(async () => { const step = Math.max(160, document.documentElement.scrollHeight / 45); dispatchEvent(new WheelEvent('wheel')); for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo({top:y,behavior:'instant'}); await new Promise(requestAnimationFrame); } });
   await frame.waitForFunction(() => [...document.querySelectorAll('#viewport :is(p,h1,h2,summary>span)')].filter(e => { const r = e.getBoundingClientRect(); return r.height && r.top < innerHeight; }).every(PsychDeskType.lit), null, {timeout:5000});
   assert.deepEqual(problems, []); await ctx.close(); console.log(id + ' reveal OK');
 }

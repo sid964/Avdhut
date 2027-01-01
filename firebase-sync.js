@@ -72,6 +72,8 @@ function adoptStoredRevision(){
 }
 const messageError = e => (e?.message || e?.code || String(e)).slice(0,280);
 function updateBadge(){
+ const shown=user&&document.querySelector?.('.account-state');if(shown)shown.textContent=stateWords();
+
  if(!configured)return status('Set up Google', 'error');
  if(!user)return status('Sign in', 'idle');
  if(conflict)return status('Sync conflict', 'conflict');
@@ -367,16 +369,18 @@ async function leaveAccount(button){
  try{await signOut(auth);finish?.('success');}
  catch(error){finish?.('error');throw error;}
 }
+// How the sync stands, for the account window; updateBadge keeps it current while the window is open.
+function stateWords(){return conflict?'This device and your account hold different work.':lastError?lastError:!navigator.onLine?'You are offline. Your work is saved on this device and syncs when you are back online.':dirty?'Saved on this device. Waiting to sync.':signedInReady?'Everything is synced.':'Connecting…';}
 function openAccount(){
  const h=core.esc;
  const body=!configured?`<div class="account-callout">Firebase is not configured yet. Open <b>firebase-config.js</b>, insert your project's public web app config, enable Google Authentication and create Firestore. Read <b>README.md</b> in the package for setup and deployment.</div><p class="account-meta">Host PsychDesk on Firebase Hosting for reliable Google sign-in. Never put private API keys or service account secrets in the public config.</p>`
  : !user?`<p class="note">Use one Google account for your study notes, tasks, flashcards and progress on all your devices. The first sign-in imports your offline work if your cloud account is empty.</p><button class="primary" style="width:100%" data-firebase="signin">Continue with Google</button><p class="account-meta">Google Drive backup requires a separate Drive permission. Signing in here creates the study-cloud connection.</p>`
- :`<p><strong>${h(user.displayName||'Google account')}</strong></p><p class="account-meta">${h(user.email||'')}<br>Cloud status: <b>${conflict?'Conflict — newer cloud data detected':lastError?lastError:dirty?'Awaiting sync':signedInReady?'Up to date':'Connecting'}</b><br>Cloud revision: ${revision}<br>Storage: Firestore tied to this Google account</p>
- ${conflict?'<div class="account-callout">Your current device and Google cloud contain different work. Download a safety backup, then choose which version to keep. No silent overwrite will occur.</div>':''}
- <div class="button-row"><button class="secondary" data-firebase="backup">Download safety backup</button><button class="secondary" data-firebase="reload">Load cloud progress</button></div>
- <div class="button-row"><button class="secondary" data-firebase="sync">Sync now</button><button class="secondary" data-firebase="overwrite">Replace cloud with this device</button></div>
- <button class="secondary" style="margin-top:9px;width:100%" data-firebase="signout">Sign out of PsychDesk</button>
- <p class="account-meta">Signing out clears this tab's Drive connection. Public setup and local account data stay saved; reconnect Drive when needed. Automatic sync runs after saved changes. On network loss, device data stays locally, but only synced changes are available on another device.</p>`;
+ :`<p><strong>${h(user.displayName||'Google account')}</strong><br><span class="account-meta">${h(user.email||'')}</span></p><p class="account-state" role="status">${h(stateWords())}</p>
+ ${conflict?'<div class="account-callout">Nothing has been overwritten. Download a safety backup first, then choose which version to keep.</div><div class="button-row"><button class="primary" data-firebase="backup">Download safety backup</button></div><div class="button-row"><button class="secondary" data-firebase="reload">Keep the account version</button><button class="secondary" data-firebase="overwrite">Keep this device’s version</button></div>'
+ :`<div class="button-row"><button class="primary" data-firebase="sync">Sync now</button><button class="secondary" data-firebase="backup">Download a backup</button></div>
+ <details class="account-more"><summary>Fix a sync problem</summary><p class="note">Each of these replaces one copy with the other. Download a backup first.</p><div class="button-row"><button class="secondary" data-firebase="reload">Use the account version here</button><button class="secondary" data-firebase="overwrite">Replace the account version with this device</button></div></details>`}
+ <div class="button-row"><button class="secondary" data-firebase="signout">Sign out</button></div>
+ <p class="account-meta">Changes sync by themselves after you save. Signing out keeps your work on this device and disconnects Google Drive in this tab.</p>`;
  core.openModal('Google account & study sync',`<div class="settings-section">${body}</div>`);
 }
 window.PsychDeskFirebase={

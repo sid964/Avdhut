@@ -58,9 +58,13 @@ function findTerms(q=dictQuery,category=dictCategory,bookmarked=dictSavedOnly){
  return glossary().filter(entry=>
   (!bookmarked||isMarked('dictionaryBookmarks',entry.id))&&
   (category==='All'||entry.category===category)&&
-  (!term||[entry.term,entry.definition,entry.example,entry.category].join(' ').toLocaleLowerCase().includes(term))
- ).sort((a,b)=>a.term.localeCompare(b.term));
+  (!term||hasWords([entry.term,entry.definition,entry.example,entry.category].join(' '),term))
+ ).map(entry=>[term?closeness(entry.term,term):0,entry]).sort((a,b)=>a[0]-b[0]||a[1].term.localeCompare(b[1].term)).map(row=>row[1]);
 }
+// The words may come in any order. The term itself is first, then terms that begin with the words, then
+// terms that hold them, and last the definitions that only mention them.
+function hasWords(text,term){const low=text.toLocaleLowerCase();return term.split(/\s+/).every(word=>low.includes(word));}
+function closeness(name,term){const t=String(name).toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:hasWords(t,term)?2:3;}
 function renderDictionary(){
  const entries=findTerms();
  if(!entries.some(x=>x.id===dictSelected))dictSelected=narrow()?'':entries[0]?.id||'';
@@ -77,7 +81,10 @@ function renderDictionary(){
  '<p class="psy-disclaimer">This is a concise study glossary, not a diagnostic resource. Definitions may simplify complex research; check original textbooks and primary sources for academic work.</p>';
 }
 function dictionaryResults(entries=findTerms()){
- if(!entries.length)return '<div class="psy-empty">No matching terms. Try another topic or add your own definition.</div>';
+ if(!entries.length){
+  const wider=dictSavedOnly?'<button type="button" class="secondary" data-psy="toggleSaved">Show all terms</button>':dictCategory!=='All'?'<button type="button" class="secondary" data-psy="category" data-value="All">Search all topics</button>':'';
+  return '<div class="psy-empty"><p>'+(dictSavedOnly&&!dictQuery.trim()?'No bookmarked terms yet. Open a term and bookmark it to find it here.':'No matching terms'+(dictCategory!=='All'?' in '+h(dictCategory):'')+'. Check the spelling, try fewer words, or add your own term.')+'</p>'+wider+'</div>';
+ }
  const one=narrow();
  return entries.map(entry=>'<button type="button" class="psy-entry'+(dictSelected===entry.id?' active':'')+'" data-psy="selectTerm" data-id="'+h(entry.id)+'"'+(one?' aria-expanded="'+(dictSelected===entry.id)+'"':'')+'>'+
  '<span><strong>'+h(entry.term)+'</strong><small>'+h(entry.category)+(entry.personal?' · My entry':'')+'</small></span><span class="psy-chevron">'+'<svg class="pd-icon" aria-hidden="true"><use href="#i-'+(isMarked('dictionaryBookmarks',entry.id)?'bookmark':'next')+'"/></svg>'+'</span></button>'+(one&&dictSelected===entry.id?detailBox('psyDefinitionDetail',dictionaryDetail(entry),true):'')).join('');
@@ -186,7 +193,7 @@ function saveTerm(event){
 function timelineEntries(q=timelineQuery,era=timelineEra,savedOnly=timelineSavedOnly){
  const needle=q.toLocaleLowerCase().trim();
  return history().filter(event=>(!savedOnly||isMarked('timelineBookmarks',event.id))&&(era==='all'||event.era===era)&&
- (!needle||[event.title,event.description,event.people,event.year].join(' ').toLocaleLowerCase().includes(needle)));
+ (!needle||hasWords([event.title,event.description,event.people,event.year].join(' '),needle)));
 }
 function renderTimeline(){
  const events=timelineEntries();
@@ -196,12 +203,12 @@ function renderTimeline(){
  '<div class="psy-top-tools"><label class="psy-input-label"><span>Search the timeline</span><input id="psyTimelineQuery" type="search" value="'+h(timelineQuery)+'" placeholder="Search year, researcher, school of thought…" aria-label="Search history timeline"></label>'+
  '<button type="button" data-psy="addEvent" class="primary">Add a milestone</button></div>'+
  '<div class="psy-tabs" role="group" aria-label="Filter timeline by theme">'+eras.map(([id,label])=>'<button type="button" data-psy="era" data-value="'+id+'" aria-pressed="'+(id===timelineEra)+'" class="'+(id===timelineEra?'active':'')+'">'+label+'</button>').join('')+'</div>'+
- '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+' events</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
+ '<div class="psy-list-heading"><span id="psyEventCount">'+events.length+(events.length===1?' event':' events')+'</span><button type="button" data-psy="toggleTimelineSaved" class="'+(timelineSavedOnly?'selected':'')+'"><svg class="pd-icon" aria-hidden="true"><use href="#i-bookmark"/></svg> '+(timelineSavedOnly?'Show all':'Bookmarked only')+'</button></div>'+
  '<div class="psy-timeline-layout"><div id="psyTimelineEvents" class="psy-timeline-events">'+timelineCards(events)+'</div><div class="psy-detail-slot">'+(narrow()&&timelineSelected?'':detailBox('psyEventDetail',narrow()?'':eventDetail(eventById(timelineSelected))))+'</div></div>'+
  '<p class="psy-disclaimer">This is a selected timeline, not an exhaustive account of global psychology. Movements do not have single start dates, and historical interpretations can vary. Follow the linked source for context.</p>';
 }
 function timelineCards(events=timelineEntries()){
- if(!events.length)return '<div class="psy-empty">No events match. Adjust the filters or add a personal milestone.</div>';
+ if(!events.length)return '<div class="psy-empty"><p>'+(timelineSavedOnly&&!timelineQuery.trim()?'No bookmarked milestones yet. Open one and bookmark it to find it here.':'No milestones match. Try a name, a year or fewer words.')+'</p>'+(timelineSavedOnly?'<button type="button" class="secondary" data-psy="toggleTimelineSaved">Show all milestones</button>':timelineEra!=='all'?'<button type="button" class="secondary" data-psy="era" data-value="all">Search all themes</button>':'')+'</div>';
  let previous=-1;const one=narrow();
  return events.map(event=>{
   const decade=Math.floor(event.year/10)*10;const head=decade!==previous?'<div class="psy-decade-label">'+decade+'s</div>':'';
@@ -229,7 +236,7 @@ function refreshTimeline(){
  $('#psyEventDetail')?.remove();
  container.innerHTML=timelineCards(events);
  if(!one||!timelineSelected)$('.psy-timeline-layout .psy-detail-slot')?.insertAdjacentHTML('afterbegin',detailBox('psyEventDetail',one?'':eventDetail(eventById(timelineSelected))));
- if($('#psyEventCount'))$('#psyEventCount').textContent=events.length+' events';
+ if($('#psyEventCount'))$('#psyEventCount').textContent=events.length+(events.length===1?' event':' events');
 }
 function selectEvent(row,id){
  const box=openUnder(row,'psyEventDetail');timelineSelected=box?id:'';
@@ -304,7 +311,7 @@ document.addEventListener('click',e=>{
   case 'bookmark':markTerm(b,id);break;
   case 'addTerm':termEditor(null);break;
   case 'editTerm':{const entry=termById(id);if(entry?.personal)termEditor(entry);break;}
-  case 'deleteTerm':if(confirm('Delete this personal glossary entry?')){if(!core.commitChange(()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';core.render();}break;
+  case 'deleteTerm':{if(!core.removeWithUndo('Term deleted',['dictionaryEntries','dictionaryBookmarks'],()=>{data().dictionaryEntries=list('dictionaryEntries').filter(x=>x.id!==id);data().dictionaryBookmarks=list('dictionaryBookmarks').filter(x=>x!==id)}))break;dictSelected='';core.render();}break;
   case 'noteTerm':{const t=termById(id);if(t)addNotebook(t.term,t.definition+(t.example?'\n\nExample: '+t.example:''),'psychology-dictionary');break;}
   case 'stickyTerm':{const t=termById(id);if(t)addSticky(t.term,t.definition+(t.example?'\nExample: '+t.example:''));break;}
   case 'cardTerm':{const t=termById(id);if(t)addFlashcard('Define '+t.term+'.',t.definition);break;}
@@ -317,7 +324,7 @@ document.addEventListener('click',e=>{
   case 'cardEvent':{const event=eventById(id);if(event)addFlashcard('What happened in psychology in '+event.year+' involving '+event.title+'?',event.description);break;}
   case 'addEvent':eventEditor(null);break;
   case 'editEvent':{const event=eventById(id);if(event?.personal)eventEditor(event);break;}
-  case 'deleteEvent':if(confirm('Delete this personal timeline milestone?')){if(!core.commitChange(()=>{data().timelineEvents=list('timelineEvents').filter(x=>x.id!==id);data().timelineBookmarks=list('timelineBookmarks').filter(x=>x!==id);data().timelineAnnotations=list('timelineAnnotations').filter(x=>x.eventId!==id)}))break;timelineSelected='';core.render();}break;
+  case 'deleteEvent':{if(!core.removeWithUndo('Milestone deleted',['timelineEvents','timelineBookmarks','timelineAnnotations'],()=>{data().timelineEvents=list('timelineEvents').filter(x=>x.id!==id);data().timelineBookmarks=list('timelineBookmarks').filter(x=>x!==id);data().timelineAnnotations=list('timelineAnnotations').filter(x=>x.eventId!==id)}))break;timelineSelected='';core.render();}break;
  }
 });
 window.addEventListener('psychdesk:session-reset',()=>{dictQuery='';dictCategory='All';dictSavedOnly=false;dictSelected='';timelineQuery='';timelineEra='all';timelineSelected='';timelineSavedOnly=false;});

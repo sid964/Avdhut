@@ -18,7 +18,7 @@ function index(id,book){
 }
 for(const {id} of require('../study-notes/books.json'))index(id,expand(require('../study-notes/'+id+'.json')));
 for(const [id,dir] of Object.entries({
- 'biological-psychology-14e':'biological-psychology-assets/comprehensive-20261122',
+ 'biological-psychology-14e':'biological-psychology-assets/by-chapter-20270101',
  'psychopathology-9e':'psychopathology-assets','dsm5-2013':'dsm5-assets',
  'singh-research-methods':'','counseling-psychotherapy-corey-9e':''
 })){
