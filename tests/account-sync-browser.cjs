@@ -93,6 +93,16 @@ const parts={
   for(const page of [one.page,two])assert.equal(await page.evaluate(()=>PsychDeskCore.getData().notes.filter(n=>/from the/.test(n.body)).length),2);
   await one.close();
  },
+ async 'the connection dialog stays still: keyboard and a slow press'(){
+  const t=await device(google(),'Alice'),start=t.page.getByRole('button',{name:'Start studying'}),closed=()=>t.page.waitForFunction(()=>document.getElementById('setup-overlay').hidden);
+  // It looks at the status twice a second; three looks are enough.
+  const looks=()=>t.page.evaluate(()=>{for(let i=0;i<3;i++)PsychDeskSetup.refresh();});
+  await t.signIn();await start.focus();await looks();
+  assert.ok(await start.evaluate(el=>el===document.activeElement),'the button keeps the focus');
+  await t.page.keyboard.press('Enter');await closed();
+  await t.page.evaluate(()=>PsychDeskSetup.start());await start.hover();await t.page.mouse.down();await looks();await t.page.mouse.up();await closed();
+  await t.close();
+ },
  async 'two people on one computer'(){
   const cloud=google(),shared=await device(cloud,'Alice');
   await shared.signIn();await shared.ready();await shared.write('Diary','only for Alice');await until('saved',()=>noted(cloud,'Alice').length===1);
