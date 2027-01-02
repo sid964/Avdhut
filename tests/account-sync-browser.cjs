@@ -100,7 +100,10 @@ const parts={
   await t.signIn();await start.focus();await looks();
   assert.ok(await start.evaluate(el=>el===document.activeElement),'the button keeps the focus');
   await t.page.keyboard.press('Enter');await closed();
-  await t.page.evaluate(()=>PsychDeskSetup.start());await start.hover();await t.page.mouse.down();await looks();await t.page.mouse.up();await closed();
+  await t.page.evaluate(()=>PsychDeskSetup.start());await start.waitFor();
+  // The dialog slides in; a press belongs to where it comes to rest.
+  await t.page.evaluate(()=>Promise.all(document.querySelector('.setup-panel').getAnimations().map(slide=>slide.finished)));
+  await start.hover();await t.page.mouse.down();await looks();await t.page.mouse.up();await closed();
   await t.close();
  },
  async 'two people on one computer'(){

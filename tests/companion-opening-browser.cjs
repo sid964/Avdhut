@@ -90,14 +90,14 @@ async function interrupted(browser) {
 
   // The tools panel slides, turns back part-way, and always ends where it was told to.
   const reader = page.frameLocator('#companionFrame'), toggle = reader.locator('.pd-tools'), panel = page.locator('#companionTools');
-  await toggle.click();
-  assert.ok(await panel.evaluate(el => el.getAnimations().length > 0), 'the panel slides in');
-  await page.waitForTimeout(400);
-  assert.equal(await panel.isVisible(), true);
-  await toggle.click();
-  assert.equal(await panel.evaluate(el => el.inert), true, 'a leaving panel takes no input');
-  await page.waitForTimeout(60); await toggle.click(); await page.waitForTimeout(450);
-  assert.deepEqual(await panel.evaluate(el => [el.hidden,el.inert,getComputedStyle(el).position]), [false,false,'relative']);
+  // A slide takes 0.2 to 0.28 s, on a slow computer less than the next question to the page. So each one
+  // is noted when it begins, with whether the panel takes input at that moment.
+  await panel.evaluate(el => { const animate = el.animate; window.slides = []; el.animate = function (...how) { slides.push(el.inert ? 'leaves, takes no input' : 'comes'); return animate.apply(this,how); }; });
+  const slid = async (...expected) => { await page.waitForFunction(n => slides.length >= n, expected.length); assert.deepEqual(await page.evaluate(() => slides), expected); };
+  const opened = () => page.waitForFunction(() => { const el = document.querySelector('#companionTools'); return !el.hidden && !el.inert && !el.getAnimations().length && getComputedStyle(el).position === 'relative'; });
+  await toggle.click(); await slid('comes'); await opened();
+  await toggle.click(); await slid('comes','leaves, takes no input');
+  await page.waitForTimeout(60); await toggle.click(); await slid('comes','leaves, takes no input','comes'); await opened();
   await toggle.click(); await panel.waitFor({state:'hidden'});
   assert.deepEqual(page.problems, []);
   await ctx.close();

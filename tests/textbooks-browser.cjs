@@ -21,7 +21,7 @@ function zip(name,body){
  const page=await ctx.newPage(),problems=[],sent=[];page.on('pageerror',e=>problems.push(e.message));page.on('request',r=>{if(r.method()!=='GET')sent.push(r.url());});page.setDefaultTimeout(20000);
  try{
   // The real list, with nothing added yet.
-  await page.goto(base+'textbooks.html');assert.equal(await page.locator('.shelf>details').count(),12);
+  await page.goto(base+'textbooks.html');await page.locator('.shelf>details').first().waitFor();assert.equal(await page.locator('.shelf>details').count(),12);
   await page.locator('.shelf summary').first().click();await page.locator('.shelf .chapters a').first().click();
   await page.getByText('Add this book to read it here').waitFor().catch(()=>{});
   assert.match(await page.locator('.add').innerText(),/kept only in this browser/);

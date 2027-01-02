@@ -36,7 +36,18 @@ async function read(page, id, still) {
   await page.locator('.reader-title,.reader>h1').waitFor();
   return text;
 }
-const calm = page => page.waitForFunction(() => PsychDeskSilk.active() === 0 && !document.querySelector('.silk-ghost'));
+// Six pictures in a row without movement. One is not enough: a new page begins its entrance two
+// pictures after the old one has left, and what scrolls into view begins one picture later.
+const calm = page => page.evaluate(() => new Promise((done,fail) => {
+  const since = performance.now(); let quiet = 0;
+  (function look() {
+    quiet = PsychDeskSilk.active() === 0 && !document.querySelector('.silk-ghost') ? quiet+1 : 0;
+    if (quiet > 5) done();
+    else if (performance.now()-since > 20000) fail(Error('Still moving after 20 s: '+PsychDeskSilk.active()));
+    else requestAnimationFrame(look);
+  })();
+}));
+const landed = page => page.waitForFunction(() => !document.querySelector('.book-flight'));
 const residue = page => page.evaluate(() => document.querySelectorAll('.silk-word,.silk-line,.silk-cascade,.silk-ghost').length);
 
 async function books(browser, width) {
@@ -55,8 +66,8 @@ async function books(browser, width) {
     await page.mouse.move(box.x+box.width*.05, box.y+box.height/2, {steps:3}); await page.waitForTimeout(900);
     const left = await angle();
     assert.ok(right > left+10 && right < 0, 'turns towards the reader and tracks the pointer '+left+' '+right);
-    await page.mouse.move(5, 5); await page.waitForTimeout(1300);
-    assert.ok(Math.abs(await angle()+45) < .2, 'returns to rest');
+    await page.mouse.move(5, 5);
+    await page.waitForFunction(() => Math.abs(Number(/rotateY\((-?[\d.]+)deg/.exec(document.querySelector('.book3d').style.transform)?.[1])+45) < .2); // returns to rest
   }
   const cover = page.locator('.desk-book-cover[href$="corey-9e.html"]');
   if (width < 650) {
@@ -75,13 +86,11 @@ async function books(browser, width) {
   assert.deepEqual(await page.evaluate(() => flights), ['none'], 'one flight, and it never catches a click');
   await page.waitForTimeout(200); await page.goBack();
   await page.locator('.desktop-bookshelf').waitFor({state:'visible'});
-  await page.waitForTimeout(1200);
-  assert.equal(await page.locator('.book-flight').count(), 0);
+  await page.waitForTimeout(1200); await landed(page);
   assert.equal(await cover.evaluate(el => getComputedStyle(el).visibility), 'visible');
   await page.goForward(); await page.locator('#companionWorkspace').waitFor({state:'visible'});
-  await page.waitForTimeout(1200); assert.equal(await page.locator('.book-flight').count(), 0);
-  await page.frameLocator('#companionFrame').locator('.pd-back').click(); await page.waitForTimeout(1200);
-  assert.equal(await page.locator('.book-flight').count(), 0);
+  await page.waitForTimeout(1200); await landed(page);
+  await page.frameLocator('#companionFrame').locator('.pd-back').click(); await page.waitForTimeout(1200); await landed(page);
   assert.equal(await cover.evaluate(el => getComputedStyle(el).visibility), 'visible');
   // Keyboard opens a book too.
   await cover.focus(); await page.keyboard.press('Enter');
@@ -134,12 +143,12 @@ async function studying(browser) {
   await page.mouse.move(box.x+20,box.y+14); await page.mouse.down(); await page.mouse.move(box.x+260,box.y+14,{steps:6}); await page.mouse.up();
   const chosen = await page.evaluate(() => getSelection().toString());
   assert.ok(chosen.length > 10, 'text stays selectable');
+  await page.evaluate(() => { window.__ink = false; new MutationObserver(() => { if (document.querySelector('mark.silk-ink')) window.__ink = true; }).observe(document.querySelector('#viewport'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); });
   await page.locator('#highlightAction').click();
   const mark = page.locator('.classroom-topic-body mark');
   await mark.waitFor(); assert.equal(await mark.textContent(), chosen);
-  assert.ok(await mark.evaluate(el => el.classList.contains('silk-ink')), 'new ink blooms');
-  await page.waitForTimeout(1300);
-  assert.equal(await mark.evaluate(el => el.classList.contains('silk-ink')), false, 'then returns to the edition highlight');
+  await page.waitForFunction(() => window.__ink); // New ink blooms,
+  await page.waitForFunction(() => !document.querySelector('mark.silk-ink')); // then returns to the edition highlight.
   // Chapter change: old page dissolves, saved highlight survives, Back works.
   // The old page is there for a third of a second: watched for, not looked for now and then.
   await page.evaluate(() => { window.__ghost = new Promise(seen => new MutationObserver((_,watch) => { if (document.querySelector('.silk-ghost')) { watch.disconnect(); seen(true); } }).observe(document.body,{childList:true})); });

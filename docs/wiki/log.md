@@ -38,3 +38,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · Two more browser tests were only right on a fast computer (`issues.md` 53, 54): a flight that was over before the test looked, and a game that runs slower where pictures are slow. The app was right both times.
 - 2027-01-02 · The connection dialog after signing in no longer replaces its buttons twice a second: keyboard and slow presses work.
 - 2027-01-02 · Correction: waiting for the overlay was not enough for the grid test. The page slides in when a tab opens, and the overlay kept a place from the middle of that slide (`issues.md` 52).
+- 2027-01-02 · New: `tests/support/slow-pictures.cjs` makes pages draw as slowly as on GitHub. Every browser test was run with it once; `reading-motion`, `companion-opening` and `textbooks` looked for things that last a moment, or too early, and are corrected (`issues.md` 53).
