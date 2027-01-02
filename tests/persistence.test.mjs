@@ -662,3 +662,12 @@ test('nothing is sent to a Drive that is not known to belong to the signed-in ac
 test('a guest, who has no account to compare with, can still back up to a chosen Drive',async()=>{
  const {env,sent}=await driveOf(()=>'someone@example.test');env.setUser(null);await env.cloud.cloudAction('upload');assert.equal(sent.length,3);
 });
+test('the cost of a save does not grow with the number of saves before it',()=>{
+ const env=environment(),note={id:'n1',title:'Long note',body:'Working memory has limited capacity. '.repeat(400),updatedAt:'2026-05-01T10:00:00Z'};let steps=0;
+ env.core.commitChange(d=>{d.notes=[note];});
+ // The checksum takes two Math.imul per letter, so their number says how often the record was read.
+ env.context.count=()=>{steps++;};vm.runInContext('{const real=Math.imul;Math.imul=(a,b)=>{count();return real(a,b);};}',env.context);
+ const cost=title=>{steps=0;env.core.commitChange(d=>{d.notes[0].title=title;});return steps;};
+ const first=cost('First title');for(let i=10;i<80;i++)cost('Title '+i);const later=cost('Later title');
+ assert.ok(first>0&&later<first*1.2,`${first} steps at first, ${later} after 70 saves`);
+});

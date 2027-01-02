@@ -53,6 +53,7 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 47 | Search and Timeline stay empty after a backup with a milestone or term without a name | Low | The list was sorted by a name that was not there | Names are compared as text, also when missing | `data-safety-browser` bareRows |
 | 48 | "Last backup file: today", although the file could not be made | Medium | The date was noted before the file | It is noted after | `data-safety-browser` backupDate |
 | 49 | A dictionary entry offers "Your mind maps", which leads to All tools | Low | The mind-map screen was withdrawn, the link was not | No link; the maps stay in the record and in backups | `study-extensions` |
+| 50 | Every save takes longer than it should, more so with many notes; on a phone typing stutters when a note saves itself | Medium | The checksum of the whole record was worked out again for each of the last 60 saves | It is worked out once per save (700 KB of notes: 50 ms before, 5 ms now) | `persistence`, counting the steps |
 
 ## Known and open
 

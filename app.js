@@ -214,7 +214,7 @@ const save=(silent=false,replace=false)=>{
   noteDeletions();
   const raw=JSON.stringify(data),now=localStorage.getItem(storageKey);
   // A restore or a cloud copy replaces whatever is stored, and so follows on from it.
-  const from=replace&&now?[...line,...(storedLine(now)?.line||[]),mark(now)]:line,next=[...from.filter(id=>id!==mark(raw)),mark(raw)].slice(-60);
+  const from=replace&&now?[...line,...(storedLine(now)?.line||[]),mark(now)]:line,own=mark(raw),next=[...from.filter(id=>id!==own),own].slice(-60);
   localStorage.setItem(lineKey(),JSON.stringify({line:next,gone:Object.fromEntries([...gone].sort((a,b)=>Math.abs(a[1])-Math.abs(b[1])).slice(-400))}));localStorage.setItem(storageKey,raw);remember(raw,from);
   if(!silent)window.dispatchEvent(new Event('psychdesk:changed'));
   return true;
