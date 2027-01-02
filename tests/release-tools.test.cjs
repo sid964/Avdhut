@@ -31,7 +31,8 @@ test('a changed opener, reader or book text of the generated books gets a new ad
  add('study-notes/open.js','\n// changed\n');let r=tool('prepare-release','tools-2','--base','main');assert.equal(r.code,0,r.said);assert.deepEqual(address(),['tools-2',data,shell]);clean();
  fs.writeFileSync(path.join(copy,'study-notes/source/icd-11-cddr.txt'),read('study-notes/source/icd-11-cddr.txt').replace(/ the /,' this '));
  const corey='counseling-psychotherapy-corey-9e.html';fs.writeFileSync(path.join(copy,corey),read(corey).replace('<article class="reader-shell">','<article class="reader-shell" data-new>'));
- r=tool('prepare-release','tools-2','--base','main');assert.equal(r.code,0,r.said);assert.deepEqual(address(),[open,'tools-2','tools-2']);clean();
+ r=tool('prepare-release','tools-2','--base','main');assert.equal(r.code,0,r.said);assert.deepEqual(address(),[open,'tools-2','tools-2']);
+ for(const name of ['build-concepts-notes','build-topics','build-practice'])assert.equal(tool(name,'--check').code,0,name+' still has the old words');clean();
 });
 test('wrong use changes nothing and ends with 2',()=>{
  add('app.js','\n// changed\n');const before=git('diff'),published=/app\.js\?v=([\w.-]+)/.exec(read('index.html'))[1];

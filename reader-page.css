@@ -356,7 +356,7 @@ html body :is(#viewport,.silk-ghost) .kn b{font-weight:700;color:var(--ink)}
 html body :is(#viewport,.silk-ghost) .kn small{font:400 calc(var(--size)*.76)/1 var(--kn)!important;color:var(--muted);white-space:nowrap}
 html body :is(#viewport,.silk-ghost) .kn-key{margin:28px 0 0!important;font:400 calc(var(--size)*.82)/1.5 var(--kn)!important;color:var(--muted)!important}
 html body :is(#viewport,.silk-ghost) .kn-mark{scroll-margin-top:84px}
-.kn-earlier>summary{cursor:pointer}
-html body :is(#viewport,.silk-ghost) .kn-earlier{border-top:1px solid var(--hair)}
-html body :is(#viewport,.silk-ghost) .kn-earlier>summary{min-height:44px;padding:14px 0!important;color:var(--muted)}
-html[data-pd-mode=revise] #viewport :is(.kn,.kn-earlier>summary){display:none!important}
+html body :is(#viewport,.silk-ghost) .kn-name{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px!important;border-bottom:1px solid var(--hair);font:650 calc(var(--size)*.86)/1.4 var(--kn)!important;color:var(--muted)!important}
+html body :is(#viewport,.silk-ghost) .kn-name button{min-height:44px;padding:0 0 0 16px;border:0;background:none;font:inherit;color:var(--accent);cursor:pointer}
+html body :is(#viewport,.silk-ghost) .kn-full{max-width:44rem;margin:0 0 8px!important;padding:18px 0 0!important;border-top:1px solid var(--hair);font:650 calc(var(--size)*1.32)/1.25 var(--pd-read,var(--body-font,Georgia,serif))!important;color:var(--accent)!important;scroll-margin-top:84px}
+html[data-pd-mode=revise] #viewport :is(.kn,.kn-full){display:none!important}

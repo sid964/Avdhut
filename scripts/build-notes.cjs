@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
 // prepare-release.cjs renews these when the notes (data) or the reader (shell) have changed.
-const V={data:'4',shell:'key-notes-1'};
+const V={data:'key-notes-1',shell:'key-notes-1'};
 // Books with key notes (scripts/build-key-notes.cjs). Written out, so that lock-versions.cjs finds the addresses.
 const KEYS={
  'abnormal-psychology-butcher':'./key-notes/abnormal-psychology-butcher.js?v=notes-1',
@@ -106,7 +106,7 @@ function shell(){
  // Key notes (key-notes/reader.js), in the books that have them.
  swap('function classroomExtraParagraph(part,idx){','function classroomExtraParagraph(part,idx){const key=window.PsychDeskKeyNotes?.text(part.id,idx);if(key!==undefined)return key;');
  swap('if(!q)return[];const items=[];','if(!q)return[];const items=[...(window.PsychDeskKeyNotes?.search(q,normSearch)||[])];');
- swap('<div class="study-topic-list">${m.headings.map(','<div class="study-topic-list">${(window.PsychDeskKeyNotes?.topics(m.readingPartId)||m.headings).map(');
+ swap('<div class="study-topic-list">${m.headings.map(','<div class="study-topic-list">${[...window.PsychDeskKeyNotes?.topics(m.readingPartId)||[],...m.headings].map(');
  swap('applyMode(\'learn\');','window.PsychDeskKeyNotes?.dress(part);applyMode(\'learn\');');
  html=html.replace(/Counseling and Psychotherapy/g,'{{short}}');
  return html;

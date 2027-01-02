@@ -21,7 +21,7 @@ if(taken.length)stop('The name '+name+' is already published for '+taken[0].spli
 
 const step=(script,...more)=>{const r=spawnSync(process.execPath,[at('scripts/'+script),...more],{cwd:root,encoding:'utf8'});if(r.status!==0)stop('Stopped at '+script+':\n'+(r.stderr||r.stdout||String(r.error)).trim(),1);return r.stdout.trim().split('\n').pop();};
 // Each of these reads what the ones before it wrote.
-for(const script of ['build-search','build-key-notes','build-concepts-notes','build-topics','build-practice','build-offline','build-styles'])step(script+'.cjs');
+for(const script of ['build-notes','build-search','build-key-notes','build-concepts-notes','build-topics','build-practice','build-offline','build-styles'])step(script+'.cjs');
 fs.writeFileSync(at('versions.lock.json'),lock);step('build-notes.cjs');
 // The generated books load two files that are not in versions.lock.json: the notes (data) and the reader (shell).
 const V=/const V=\{data:'([^']*)',shell:'([^']*)'\}/,out=V.exec((()=>{try{return git('show',from+':scripts/build-notes.cjs').replace(/open:'[^']*',/,'');}catch{return '';}})()),here=V.exec(read('scripts/build-notes.cjs'));

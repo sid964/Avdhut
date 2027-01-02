@@ -489,7 +489,7 @@ DSM-5 requires two or more key symptoms for a month and signs of disturbance for
 @ Onset and epidemiology
 Onset is usually in late adolescence or early adulthood, earlier in men than in women.
 - Sex differences: Men tend to have a more severe form; oestrogen may protect women.
-- Raised risk: Older fathers, childhood migration and birth to a parent with the disorder.
+- Raised risk: Older fathers, immigration (even more so for the children of immigrants) and birth to a parent with the disorder.
 ? What may explain the milder course in women? = One proposal is the protective effect of oestrogen.
 @ Genetic and developmental causes
 Risk rises with genetic closeness, but identical twins are often discordant, so genes are not the whole explanation.
@@ -520,7 +520,7 @@ Families do not cause schizophrenia, but stress affects its course.
 The effects depend on place, extent and cause of damage, and on the person's earlier abilities and support.
 - Diffuse and focal damage: Diffuse damage affects general functions such as attention; focal damage impairs particular functions.
 - Common signs: Problems of memory, orientation, learning, control of emotion, planning and language.
-- Hardware and software: Neurological disorders are compared with hardware faults, and psychological ones with software problems.
+- Toxins: Even low-level exposure to neurotoxic substances can cause diffuse damage, while a stroke or a sharp injury causes focal damage.
 ? Can psychological disorder follow brain damage? = Yes. Depression and personality change are common, and they reflect both the injury and the person's reaction.
 @ Delirium
 Delirium is an acute state of confusion that lies between normal wakefulness and coma.

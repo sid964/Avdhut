@@ -5,7 +5,7 @@ const {parse,books,places,read}=require('../scripts/build-key-notes.cjs');
 const root=path.join(__dirname,'..'),file=f=>fs.readFileSync(path.join(root,f),'utf8');
 const index=(()=>{const window={};vm.runInNewContext(file('topic-index.js'),{window});return window.PsychDeskTopicIndex;})();
 
-test('every part of the key notes is a chapter of its book, and the earlier notes are still in the repository',()=>{
+test('every part of the key notes is a chapter of its book, and the full notes are still there',()=>{
  assert.equal(books.length,6);
  for(const book of books){
   const known=new Set(index.filter(r=>r[0]===book&&!r[2].startsWith('key-')).map(r=>r[1])),parts=Object.keys(read(book));
@@ -19,7 +19,7 @@ test('the book loads exactly this text, with one id for each topic',()=>{
    const ids=made.outline(part).flatMap(t=>[t.id,...t.parts.map(p=>p.id)]);assert.equal(new Set(ids).size,ids.length,part);
    const first=topics[0].g[0][1][0][0];assert.equal(made.text(part,30000),first.replace(/\*/g,''));assert.equal(made.text(part,20000),undefined);
   }
-  assert.equal(made.topics('no-such-part'),null);
+  const own=Object.keys(source)[0];assert.equal(made.topics(own).map(t=>t.title).join(),'Key points');assert.equal(made.topics('no-such-part').length,0);
  }
 });
 test('Search and Look up lead to the key notes',()=>{

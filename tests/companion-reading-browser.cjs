@@ -31,15 +31,15 @@ async function read(browser, id) {
   // The page of notes has the window to itself: a centred column, and controls named in words.
   await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 0);
   assert.equal(await page.evaluate(() => localStorage.getItem('psychdesk-rail')), null);
-  // Where a book has key notes, its earlier notes wait below them. They keep the page's own layout.
-  await book.locator('.pd-dressed').waitFor(); const keys = await book.locator('.kn').count() > 0; if (keys) { assert.ok(await book.locator('.kn li').first().isVisible()); await book.locator('.kn-earlier>summary').click(); }
+  // Where a book has key points, its full notes follow them, open, in the page's own layout.
+  await book.locator('.pd-dressed').waitFor(); if (await book.locator('.kn').count()) assert.ok(await book.locator('.kn li').first().isVisible());
   const text = book.locator(dsm ? '.reader article p' : '.reader-opening,.classroom-topic-body p').first(); await text.waitFor();
   const look = await frame().evaluate(() => {
     const box = s => document.querySelector(s).getBoundingClientRect(), page = box('#viewport'), column = box('.reader-shell,.reader');
     const buttons = [...document.querySelectorAll('.top-end button,body>header>div:last-child button')].filter(b => b.offsetWidth);
     return {
       modes:[...document.querySelectorAll('.pd-modes button')].map(b => b.textContent + b.getAttribute('aria-pressed')).join(),
-      title:box('.reader-title,.reader>h1').top, size:parseFloat(getComputedStyle(document.querySelector('.classroom-topic-body>p,.reader article>p')).fontSize),
+      title:box('.reader-title,.reader>h1').top, size:parseFloat(getComputedStyle(document.querySelector('.classroom-topic-body>p,.reader article>p:not(.kn p)')).fontSize),
       dim:[...document.querySelectorAll('.top-start button,.reader-meta-row span,.reader>.meta span')].filter(e => e.offsetWidth).map(e => { const c = v => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); return [...x.getImageData(0,0,1,1).data].slice(0,3).map(n => (n /= 255) <= .03928 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4).reduce((t,n,i) => t + n * [.2126,.7152,.0722][i],0); }, a = c(getComputedStyle(e).color), b = c(getComputedStyle(document.body).backgroundColor); return (Math.max(a,b) + .05) / (Math.min(a,b) + .05); }).reduce((a,b) => Math.min(a,b),21),
       off:Math.abs((column.left - page.left) - (page.right - column.right)), over:document.documentElement.scrollWidth - innerWidth,
       named:buttons.every(b => (b.getAttribute('aria-label') || b.textContent).trim()), words:buttons.map(b => b.dataset.word).join(),
@@ -76,11 +76,11 @@ async function read(browser, id) {
   await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 76); await page.keyboard.press('Control+\\'); await page.waitForFunction(() => document.querySelector('.desktop-rail').offsetWidth === 0);
   if (!dsm) {
     // The list follows the reader, and a chapter with one module opens straight to its topics.
-    const third = async () => { await resized(frame()); await frame().evaluate(() => { const t = document.querySelectorAll('.kn-mark')[1] || document.querySelectorAll('.classroom-topic')[2]; dispatchEvent(new WheelEvent('wheel')); scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}).catch(async error => { throw new Error('no current topic: '+JSON.stringify(await frame().evaluate(() => ({scrollY,height:document.documentElement.scrollHeight,tops:[...document.querySelectorAll('.classroom-topic')].slice(0,4).map(t => Math.round(t.getBoundingClientRect().top)),rows:document.querySelectorAll('.study-topic').length,current:document.querySelectorAll('.study-topic[aria-current]').length})))+' '+error.message); }); };
+    const third = async () => { await resized(frame()); await frame().evaluate(() => { const t = document.querySelectorAll('.classroom-topic')[2]; dispatchEvent(new WheelEvent('wheel')); scrollTo({top:scrollY + t.getBoundingClientRect().top - 90,behavior:'instant'}); }); await frame().waitForFunction(() => document.querySelectorAll('.study-topic[aria-current]').length === 1, null, {timeout:3000}).catch(async error => { throw new Error('no current topic: '+JSON.stringify(await frame().evaluate(() => ({scrollY,height:document.documentElement.scrollHeight,tops:[...document.querySelectorAll('.classroom-topic')].slice(0,4).map(t => Math.round(t.getBoundingClientRect().top)),rows:document.querySelectorAll('.study-topic').length,current:document.querySelectorAll('.study-topic[aria-current]').length})))+' '+error.message); }); };
     await third();
     await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic[open]').count(), 0); await book.locator('.pd-fold').evaluate(b => b.click()); assert.equal(await book.locator('.classroom-topic:not([open])').count(), 0);
     // Folding takes the reader to the top of the page, where a book may have a figure before its first topic. Go back down once it has.
-    await frame().waitForFunction(() => { const t = document.querySelectorAll('.kn-mark')[1] || document.querySelectorAll('.classroom-topic')[2], off = t.getBoundingClientRect().top - 90; if (Math.abs(off) > 4) { scrollTo({top:scrollY + off,behavior:'instant'}); return false; } return document.querySelectorAll('.study-topic[aria-current]').length === 1; }, null, {timeout:5000,polling:150});
+    await frame().waitForFunction(() => { const t = document.querySelectorAll('.classroom-topic')[2], off = t.getBoundingClientRect().top - 90; if (Math.abs(off) > 4) { scrollTo({top:scrollY + off,behavior:'instant'}); return false; } return document.querySelectorAll('.study-topic[aria-current]').length === 1; }, null, {timeout:5000,polling:150});
     await toggle.click(); await list.waitFor(); await book.locator('.study-chapter:nth-of-type(2)>summary').click(); assert.ok(await book.locator('.study-chapter:nth-of-type(2) :is(.study-topic,.study-module>summary):visible').count());
     await book.locator('.study-topic[aria-current]').click(); await gone();
   }
@@ -90,7 +90,7 @@ async function read(browser, id) {
   assert.ok((dsm || beside.length) && beside.every(Boolean), 'diagrams beside the key points: ' + beside);
 
   // What the reader does is still saved by the book itself.
-  await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = (document.querySelector('.classroom-topic-body p[data-para],.kn-earlier article p[data-para]') || document.querySelector('article p[data-para]')), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });
+  await frame().evaluate(() => { scrollTo({top:0,behavior:'instant'}); const p = (document.querySelector('.classroom-topic-body p[data-para],.kn~p[data-para]') || document.querySelector('article p[data-para]')), r = document.createRange(), t = p.firstChild; r.setStart(t,0); r.setEnd(t,20); getSelection().removeAllRanges(); getSelection().addRange(r); document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); document.dispatchEvent(new Event('selectionchange')); });
   await book.locator('#highlightAction').click(); await book.locator('#viewport mark').first().waitFor();
   await book.locator('#bookmarkBtn').click();
   await book.locator(dsm ? '#markBtn' : '.pd-mark').click(); await page.waitForTimeout(60);
@@ -123,7 +123,6 @@ async function reveal(browser, id) {
   const page = await ctx.newPage(), problems = []; page.on('pageerror', error => problems.push(error.message)); page.setDefaultTimeout(20000);
   await page.goto(base + '#companion/' + id); await page.waitForFunction(() => document.querySelector('#companionWorkspace.has-reader-bar:not(.is-opening)'));
   await page.frameLocator('#companionFrame').locator('#continueBtn').click(); await page.waitForTimeout(900);
-  const earlier = page.frameLocator('#companionFrame').locator('.kn-earlier>summary'); if (await earlier.count()) { await earlier.click(); await page.waitForTimeout(300); }
   const frame = page.frames().find(f => new URL(f.url()).pathname.endsWith(id + '.html'));
   const start = await frame.evaluate(() => ({waiting:PsychDeskType.pending(),pieces:document.querySelectorAll('#viewport :is(.classroom-topic-body>p,.reader article>p) :not(b,strong,em,i,mark)').length}));
   assert.ok(start.waiting > 2, 'text waits below'); assert.equal(start.pieces, 0, 'no letters wrapped');

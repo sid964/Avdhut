@@ -331,7 +331,7 @@ A disorder of regulation of use, shown by at least two of three features.
 - Impaired control: Over onset, amount, context or ending of use.
 - Increasing priority: Use comes before other activities and health.
 - Physiological features: Tolerance, withdrawal, or use to prevent withdrawal.
-- Duration: Usually at least 12 months, or 1 month if use is daily or almost daily.
+- Duration: Usually at least 12 months, or 3 months if use is daily or almost daily.
 ? Which two diagnoses in ICD-11 correspond roughly to DSM-5 substance use disorder? = Harmful pattern of use, and dependence.
 @ Intoxication, withdrawal and induced disorders
 These describe states that follow use or its reduction.

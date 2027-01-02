@@ -12,7 +12,7 @@
  const part=()=>dsm?(screen==='reader'?current:null):currentPart;
  const LINE=140; // The topic that crosses this line is the one being read. reader-frame.js uses it too.
  const MARKS={
-  learn:'.kn-mark[id],.classroom-topic[id],.deep-topic[id],.study-section-title[id],:is(#guide-copy,.kn-earlier>article)>:is(h2,.point,.figure,.takeaway)',
+  learn:'.kn-mark[id],.classroom-topic[id],.deep-topic[id],.study-section-title[id],#guide-copy>h2,#guide-copy>.point,#guide-copy>.figure,#guide-copy>.takeaway',
   revise:'#coreyRevision>h3,.revision-panel>h3,.pd-revision li,.reader article>.point',
   recall:'.self-check-item,.q'
  };
@@ -44,12 +44,12 @@
   const list=marks(),line=scrollY+LINE;let i=-1;
   while(i+1<list.length&&list[i+1].el.getBoundingClientRect().top<=LINE)i++;
   const [from,to]=stretch(list,i);
-  return {id:p.id,topic:i<0?'':list[i].key,into:Math.max(0,Math.min(1,(line-from)/(to-from))),mode:mode(),earlier:!!list[i]?.el.closest('.kn-earlier')};
+  return {id:p.id,topic:i<0?'':list[i].key,into:Math.max(0,Math.min(1,(line-from)/(to-from))),mode:mode()};
  }
  // What this browser kept for a chapter, in today's form or in an older one.
  function saved(p){
   const place=state.places?.[p.id];
-  if(place&&typeof place==='object')return {id:p.id,topic:String(place.topic||''),into:Math.max(0,Math.min(1,+place.into||0)),mode:MARKS[place.mode]?place.mode:'',earlier:place.earlier===true};
+  if(place&&typeof place==='object')return {id:p.id,topic:String(place.topic||''),into:Math.max(0,Math.min(1,+place.into||0)),mode:MARKS[place.mode]?place.mode:''};
   // Earlier versions kept a percentage of the page (pixels in DSM-5). Leaving a book used to write
   // 100 over it, so 100 does not say where the reader was.
   const old=+(state.positions?.[p.id]??(!dsm&&state.resume?.partId===p.id?state.resume.percent:0))||0;
@@ -65,9 +65,6 @@
 
  function put(){
   if(!held||hidden()||part()?.id!==held.id)return;
-  // The earlier notes are closed until the reader was last in them. A place from before the key notes came does not
-  // say so; there the chapter opens at its key notes.
-  if(held.earlier){const old=view.querySelector('.kn-earlier');if(old)old.open=true;}
   if(held.start){
    const el=find(held.topic);
    if(el){for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.scrollIntoView({block:'start',behavior:'instant'});}
@@ -88,7 +85,7 @@
  const settle=()=>{if(!moved&&!touched)put();};
  function hold(place){
   held=place;moved=false;touched=false;away=false;width=innerWidth;since=performance.now();
-  if(!place.start&&place.percent==null&&place.pixels==null)here={id:place.id,topic:place.topic,into:place.into,mode:place.mode,earlier:place.earlier};
+  if(!place.start&&place.percent==null&&place.pixels==null)here={id:place.id,topic:place.topic,into:place.into,mode:place.mode};
   cancelAnimationFrame(due);due=0;
   held.waiting=!state.studyMode&&!setMode(place.mode); // Research Methods keeps its mode for the whole book.
   put();
@@ -101,7 +98,7 @@
   clearTimeout(timer);if(!unsaved||!here)return;unsaved=false;
   const at=Date.now();
   if(!state.places||typeof state.places!=='object')state.places={};
-  state.places[here.id]={topic:here.topic,into:+here.into.toFixed(5),mode:here.mode,...here.earlier&&{earlier:true},at};
+  state.places[here.id]={topic:here.topic,into:+here.into.toFixed(5),mode:here.mode,at};
   state.resume={...state.resume,partId:here.id,percent:0,at};
   mark(at);save();
  }

@@ -1,4 +1,4 @@
-// The key notes of six books (key-notes/): shown first, the earlier notes kept below, and everything that leads to either.
+// The key points of six books (key-notes/): shown first, the full notes open below, and everything that leads to either.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {read,books}=require('../scripts/build-key-notes.cjs');
@@ -16,10 +16,10 @@ async function inside(page,book){
  return page.frames().find(f=>new URL(f.url()).pathname.endsWith(book+'.html'));
 }
 const visible=(page,css)=>page.locator(css).first().isVisible();
-// A mode is pressed where the book has its own buttons, and chosen through the frame where it has none.
+// The button a student presses: the book's own, or the one the frame adds.
 const mode=(page,name)=>page.evaluate(name=>{
- const own=[...document.querySelectorAll('#coreyModes button,.modebar [data-mode]')].find(b=>(b.dataset.coreyMode||b.dataset.mode)===name);
- if(own)own.click();else window.PsychDeskReaderFrame.mode(name);
+ const own=[...document.querySelectorAll('#coreyModes button,.modebar [data-mode],.pd-modes button')].filter(b=>(b.dataset.coreyMode||b.dataset.mode||b.dataset.pdMode)===name);
+ (own.find(b=>b.getClientRects().length)||own[0]).click();
 },name);
 
 async function look(browser,book,width){
@@ -28,22 +28,23 @@ async function look(browser,book,width){
  tab.on('pageerror',e=>faults.push(e.message));
  const part=FIRST[book],notes=read(book)[part],points=notes.flatMap(t=>t.g.flatMap(g=>g[1]));
  let page=await open(tab,book,part);
- // All of this chapter's points, in order, with their pages; the old notes are there, closed.
+ // All of this chapter's points, in order, with their pages; the full notes are on the same page, open, and one press away.
  const shown=await page.locator('.kn li').evaluateAll(list=>list.map(li=>[li.querySelector('p').textContent,li.querySelector('small')?.textContent.trim()||'']));
  assert.deepEqual(shown,points.map(([text,page,r])=>[text.replace(/\*/g,''),((page?'p. '+page:'')+(r?' ◆':'')).trim()]),book);
  assert.ok(await visible(page,'.kn li'),book+': key notes are not visible');
- assert.equal(await page.locator('.kn-earlier').evaluate(d=>d.open),false,book+': earlier notes start open');
- assert.ok(await page.locator('.kn-earlier p').count()>0,book+': the earlier notes are gone');
+ const full=await page.evaluate(()=>{const all=[...document.querySelectorAll('#guide-copy p')].filter(p=>!p.closest('.kn')&&p.getClientRects().length&&p.textContent.trim());return {words:all.map(p=>p.textContent).join(' ').split(/\s+/).length,after:all.every(p=>p.compareDocumentPosition(document.querySelector('.kn-full'))&2)};});
+ assert.ok(full.words>120,book+': only '+full.words+' words of full notes are open');assert.ok(full.after,book+': full notes above their heading');
+ const top=css=>page.evaluate(css=>{const r=document.querySelector(css).getBoundingClientRect();return r.top>-5&&r.top<innerHeight*.5;},css);
+ assert.equal(await top('.kn-full'),false,book+': nothing to go to');await page.evaluate(()=>{dispatchEvent(new WheelEvent('wheel'));document.querySelector('.kn-name button').click();});assert.equal(await top('.kn-full'),true,book+': the button does not lead to the full notes');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),book+': wider than the screen at '+width);
  const low=await page.evaluate(()=>{const g=getComputedStyle(document.querySelector('.kn li'));return parseFloat(g.fontSize);});assert.ok(low>=15,book+': text of '+low+' px');
 
  // Revise and Recall still show what they showed.
- await mode(page,'revise');assert.equal(await visible(page,'.kn'),false,book+': key notes stay in Revise');
+ await mode(page,'revise');assert.equal(await visible(page,'.kn')||await visible(page,'.kn-full'),false,book+': key points stay in Revise');
  assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#viewport :is(#coreyRevision li,.pd-revision li,.classroom-bullets li,.reader article .point)')].some(e=>e.getClientRects().length)),book+': Revise is empty');
- await mode(page,'recall');assert.equal(await visible(page,'.kn'),false,book+': key notes stay in Recall');
+ await mode(page,'recall');assert.equal(await visible(page,'.kn')||await visible(page,'.kn-full'),false,book+': key points stay in Recall');
  assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#viewport :is(.self-check-item,details.q)')].some(e=>e.getClientRects().length)),book+': Recall is empty');
  await mode(page,'learn');assert.ok(await visible(page,'.kn li'),book+': key notes do not come back');
- assert.equal(await page.locator('.kn-earlier').evaluate(d=>d.open),false,book+': earlier notes stay open after Revise');
 
  // A point can be marked, and the mark is there after a reload, in words that also cross a bold one.
  const quote=await page.evaluate(()=>{
@@ -58,21 +59,24 @@ async function look(browser,book,width){
  assert.equal(await marked(),quote,book+': the mark after a reload');
 
  if(book!=='dsm5-2013'){
-  // Links from the dictionary, the search and the concepts lead to earlier topics: that part opens and the topic is in view.
-  const old=await page.locator('.kn-earlier .classroom-topic').last().getAttribute('id');
+  // Links from the dictionary, the search and the concepts lead to topics of the full notes.
+  const old=await page.locator('.classroom-topic').last().getAttribute('id');
   page=await open(tab,book,part,old.replace('classroom-topic-',''));
-  await page.waitForFunction(id=>{const t=document.getElementById(id),r=t.getBoundingClientRect();return document.querySelector('.kn-earlier').open&&r.height>0&&r.top>-40&&r.top<innerHeight;},old);
-  // Marked as studied there, the page is drawn again and the earlier notes stay open; after a reload the reader is back in them.
+  await page.waitForFunction(id=>{const t=document.getElementById(id),r=t.getBoundingClientRect();return r.height>0&&r.top>-40&&r.top<innerHeight;},old);
+  // Marked as studied there, the page is drawn again; after a reload the reader is back at that topic.
   await page.evaluate(()=>document.querySelector('#markReadBtn').click());await page.waitForFunction(()=>document.querySelector('#markReadBtn').getAttribute('aria-pressed')==='true');
-  assert.equal(await page.locator('.kn-earlier').evaluate(d=>d.open),true,book+': a redraw closes the earlier notes');
   await page.evaluate(id=>{dispatchEvent(new WheelEvent('wheel'));scrollTo({top:scrollY+document.getElementById(id).getBoundingClientRect().top-90,behavior:'instant'});},old);
-  await page.waitForFunction(()=>Object.values(parent.PsychDeskCore.getData().readers||{}).some(r=>Object.values(r.places||{}).some(p=>p.earlier)));
+  await page.waitForFunction(topic=>Object.values(parent.PsychDeskCore.getData().readers||{}).some(r=>Object.values(r.places||{}).some(p=>p.topic===topic)),old.replace('classroom-topic-',''));
   await tab.reload();page=await inside(tab,book);
   await page.waitForFunction(id=>{const r=document.getElementById(id).getBoundingClientRect();return r.height>0&&r.top>-40&&r.top<innerHeight;},old);
-  // The contents name the new topics; one of them leads to its place.
-  const names=await page.locator('.study-topic[data-study-part="'+part+'"]').allTextContents();
-  assert.deepEqual(names.map(s=>s.trim()),notes.length>1?notes.map(t=>t.t):notes[0].g.map(g=>g[0]),book+': contents');
-  const to=await page.locator('.study-topic[data-study-part="'+part+'"]').last().getAttribute('data-study-topic');
+  // The contents name the key points first and then every topic of the full notes, and say which one is being read.
+  const names=(await page.locator('.study-topic[data-study-part="'+part+'"]').allTextContents()).map(s=>s.trim());
+  assert.equal(names[0],'Key points',book+': contents');assert.ok(names.length>2&&names.length>await page.locator('.classroom-topic').count(),book+': contents name '+names.length+' places');
+  await page.waitForFunction(()=>document.querySelector('.study-topic[aria-current]'));
+  await page.evaluate(()=>{dispatchEvent(new WheelEvent('wheel'));scrollTo({top:scrollY+document.querySelector('.kn li').getBoundingClientRect().top-90,behavior:'instant'});});
+  await page.waitForFunction(()=>document.querySelector('.study-topic[aria-current]')?.textContent.trim()==='Key points');
+  // A link from Search leads to one heading of the key points.
+  const to=await page.locator('.kn-mark').last().getAttribute('id');
   page=await open(tab,book,part,to);
   await page.waitForFunction(id=>{const r=document.getElementById(id).getBoundingClientRect();return r.top>-5&&r.top<innerHeight;},to);
   const word=points[0][0].replace(/\*/g,'').split(' ').slice(0,4).join(' ');
@@ -90,6 +94,6 @@ async function look(browser,book,width){
   // A chapter without key notes stays as it was: its notes open, nothing above them.
   const tab=await browser.newPage();await tab.addInitScript(()=>{if(location.protocol!=='about:')localStorage.setItem('psychdesk-tour-v1','done');});const page=await open(tab,'psychopathology-9e','psych9-c02-m08');
   assert.equal(await page.locator('.kn').count(),0);assert.ok(await visible(page,'.classroom-topic'));
-  console.log('Key notes: six books, the earlier notes, modes, marks, links and search passed');
+  console.log('Key notes: six books, the full notes, modes, marks, links and search passed');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

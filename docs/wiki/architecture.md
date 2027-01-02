@@ -39,11 +39,10 @@ A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#mai
 
 ### Key notes
 
-Six books open with short points for exam study: headings, one fact to a line, the page of the book after it. `key-notes/<book>.js` (the text and `reader.js` in one file) loads before the reader draws, and the reader calls `PsychDeskKeyNotes.dress(part)` in the same step, so nothing flashes. The notes that were there before are moved into a closed "Earlier notes" below. They stay in their own sources, because Revise, Recall, practice questions, concepts and old links and highlights use them.
+Six books open with short points for exam study: headings, one fact to a line, the page of the book after it. `key-notes/<book>.js` (the text and `reader.js` in one file) loads before the reader draws, and the reader calls `PsychDeskKeyNotes.dress(part)` in the same step, so nothing flashes. Below the points, under "Full notes", comes the chapter as the book always drew it, open and unchanged: the explanations are there, and Revise, Recall, practice questions, concepts, links and highlights use them.
 
-- A part without key notes looks as it always did. `topics()`, `text()` and `search()` give the contents list, the highlighter and the book's search the new points.
+- A part without key notes looks as it always did. `topics()` puts one line, Key points, above the chapter's own topics in the contents; `text()` and `search()` give the highlighter and the book's search the points.
 - A point has `data-para` from 30000. A highlight is found again by its words, so points may be added or moved. Topic ids start with `key-` and come from the title: a changed title breaks links to it.
-- A place inside the earlier notes is saved with `earlier: true`, which opens them again. An older place has no such mark, and the chapter opens at its key notes.
 - ◆ marks a point whose passage was jumbled in the scanned text and was put back in order by reasoning. Check those against the book first.
 
 ## Data
@@ -54,7 +53,7 @@ Outside the record, and never in sync or in a backup: `autopilot/studio.js` prep
 
 ### Work done inside books
 
-`data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`, and `earlier: true` inside the earlier notes). It is part of the record, so it is in the backup, in sync, and separate for each account.
+`data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`). It is part of the record, so it is in the backup, in sync, and separate for each account.
 
 - A book gets its copy from `parent.PsychDeskReading.open(key)` and saves through it. `reader-place.js` keeps the place and marks `readAt`, `bookId` and `lastTitle`, which is what "Continue reading" uses.
 - Two copies are combined by `mergeReaderRecord()`: marks are joined, a removal is remembered (`itemChanges`), two different notes are both kept, the newest place wins.

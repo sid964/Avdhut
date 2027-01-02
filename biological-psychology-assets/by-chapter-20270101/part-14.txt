@@ -156,7 +156,7 @@ function renderStudySidebar(part){
  <div class="study-module-list">${c.modules.map(m=>`<details class="study-module" ${m.id===part.moduleId?'open':''}>
  <summary><span class="study-module-no">${escapeHTML(m.number)}</span><span class="study-module-title">${escapeHTML(m.title)}</span>${isDone(m.readingPartId)?'<span class="study-check" aria-label="Studied">✓</span>':''}</summary>
  <button type="button" class="study-module-open" data-study-part="${m.readingPartId}">Read module overview</button>
- <div class="study-topic-list">${(window.PsychDeskKeyNotes?.topics(m.readingPartId)||m.headings).map(h=>`<button type="button" class="study-topic ${m.id===part.moduleId?'study-topic-current-module':''}" data-study-part="${m.readingPartId}" data-study-topic="${h.id}" title="Go to ${escapeHTML(h.title)}"><span class="study-topic-dot" aria-hidden="true"></span><span>${escapeHTML(h.title)}</span></button>`).join('')}</div>
+ <div class="study-topic-list">${[...window.PsychDeskKeyNotes?.topics(m.readingPartId)||[],...m.headings].map(h=>`<button type="button" class="study-topic ${m.id===part.moduleId?'study-topic-current-module':''}" data-study-part="${m.readingPartId}" data-study-topic="${h.id}" title="Go to ${escapeHTML(h.title)}"><span class="study-topic-dot" aria-hidden="true"></span><span>${escapeHTML(h.title)}</span></button>`).join('')}</div>
  </details>`).join('')}</div></details>`).join('')}</nav>
  <div class="study-side-footer"><div class="study-side-progress"><span>Study progress</span><strong>${done} / ${PARTS.length} modules</strong></div><div class="study-side-track"><span style="width:${pct}%"></span></div></div>`;
  side.hidden=false;
