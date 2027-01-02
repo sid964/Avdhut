@@ -141,6 +141,11 @@
   if(key!==part){part=key;own='learn';spots={};shelf(false);}
   root.classList.toggle('pd-reading',on);root.classList.toggle('pd-learn',!has||mode()==='learn');
   if(on&&filtered())root.dataset.pdMode=own;else delete root.dataset.pdMode;
+  // In the books without modes of their own, Revise is the earlier notes without their long texts.
+  const earlier=$('.kn-earlier');if(earlier&&on&&filtered()){
+   if(own==='revise'){earlier.dataset.was??=earlier.open?'open':'';earlier.open=true;}
+   else if(earlier.dataset.was!=null){earlier.open=!!earlier.dataset.was;delete earlier.dataset.was;}
+  }
   for(const b of $$('.pd-modes button')){b.disabled=!has;b.setAttribute('aria-pressed',String(has&&b.dataset.pdMode===mode()));}
   const bar=$('.pd-modes');if(bar)bar.hidden=!has;
   if(on){page();cardActions();}
@@ -160,11 +165,11 @@
   const gallery=$('.module-diagrams'),notes=$('.classroom-module');
   if(!notes)return;
   if(gallery){
-   notes.after(gallery); // Each diagram is already beside its topic; the set follows the notes.
+   if(!notes.closest('.kn-earlier'))notes.after(gallery); // Each diagram is already beside its topic; the set follows the notes.
    const n=gallery.querySelectorAll('figure').length,b=make('pd-act','Go to all '+n+' diagrams','Diagrams · '+n,()=>{gallery.open=true;gallery.scrollIntoView({block:'start',behavior:'instant'});});row.append(b);
   }
   const topics=()=>$$('.classroom-topic'),fold=make('pd-act pd-fold','Collapse all topics','Collapse all',()=>{const open=topics().some(t=>t.open);$(open?'#collapseClassroom':'#expandClassroom')?.click();const label=open?'Expand all':'Collapse all';fold.textContent=label;fold.title=label+' topics';fold.setAttribute('aria-label',label+' topics');});
-  row.append(fold);
+  const earlier=$('.kn-earlier>summary');if(earlier)earlier.after(fold);else row.append(fold); // Key notes have nothing to fold.
   // Psychopathology keeps its revision list at the end of the page. Revise opens it on its own.
   const recap=$$('.module-recap').find(d=>/^\s*REVISE/.test(d.textContent));if(recap){recap.classList.add('pd-revision');recap.closest('.reader-copy')?.classList.add('has-revision');}
  }
@@ -206,7 +211,7 @@
    small.textContent=gone&&chapter&&!chapter.hidden?chapter.textContent.trim():on&&section?section.textContent.trim():place;
   }
   const line=$('#footer .progress-track span');if(line){const max=root.scrollHeight-innerHeight;line.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';}
-  const topics=$$('.classroom-topic');if(!topics.length)return;
+  const topics=$$('.kn-mark,.classroom-topic').filter(t=>!t.parentElement.closest('details:not([open])'));if(!topics.length)return;
   let now=null;if(topics[0].offsetParent)for(const t of topics){if(t.getBoundingClientRect().top>140)break;now=t;}
   const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied&&(!id||$('.study-topic[aria-current]')))return;spied=id;
   for(const b of $$('.study-topic[aria-current]'))b.removeAttribute('aria-current');

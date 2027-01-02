@@ -51,7 +51,7 @@ async function quickChecks(){
  for(const f of files.filter(f=>/\.(?:json|webmanifest)$/.test(f)))try{JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));}catch(error){bad.push(f+': '+error.message);}
  await pool(Math.max(2,os.cpus().length),files.filter(f=>/\.[cm]?js$/.test(f)).map(f=>()=>new Promise(done=>{let out='';const c=spawn(process.execPath,['--check',f],{cwd:root});c.stderr.on('data',d=>{out+=d;});c.on('close',code=>{if(code)bad.push(out.trim());done();});})));
  report('syntax of every script and data file',!bad.length,bad.join('\n\n'),Date.now()-from);
- await pool(4,[...['styles','notes','search','topics','practice','concepts-notes','offline'].map(g=>()=>run('generated: '+g,process.execPath,['scripts/build-'+g+'.cjs','--check'])),
+ await pool(4,[...['styles','notes','search','key-notes','topics','practice','concepts-notes','offline'].map(g=>()=>run('generated: '+g,process.execPath,['scripts/build-'+g+'.cjs','--check'])),
   ()=>run('versions',process.execPath,['scripts/lock-versions.cjs','--check'])]);
  const tests=files.filter(f=>/^(?:tests|functions\/tests)\/[^/]+\.test\.[cm]js$/.test(f));
  await run('unit tests ('+tests.length+' files)',process.execPath,['--test','--test-reporter=dot',...tests]);

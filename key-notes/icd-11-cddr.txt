@@ -1,0 +1,354 @@
+// Key notes: ICD-11 CDDR (World Health Organization). In our own words, for exam study. Made into key-notes/icd-11-cddr.js by scripts/build-key-notes.cjs.
+// = reading part   @ topic | code or chapter | pages   # heading   - point | page (R: the scanned text was jumbled, put back in order)
+= icd-11-cddr-ch01-m01
+@ How the ICD-11 differs from DSM-5 | M.Phil. overview | 
+# Remember
+- ICD-11 gives "essential (required) features" as guidance and leaves more to clinical judgement. DSM-5 counts symptoms with strict cut-offs. |
+- Each disorder also has: additional clinical features, boundary with normality, course, and boundaries with other disorders. |
+# New or changed in ICD-11
+- New: complex PTSD (6B41), prolonged grief disorder (6B42), gaming disorder (6C51), compulsive sexual behaviour disorder (6C72), body integrity dysphoria (6C21), olfactory reference disorder (6B22). |
+- Personality disorder is one diagnosis rated by severity, with trait domains instead of separate types. | 554
+- Schizophrenia has no subtypes; symptoms are rated on scales instead. | 191
+- Bodily distress disorder replaces the somatoform disorders. | 429
+- Hypochondriasis and the body-focused disorders are in the obsessive-compulsive group. | 317
+= icd-11-cddr-ch02-m01
+@ Disorders of intellectual development | 6A00 | 92–111
+# Required
+- Significant limits in intellectual functioning and in adaptive behaviour, each about 2 or more standard deviations below the mean (below the 2.3rd percentile). | 92
+- Onset in the developmental period. | 93
+# Severity
+- Mild, moderate, severe, profound, or provisional. Mild: about 2 to 3 standard deviations below the mean. | 93
+@ Autism spectrum disorder | 6A02 | 124–134
+# Required
+- Lasting deficits in social communication and reciprocal social interaction. | 124
+- Behaviour, interests or activities that stay narrow, repeat themselves and resist change. | 124
+- Onset in the developmental period, with significant impairment. | 124
+# Remember
+- Coded with or without a disorder of intellectual development, and by level of functional language. | 126
+@ Developmental learning disorder | 6A03 | 134–139
+# Required
+- Significant limits in reading, writing or arithmetic, markedly below what is expected for age, despite appropriate instruction. | 134
+@ Attention deficit hyperactivity disorder | 6A05 | 142–149
+# Required
+- Lasting inattention and/or hyperactivity-impulsivity, for example over at least 6 months, outside the normal limits for age. | 142
+- Evidence of symptoms before age 12, in several situations or settings. | 143
+# Different from DSM-5
+- No fixed number of symptoms: "several" are required. DSM-5 needs 6 (5 from age 17). | 142
+@ Tourette syndrome | 8A05.00 | 154–157
+# Required
+- Both motor and phonic tics for at least 1 year, with onset in the developmental period. | 154
+# Remember
+- The tic disorders belong to the chapter on the nervous system and are listed here as well. |
+= icd-11-cddr-ch03-m01
+@ Schizophrenia | 6A20 | 162–170
+# Required
+- At least 2 symptoms, most of the time for 1 month or more. | 162
+- At least 1 must come from: a) persistent delusions, b) persistent hallucinations, c) disorganized thinking, d) experiences of influence, passivity or control. | 162
+- Others: e) negative symptoms, f) grossly disorganized behaviour, g) psychomotor disturbances such as catatonia. | 163
+- Not due to another medical condition or a substance. | 163
+# Different from DSM-5
+- Duration is 1 month (DSM-5: continuous signs for 6 months). | 162
+- Experiences of influence, passivity or control are a symptom of their own. | 163
+- Loss of functioning is not required. |
+@ Schizoaffective disorder | 6A21 | 170–176
+# Required
+- All requirements for schizophrenia are met at the same time as a moderate or severe depressive, manic or mixed episode. | 170
+- Both last at least 1 month, and begin together or within a few days of each other. | 171
+# Different from DSM-5
+- It describes the current episode. DSM-5 looks at the whole course and needs 2 weeks of psychosis without a mood episode. |
+@ Schizotypal disorder | 6A22 | 177–179
+# Required
+- Lasting unusual speech, perceptions, beliefs and behaviours that are too mild for schizophrenia, for example for at least 2 years. | 177
+# Different from DSM-5
+- Here it is a psychotic disorder. In DSM-5 it is a personality disorder. | 177
+@ Acute and transient psychotic disorder | 6A23 | 180–184
+# Required
+- Psychosis that appears within 2 weeks, without a prodrome. | 180
+- Symptoms change rapidly in nature and intensity, even within a day. | 180
+- No negative symptoms. Lasts up to 3 months, most often a few days to 1 month. | 180
+@ Delusional disorder | 6A24 | 185–188
+# Required
+- One delusion or a set of related delusions for at least 3 months, without a mood episode. | 185
+# Different from DSM-5
+- DSM-5 needs only 1 month. |
+= icd-11-cddr-ch04-m01
+@ Catatonia | 6A40, 6A41, 6E69 | 202–207
+# Required
+- Three or more symptoms of decreased, increased or abnormal psychomotor activity. | 202
+# Types
+- Associated with another mental disorder (6A40), induced by substances or medications (6A41), or secondary to a medical condition (6E69). | 203
+# Different from DSM-5
+- An independent group of its own. In DSM-5 it is mainly a specifier. |
+= icd-11-cddr-ch05-m01
+@ Depressive episode | no code of its own | 212–217
+# Required
+- At least 5 of 10 symptoms, most of the day, nearly every day, for at least 2 weeks. At least 1 from the affective cluster. | 212
+- Affective: depressed mood, less interest or pleasure. | 212
+- Cognitive-behavioural: poor concentration, low self-worth or guilt, hopelessness, thoughts of death or suicide. | 212
+- Neurovegetative: sleep, appetite or weight, psychomotor change, low energy. | 212
+# Different from DSM-5
+- Hopelessness is an extra symptom: 10 instead of 9. |
+@ Manic episode | no code of its own | 217–220
+# Required
+- Extreme mood (euphoria, irritability, expansiveness) and increased activity or energy, for at least 1 week unless shortened by treatment. | 217
+- Several further symptoms, such as rapid speech, flight of ideas, grandiosity, less need for sleep, distractibility, reckless behaviour. | 217
+@ Mixed episode | no code of its own | 220–222
+# Required
+- Several prominent manic and depressive symptoms together or in rapid alternation, for at least 2 weeks. | 220
+# Different from DSM-5
+- A separate episode. DSM-5 has only the specifier "with mixed features". |
+@ Hypomanic episode | no code of its own | 222–224
+# Required
+- Elevated mood or irritability and increased activity for at least several days, without marked impairment. | 222
+# Different from DSM-5
+- DSM-5 sets at least 4 days. |
+@ Bipolar type I disorder | 6A60 | 225–229
+# Required
+- At least 1 manic or mixed episode. | 225
+@ Bipolar type II disorder | 6A61 | 230–239
+# Required
+- At least 1 hypomanic and at least 1 depressive episode; no manic or mixed episode. | 230
+@ Cyclothymic disorder | 6A62 | 240–243
+# Required
+- Mood instability for 2 years or more, with many hypomanic and depressive periods on more days than not. | 240
+@ Single episode and recurrent depressive disorder | 6A70, 6A71 | 244–254
+# Required
+- 6A70: 1 depressive episode, no manic, mixed or hypomanic episodes. | 244
+- 6A71: at least 2 depressive episodes, with several months between them in which mood was not clearly disturbed. | 246
+@ Dysthymic disorder | 6A72 | 255–258
+# Required
+- Depressed mood for 2 years or more, most of the day, more days than not. | 255
+@ Mixed depressive and anxiety disorder | 6A73 | 258–260
+# Required
+- Depressive and anxiety symptoms for 2 weeks or more; neither is enough for its own diagnosis. | 258
+# Different from DSM-5
+- DSM-5 has no such disorder. |
+@ Premenstrual dysphoric disorder | GA34.41 | 261–263
+# Required
+- Mood, somatic or cognitive symptoms in most menstrual cycles of the past year; they start several days before menses and are nearly absent about 1 week after. | 261
+= icd-11-cddr-ch06-m01
+@ Generalized anxiety disorder | 6B00 | 266–270
+# Required
+- General apprehensiveness ("free-floating anxiety") or excessive worry about several areas of life. | 266
+- With symptoms such as muscle tension, restlessness, autonomic overactivity, poor sleep, for at least several months, more days than not. | 266
+# Different from DSM-5
+- DSM-5 always needs worry, and for at least 6 months. |
+@ Panic disorder | 6B01 | 271–274
+# Required
+- Recurrent panic attacks, at least some of them unexpected. | 271
+- Followed by lasting concern about another attack, or behaviour to avoid one. | 272
+@ Agoraphobia | 6B02 | 275–279
+# Required
+- Fear in several situations where escape or help might be difficult, from fear of specific negative outcomes. | 275
+@ Specific phobia | 6B03 | 280–283
+# Required
+- Excessive fear of a specific object or situation, out of proportion to the danger, for at least several months. | 280
+@ Social anxiety disorder | 6B04 | 284–288
+# Required
+- Fear in social situations of being negatively evaluated by others, for at least several months. | 284
+@ Separation anxiety disorder | 6B05 | 289–292
+# Required
+- Excessive fear of separation from attachment figures. In adults this is most often a spouse, partner or children. | 289
+@ Selective mutism | 6B06 | 293–296
+# Required
+- Speaks in some situations but consistently not in others, for at least 1 month, not only the first month of school. | 293
+= icd-11-cddr-ch07-m01
+@ Obsessive-compulsive disorder | 6B20 | 300–307
+# Required
+- Persistent obsessions and/or compulsions. | 300
+- Time-consuming (for example more than 1 hour a day) or cause significant distress or impairment. | 300
+@ Body dysmorphic disorder | 6B21 | 308–313
+# Required
+- Preoccupation with perceived defects in appearance that others hardly notice, with self-consciousness and repetitive, camouflaging or avoiding behaviour. | 308
+@ Olfactory reference disorder | 6B22 | 314–316
+# Required
+- Preoccupation with emitting a foul body odour or breath that others do not notice, often with ideas of self-reference. | 314
+# Different from DSM-5
+- Not a separate disorder in DSM-5. |
+@ Hypochondriasis (health anxiety disorder) | 6B23 | 317–321
+# Required
+- Lasting preoccupation or fear of having a serious illness, with excessive health behaviours or avoidance. | 317
+# Different from DSM-5
+- Listed here with the obsessive-compulsive disorders; DSM-5 lists illness anxiety disorder with the somatic symptom disorders. |
+@ Hoarding disorder | 6B24 | 322–326
+# Required
+- Possessions clutter living spaces so that use or safety is compromised, from amassing items and difficulty discarding them. | 322
+@ Trichotillomania and excoriation disorder | 6B25.0, 6B25.1 | 327–333
+# Required
+- Recurrent hair pulling (or skin picking), failed attempts to stop, and significant hair loss (or skin lesions). | 327
+= icd-11-cddr-ch08-m01
+@ Post-traumatic stress disorder | PTSD; 6B40 | 338–343
+# Required
+- Exposure to an extremely threatening or horrific event. | 339
+- All 3 core elements for at least several weeks: | 339
+- 1. Re-experiencing in the present: vivid memories, flashbacks or nightmares. | 339
+- 2. Deliberate avoidance of reminders. | 339
+- 3. Persistent sense of heightened current threat, such as hypervigilance or startle. | 339
+# Different from DSM-5
+- Three core elements instead of 20 symptoms in 4 clusters; remembering without re-experiencing in the present is not enough. | 339
+@ Complex post-traumatic stress disorder | 6B41 | 344–347
+# Required
+- All 3 core elements of PTSD, most often after prolonged or repeated events from which escape is difficult, such as torture or childhood abuse. | 344
+- Plus 3 "disturbances in self-organization": problems in affect regulation, a negative self-concept (shame, guilt, failure), and difficulty in relationships. | 345
+# Different from DSM-5
+- Not a diagnosis in DSM-5. |
+@ Prolonged grief disorder | 6B42 | 348–351
+# Required
+- Pervasive longing for or preoccupation with a deceased person, with intense emotional pain. | 349
+- Lasts more than 6 months and clearly exceeds the norms of the culture. | 349
+@ Adjustment disorder | 6B43 | 352–354
+# Required
+- Reaction to a stressor, usually within 1 month, with preoccupation with the stressor and failure to adapt. | 352
+- Resolves within 6 months after the stressor has ended. | 352
+# Different from DSM-5
+- DSM-5: within 3 months of the stressor. |
+@ Reactive attachment disorder | 6B44 | 355–357
+# Required
+- After grossly insufficient care: inhibited, emotionally withdrawn behaviour, with little seeking of comfort. | 355
+@ Disinhibited social engagement disorder | 6B45 | 358–360
+# Required
+- After grossly insufficient care: approaches unfamiliar adults without reserve. | 358
+@ Acute stress reaction | QE84 | 361–364
+# Remember
+- Not a disorder in ICD-11: a normal response that fades within days. In DSM-5 acute stress disorder is a diagnosis. | 361
+= icd-11-cddr-ch09-m01
+@ Dissociative neurological symptom disorder | 6B60 | 366–372
+# Required
+- Involuntary disruption of motor, sensory or cognitive functions for at least several hours that does not fit a recognized neurological disease. | 366
+# Different from DSM-5
+- DSM-5 calls it conversion disorder and lists it with the somatic symptom disorders. |
+@ Dissociative amnesia | 6B61 | 373–377
+# Required
+- Cannot recall important autobiographical memories, usually traumatic or stressful, beyond ordinary forgetting. With or without dissociative fugue. | 373
+@ Trance disorder and possession trance disorder | 6B62, 6B63 | 378–381
+# Required
+- Trance: narrowed awareness and a small repertoire of movements, without another identity. | 378
+- Possession trance: the person's identity is replaced by an external "possessing" identity. | 378
+- Both are involuntary and not part of an accepted cultural or religious practice. | 378
+@ Dissociative identity disorder and the partial form | 6B64, 6B65 | 382–390
+# Required
+- 6B64: 2 or more personality states that recurrently take executive control, with amnesia. | 382
+- 6B65 (partial): one state is dominant and others only intrude. | 387
+@ Depersonalization-derealization disorder | 6B66 | 391–394
+# Required
+- Lasting or recurrent depersonalization, derealization or both, while reality testing remains intact. | 391
+= icd-11-cddr-ch10-m01
+@ Anorexia nervosa | 6B80 | 397–404
+# Required
+- Significantly low body weight: BMI below 18.5 in adults, or below the 5th percentile for age in children. | 398
+- Behaviour to prevent normal weight, and overvaluation of (or wrong belief about) low weight or shape. | 398
+# Specify
+- Significantly low weight: BMI 18.5 to 14.0. Dangerously low: below 14.0. | 399
+- Restricting or binge-purge pattern. | 400
+# Different from DSM-5
+- Rapid loss, more than 20% of body weight within 6 months, can replace the low-weight rule. | 398
+@ Bulimia nervosa | 6B81 | 404–407
+# Required
+- Binge eating and compensatory behaviour, for example once a week or more for at least 1 month. | 404
+- Self-evaluation tied to weight or shape. No significantly low weight. | 405
+# Different from DSM-5
+- DSM-5: once a week for 3 months. |
+@ Binge-eating disorder | 6B82 | 407–410
+# Required
+- Frequent binge eating without regular compensatory behaviour, with marked distress. | 408
+# Different from DSM-5
+- The amount eaten may be normal: loss of control is what counts. |
+@ Avoidant-restrictive food intake disorder | 6B83 | 410–413
+# Required
+- Avoids or restricts food, causing weight loss, nutritional deficiency or impairment, but without concern about weight or shape. | 411
+= icd-11-cddr-ch11-m01
+@ Enuresis and encopresis | 6C00, 6C01 | 421–426
+# Required
+- Enuresis: repeated voiding of urine into bed or clothes, from about 5 years of age. | 421
+- Encopresis: passage of faeces in inappropriate places at least once per month, from about 4 years of age. | 424
+= icd-11-cddr-ch12-m01
+@ Bodily distress disorder | 6C20 | 429–434
+# Required
+- Distressing bodily symptoms, usually several, most days for at least several months. | 430
+- Excessive attention to them that medical reassurance does not relieve. | 430
+# Specify
+- Mild, moderate or severe. | 431
+@ Body integrity dysphoria | 6C21 | 435–438
+# Required
+- Intense, lasting desire to become physically disabled, with onset by early adolescence. | 435
+= icd-11-cddr-ch13-m01
+@ Substance dependence and harmful pattern of use | 6C4x.1, 6C4x.2 | 455–468
+# Required
+- Dependence, 2 or more of 3: impaired control, increasing precedence of use over other things, physiological features (tolerance, withdrawal). | 463
+- Usually over at least 12 months, or 3 months if use is continuous (daily or almost daily). | 464
+- Harmful pattern: use has damaged the person's health or the health of others, without dependence. | 459
+# Different from DSM-5
+- ICD-11 keeps harmful use and dependence apart. DSM-5 has one substance use disorder with 11 criteria. |
+@ Gambling disorder and gaming disorder | 6C50, 6C51 | 507–514
+# Required
+- All 3: impaired control, increasing priority over other activities, and continuing despite negative consequences. | 507
+- Usually over 12 months. | 507
+# Different from DSM-5
+- Gaming disorder is official here; DSM-5 lists internet gaming only for further study. |
+= icd-11-cddr-ch14-m01
+@ Pyromania and kleptomania | 6C70, 6C71 | 520–525
+# Required
+- Recurrent failure to control the impulse to set fires or to steal, without a clear motive, with tension before and relief or pleasure after. | 520
+@ Compulsive sexual behaviour disorder | 6C72 | 526–529
+# Required
+- Failure to control repetitive sexual impulses over, for example, 6 months or more, with distress or impairment. Distress from moral judgement alone is not enough. | 526
+@ Intermittent explosive disorder | 6C73 | 530–534
+# Required
+- Recurrent brief explosive episodes of verbal or physical aggression, out of proportion, from age 6. | 530
+= icd-11-cddr-ch15-m01
+@ Oppositional defiant disorder | 6C90 | 538–543
+# Required
+- Markedly defiant, disobedient behaviour for 6 months or more. | 538
+# Specify
+- With or without chronic irritability-anger, and with limited or typical prosocial emotions. | 539
+# Different from DSM-5
+- Chronic irritability is a specifier here; DSM-5 makes it a separate diagnosis, DMDD. |
+@ Conduct-dissocial disorder | 6C91 | 544–549
+# Required
+- Repeated violation of the rights of others or major social rules, for example over 1 year or more. | 544
+# Specify
+- Childhood onset (before 10 years) or adolescent onset. | 545
+= icd-11-cddr-ch16-m01
+@ Personality disorder | 6D10 | 553–571
+# Required
+- Lasting problems in the functioning of the self (identity, self-worth, self-direction) and/or in relationships. | 554
+- Persists over an extended time, for example 2 years or more. | 554
+- Shown in cognition, emotion and behaviour that are maladaptive across situations. | 554
+# Severity
+- Mild (6D10.0), moderate (6D10.1), severe (6D10.2). Personality difficulty is milder and not a disorder. | 556
+# Trait domains (6D11)
+- Negative affectivity, detachment, dissociality, disinhibition, anankastia. | 554
+- Anankastia: rigid standards of perfection and control. | 563
+- Borderline pattern (6D11.5) can be added. | 554
+# Different from DSM-5
+- DSM-5 keeps 10 separate types in 3 clusters. |
+= icd-11-cddr-ch17-m01
+@ Paraphilic disorders | 6D30–6D36 | 571–590
+# Required
+- Sustained, focused and intense sexual arousal, and the person has acted on it or is markedly distressed by it. | 572
+# Types
+- Exhibitionistic, voyeuristic, paedophilic, coercive sexual sadism, frotteuristic. | 572
+# Different from DSM-5
+- Arousal patterns between consenting adults (fetishism, masochism) are not named as disorders by themselves. |
+= icd-11-cddr-ch18-m01
+@ Factitious disorder | 6D50, 6D51 | 592–598
+# Required
+- Feigning, falsifying or inducing signs or symptoms in oneself (6D50) or in another person (6D51), with identified deception. | 593
+- Not only for obvious external rewards; that would be malingering. | 593
+= icd-11-cddr-ch19-m01
+@ Delirium | 6D70 | 602–608
+# Required
+- Disturbance of attention, orientation and awareness that develops within hours or days and fluctuates. | 602
+@ Mild neurocognitive disorder | 6D71 | 608–611
+# Required
+- Mild impairment in 1 or more cognitive domains, a decline from before, not severe enough to interfere much with daily activities. | 608
+@ Amnestic disorder | 6D72 | 612–617
+# Required
+- Prominent memory impairment without other significant cognitive impairment; poor learning of new information. | 612
+@ Dementia | 6D80–6D86 | 617–634
+# Required
+- Marked impairment in 2 or more cognitive domains that is a decline from before and interferes with independence. | 618
+# Causes
+- Alzheimer disease (6D80), cerebrovascular disease (6D81), Lewy body disease (6D82), frontotemporal (6D83), substances (6D84), other diseases (6D85). | 621
+# Different from DSM-5
+- DSM-5 calls it major neurocognitive disorder, and 1 impaired domain is enough. |

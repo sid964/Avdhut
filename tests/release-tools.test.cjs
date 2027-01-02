@@ -23,8 +23,15 @@ test('a release gets its versions, its styles and one new offline name, also whe
  assert.match(read('index.html'),/app\.js\?v=tools-1"/);assert.ok(read('index.html').includes(untouched),'an unchanged file keeps its version');
  assert.match(read('app.css'),/release-tools-test/);assert.equal(cache(),was+1);assert.match(first.said,new RegExp(was+' → '+(was+1)));
  add('app.js','\n// and again\n');const again=tool('prepare-release','tools-1','--base','main');assert.equal(again.code,0,again.said);assert.equal(cache(),was+1,'raised once');
- const checked=tool('verify');assert.equal(checked.code,0,checked.said);assert.match(checked.said,/All 10 checks passed/);
+ const checked=tool('verify');assert.equal(checked.code,0,checked.said);assert.match(checked.said,/All 11 checks passed/);
  assert.equal(git('log','--oneline').trim().split('\n').length,1,'it does not commit');clean();
+});
+test('a changed opener, reader or book text of the generated books gets a new address as well',()=>{
+ const address=()=>/open\.js\?v=([\w.-]+)"><\/script><script>openStudyNotes\('icd-11-cddr','([\w.-]+)','([\w.-]+)'/.exec(read('icd-11-cddr.html')).slice(1),[open,data,shell]=address();
+ add('study-notes/open.js','\n// changed\n');let r=tool('prepare-release','tools-2','--base','main');assert.equal(r.code,0,r.said);assert.deepEqual(address(),['tools-2',data,shell]);clean();
+ fs.writeFileSync(path.join(copy,'study-notes/source/icd-11-cddr.txt'),read('study-notes/source/icd-11-cddr.txt').replace(/ the /,' this '));
+ const corey='counseling-psychotherapy-corey-9e.html';fs.writeFileSync(path.join(copy,corey),read(corey).replace('<article class="reader-shell">','<article class="reader-shell" data-new>'));
+ r=tool('prepare-release','tools-2','--base','main');assert.equal(r.code,0,r.said);assert.deepEqual(address(),[open,'tools-2','tools-2']);clean();
 });
 test('wrong use changes nothing and ends with 2',()=>{
  add('app.js','\n// changed\n');const before=git('diff'),published=/app\.js\?v=([\w.-]+)/.exec(read('index.html'))[1];
@@ -43,7 +50,7 @@ test('verify names everything that is wrong, not only the first',()=>{
  assert.match(r.said,/world-ui\.js/);assert.match(r.said,/ok {5}generated: notes/);clean();
 });
 test('a generator asked to --check names the stale file and leaves it alone',()=>{
- for(const [script,file] of [['build-search','study-notes/search-index.json'],['build-topics','topic-index.js'],['build-practice','study-notes/practice-index.json'],['build-offline','offline-assets.js'],['build-concepts-notes','concepts/icd-11-cddr.json']]){
+ for(const [script,file] of [['build-search','study-notes/search-index.json'],['build-key-notes','key-notes/topics.json'],['build-topics','topic-index.js'],['build-practice','study-notes/practice-index.json'],['build-offline','offline-assets.js'],['build-concepts-notes','concepts/icd-11-cddr.json']]){
   assert.equal(tool(script,'--check').code,0,script);add(file,' ');const stale=read(file),r=tool(script,'--check');
   assert.equal(r.code,1,script);assert.match(r.said,new RegExp('Out of date: '+file+'. Run node scripts/'+script+'.cjs'));assert.equal(read(file),stale);
   assert.equal(tool(script).code,0);assert.equal(git('status','--porcelain').trim(),'','building puts it right');

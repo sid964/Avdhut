@@ -28,6 +28,9 @@ for(const [id,dir] of Object.entries({
  const data=html.split(id==='dsm5-2013'?'id="book-data" type="application/json">':'const psychdeskBookData = ')[1];
  index(id,JSON.parse(data.slice(0,data.indexOf('</script>')).split(/;\s*const COVER_ART/)[0].trim().replace(/;$/,'')));
 }
+// The key notes last: a chapter's first row stays the one it was.
+const keys=require('./build-key-notes.cjs');
+for(const id of keys.books)for(const t of keys.places(id)){rows.push([id,t.part,t.id,t.title]);terms.push([...new Set(tokens(t.words))].sort());}
 // A vocabulary with posting lists is smaller than repeating the keywords for every topic.
 const postings=new Map();
 terms.forEach((words,i)=>words.forEach(word=>{if(!postings.has(word))postings.set(word,[]);postings.get(word).push(i);}));

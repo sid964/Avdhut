@@ -117,7 +117,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
    const page=await open(1280,800),asked=[];page.on('request',r=>{if(/pictures-\d+/.test(r.url()))asked.push(r.url().match(/pictures-\d+/)[0]);});
    await page.goto(base+'biological-psychology-14e.html');await page.locator('.chapter-card').first().waitFor();assert.deepEqual(asked,[]);
    assert.ok(await page.evaluate(()=>document.documentElement.outerHTML.length)<8e6,'The pictures are not in the page');
-   await page.evaluate(()=>location.hash='read=bp14-m1-1');await page.locator('.classroom-topic').first().waitFor();
+   await page.evaluate(()=>location.hash='read=bp14-m1-1');await page.locator('.kn li').first().waitFor();
    await page.evaluate(()=>{document.querySelectorAll('#viewport details').forEach(d=>d.open=true);document.querySelector('#viewport .book-figure img').scrollIntoView();});
    await page.waitForFunction(()=>{const img=document.querySelector('#viewport .book-figure img');return img.complete&&img.naturalWidth>100&&/^data:image\/webp/.test(img.src);});
    assert.deepEqual([...new Set(asked)],['pictures-01']);assert.equal(asked.length,1,'One request for the chapter');

@@ -15,7 +15,9 @@ function loadSearchIndex(){
  if(indexPending)return indexPending;
  indexStatus='Loading book and concept titles…';
  const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
- indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7')]).then(([topics,books])=>{
+ // Key notes first, then the earlier topics. Without the first list Search still works.
+ indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7'),json('key-notes/topics.json').catch(()=>[])]).then(([earlier,books,key])=>{
+  const topics=[...key,...earlier];
   // The concept index names only the seven newer books; the Bookshelf names all twelve.
   const names=Object.fromEntries(books.map(b=>[b.id,window.PsychDeskBooks?.cover?.(b.id)?.name||b.name||b.id]));
   bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter,where:chapter+' · '+(names[book]||book)}));

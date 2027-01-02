@@ -21,8 +21,18 @@ if(taken.length)stop('The name '+name+' is already published for '+taken[0].spli
 
 const step=(script,...more)=>{const r=spawnSync(process.execPath,[at('scripts/'+script),...more],{cwd:root,encoding:'utf8'});if(r.status!==0)stop('Stopped at '+script+':\n'+(r.stderr||r.stdout||String(r.error)).trim(),1);return r.stdout.trim().split('\n').pop();};
 // Each of these reads what the ones before it wrote.
-for(const script of ['build-search','build-concepts-notes','build-topics','build-practice','build-offline','build-styles'])step(script+'.cjs');
-fs.writeFileSync(at('versions.lock.json'),lock);step('lock-versions.cjs','--bump',name);step('build-notes.cjs');const locked=step('lock-versions.cjs');
+for(const script of ['build-search','build-key-notes','build-concepts-notes','build-topics','build-practice','build-offline','build-styles'])step(script+'.cjs');
+fs.writeFileSync(at('versions.lock.json'),lock);step('build-notes.cjs');
+// The generated books load two files that are not in versions.lock.json: the notes (data) and the reader (shell).
+const V=/const V=\{data:'([^']*)',shell:'([^']*)'\}/,out=V.exec((()=>{try{return git('show',from+':scripts/build-notes.cjs').replace(/open:'[^']*',/,'');}catch{return '';}})()),here=V.exec(read('scripts/build-notes.cjs'));
+if(out&&here){
+ const touched=git('diff','--name-only',from,'--','study-notes').split('\n'),renew=(was,now,changed)=>changed&&was===now?name:now;
+ const data=renew(out[1],here[1],touched.some(f=>/^study-notes\/(?!search-|practice-|pages|books)[\w-]+\.json$/.test(f))),shell=renew(out[2],here[2],touched.includes('study-notes/shell.html'));
+ fs.writeFileSync(at('scripts/build-notes.cjs'),read('scripts/build-notes.cjs').replace(V,"const V={data:'"+data+"',shell:'"+shell+"'}"));
+}
+step('lock-versions.cjs','--bump',name);step('build-notes.cjs');const locked=step('lock-versions.cjs');
+const old=JSON.parse(lock),kept=Object.entries(JSON.parse(read('versions.lock.json'))).filter(([key,hash])=>old[key]&&old[key]!==hash);
+if(kept.length)stop('Changed, but still loaded under its published version: '+kept.map(([key])=>key).join(', '),1);
 const CACHE=/(const CACHE='[^']*?-v)(\d+)(')/,before=CACHE.exec(worker),now=CACHE.exec(read('sw.js'));if(!before||!now)stop('sw.js has no CACHE name that ends in a number.',1);
 const changed=git('diff','--name-only',from).split('\n').concat(git('ls-files','-o','--exclude-standard').split('\n')).filter(published);
 if(changed.length&&now[0]===before[0])fs.writeFileSync(at('sw.js'),read('sw.js').replace(CACHE,(all,head,number,end)=>head+(Number(number)+1)+end));

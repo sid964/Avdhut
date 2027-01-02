@@ -34,7 +34,17 @@ A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#mai
 | Counseling (Corey) | `counseling-psychotherapy-corey-9e.html` | `node scripts/build-notes.cjs` (it is also the template below) |
 | Seven newer books | `study-notes/source/*.txt`, `books.json`, `pages.json`, diagrams | `node scripts/build-notes.cjs` |
 | Research Methods (Singh) | `singh-research-methods.html` | by hand, same change as Corey |
+| Key notes of six books (Butcher, Sternberg, ICD-11, Barlow, DSM-5, Kalat) | `key-notes/<book>.txt`, drawn by `key-notes/reader.js` | `node scripts/build-key-notes.cjs`, then `build-topics.cjs` |
 | Biological Psychology, Psychopathology, DSM-5 | `*-assets/part-*.txt`, joined in the browser by `<book>.html` | by hand in the parts; keep the part count. Biological Psychology's pictures are beside them in `pictures-<chapter>.txt`. After any change to a part: `build-practice.cjs`, and `build-concepts.cjs` if a picture moved |
+
+### Key notes
+
+Six books open with short points for exam study: headings, one fact to a line, the page of the book after it. `key-notes/<book>.js` (the text and `reader.js` in one file) loads before the reader draws, and the reader calls `PsychDeskKeyNotes.dress(part)` in the same step, so nothing flashes. The notes that were there before are moved into a closed "Earlier notes" below. They stay in their own sources, because Revise, Recall, practice questions, concepts and old links and highlights use them.
+
+- A part without key notes looks as it always did. `topics()`, `text()` and `search()` give the contents list, the highlighter and the book's search the new points.
+- A point has `data-para` from 30000. A highlight is found again by its words, so points may be added or moved. Topic ids start with `key-` and come from the title: a changed title breaks links to it.
+- A place inside the earlier notes is saved with `earlier: true`, which opens them again. An older place has no such mark, and the chapter opens at its key notes.
+- ◆ marks a point whose passage was jumbled in the scanned text and was put back in order by reasoning. Check those against the book first.
 
 ## Data
 
@@ -44,7 +54,7 @@ Outside the record, and never in sync or in a backup: `autopilot/studio.js` prep
 
 ### Work done inside books
 
-`data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`). It is part of the record, so it is in the backup, in sync, and separate for each account.
+`data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`, and `earlier: true` inside the earlier notes). It is part of the record, so it is in the backup, in sync, and separate for each account.
 
 - A book gets its copy from `parent.PsychDeskReading.open(key)` and saves through it. `reader-place.js` keeps the place and marks `readAt`, `bookId` and `lastTitle`, which is what "Continue reading" uses.
 - Two copies are combined by `mergeReaderRecord()`: marks are joined, a removal is remembered (`itemChanges`), two different notes are both kept, the newest place wins.
@@ -57,4 +67,4 @@ Outside the record, and never in sync or in a backup: `autopilot/studio.js` prep
 
 ### Two indexes
 
-`study-notes/search-index.json` (titles, for Search) and `topic-index.js` (titles and words, for Look up in a book). Both are fetched on first use. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.
+`study-notes/search-index.json` (titles, for Search) and `topic-index.js` (titles and words, for Look up in a book). Both are fetched on first use. The key notes add `key-notes/topics.json` to the first, and their own rows at the end of the second. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.

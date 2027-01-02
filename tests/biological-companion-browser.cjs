@@ -19,7 +19,7 @@ const base=(process.env.BASE_URL||'http://127.0.0.1:8765/').replace(/\/$/,'');
    // The chapter is opened while only the first of the animation files has arrived.
    await page.waitForFunction(()=>window.gsap);assert.equal(await page.evaluate(()=>typeof window.SplitText),'undefined');
    await page.evaluate(()=>location.hash='read=bp14-m12-1');
-   await page.locator('.classroom-topic').first().waitFor();
+   await page.locator('.kn li').first().waitFor();await page.locator('.kn-earlier>summary').click();await page.locator('.classroom-topic').first().waitFor();
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))));
    assert.deepEqual(errors,[]);release();await page.waitForFunction(()=>window.SplitText);
    assert.equal(await page.locator('.classroom-topic').count(),11);
