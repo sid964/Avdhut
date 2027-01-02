@@ -59,11 +59,14 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
     let frame;for(let i=0;i<80&&!(frame=page.frames().find(f=>f!==page.mainFrame()&&f.url().includes('biopsychology')));i++)await page.waitForTimeout(100);
     await frame.waitForSelector('[data-read]');await page.waitForTimeout(1800);
     await frame.evaluate(()=>document.querySelector('[data-read]').click());await frame.waitForFunction(()=>window.SplitText&&window.CustomEase);await page.waitForTimeout(1800);
-    const both=await frame.evaluate(()=>new Promise(done=>{const seen=[];document.querySelector('#nextBtn').click();const t=performance.now();(function look(){
+    const both=await frame.evaluate(()=>new Promise(done=>{const seen=[];let left=0;
+     // The old page is gone after a moment, on a slow computer before the first picture. So its coming is noted.
+     new MutationObserver(list=>{for(const {addedNodes} of list)for(const el of addedNodes)if(el.classList?.contains('silk-ghost'))left++;}).observe(document.body,{childList:true});
+     document.querySelector('#nextBtn').click();const t=performance.now();(function look(){
      const ghost=document.querySelector('.silk-ghost>*'),now=document.querySelector('#viewport>*');
      if(ghost&&now)seen.push(Math.min(+getComputedStyle(ghost).opacity,+getComputedStyle(now).opacity));
-     if(performance.now()-t<900)requestAnimationFrame(look);else done([seen.length,Math.max(0,...seen)]);})();}));
-    assert.ok(both[0]>0,'The old page leaves with a transition');assert.ok(both[1]<.05,'Two pages are never readable at once: '+both[1]);
+     if(performance.now()-t<900)requestAnimationFrame(look);else done([left,Math.max(0,...seen)]);})();}));
+    assert.equal(both[0],1,'The old page leaves with a transition');assert.ok(both[1]<.05,'Two pages are never readable at once: '+both[1]);
     assert.deepEqual(page.errors,[]);await page.close();
    })()]);
   console.log('Transitions passed');

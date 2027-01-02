@@ -10,7 +10,16 @@ const PASSAGE = '.classroom-topic-body>p,.reader article p';
 
 async function context(browser, width, options = {}) {
   const ctx = await browser.newContext({viewport:{width,height:width<650?844:900},serviceWorkers:'block',...options});
-  await ctx.addInitScript(() => { localStorage.setItem('psychdesk-tour-v1','done'); });
+  await ctx.addInitScript(() => {
+    localStorage.setItem('psychdesk-tour-v1','done');
+    // A flight lasts a third of a second. On a busy computer it is over before the test can ask
+    // for it, so the page itself notes each one, with whether it lets clicks through.
+    window.flights = [];
+    addEventListener('DOMContentLoaded', () => new MutationObserver(list => {
+      for (const {addedNodes} of list) for (const el of addedNodes)
+        if (el.className === 'book-flight') flights.push(getComputedStyle(el).pointerEvents);
+    }).observe(document.body, {childList:true}));
+  });
   const page = await ctx.newPage();
   page.problems = [];
   page.on('pageerror', error => page.problems.push(error.message));
@@ -62,8 +71,8 @@ async function books(browser, width) {
   // Open, interrupt with Back during the flight, go Forward, then return.
   await cover.scrollIntoViewIfNeeded(); await cover.click();
   assert.match(await page.evaluate(() => location.hash), /^#companion\/counseling/); // routing is immediate
-  assert.equal(await page.locator('.book-flight').count(), 1);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.book-flight')).pointerEvents), 'none');
+  await page.waitForFunction(() => flights.length > 0);
+  assert.deepEqual(await page.evaluate(() => flights), ['none'], 'one flight, and it never catches a click');
   await page.waitForTimeout(200); await page.goBack();
   await page.locator('.desktop-bookshelf').waitFor({state:'visible'});
   await page.waitForTimeout(1200);
@@ -165,8 +174,8 @@ async function reduced(browser) {
   await page.goto(base); await page.locator('.book3d').first().waitFor(); await page.waitForTimeout(1800);
   assert.deepEqual(await page.evaluate(() => [!!window.gsap,!!window.PsychDeskSpring]), [false,false], 'no engine is downloaded');
   await page.locator('.desk-book-cover').first().click();
-  assert.equal(await page.locator('.book-flight').count(), 0);
   await page.locator('#companionWorkspace').waitFor({state:'visible'});
+  assert.deepEqual(await page.evaluate(() => flights), [], 'nothing flies');
   assert.deepEqual(page.problems, []);
   await ctx.close();
 }

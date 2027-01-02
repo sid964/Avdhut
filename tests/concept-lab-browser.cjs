@@ -7,6 +7,10 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
  const y=()=>page.evaluate(()=>Math.round(scrollY)),settle=ms=>page.waitForTimeout(ms);
+ // The memory game moves on by at most 0.05 s with each picture, so where pictures are slow it takes longer by the clock.
+ // It needs about 5 seconds of its own time and gets 10.
+ const asked=()=>page.waitForFunction(()=>{const now=performance.now(),own=window.ownTime||={last:now,ms:0};own.ms+=Math.min(50,now-own.last);own.last=now;
+  if(/number keys/.test(document.querySelector('.clab-say').textContent))return true;if(own.ms>10000)throw new Error('The memory game never asks for the digits');return false;},null,{timeout:120000});
  // The slider shows the same value for six frames in a row, so nothing is moving it.
  const still=()=>page.evaluate(()=>new Promise(done=>{let last,same=0;const look=()=>{const v=document.querySelector('.clab-panel input')?.value;same=v===last?same+1:0;last=v;same>5?done():requestAnimationFrame(look);};look();}));
  assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);assert.match(await page.textContent('.clab-hero'),new RegExp(require('../concepts/index.json').reduce((n,b)=>n+b.concepts.length,0).toLocaleString('en-US')+' concepts'));
@@ -40,7 +44,7 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
    const before=await page.textContent('.clab-panel dl');await range.press('Home');assert.notEqual(await page.textContent('.clab-panel dl'),before,'experiment '+i+' ignores its control');}
   assert.equal(await spill(),0,'experiment '+i+' overflows at '+width);assert(await page.textContent('.clab-lead'));await page.goBack();await page.waitForSelector('.clab-story');}
  // The number keys answer the memory game.
- await page.evaluate(()=>PsychDeskConcepts.openLab(2));await page.waitForSelector('.clab-keys');await page.click('[data-act=hold]');await page.waitForFunction(()=>/number keys/.test(document.querySelector('.clab-say').textContent),null,{timeout:15000});for(let k=0;k<4;k++)await page.keyboard.press('5');await page.waitForFunction(()=>/It was|Correct/.test(document.querySelector('.clab-panel dl').textContent));
+ await page.evaluate(()=>PsychDeskConcepts.openLab(2));await page.waitForSelector('.clab-keys');await page.click('[data-act=hold]');await asked();for(let k=0;k<4;k++)await page.keyboard.press('5');await page.waitForFunction(()=>/It was|Correct/.test(document.querySelector('.clab-panel dl').textContent));
  // Every concept opens with its own models, and they are drawn, not replaced by flat pictures.
  for(const [b,n] of [[0,0],[1,25],[2,216],[3,85],[4,59]]){await page.evaluate(([b,n])=>PsychDeskConcepts.open(b,n),[b,n]);await page.waitForSelector('.is-model .clab-model');assert((await page.textContent('.is-model figcaption')).length>10);await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('.mesh')));await settle(900);assert.equal(await page.locator('.clab-flat').count(),0,b+':'+n+' has no 3D');assert.equal(await spill(),0);}
  // Below them, a region of the brain is named, and a figure of the book or a drawing is shown.

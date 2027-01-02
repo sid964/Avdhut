@@ -35,3 +35,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · A save reads the record once, not sixty times. Search, the largest books and Concept Lab were measured and left alone: no slow part was found in our own code.
 - 2027-01-02 · New: `scripts/verify.cjs` (all checks), `scripts/prepare-release.cjs` (builds, versions, offline name), `--check` for every generator, the skill `release-review`, and browser tests on four computers at once (`decisions.md` 19). Testing and release pages rewritten.
 - 2027-01-02 · The grid test measured before its own overlay had moved; it had never run on GitHub before. It waits for the overlay now and checks the book sections again.
+- 2027-01-02 · Two more browser tests were only right on a fast computer (`issues.md` 53, 54): a flight that was over before the test looked, and a game that runs slower where pictures are slow. The app was right both times.
