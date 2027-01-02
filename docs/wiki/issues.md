@@ -55,6 +55,7 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 49 | A dictionary entry offers "Your mind maps", which leads to All tools | Low | The mind-map screen was withdrawn, the link was not | No link; the maps stay in the record and in backups | `study-extensions` |
 | 50 | Every save takes longer than it should, more so with many notes; on a phone typing stutters when a note saves itself | Medium | The checksum of the whole record was worked out again for each of the last 60 saves | It is worked out once per save (700 KB of notes: 50 ms before, 5 ms now) | `persistence`, counting the steps |
 | 51 | Three browser tests and the 3D checks could only run on port 8765, each test had its own name for the address, and four tests never ran on GitHub | Medium | The workflow listed the tests by hand | One variable, `BASE_URL`; `verify.cjs` finds every `tests/*-browser.cjs` | `release-tools` |
+| 52 | `grid-browser` stops on GitHub at "Off grid at 1440", although the page is right | Low | 1920 and 1440 px both have twelve columns, so the test did not notice that its overlay was still at the old width. It also looked for `.desk-books-section`, a name that is gone | The test waits until the overlay lies on the page area, checks both book sections, and fails when a name is missing | `grid` |
 
 ## Known and open
 

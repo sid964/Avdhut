@@ -44,15 +44,24 @@ async function check(page) {
   for (const width of [1920, 1440, 1024, 768, 390, 360]) {
     await page.setViewportSize({width, height:width < 500 ? 844 : 900});
     const count = width >= 1200 ? 12 : width >= 650 ? 8 : 4;
-    await page.waitForFunction(n => document.querySelectorAll('#dev-grid i').length === n, count);
+    // The columns follow the page one frame later. Their number alone does not show that they have
+    // arrived: 1920 and 1440 both have twelve.
+    await page.waitForFunction(([width, n]) => {
+      const main = document.getElementById('main'), pad = getComputedStyle(main), box = main.getBoundingClientRect();
+      const grid = document.getElementById('dev-grid').getBoundingClientRect();
+      return innerWidth === width && document.querySelectorAll('#dev-grid i').length === n &&
+        Math.abs(grid.left - box.left - parseFloat(pad.paddingLeft)) < 1 &&
+        Math.abs(grid.right - box.right + parseFloat(pad.paddingRight)) < 1;
+    }, [width, count]);
     const exceptions = await page.evaluate(() => {
       const rects = Array.from(document.querySelectorAll('#dev-grid i'), e => e.getBoundingClientRect());
-      const elements = document.querySelectorAll('.desk-books-section,.desk-explore,.desk-suggest');
-      return Array.from(elements).filter(el => {
+      const names = ['.desk-bookshelf-section','.desk-explore','.desk-suggest'];
+      const gone = names.filter(name => !document.querySelector(name)).map(name => name+' is not on the page');
+      return gone.concat(Array.from(document.querySelectorAll(names.join())).filter(el => {
         if (!el.offsetWidth) return false;
         const box = el.getBoundingClientRect();
         return !rects.some(r => Math.abs(r.left-box.left)<1) || !rects.some(r => Math.abs(r.right-box.right)<1);
-      }).map(e => e.className);
+      }).map(e => e.className));
     });
     assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
     assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);

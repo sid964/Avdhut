@@ -9,8 +9,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),{spawn,execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..'),LIMIT=10*60e3;
-// Seconds on GitHub (presentation, reading-motion and grid: estimated), to divide the tests evenly. A test that is not named here counts as 15.
-const SECONDS={'concept-lab':372,presentation:250,'reading-motion':250,'student-part1':95,grid:90,'shelf-3d':85,'student-desk':48,'study-safety':38,startup:35,accessibility:22};
+// Seconds on GitHub (grid: estimated), to divide the tests evenly. A test that is not named here counts as 15.
+const SECONDS={'concept-lab':389,'reading-motion':197,presentation:193,'student-part1':95,'shelf-3d':85,'world-navigation':68,grid:55,'student-desk':48,'study-safety':38,startup:35,accessibility:22};
 const wrong=text=>{console.error(text+'\nSee the first lines of scripts/verify.cjs.');process.exit(2);};
 const all=fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('-browser.cjs')).map(f=>f.slice(0,-12)).sort(),cost=name=>SECONDS[name]||15;
 
