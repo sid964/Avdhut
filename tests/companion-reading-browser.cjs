@@ -4,7 +4,7 @@
 // Guest only; serve the repository on 127.0.0.1:8765. No cloud access.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const base = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
+const base = process.env.BASE_URL || 'http://127.0.0.1:8765/';
 const only = process.env.BOOK;
 const BOOKS = ['counseling-psychotherapy-corey-9e','biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','biopsychology-pinel-11e'].filter(id => !only || id === only);
 

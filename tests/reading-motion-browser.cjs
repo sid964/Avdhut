@@ -3,7 +3,7 @@
 // Editorial Motion. Serve the repository on 127.0.0.1:8765. No cloud access.
 const assert = require('node:assert/strict');
 const { chromium, firefox, webkit } = require('playwright');
-const base = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
+const base = process.env.BASE_URL || 'http://127.0.0.1:8765/';
 const BOOKS = ['biological-psychology-14e','psychopathology-9e','singh-research-methods','dsm5-2013','counseling-psychotherapy-corey-9e'];
 const WIDTHS = [1920,1440,1024,768,390,360];
 const PASSAGE = '.classroom-topic-body>p,.reader article p';

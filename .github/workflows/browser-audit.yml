@@ -21,8 +21,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   chromium-smoke:
+    # Four computers side by side, each with a quarter of the tests (scripts/verify.cjs divides them by length).
+    # A failure stops neither the other tests nor the other parts, so one run shows all of them.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    name: chromium-smoke (${{ matrix.part }} of 4)
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,71 +41,14 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.14.1
           npx playwright install --with-deps chromium
-      - name: Start local site
-        run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/psychdesk-web.log 2>&1 &
-          for n in $(seq 1 30); do
-            curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break
-            sleep 1
-          done
-      - name: Opening PsychDesk, from the first paint
-        run: node tests/startup-browser.cjs
-      - name: Reading places, look-up, cards and the timer in all twelve books
-        run: node tests/student-part1-browser.cjs
-      - name: What a student does, with data from the earlier release
-        run: node tests/student-desk-browser.cjs
-      - name: All twelve books without a connection
-        run: node tests/student-part1-offline-browser.cjs
-      - name: Desktop bookshelf, dictionary, Focus and native PDF smoke
-        run: node tests/desktop-bookshelf-browser.cjs
-      - name: Transitions, closing dialogs and the shelf without 3D
-        run: node tests/transitions-browser.cjs
-      - name: Two tabs, hostile backups and offline books
-        run: node tests/data-safety-browser.cjs
-      - name: Damaged and unknown addresses, on every page
-        run: node tests/addresses-browser.cjs
-      - name: Sign in, sync between devices, switch account, with a stand-in for Google
-        run: node tests/account-sync-browser.cjs
-      - name: Full storage, slow Google hosts, dictionary privacy and card review
-        run: node tests/study-safety-browser.cjs
-      - name: The shared look and touch sizes
-        run: node tests/interface-browser.cjs
-      - name: Every screen at six widths
-        run: node tests/site-screens-browser.cjs
-      - name: Accessibility of every screen and book page
-        run: node tests/accessibility-browser.cjs
-      - name: World, account set-up and Biological Psychology
-        run: |
-          node tests/repair-browser.cjs
-          node tests/world-navigation-browser.cjs
-          node tests/biological-companion-browser.cjs
-          node tests/companion-reading-browser.cjs
-          node tests/companion-opening-browser.cjs
-      - name: Chapter reader and document reader
-        run: |
-          node tests/book-reader-browser.cjs
-          node tests/pdf-reader-browser.cjs
-      - name: Update from the previous release
-        run: node tests/release-upgrade-browser.cjs
+      - name: Browser tests
+        run: node scripts/verify.cjs --only-browser --shard ${{ matrix.part }}/4
         env:
           PSYCHDESK_PREVIOUS_REF: HEAD^1
-      - name: Books by chapter, from the reader's own files
-        run: node tests/textbooks-browser.cjs
-      - name: First-visit intro and replay walkthrough
-        run: node tests/first-visit-intro-browser.cjs
-      - name: Legacy PDF highlighting and note data compatibility
-        run: node --test tests/pdf-reader-tone.test.cjs tests/reader-note.test.cjs
-      # Last, because they draw 3D without a graphics card: if one stops, the checks above have already reported.
-      - name: 3D bookshelf
-        timeout-minutes: 10
-        run: node tests/shelf-3d-browser.cjs
-      - name: Concept Lab
-        timeout-minutes: 10
-        run: node tests/concept-lab-browser.cjs
       - name: Attach screenshots for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: psychdesk-browser-smoke
+          name: psychdesk-browser-smoke-${{ matrix.part }}
           path: browser-audit-artifacts/
           retention-days: 3

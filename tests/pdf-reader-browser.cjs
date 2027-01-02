@@ -4,7 +4,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const base=process.env.PSYCHDESK_TEST_URL||'http://127.0.0.1:8765';
+const base=(process.env.BASE_URL||'http://127.0.0.1:8765/').replace(/\/$/,'');
 // Two pages with one sentence each, written here so that no one's document is needed.
 function smallPDF(...sentences){
  const parts=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+sentences.length+'/Kids['+sentences.map((_,i)=>(4+i*2)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];

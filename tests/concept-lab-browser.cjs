@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert');
 for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const context=await browser.newContext({viewport:{width,height:width<700?844:900},serviceWorkers:'block'});await context.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(process.env.URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
+ await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
  const y=()=>page.evaluate(()=>Math.round(scrollY)),settle=ms=>page.waitForTimeout(ms);
  // The slider shows the same value for six frames in a row, so nothing is moving it.
  const still=()=>page.evaluate(()=>new Promise(done=>{let last,same=0;const look=()=>{const v=document.querySelector('.clab-panel input')?.value;same=v===last?same+1:0;last=v;same>5?done():requestAnimationFrame(look);};look();}));

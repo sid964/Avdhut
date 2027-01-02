@@ -89,7 +89,7 @@ if (require.main === module) (async () => {
     const page = await browser.newPage({serviceWorkers:'block'});
     await page.addInitScript(installGrid);
     if (!inspect) await page.addInitScript(() => localStorage.setItem('psychdesk-tour-v1','done'));
-    await page.goto('http://127.0.0.1:8765/');
+    await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/');
     await page.locator('.desk-books-grid').waitFor();
     if (inspect) await page.waitForEvent('close',{timeout:0});
     else await check(page);

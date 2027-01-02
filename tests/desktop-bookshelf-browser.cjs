@@ -121,7 +121,7 @@ const {chromium}=require('playwright');
   const failures=[];
   actual.on('pageerror',err=>failures.push(String(err)));
   actual.on('response',response=>{if(response.status()>=400&&response.url().includes('biological-psychology'))failures.push(response.status()+' '+response.url());});
-  await actual.goto('http://127.0.0.1:8765/#companion/biological-psychology-14e',{waitUntil:'domcontentloaded'});
+  await actual.goto((process.env.BASE_URL||'http://127.0.0.1:8765/')+'#companion/biological-psychology-14e',{waitUntil:'domcontentloaded'});
   try{
     await actual.locator('#companionWorkspace').waitFor();
     const real=actual.frameLocator('#companionFrame');

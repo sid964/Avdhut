@@ -1,0 +1,3 @@
+# Test tools, installed without a package.json (docs/wiki/testing.md)
+node_modules/
+.DS_Store

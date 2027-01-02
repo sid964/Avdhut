@@ -1,5 +1,6 @@
 // Index existing headings, stable routes and individual keywords (no copied passages). Run after build-notes.
 const fs=require('node:fs'),{expand}=require('../study-notes/open.js');
+process.chdir(require('node:path').join(__dirname,'..'));
 const rows=[],terms=[];
 const stop=new Set('about above after again also among and are because been before being below between both but can could did does doing each for from had has have having here how into its may more most not of off one only other our out over own same she should since some such than that the their them then there these they this those through too under until upon use used very was were what when where which while who will with would you your'.split(' '));
 function tokens(text){return String(text||'').normalize('NFKD').toLowerCase().match(/[a-z][a-z0-9-]{2,}/g)?.filter(t=>!stop.has(t)&&t.length<45)||[];}
@@ -30,4 +31,4 @@ for(const [id,dir] of Object.entries({
 // A vocabulary with posting lists is smaller than repeating the keywords for every topic.
 const postings=new Map();
 terms.forEach((words,i)=>words.forEach(word=>{if(!postings.has(word))postings.set(word,[]);postings.get(word).push(i);}));
-fs.writeFileSync('topic-index.js','window.PsychDeskTopicIndex='+JSON.stringify(rows)+';\nwindow.PsychDeskTopicTerms='+JSON.stringify(Object.fromEntries(postings))+';\n');
+require('./write.cjs')('topic-index.js','window.PsychDeskTopicIndex='+JSON.stringify(rows)+';\nwindow.PsychDeskTopicTerms='+JSON.stringify(Object.fromEntries(postings))+';\n');

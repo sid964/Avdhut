@@ -1,14 +1,14 @@
 # Testing
 
 ```sh
-node --test tests/*.test.mjs tests/*.test.cjs functions/tests/*.test.cjs   # a few seconds, no browser
-node scripts/build-styles.cjs --check
-node scripts/build-notes.cjs --check
-python3 -m http.server 8765 &                                              # then, with playwright (and axe-core):
-node tests/startup-browser.cjs                                             # one browser test
+node scripts/verify.cjs                            # syntax, generated files, versions and unit tests: a few seconds, no browser
+node scripts/verify.cjs --browser startup grid     # these browser tests as well; without names, every one (about 20 minutes)
+node scripts/verify.cjs --list                     # the browser tests and how long they take
 ```
 
-`.github/workflows/browser-audit.yml` lists the browser tests and runs them on every pull request. They stop at the first failure, so an early one hides the rest: that is how the sidebar bug and three outdated tests went unnoticed.
+Browser tests need `npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.14.1`. `verify` serves the folder on a free port, gives each test its address (`BASE_URL`), goes on after a failure and lists all of them at the end. To run one by hand: `python3 -m http.server 8765 &`, then `node tests/startup-browser.cjs`.
+
+On GitHub, `test.yml` runs the quick part on every push, and `browser-audit.yml` every `tests/*-browser.cjs` on four computers at once; a new test joins by itself. Until 2 January 2027 a list in the workflow named them, it stopped at the first failure, and four tests were missing from it: that is how the sidebar bug and three outdated tests went unnoticed.
 
 | If you changed | Run |
 | --- | --- |
@@ -17,6 +17,7 @@ node tests/startup-browser.cjs                                             # one
 | Saving, sync | `data-safety`, `study-safety`, `account-sync` (`ONLY=<word>` for one part), `persistence`, `audit-regressions` |
 | A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |
 | Cards, timer, look-up, search, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
+| Scripts, generators, versions | `release-tools` (in a throwaway copy) |
 | Styles | `interface` (the shared look on a computer; `ONLY=search` for one part), `site-screens`, `accessibility`, `transitions` |
 
 Writing one
@@ -30,4 +31,4 @@ Writing one
 
 `page.waitForFunction(async () => …)` does not wait: the promise itself counts as true. To wait for something asynchronous (the offline copy, say), loop inside `page.evaluate()`.
 
-Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. On GitHub the 3D shelf check often stopped for good at "into the notes" (opening a book from its 3D view), with Playwright 1.56.1 (Chromium 141), on the release of 30 December 2026 as well as after it. With 1.63.0 (Chrome 159) the same check has always finished. The cause was not found in the app; since 2 January 2027 the workflow uses 1.63.0. The check prints each stage, has a time limit, and runs last.
+Start a 3D check with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. On GitHub the 3D shelf check often stopped for good at "into the notes" (opening a book from its 3D view), with Playwright 1.56.1 (Chromium 141), on the release of 30 December 2026 as well as after it. With 1.63.0 (Chrome 159) the same check has always finished. The cause was not found in the app; since 2 January 2027 the workflow uses 1.63.0. The check prints each stage and has a time limit.

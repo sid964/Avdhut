@@ -8,7 +8,7 @@ const current=path.resolve(__dirname,'..'),git=(...args)=>execFileSync('git',arg
 const branchedAt=()=>{try{const at=String(git('merge-base','HEAD','origin/main')).trim();return at===String(git('rev-parse','HEAD')).trim()?'':at;}catch{return '';}};
 const ref=process.env.PSYCHDESK_PREVIOUS_REF||branchedAt()||(git('status','--porcelain','--untracked-files=no').length?'HEAD':'HEAD^1');
 // What visitors receive: not the documents, tests, tools and server code, which are in the same folder.
-const published=name=>/\.(?:js|css|html|json|svg|png|webp|woff2|txt|mesh|webmanifest)$/.test(name)&&!/^(?:docs|tests|scripts|functions|automation\/scripts|browser-audit-artifacts|\.[^/]+)\//.test(name)&&!['versions.lock.json','firebase.json'].includes(name);
+const published=require('../scripts/published.cjs');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const stamp=root=>fs.readFileSync(path.join(root,'index.html'),'utf8').match(/app\.css\?v=\w+/)[0];
 const cacheName=root=>/const CACHE='([^']+)'/.exec(fs.readFileSync(path.join(root,'sw.js'),'utf8'))[1];

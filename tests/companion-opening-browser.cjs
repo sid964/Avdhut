@@ -3,7 +3,7 @@
 // Guest only; serve the repository on 127.0.0.1:8765. No cloud access.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const base = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
+const base = process.env.BASE_URL || 'http://127.0.0.1:8765/';
 const PARTS = /psychopathology-assets\/part-(\d+)/;
 
 async function open(browser, options = {}) {

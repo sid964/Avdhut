@@ -11,7 +11,8 @@ for(const file of fs.readdirSync(path.join(root,'study-notes')).filter(x=>x.ends
  const b=read('study-notes/'+file),matches=topics.filter(x=>x[0]===b.id);let i=0;
  for(const chapter of b.chapters)for(const t of chapter.topics){const [,part,key]=matches[i++];if(t.ask?.[0]&&t.ask[1])rows.push({book:b.id,chapter:chapter.title,part,key,q:t.ask[0],a:t.ask[1]});}
 }
-fs.writeFileSync(path.join(root,'study-notes/practice-index.json'),JSON.stringify(rows));
+const write=require('./write.cjs');
+write('study-notes/practice-index.json',JSON.stringify(rows));
 console.log(rows.length+' existing questions');
 // The older three readers store their own recall questions in their reader data.
 // Publish pointers only, not another copy of the questions or surrounding text.
@@ -32,5 +33,5 @@ for(const [book,dir,marker] of [
  }
  refs.push({book,dir,parts,sizes:text.map(t=>t.length),groups});
 }
-fs.writeFileSync(path.join(root,'study-notes/practice-sources.json'),JSON.stringify(refs));
+write('study-notes/practice-sources.json',JSON.stringify(refs));
 console.log(refs.map(b=>[b.book,b.groups.reduce((n,g)=>n+g.count,0)]));

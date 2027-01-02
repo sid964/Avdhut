@@ -51,7 +51,8 @@ python3 -m http.server 8765      # then open http://127.0.0.1:8765
 
 - **Styles:** edit the source stylesheets, never `app.css`. Then run `node scripts/build-styles.cjs`; `--check` reports a stale bundle. Their order is in `styles.order.json`.
 - **Study notes:** see [BOOKS.md](BOOKS.md).
-- **Before a release:** change `CACHE` in `sw.js`, add new startup files to its `FILES`, change the `?v=` of each changed file wherever it is loaded, and run `node scripts/lock-versions.cjs`. The full list is in [release.md](docs/wiki/release.md).
+- **Checks:** `node scripts/verify.cjs` in a few seconds, every browser test too with `--browser` ([testing.md](docs/wiki/testing.md)).
+- **Before a release:** `node scripts/prepare-release.cjs <name>`. What it does, and what is left to you, is in [release.md](docs/wiki/release.md).
 - **Deployment:** GitHub Pages publishes the root of `main`. `verify-live-release.yml` then compares the live files with the repository.
 
 ### Reader links and saved data

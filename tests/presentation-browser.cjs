@@ -3,7 +3,7 @@
 // Serve the repository on 127.0.0.1:8765 first. No sign-in, no cloud writes.
 const assert = require('node:assert/strict');
 const { chromium, firefox, webkit } = require('playwright');
-const url = process.env.PSYCHDESK_URL || 'http://127.0.0.1:8765/';
+const url = process.env.BASE_URL || 'http://127.0.0.1:8765/';
 const WIDTHS = (process.env.WIDTHS || '1920,1440,1024,768,390,360').split(',').map(Number);
 const ROUTES = ['files','concepts','focus','stickies','reader-fast','research','dictionary','timeline'];
 

@@ -1,8 +1,8 @@
 'use strict';
 // Run against a local HTTP server only. No Google account, external network, or user data.
-// PSYCHDESK_URL=http://127.0.0.1:8765/ node tests/student-part1-browser.cjs
+// BASE_URL=http://127.0.0.1:8765/ node tests/student-part1-browser.cjs
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
-const base=process.env.PSYCHDESK_URL||'http://127.0.0.1:8765/';
+const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
 const sizes=[[1280,800],[390,844]];
 const books=['abnormal-psychology-butcher','social-psychology-branscombe-baron-14e','cognitive-psychology-sternberg-6e','biopsychology-pinel-11e','psychology-ciccarelli-5e','icd-11-cddr','short-textbook-psychiatry-ahuja-7e','biological-psychology-14e','psychopathology-9e','dsm5-2013','singh-research-methods','counseling-psychotherapy-corey-9e'];
 const errors=[];

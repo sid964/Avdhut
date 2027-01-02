@@ -3,7 +3,7 @@
 // moving between a chapter and its notes, and keeping the file after a reload.
 // Guest only; serve the repository on 127.0.0.1:8765. No cloud access.
 const assert=require('node:assert/strict'),zlib=require('node:zlib'),{createHash}=require('node:crypto'),{chromium}=require('playwright');
-const base=process.env.PSYCHDESK_URL||'http://127.0.0.1:8765/';
+const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
 const text=['# Front matter','','# One: Signals','','A **first** passage about neurons & <b>no markup</b>.','','2 One: Signals','','- alpha','','- beta','','| Name | Use |','|:--- |:--- |','| Ion | Charge |','','# Two: Sleep','','A passage about dreaming.','','12 Two: Sleep','','The last line about dreaming.'].join('\n');
 const md=Buffer.from(text),pdf=Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Count 0/Kids[]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF');
 const sha=b=>createHash('sha256').update(b).digest('hex'),id='biopsychology-pinel-11e';

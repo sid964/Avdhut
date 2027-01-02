@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
  const page=await context.newPage();
  try{
-  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+  await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
   await page.locator('.desktop-bookshelf').waitFor({timeout:20000});
   await page.locator('#psychdeskTourInvite').waitFor({timeout:10000});
   assert.match(await page.locator('#psychdeskTourInvite').innerText(),/Welcome to PsychDesk/);
