@@ -353,7 +353,9 @@ export async function mountShelf({main,engine,onReady}) {
  let drag=null,turnDrag=null,hover=-1,origin={x:0,y:0,h:1};
  const e=new Euler(),q=new Quaternion(),tq=new Quaternion(),tp=new Vector3(),ts=new Vector3(),v=new Vector3(),wp=new Vector3(),wq=new Quaternion(),sp=new Vector3(),sq=new Quaternion();
  const offset=copy=>{let o=copy-at;o=((o+COPIES/2)%COPIES+COPIES)%COPIES-COPIES/2;return o;}; // an endless row
- function wave(o,P,Q){const k=small?.52:1,a=clamp(1-Math.abs(o)),room=o<0?-.5*clamp(-o):.1*clamp(o);P.set((o*1.16+.24+room)*k,(-o*.4+.16*a)*k+(small?.05:-.3),-o*1.4+.8*a);e.set(-.2+.06*a,-.72+.2*a,-.34+.1*a,'YXZ');Q.setFromEuler(e);}
+ let air={k:1,x:0,y:0}; // How much smaller and higher the wave stands, so that no cover is under the words (clearWords).
+ const waveSize=()=>(small?1.12:1.26)*air.k;
+ function wave(o,P,Q){const k=small?.52:1,a=clamp(1-Math.abs(o)),room=o<0?-.5*clamp(-o):.1*clamp(o);P.set((o*1.16+.24+room)*k,(-o*.4+.16*a)*k+(small?.05:-.3),-o*1.4+.8*a).multiplyScalar(air.k);const near=1-P.z/camera.position.z;P.x+=air.x*near;P.y+=air.y*near;e.set(-.2+.06*a,-.72+.2*a,-.34+.1*a,'YXZ');Q.setFromEuler(e);}
  // The shelf: each book stands once, spine to spine, in the space between the page title and the words below.
  // Books touch, because through a gap the edge of the next cover shows as a coloured sliver.
  const near=copy=>{const o=offset(copy);return o>-N/2&&o<=N/2;},PULL=.09,starts=[],total=BOOKS.reduce((x,b)=>{starts.push(x+b.depth/2);return x+b.depth+.004;},0);
@@ -366,6 +368,38 @@ export async function mountShelf({main,engine,onReady}) {
   const ceiling=(header?header.bottom-top:0)+26,room=Math.max(120,floor-ceiling);
   const k=Math.min((width-(small?28:88))*unit/(total+PULL*2),room*unit/BOOK_H);
   fit={k,y:(height/2-floor)*unit+BOOK_H*k/2,step:total*k/N/unit};
+  clearWords();
+ }
+ // The wave stands in the room between the page title and the words below it. Those are as tall as the longest name
+ // makes them, so the place is the same for every book and nothing jumps from one to the next. It moves up or down
+ // first, then aside, and gets smaller only when that is not enough.
+ function clearWords(){
+  const home=stage.getBoundingClientRect(),info=[title,$('.shelf3d-meta'),$('.shelf3d-about')],was=info.map(el=>el.innerHTML),long=title.classList.contains('is-long'),GAP=small?8:14;
+  const boxes=el=>{const r=document.createRange();r.selectNodeContents(el);return [...r.getClientRects()].filter(b=>b.width&&b.height).map(b=>({left:b.left-home.left-GAP,right:b.right-home.left+GAP,top:b.top-home.top-GAP,bottom:b.bottom-home.top}));};
+  const all=[...stage.querySelectorAll('.shelf3d-go,.shelf3d-tools')].flatMap(boxes);
+  for(const b of BOOKS){words(b);all.push(...info.flatMap(boxes));}
+  info.forEach((el,i)=>{el.innerHTML=was[i];});title.classList.toggle('is-long',long);
+  // A box behind a higher and wider one adds nothing.
+  const below=all.filter((a,i)=>!all.some((b,j)=>j!==i&&b.top<=a.top&&b.left<=a.left&&b.right>=a.right&&(j<i||b.top<a.top||b.left<a.left||b.right>a.right)));
+  const name=stage.parentElement?.querySelector('.desk-bookshelf-header h1'),above=name?boxes(name).map(r=>({...r,bottom:r.bottom-(r.bottom-r.top-GAP)*.12})):[]; // The letters end above their line.
+  const W=Math.max(...kits.map(k=>k.w)),D=Math.max(...BOOKS.map(b=>b.depth)),corner=Array.from({length:8},()=>new Vector3());
+  // How far the books must go up to leave the words, and how far they can before they reach the title.
+  const fits=(k,x)=>{
+   air={k,x,y:0};let need=-1e9,room=1e9;const s=waveSize();
+   for(let o=-3;o<=N;o++){
+    wave(o,v,q);
+    corner.forEach((c,i)=>{c.set((i&1?.5:-.5)*W*s,(i&2?.5:-.5)*BOOK_H*s,(i&4?.5:-.5)*D*s).applyQuaternion(q).add(v);const f=camera.position.z/(camera.position.z-c.z)/unit;c.set(width/2+c.x*f,height/2-c.y*f,0);});
+    for(let i=0;i<8;i++)for(let j=0;j<i;j++){
+     const a=corner[i].x<corner[j].x?corner[i]:corner[j],b=a===corner[i]?corner[j]:corner[i],at=x=>mix(a.y,b.y,clamp((x-a.x)/Math.max(1e-6,b.x-a.x)));
+     const over=(r,test)=>{const l=Math.max(a.x,r.left,0),e=Math.min(b.x,r.right,width);if(l<=e){test(at(l));test(at(e));}};
+     for(const r of below)over(r,y=>{need=Math.max(need,y-r.top);});
+     for(const r of above)over(r,y=>{room=Math.min(room,y-r.bottom);});
+    }
+   }
+   air.y=Math.max(need,Math.min(0,room))*unit;return need<=room;
+  };
+  for(let k=1;k>=.7;k-=.02)for(let x=0;x<=width*.1;x+=width*.02)if(fits(k,-x*unit))return;
+  fits(.7,0);
  }
  function line(o,P,Q,book){
   const k=fit.k,out=i=>{let far=Math.abs(i-turn(at));far=Math.min(far,N-far);return clamp(1-far);},a=out(book);let push=0;
@@ -378,7 +412,7 @@ export async function mountShelf({main,engine,onReady}) {
   const R1=depth>0?spot(1):null,R2=depth>0?spot(2):null;let moving=false;
   for(const g of groups){
    const u=g.userData,o=offset(u.copy);wave(o,wp,wq);const sk=line(o,sp,sq,u.book);g.visible=near(u.copy)||layout<.15||u.copy===chosen;
-   tp.lerpVectors(wp,sp,layout);tq.slerpQuaternions(wq,sq,layout);let s=mix(small?1.12:1.26,sk,layout)*(1+u.hover*.04);tp.y+=u.hover*mix(.07,.03,layout);
+   tp.lerpVectors(wp,sp,layout);tq.slerpQuaternions(wq,sq,layout);let s=mix(waveSize(),sk,layout)*(1+u.hover*.04);tp.y+=u.hover*mix(.07,.03,layout);
    if(full){tp.multiplyScalar(map);tp.x+=(origin.x-width/2)*unit;tp.y-=(origin.y-height/2)*unit;s*=map;}
    ts.setScalar(s);
    if(depth>0&&u.copy===chosen){
@@ -406,11 +440,14 @@ export async function mountShelf({main,engine,onReady}) {
   title.setAttribute('aria-label',text);
   const step=()=>{frame++;const n=Math.min(text.length,Math.floor(frame*Math.max(1.4,text.length/26)));title.textContent=text.slice(0,n)+[...text.slice(n)].map(c=>c===' '?' ':pool[Math.random()*pool.length|0]).join('');if(n<text.length)shuffle=requestAnimationFrame(step);};step();
  }
+ function words(b){
+  title.textContent=b.title;title.classList.toggle('is-long',b.title.length>26);$('.shelf3d-about').textContent=b.about;
+  $('.shelf3d-meta').innerHTML='<b>'+pad(BOOKS.indexOf(b)+1)+' / '+pad(N)+'</b><span>'+esc(b.author)+'</span><span>'+[b.edition,b.year].filter(Boolean).join(' · ')+'</span>';
+ }
  function show(i,quiet){
   active=i;const b=BOOKS[i];new Image().src='./book-covers/'+b.id+'.webp'; // Ready before the book is opened.
-  if(quiet){title.textContent=b.title;title.setAttribute('aria-label',b.title);}else scramble(b.title);title.classList.toggle('is-long',b.title.length>26);
-  $('.shelf3d-meta').innerHTML='<b>'+pad(i+1)+' / '+pad(N)+'</b><span>'+esc(b.author)+'</span><span>'+[b.edition,b.year].filter(Boolean).join(' · ')+'</span>';
-  $('.shelf3d-about').textContent=b.about;$('.shelf3d-open').href='./'+b.id+'.html';$('.shelf3d-open').setAttribute('aria-label','Open study notes: '+b.title);$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
+  words(b);if(quiet)title.setAttribute('aria-label',b.title);else scramble(b.title);
+  $('.shelf3d-open').href='./'+b.id+'.html';$('.shelf3d-open').setAttribute('aria-label','Open study notes: '+b.title);$('.shelf3d-tag span').textContent=b.chapters+' chapters to explore';$('.shelf3d-tag em').textContent=b.kind+' · '+b.modules+' modules';
   canvas.setAttribute('aria-label',b.title+', '+b.author+'. Book '+(i+1)+' of '+N+'. Use the left and right arrow keys to move along the row and Enter to take the book out.');
   if(!quiet)$('.shelf3d-live').textContent=b.title;
  }
@@ -537,8 +574,10 @@ export async function mountShelf({main,engine,onReady}) {
  function label(){
   const g=groups[((Math.round(at)%COPIES)+COPIES)%COPIES],u=g.userData;let best=null;
   for(const x of[-1,1])for(const z of[-1,1]){v.set(x*u.w/2,BOOK_H/2,z*BOOKS[u.book].depth/2).applyMatrix4(g.matrixWorld).project(camera);const p={x:(v.x+1)/2*width,y:(1-v.y)/2*height};if(!best||p.x-p.y*.4>best.x-best.y*.4)best=p;}
-  tag.style.opacity=arriving||!inked||mode!=='browse'||full||Math.abs(at-Math.round(at))>.3?0:1;
-  tag.style.transform='translate('+clamp(best.x+10,8,width-tag.offsetWidth-10)+'px,'+Math.max(8,best.y-14)+'px)';
+  // Without room beside the book (a phone) there is no label: it would lie on the name on the cover.
+  const room=best.x+20+tag.offsetWidth<=width;
+  tag.style.opacity=arriving||!inked||!room||mode!=='browse'||full||Math.abs(at-Math.round(at))>.3?0:1;
+  tag.style.transform='translate('+Math.max(8,best.x+10)+'px,'+Math.max(8,best.y-14)+'px)';
  }
 
  // --- One loop, only while something is moving and visible ------------------------
@@ -584,7 +623,7 @@ export async function mountShelf({main,engine,onReady}) {
     const r=picture.getBoundingClientRect(),s=picture.offsetHeight*unit/BOOK_H;
     g.position.set((r.left+r.width/2-home.left-width/2)*unit,(height/2-(r.top+r.height/2-home.top))*unit,0);
     g.quaternion.setFromEuler(e.set(0,0,-(parseFloat(getComputedStyle(picture).rotate)||0)*Math.PI/180,'XYZ'));g.scale.set(s,s,.02);
-   }else{wave(o+Math.sign(o)*7,g.position,g.quaternion);g.scale.setScalar(small?1.12:1.26);}
+   }else{wave(o+Math.sign(o)*7,g.position,g.quaternion);g.scale.setScalar(waveSize());}
   }
   scene.updateMatrixWorld();renderer.render(scene,camera);
  }
@@ -596,7 +635,7 @@ export async function mountShelf({main,engine,onReady}) {
   },
   // For tests.
   state:()=>({active,mode,full,moving:!!frame,layout:layoutTo,open:chosen===null?0:groups[chosen].userData.open,x:groups.map(g=>g.position.x),shown:groups.filter(g=>g.visible).map(g=>({book:BOOKS[g.userData.book].id,x:g.position.x,half:BOOKS[g.userData.book].depth/2*g.scale.x})).sort((a,b)=>a.x-b.x)})};
- for(const g of groups){wave(offset(g.userData.copy),g.position,g.quaternion);g.scale.setScalar(small?1.12:1.26);}
+ for(const g of groups){wave(offset(g.userData.copy),g.position,g.quaternion);g.scale.setScalar(waveSize());}
  show(0,true);
  // Shaders compile and pictures reach the graphics card while the still covers are on the page, a little at a time.
  await renderer.compileAsync(scene,camera);

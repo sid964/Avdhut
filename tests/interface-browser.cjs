@@ -21,13 +21,12 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
  const part=async(name,run)=>{if(only&&only!==name)return;try{await run();console.log('ok   '+name);}catch(e){failed.push(name);console.log('FAIL '+name+': '+e.message.split('\n').slice(0,6).join(' '));}};
  const done=async page=>{assert.deepEqual(page.errors,[]);await page.close();};
  await Promise.all([
-  part('today',async()=>{ // The strip under the header uses the whole row, and the links of one row of books line up.
+  part('shelf',async()=>{ // After reading, the Bookshelf goes on with the notes: no Today strip. The links of one row of books line up.
    for(const [width,height] of [[1440,900],[1024,768]]){
-    const page=await open(width,height,'dark',used);await page.locator('#deskToday .desk-continue').waitFor();
-    const r=await page.evaluate(()=>{const w=s=>document.querySelector(s)?.getBoundingClientRect();
-     return {strip:w('#deskToday').width,row:w('.desktop-bookshelf').width,title:w('#deskToday .desk-continue strong').width,
-      links:[...document.querySelectorAll('.desk-bookshelf-section .desk-book-item')].map(e=>[Math.round(e.getBoundingClientRect().top),Math.round(e.querySelector('.desk-book-read').getBoundingClientRect().top)])};});
-    assert.ok(r.strip>r.row*.95,`Today is ${Math.round(r.strip)} of ${Math.round(r.row)} px wide at ${width}`);assert.ok(r.title>120,'The book has room for its name: '+r.title);
+    const page=await open(width,height,'dark',used);
+    const r=await page.evaluate(()=>({heads:[...document.querySelectorAll('.desktop-bookshelf section>h2')].map(e=>e.textContent),
+      links:[...document.querySelectorAll('.desk-bookshelf-section .desk-book-item')].map(e=>[Math.round(e.getBoundingClientRect().top),Math.round(e.querySelector('.desk-book-read').getBoundingClientRect().top)])}));
+    assert.deepEqual(r.heads.slice(0,2),['Notes','Books']);assert.equal(await page.locator('.desk-today,#deskToday').count(),0);
     const rows={};for(const [top,link] of r.links)(rows[top]||=new Set()).add(link);
     for(const links of Object.values(rows))assert.equal(links.size,1,'Links of one row of books share a line: '+[...links]);
     await done(page);
@@ -35,8 +34,8 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8765/',only=process.env.ONLY;
   }),
   part('search',async()=>{ // Every filter can be reached, and a result says which book it is from.
    const page=await open();await page.keyboard.press('Control+k');await page.locator('#studySearchInput').waitFor();
-   const past=await page.evaluate(()=>[...document.querySelectorAll('#main [data-extras=filterSearch]')].filter(e=>e.getBoundingClientRect().right>document.querySelector('#main').getBoundingClientRect().right).map(e=>e.textContent));
-   assert.ok(await page.locator('#main [data-extras=filterSearch]').count()>8);assert.deepEqual(past,[],'Filters past the edge');
+   const past=await page.evaluate(()=>[...document.querySelectorAll('#main .study-filter-row button')].filter(e=>e.getBoundingClientRect().right>document.querySelector('#main').getBoundingClientRect().right).map(e=>e.textContent));
+   assert.ok(await page.locator('#main .study-filter-row button').count()>8);assert.deepEqual(past,[],'Filters past the edge');
    await page.fill('#studySearchInput','memory');await page.waitForFunction(()=>/Biological Psychology|biological-psychology-14e/.test(document.querySelector('#searchResults').innerText));
    const text=await page.locator('#searchResults').innerText();
    assert.doesNotMatch(text,/undefined|[a-z]+-\d+e\b/,'Books have names');await done(page);

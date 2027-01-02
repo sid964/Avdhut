@@ -27,6 +27,8 @@
    .replace(/defence/g,'defense').replace(/labelling/g,'labeling').replace(/post[\s-]+traumatic/g,'posttraumatic')
    .replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
  }
+ // What was typed, and what an abbreviation stands for.
+ const forms=q=>[q,...(Object.hasOwn(aliases,q)?aliases[q]:[]).map(normalize)];
  const tokens=s=>s.split(' ').filter(Boolean);
  const matches=(hay,words)=>words.every(w=>hay.includes(w));
  const starts=(hay,w)=>hay.some(t=>t.startsWith(w));
@@ -62,11 +64,11 @@
    if(key===lastKey)return last;
    const pool=book<0?rows:byBook[book]||[];
    if(!q){lastKey=key;return last=book<0?[]:pool;}
-   const forms=[q,...(aliases[q]||[]).map(normalize)].map((text,i)=>({text,words:tokens(text),penalty:i?25:0}));
+   const asked=forms(q).map((text,i)=>({text,words:tokens(text),penalty:i?25:0}));
    const scored=[];
    for(const row of pool){
     let score=0;
-    for(const f of forms){const s=rank(row,f.text,f.words);if(s)score=Math.max(score,s-f.penalty);}
+    for(const f of asked){const s=rank(row,f.text,f.words);if(s)score=Math.max(score,s-f.penalty);}
     if(score)scored.push([row,score]);
    }
    scored.sort((a,b)=>b[1]-a[1]||a[0].b-b[0].b||a[0].n-b[0].n);
@@ -74,5 +76,5 @@
   }
   return {size:rows.length,rows,search};
  }
- return {create,normalize};
+ return {create,normalize,forms};
 });

@@ -16,7 +16,8 @@ On GitHub, `test.yml` runs the quick part on every push, and `browser-audit.yml`
 | The 3D shelf | `startup`, `shelf-3d`, `desktop-bookshelf` |
 | Saving, sync | `data-safety`, `study-safety`, `account-sync` (`ONLY=<word>` for one part), `persistence`, `audit-regressions` |
 | A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |
-| Cards, timer, look-up, search, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
+| Search | `site-search` (`ONLY=own` for one part), `student-desk` 18, `interface` search |
+| Cards, timer, look-up, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
 | Scripts, generators, versions | `release-tools` (in a throwaway copy) |
 | Styles | `interface` (the shared look on a computer; `ONLY=search` for one part), `site-screens`, `accessibility`, `transitions` |
 

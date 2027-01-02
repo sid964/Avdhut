@@ -18,6 +18,8 @@
 `mountShelf()` prepares everything while the flat covers are still on the page: textures are made one book at a time, shaders compiled with `compileAsync`, pictures sent to the graphics card one by one. `attach()` then puts each 3D book exactly over its own cover, as thin as the picture (`matchCovers`), draws once, dissolves the covers for 200 ms and lets go. The loop is held (`handover`) until then; a resize in between redraws in place.
 
 - The stage must never be empty and the words under it must not move. If you change the covers' CSS (`.shelf3d-still`), `matchCovers` reads size and angle from the page, so it follows.
+- The wave stands where the words under it leave room. `clearWords()` measures the name, line and summary of all twelve books whenever the stage is measured, and moves the whole wave up or aside, or makes it smaller, until no cover lies under any of them; it keeps one place for all books, so nothing jumps from one to the next. The heading is kept free as well.
+- On a phone the handwritten label is left out when it does not fit beside its book: it lay on the printed title.
 - Back covers and title pages are drawn after the shelf has settled (`dress`), or at once if a book is taken out first.
 - The handwritten label appears when its book has arrived and its font has loaded.
 - When `#main` is drawn again, `attach()` moves the stage into the new page and draws in the same frame. No fade.

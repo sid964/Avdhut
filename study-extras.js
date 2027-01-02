@@ -1,4 +1,4 @@
-/* PsychDesk Study Tools: search, flashcard generation, session options and quick capture. */
+/* PsychDesk Study Tools: the way to Search, flashcard generation, session options and quick capture. */
 (()=>{'use strict';
 const core=window.PsychDeskCore;
 if(!core)return;
@@ -8,60 +8,7 @@ const safeUrl=core.webLink;
 const dateToday=()=>core.today();
 const timestamp=()=>new Date().toISOString();
 const clip=(s,n)=>String(s||'').slice(0,n);
-let query='',searchType='all',lastCards=[],ambient=null,ambientMode='off';
-const categories=[['bookTopics','Book topics'],['concepts','Concept Lab'],['notes','Notes'],['stickies','Sticky notes'],['cards','Flashcards'],['tasks','Study plan'],['materials','Books & PDFs'],['pdfHighlights','PDF highlights'],['research','References'],['dictionary','Dictionary'],['timeline','Timeline']];
-let bookTopics=[],conceptRows=[],indexPending=null,indexStatus='';
-function loadSearchIndex(){
- if(indexPending)return indexPending;
- indexStatus='Loading book and concept titles…';
- const json=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
- // Key notes first, then the earlier topics. Without the first list Search still works.
- indexPending=Promise.all([json('study-notes/search-index.json'),json('concepts/index.json?v=7'),json('key-notes/topics.json').catch(()=>[])]).then(([earlier,books,key])=>{
-  const topics=[...key,...earlier];
-  // The concept index names only the seven newer books; the Bookshelf names all twelve.
-  const names=Object.fromEntries(books.map(b=>[b.id,window.PsychDeskBooks?.cover?.(b.id)?.name||b.name||b.id]));
-  bookTopics=topics.map(([book,part,key,title,chapter])=>({book,part,key,title,chapter,where:chapter+' · '+(names[book]||book)}));
-  conceptRows=books.flatMap((b,i)=>b.concepts.map(([title,c],n)=>({id:i+':'+n,title,chapter:b.chapters[c],where:b.chapters[c]+' · '+names[b.id]})));
-  indexStatus='';
- }).catch(()=>{indexPending=null;indexStatus='Book and concept titles could not load. Open search again to retry.'}).finally(()=>{const el=$('#searchResults');if(el)el.innerHTML=searchResults()});
- return indexPending;
-}
-function searchItems(q=query,type=searchType){
- const term=String(q).toLocaleLowerCase().trim(),words=term.split(/\s+/); // in any order
- const sources=[
-  ['bookTopics',bookTopics,v=>v.title+' '+v.chapter+' '+v.book.replaceAll('-',' '),v=>v.title,v=>'bookTopics'],
-  ['concepts',conceptRows,v=>v.title+' '+v.chapter,v=>v.title,v=>'concepts'],
-  ['notes',items('notes'),v=>v.title+' '+v.body+' '+(v.tags||''),v=>v.title||'Untitled note',v=>'notes'],
-  ['stickies',items('stickies'),v=>v.title+' '+(v.lines||[]).join(' '),v=>v.title,v=>'stickies'],
-  ['cards',items('cards'),v=>v.question+' '+v.answer,v=>v.question,v=>'recall'],
-  ['tasks',items('tasks'),v=>v.title,v=>v.title,v=>'planner'],
-  ['materials',items('materials'),v=>v.title+' '+(v.fileName||''),v=>v.title,v=>'materials'],
-  ['pdfHighlights',items('pdfHighlights'),v=>v.text+' '+(v.note||''),v=>clip(v.text,85),v=>'materials'],
-  ['research',items('research'),v=>v.title+' '+(v.authors||'')+' '+(v.doi||'')+' '+(v.notes||''),v=>v.title,v=>'research'],
-  ['dictionary',window.PsychDeskKnowledge?.glossary?.()||[],v=>v.term+' '+v.definition+' '+(v.example||''),v=>v.term,v=>'dictionary'],
-  ['timeline',window.PsychDeskKnowledge?.history?.()||[],v=>v.year+' '+v.title+' '+v.description+' '+(v.people||''),v=>v.year+' · '+v.title,v=>'timeline']
- ];
- return sources.filter(a=>type==='all'||type===a[0]).flatMap(([kind,arr,content,label,tab])=>
-  arr.filter(x=>{if(!term)return false;const text=String(content(x)).toLocaleLowerCase();return words.every(word=>text.includes(word));}).sort((x,y)=>closeness(label(x),term)-closeness(label(y),term)).map(x=>({kind,title:label(x),excerpt:x.where||clip(String(content(x)),185),id:x.id||'',tab:tab(x),book:x.book,part:x.part,key:x.key})).slice(0,40));
-}
-// An exact title first, then titles that begin with the words, then titles that hold them.
-function closeness(title,term){const t=String(title||'').toLocaleLowerCase();return t===term?0:t.startsWith(term)?1:term.split(/\s+/).every(word=>t.includes(word))?2:3;}
-function renderSearch(){
- loadSearchIndex();
- const list=searchItems();
- return '<section class="hero page-head"><h1>Search your desk</h1><p>Your twelve books, Concept Lab, the dictionary, and your own notes and cards. Searches stay on this device.</p></section>'+
- '<div class="study-search-bar"><svg class="pd-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="studySearchInput" type="search" autocomplete="off" placeholder="Search theories, researchers, concepts…" value="'+h(query)+'" aria-label="Search PsychDesk" autofocus><span class="study-key-hint">Ctrl K</span></div>'+
- '<div class="study-filter-row" role="group" aria-label="What to search">'+[['all','Everything'],...categories].map(([id,label])=>'<button type="button" data-extras="filterSearch" data-value="'+id+'" aria-pressed="'+(searchType===id)+'" class="'+(searchType===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+
- '<div id="searchResults" class="study-search-results">'+searchResults(list)+'</div>';
-}
-function searchResults(list=searchItems()){
- if(!query.trim())return '<div class="study-empty">Start typing to search your entire PsychDesk workspace.</div>';
- return (indexStatus?'<p role="status">'+h(indexStatus)+'</p>':'')+(!list.length?'<div class="study-empty">Nothing found'+(searchType==='all'?'. Check the spelling or try fewer words.':' here. <button type="button" class="link-btn" data-extras="filterSearch" data-value="all">Search everything</button>')+'</div>':
- categories.map(([kind,label])=>{const rows=list.filter(x=>x.kind===kind);return rows.length?'<section><h2>'+h(label)+'</h2>'+rows.map(x=>
- x.kind==='bookTopics'?'<a class="study-search-hit" href="./'+h(x.book)+'.html#read='+encodeURIComponent(x.part)+'&topic='+encodeURIComponent(x.key)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></a>':
- '<button class="study-search-hit" data-extras="openSearch" data-tab="'+h(x.tab)+'" data-kind="'+h(x.kind)+'" data-id="'+h(x.id)+'"><strong>'+h(x.title)+'</strong><small>'+h(x.excerpt)+'</small></button>').join('')+'</section>':''}).join(''));
-
-}
+let lastCards=[],ambient=null,ambientMode='off';
 function generateCards(text,subjectId,limit=12){
  const lines=String(text||'').replace(/\r/g,'').split(/\n+/).map(s=>s.trim().replace(/^[•*−-]\s+/,'')).filter(Boolean);
  const cards=[],seen=new Set();
@@ -139,7 +86,6 @@ function focusChanged(e){
  const target=e.target;if(target?.id!=='focusIntention')return;
  const before=data().focusGoal;data().focusGoal=clip(target.value,145);if(core.save()===false)data().focusGoal=before;
 }
-function applySearchTab(tab){core.setTab(tab);}
 let captureShown=false;
 function showQuickCapture(){
  if(captureShown)return false;
@@ -172,9 +118,6 @@ function saveCapture(sticky){
  }
  if(core.save()===false){data().notes=beforeNotes;data().stickies=beforeStickies;core.toast('Could not save. Your shared content is still here.');return;}core.closeModal();core.setTab(sticky?'stickies':'notes');core.toast('Shared content saved');
 }
-document.addEventListener('input',e=>{
- if(e.target?.id==='studySearchInput'){query=e.target.value;const el=$('#searchResults');if(el)el.innerHTML=searchResults();}
-});
 document.addEventListener('change',e=>{
  if(e.target?.id==='cardSource'){$('#cardSourceText').value='';}
  if(e.target?.id==='focusIntention')focusChanged(e);
@@ -182,17 +125,6 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-extras]');if(!b)return;e.preventDefault();
  switch(b.dataset.extras){
- case 'filterSearch':searchType=b.dataset.value;core.render();$('#studySearchInput')?.focus();break;
- case 'openSearch':{
-  const kind=b.dataset.kind,id=b.dataset.id;
-  if(kind==='concepts'){Promise.resolve(core.setTab('concepts')).then(()=>window.PsychDeskConcepts?.open(...id.split(':').map(Number)));break;}
-  if(kind==='cards'){core.setTab('cards');document.querySelector('[data-action=editCard][data-id='+CSS.escape(id)+']')?.click();break;}
-  if(kind==='notes'){const n=items('notes').find(v=>v.id===id);if(n){core.setTab('notes');window.PsychDeskCloud?.noteEditor?.(n);break;}}
-  if(kind==='stickies'){const n=items('stickies').find(v=>v.id===id);if(n){window.PsychDeskStickies?.edit?.(n.groupId||n.id);break;}}
-  if(kind==='materials'){const n=items('materials').find(v=>v.id===id);if(n&&n.kind!=='link'){window.PsychDeskReader?.open?.(n.id);break;}}
-  if(kind==='dictionary'){window.PsychDeskKnowledge?.openTerm?.(id);break;}
-  if(kind==='timeline'){window.PsychDeskKnowledge?.openEvent?.(id);break;}
-  applySearchTab(b.dataset.tab);break;}
  case 'previewCards':previewCards();break;
  case 'discardCard':lastCards.splice(Number(b.dataset.index),1);{const target=$('#generatedCardPreview');if(target){target.innerHTML=lastCards.map(x=>'<div class="study-generated-card"><strong>'+h(x.question)+'</strong><p>'+h(x.answer)+'</p></div>').join('')+'<button class="primary" data-extras="saveCards">Add '+lastCards.length+' cards</button>';}}break;
  case 'saveCards':saveCards();break;
@@ -205,7 +137,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;
- if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();Promise.resolve(core.setTab('search')).then(()=>$('#studySearchInput')?.focus());}
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}
  if((e.ctrlKey||e.metaKey)&&e.altKey&&e.key.toLowerCase()==='n'){e.preventDefault();window.PsychDeskCloud?.noteEditor?.();}
  if(!typing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&/^[1-9]$/.test(e.key)){
   const tabs=['today','concepts','dictionary','timeline','files','reader-fast','research','stickies','focus'];e.preventDefault();core.setTab(tabs[Number(e.key)-1]);
@@ -217,6 +149,9 @@ window.addEventListener('psychdesk:tab-changed',e=>{if(e.tab!=='focus'&&ambient)
 window.addEventListener('psychdesk:session-reset',stopAmbient);
 window.addEventListener('psychdesk:account-ready',()=>showQuickCapture());
 setTimeout(()=>showQuickCapture(),3500);
-document.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key)||!e.target.closest('#studySearchInput,#searchResults'))return;const list=[...document.querySelectorAll('#searchResults .study-search-hit')];if(!list.length)return;e.preventDefault();const i=list.indexOf(document.activeElement);list[Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()});
-window.PsychDeskExtras={openSearch:()=>{Promise.resolve(core.setTab('search')).then(()=>$('#studySearchInput')?.focus())},renderSearch,recallPanel,focusPanel,generateCards,searchItems,showQuickCapture};
+// site-search.js draws the page and puts the cursor in the field.
+function openSearch(){return Promise.resolve(core.setTab('search')).then(()=>$('#studySearchInput')?.focus({preventScroll:true}));}
+// The key on this computer, on the button that is always there.
+const keys=$('.rail-search kbd');if(keys&&/Mac|iPhone|iPad/.test(navigator.platform||''))keys.textContent='⌘ K';
+window.PsychDeskExtras={openSearch,recallPanel,focusPanel,generateCards,showQuickCapture};
 })();

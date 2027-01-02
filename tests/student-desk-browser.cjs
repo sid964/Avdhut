@@ -164,20 +164,18 @@ const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',
    await t.close();
   });
 
-  await section('17 Home shows what is waiting, then Notes, then Books',async()=>{
+  await section('17 Home is the shelf, then Notes, then Books, also after reading',async()=>{
    const t=await desk('desktop');await t.go();
-   assert.equal(await t.page.locator('.desk-today').count(),0,'a new visitor sees no row of zeros');
-   assert.deepEqual((await t.page.locator('#main .desktop-bookshelf section>h2').allTextContents()).slice(0,2),['Notes','Books']);
-   const frame=await t.book('biopsychology-pinel-11e',1);const chapter=await frame.evaluate(()=>document.querySelector('.reader-title').textContent.trim());
-   await t.page.mouse.move(640,500);await t.page.mouse.wheel(0,700);await t.page.waitForTimeout(600);
+   const heads=()=>t.page.locator('#main .desktop-bookshelf section>h2').allTextContents();assert.deepEqual((await heads()).slice(0,2),['Notes','Books']);
+   await t.book('biopsychology-pinel-11e',1);await t.page.mouse.move(640,500);await t.page.mouse.wheel(0,700);await t.page.waitForTimeout(600);
    await t.page.evaluate(()=>PsychDeskCore.commitChange(d=>{d.sessions.push({id:'s',day:PsychDeskCore.today(),minutes:25,subjectId:'',completedAt:new Date().toISOString()});d.cards.push({id:'c',question:'Q',answer:'A',due:PsychDeskCore.today(),subjectId:'',interval:0,reps:0});}));
-   await t.page.evaluate(()=>PsychDeskCompanion.exit());const strip=t.page.locator('.desk-today');await strip.waitFor();
-   const text=await strip.innerText();assert.match(text,/Continue reading/);assert.ok(text.includes(chapter));assert.match(text,/1\s*Cards? due/);assert.match(text,/25 \/ 60 min/);await t.close();
+   await t.page.evaluate(()=>PsychDeskCompanion.exit());await t.page.locator('.desktop-bookshelf').waitFor();await t.page.evaluate(()=>PsychDeskCore.render());
+   assert.deepEqual((await heads()).slice(0,2),['Notes','Books'],'no Today section');assert.doesNotMatch(await t.page.locator('.desktop-bookshelf').innerText(),/Continue reading|Cards? due/);await t.close();
   });
 
   await section('18 One search for everything, on this device',async()=>{
    const t=await desk('desktop');const asked=[];t.page.on('request',r=>asked.push(r.url()));await t.go();
-   assert.ok(!asked.some(u=>/search-index|topic-index|concepts\/index/.test(u)),'the index waits until it is used');
+   assert.ok(!asked.some(u=>/search-index|topic-index|topic-parts|site-search|concepts\/index/.test(u)),'the index waits until it is used');
    await t.page.evaluate(()=>PsychDeskCore.commitChange(d=>{d.notes.push({id:'n',title:'Working memory and me',body:'x',tags:'',createdAt:'2026-12-01',updatedAt:'2026-12-01'});d.cards.push({id:'c',question:'What is working memory?',answer:'A',due:PsychDeskCore.today(),subjectId:'',interval:0,reps:0});}));
    await t.page.keyboard.press('Control+k');const field=t.page.locator('#studySearchInput');await field.waitFor();await field.fill('working memory');
    const groups=t.page.locator('#searchResults section>h2');await groups.filter({hasText:'Book topics'}).waitFor();
