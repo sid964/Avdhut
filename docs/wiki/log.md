@@ -26,3 +26,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · A Drive is used only when it belongs to the signed-in Google account (`issues.md` row 40). Tried with a stand-in for Google, not with a real account.
 - 2027-01-02 · The Drive service (not deployed) survives a replaced encryption key, and its request handler has tests: owner, other user, anonymous, other site (`issues.md` row 41).
 - 2027-01-02 · Drafts prepared from a note are removed with the note and when it is reworded, also those already left in people's browsers (`issues.md` row 42).
+- 2027-01-02 · The simple PDF reader shows every file as a PDF, never as a page (`issues.md` row 43). The dictionary workflow may only read the repository, and axe-core has a fixed version.

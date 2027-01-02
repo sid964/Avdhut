@@ -33,6 +33,8 @@ on:
       - 'ink-notes.js'
       - 'tests/ink-notes.test.cjs'
       - '.github/workflows/dictionary-check.yml'
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest

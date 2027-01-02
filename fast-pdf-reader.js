@@ -29,7 +29,8 @@ async function show(blob,name,id=''){
  if(!blob.size)throw Error('This PDF file is empty.');
  if(!/\.pdf$/i.test(name||'')&&blob.type&&blob.type!=='application/pdf')throw Error('Choose a PDF document.');
  if(objectUrl)URL.revokeObjectURL(objectUrl);
- objectUrl=URL.createObjectURL(blob);
+ // The address belongs to this site, so the type decides what the frame does with it. Always a PDF, never a page.
+ objectUrl=URL.createObjectURL(blob.slice(0,blob.size,'application/pdf'));
  title=String(name||'PDF document');
  materialId=id;
  page=id?bookmark(id):1;
