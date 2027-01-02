@@ -369,8 +369,9 @@ document.addEventListener('input',e=>{if(e.target.id==='readerNoteDraft'){const 
 document.addEventListener('scroll',e=>{if(e.target?.id==='readerMarkdown'){try{localStorage.setItem(scrollKey(),String(Math.max(0,Math.floor(e.target.scrollTop||0))))}catch{}}},true);
 // Called after core replaces the reader DOM, including when a notebook modal closes.
 window.addEventListener('psychdesk:changed',()=>{if($('#readerLinkedNotes'))refreshReaderNotes();});
-document.addEventListener('pointerup',e=>{if(e.target.closest('#readerTextLayer,#readerMarkdown'))setTimeout(capture,0);});
-document.addEventListener('keyup',e=>{if(e.target.closest?.('#readerTextLayer,#readerMarkdown'))setTimeout(capture,0);});
+// The selection itself is followed, not the mouse: the handles of a touchscreen change it without any event of the page.
+let following=0;
+document.addEventListener('selectionchange',()=>{cancelAnimationFrame(following);following=requestAnimationFrame(capture);});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-reader]');if(!b)return;e.preventDefault();
  switch(b.dataset.reader){

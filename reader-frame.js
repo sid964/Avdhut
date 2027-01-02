@@ -231,6 +231,11 @@
   // DSM-5 searches inside its contents, so the two open together.
   else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&$('#sidebar')&&wide.matches&&reading())shelf(true);
  },true);
+ // As in design-accessibility.js: which hand is in use, so that a tapped button does not stay lit as if pointed at.
+ for(const type of ['pointerdown','pointermove'])document.addEventListener(type,event=>{
+  const touch=event.pointerType==='touch';if(touch===(root.dataset.input==='touch'))return;
+  if(touch)root.dataset.input='touch';else delete root.dataset.input;
+ },{passive:true,capture:true});
  // The arrows turn to the next or the last notes, unless a control, a field or a selection wants them.
  document.addEventListener('keydown',event=>{
   const turn={ArrowLeft:'#prevBtn',ArrowRight:'#nextBtn'}[event.key];

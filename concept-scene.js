@@ -177,11 +177,13 @@ export function mountModel(canvas,{scene:story='',shape='brain',still=false,ligh
   paint(dt);if((!still||drag||Math.abs(vel)>.001)&&visible&&!dead&&!document.hidden)raf=requestAnimationFrame(tick);}
  function wake(){if(!raf&&!dead&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick);}}
  const refresh=()=>still?paint(0):wake();
- const spot=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];},setHover=i=>{if(i===hover)return;hover=i;canvas.style.cursor=i>=0?'pointer':'';onHover?.(i,i>=0?project(seat[i]):null);refresh();};
+ const spot=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];},setHover=(i,touch=false)=>{if(i===hover)return;hover=i;canvas.style.cursor=i>=0?'pointer':'';onHover?.(i,i>=0?project(seat[i]):null,touch);refresh();};
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:0,t:performance.now(),lx:e.clientX};face=null;vel=pvel=0;});
  canvas.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));if(drag.moved<6)return;if(!canvas.hasPointerCapture(e.pointerId))canvas.setPointerCapture(e.pointerId);setHover(-1);const t=performance.now(),d=Math.max(8,t-drag.t);vel=vel*.6+(e.clientX-drag.lx)*.0062/(d/1000)*.4;drag.t=t;drag.lx=e.clientX;yaw=drag.yaw+dx*.0062;pitch=clamp(drag.pitch+dy*.004,-.9,.9);refresh();}else if(onHover&&e.pointerType!=='touch')setHover(near(...spot(e)));});
- const drop=e=>{if(!drag)return;const tap=drag.moved<6&&e.type==='pointerup';if(performance.now()-drag.t>90)vel=0;vel=still?0:clamp(vel,-4,4);drag=null;if(tap&&onPick){const i=near(...spot(e));if(i>=0)onPick(i);}refresh();};
- canvas.addEventListener('pointerup',drop);canvas.addEventListener('pointercancel',drop);canvas.addEventListener('pointerleave',()=>{if(!drag)setHover(-1);});
+ const drop=e=>{if(!drag)return;const tap=drag.moved<6&&e.type==='pointerup';if(performance.now()-drag.t>90)vel=0;vel=still?0:clamp(vel,-4,4);drag=null;if(tap&&onPick){const i=near(...spot(e));
+  // A finger cannot point first: the first tap gives the name, the second opens it.
+  if(e.pointerType==='touch'&&i!==hover)setHover(i,true);else if(i>=0)onPick(i);}refresh();};
+ canvas.addEventListener('pointerup',drop);canvas.addEventListener('pointercancel',drop);canvas.addEventListener('pointerleave',e=>{if(!drag&&e.pointerType!=='touch')setHover(-1);});
  const sight=new IntersectionObserver(([x])=>{visible=x.isIntersecting;wake();}),sized=new ResizeObserver(size),shown=()=>wake();sight.observe(canvas);sized.observe(canvas);document.addEventListener('visibilitychange',shown);
  const api={
   form(name){if(name===wanted)return;wanted=name;load(name).then(d=>{if(dead||wanted!==name)return;if(main)main.leaving=still?-9:time;main=body(d);main.at=still?-9:time+.12;bodies.push(main);settle(main);yaw=rest[0];pitch=rest[1];face=null;vel=0;refresh();}).catch(()=>{});},

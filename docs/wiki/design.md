@@ -8,6 +8,7 @@ Premium and quiet: black or warm paper, one red accent, large light serif headin
 - **Layers and `!important`:** inside `@layer` the order is reversed for `!important`: a layered one **beats** an unlayered one, whatever the specificity. A new `!important` rule that must win over `polish.css` belongs in `@layer polish`. This is why a hidden menu item once stayed visible ([issues.md](issues.md), 7).
 - **Breakpoints:** 899 px (phone and tablet: bottom bar), 1100 px (one column in Dictionary and Timeline), 820 px height (the shelf drops its description).
 - **Controls:** 44 px to touch, a visible focus ring, a name for every icon. A label is never cut off: give it a row.
+- **Mouse, pen and finger:** a laptop can have all three, so a media query cannot tell which is in use. `<html data-input="touch">` can (`design-accessibility.js`, and `reader-frame.js` in the books). Write `:hover` as usual in the 52 files; the build makes it wait for a mouse or pen. In `reader-page.css` and `reader-theme.css`, which are not built, write `:hover:where(html:not([data-input=touch]) *)`. Nothing may be readable only by pointing at it.
 - **Shared parts** are in `polish.css`, sections 16 to 20. Use these before writing a new one:
   - *Panel:* `--paper`, one `--line` border, 16 px corners. `.card`, `.note-card`, `.material-card`, `.task-row`.
   - *Fold:* `<details>` with `studio-disclosure`, `psy-own` or `ref-advanced`, or an empty `.fold-mark` at the end of the summary. "+" when closed, "–" when open. No other arrows.

@@ -226,5 +226,7 @@ html[data-theme=dark] #main .field:has(#recallSubjectFilter){background:transpar
 #reviewRoom button:not(.primary):hover{background:var(--hover,var(--paper))}
 #reviewRoom button:disabled{opacity:.45}
 #reviewRoom .review-hint{color:var(--muted);font-size:14px;margin:0}
-@media(hover:none){#reviewRoom .review-keys{display:none}}@media(hover:hover){#reviewRoom .review-swipe{display:none}}
+@media(hover:none){#reviewRoom .review-keys{display:none}}@media(hover:hover){html:not([data-input=touch]) #reviewRoom .review-swipe,html[data-input=touch] #reviewRoom .review-keys{display:none}}
+/* Sideways is for rating a card. Left to the browser, the same swipe goes to the page before. */
+#reviewRoom{touch-action:pan-y pinch-zoom}
 .review-btns small{display:block;font-size:12px}

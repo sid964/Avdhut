@@ -35,6 +35,20 @@
   }
 })();
 
+// A laptop can have a mouse, a pen and a touchscreen at once, so a media query cannot say which one is in use.
+// <html data-input="touch"> can: from a touch until the mouse or pen moves again. The stylesheets read it for :hover.
+// The mouse events that a browser makes up after a tap have no pointer event, so they do not count.
+(() => {
+  const root = document.documentElement;
+  const note = event => {
+    const touch = event.pointerType === 'touch';
+    if (touch === (root.dataset.input === 'touch')) return;
+    if (touch) root.dataset.input = 'touch';
+    else delete root.dataset.input;
+  };
+  for (const name of ['pointerdown','pointermove']) document.addEventListener(name, note, {passive:true,capture:true});
+})();
+
 // Some touch browsers defer :active until pointerup. Never prevent native
 // scrolling or capture the pointer. A pan cancels feedback immediately.
 (() => {

@@ -525,15 +525,15 @@ export async function mountShelf({main,engine,onReady}) {
  function pick(ev){const r=canvas.getBoundingClientRect();point.set((ev.clientX-r.left)/r.width*2-1,1-(ev.clientY-r.top)/r.height*2);ray.setFromCamera(point,camera);const hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0];return hit?hit.object.userData.copy:-1;}
  canvas.addEventListener('pointermove',ev=>{
   if(mode!=='browse'||full)return;
-  if(drag){const dx=ev.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));to=layoutTo?drag.to+dx/fit.step:drag.to-dx/(width*(small?.34:.2));wake();return;}
+  if(drag){if(!ev.isPrimary)return;const dx=ev.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx));const was=to;to=layoutTo?drag.to+dx/fit.step:drag.to-dx/(width*(small?.34:.2));drag.speed=drag.speed*.4+(to-was)/Math.max(8,ev.timeStamp-drag.at)*600;drag.at=ev.timeStamp;wake();return;}
   if(ev.pointerType==='touch')return;
   const next=pick(ev);if(next!==hover){hover=next;canvas.style.cursor=next>=0?'pointer':'grab';wake();}
  });
  canvas.addEventListener('pointerleave',()=>{if(hover>=0){hover=-1;wake();}});
- canvas.addEventListener('pointerdown',ev=>{if(mode!=='browse'||full||ev.button)return;drag={x:ev.clientX,to,moved:0,copy:pick(ev)};canvas.setPointerCapture(ev.pointerId);});
- canvas.addEventListener('pointerup',()=>{
-  if(!drag)return;const {moved,copy}=drag;drag=null;
-  if(moved<8){if(copy>=0){const o=Math.round(offset(copy));o===0?enter():go(Math.round(at)+o);}}else go(Math.round(to));
+ canvas.addEventListener('pointerdown',ev=>{if(mode!=='browse'||full||ev.button||!ev.isPrimary)return;drag={x:ev.clientX,to,moved:0,copy:pick(ev),at:ev.timeStamp,speed:0};canvas.setPointerCapture(ev.pointerId);});
+ canvas.addEventListener('pointerup',ev=>{
+  if(!drag||!ev.isPrimary)return;const {moved,copy}=drag,speed=ev.pointerType==='mouse'||ev.timeStamp-drag.at>80?0:drag.speed;drag=null;
+  if(moved<8){if(copy>=0){const o=Math.round(offset(copy));o===0?enter():go(Math.round(at)+o);}}else go(Math.round(to+clamp(speed*.15,-2,2))); // A flick carries on a little, so a short one is enough.
  });
  canvas.addEventListener('pointercancel',()=>{if(drag){drag=null;go(Math.round(to));}}); // the browser took it for scrolling
  let wheel=0;
@@ -546,8 +546,8 @@ export async function mountShelf({main,engine,onReady}) {
   if(step){ev.preventDefault();go(Math.round(to)+step);}else if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();enter();}
  });
  const hero=d('.shelf3d-hero');
- hero.addEventListener('pointerdown',ev=>{turnDrag={x:ev.clientX,yaw:yawTo,last:ev.clientX,at:performance.now(),speed:0};hero.setPointerCapture(ev.pointerId);});
- hero.addEventListener('pointermove',ev=>{if(!turnDrag)return;const now=performance.now();yawTo=turnDrag.yaw+(ev.clientX-turnDrag.x)/width*7;turnDrag.speed=(ev.clientX-turnDrag.last)/width*7/Math.max(8,now-turnDrag.at)*1000;turnDrag.last=ev.clientX;turnDrag.at=now;wake();});
+ hero.addEventListener('pointerdown',ev=>{if(!ev.isPrimary)return;turnDrag={x:ev.clientX,yaw:yawTo,last:ev.clientX,at:performance.now(),speed:0};hero.setPointerCapture(ev.pointerId);});
+ hero.addEventListener('pointermove',ev=>{if(!turnDrag||!ev.isPrimary)return;const now=performance.now();yawTo=turnDrag.yaw+(ev.clientX-turnDrag.x)/width*7;turnDrag.speed=(ev.clientX-turnDrag.last)/width*7/Math.max(8,now-turnDrag.at)*1000;turnDrag.last=ev.clientX;turnDrag.at=now;wake();});
  for(const name of['pointerup','pointercancel'])hero.addEventListener(name,()=>{if(turnDrag){yawSpeed=clamp(turnDrag.speed,-9,9);turnDrag=null;wake();}});
  const seek=x=>{const r=d('.shelf3d-bars').getBoundingClientRect();time=clamp((x-r.left)/r.width)*SECONDS;readUI();};
  d('.shelf3d-bars').addEventListener('click',ev=>seek(ev.clientX));
