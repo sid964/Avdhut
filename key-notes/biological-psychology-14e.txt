@@ -5,7 +5,7 @@
 # Key ideas
 - *Biological psychology*: study of the physiological, evolutionary and developmental mechanisms of behavior and experience. | 5
 - Perception occurs in the brain, not in the skin or in the object you see. | 5
-- Brain activity and mental activity are inseparable. | 5
+- Brain activity and mental activity are inseparable. | 6
 # Four types of explanation
 - *Physiological*: relates a behavior to the activity of the brain and other organs. | 6
 - *Ontogenetic*: how the behavior develops, including genes, nutrition and experience. | 6
@@ -31,23 +31,23 @@
 - *Oligodendrocytes* (brain, spinal cord) and *Schwann cells* (periphery) build myelin. | 19
 - *Radial glia*: guide the migration of neurons during development. | 19
 # Blood-brain barrier
-- Keeps most chemicals, viruses and bacteria out of the brain. | 19
+- Keeps most chemicals, viruses and bacteria out of the brain. | 20
 - Crosses easily: small uncharged molecules such as oxygen and carbon dioxide, and molecules that dissolve in fats. | 21
 - Needs active transport: glucose, amino acids, certain vitamins. | 21
-- Neurons depend mainly on glucose and need thiamine (vitamin B1) to use it. | 21
+- Neurons depend mainly on glucose and need thiamine (vitamin B1) to use it. | 22
 # People
-- *Santiago Ramón y Cajal*: showed with staining that the nervous system consists of separate cells. | 22
+- *Santiago Ramón y Cajal*: showed with staining that the nervous system consists of separate cells. | 15
 = bp14-m1-3
 @ The Action Potential | Module 1.3 | 25–38
 # Resting potential
 - The inside of a neuron is negative compared with the outside, about −70 mV. | 26
-- *Sodium-potassium pump*: moves 3 sodium ions out and draws 2 potassium ions in. | 25
+- *Sodium-potassium pump*: moves 3 sodium ions out and draws 2 potassium ions in. | 26
 - At rest, both the electrical and the concentration gradient pull sodium into the cell. | 26
 # Action potential
-- *Depolarization* to the threshold opens sodium channels; sodium ions rush in. | 28
+- *Depolarization* to the threshold opens sodium channels; sodium ions rush in. | 30
 - After the peak, potassium ions leave the cell and bring it back to rest. | 28
-- *All-or-none law*: size and speed of the action potential do not depend on the strength of the stimulus. | 28
-- *Refractory period*: absolute (no new action potential possible), then relative (needs a stronger stimulus). | 34
+- *All-or-none law*: size and speed of the action potential do not depend on the strength of the stimulus. | 25
+- *Refractory period*: absolute (no new action potential possible), then relative (needs a stronger stimulus). | 32
 - *Saltatory conduction*: the impulse jumps from node to node in myelinated axons, so it is faster and saves energy. | 32
 # Clinical link
 - *Multiple sclerosis*: the immune system attacks myelin, and impulses slow down or stop. | 32
@@ -59,29 +59,29 @@
 # Key ideas
 - *Reflex arc*: the path from sensory neuron to muscle. It is slower than conduction along an axon, so there is a delay at the synapse. | 41
 - *Temporal summation*: repeated stimuli within a short time add up. | 41
-- *Spatial summation*: stimuli from separate locations add up. | 41
+- *Spatial summation*: stimuli from separate locations add up. | 40
 - Inhibition is an active brake, not just the absence of excitation. | 45
 # Easily confused
 - *EPSP*: depolarization, usually from sodium entering; makes firing more likely. | 42
-- *IPSP*: hyperpolarization, from potassium leaving or chloride entering; makes firing less likely. | 43
-- *Spontaneous firing rate*: action potentials that occur even without input. | 44
+- *IPSP*: hyperpolarization, from potassium leaving or chloride entering; makes firing less likely. | 42
+- *Spontaneous firing rate*: action potentials that occur even without input. | 43
 = bp14-m2-2
 @ Chemical Events at the Synapse | Module 2.2 | 48–64
 # People
 - *Otto Loewi*: stimulated a frog's heart and moved its fluid to another heart; showed that nerves send messages by chemicals. | 48
 # Order of events
 - The neuron makes the transmitter, and an action potential reaches the terminal. Calcium enters and releases the transmitter (exocytosis). | 51
-- The transmitter binds to receptors, then separates and is broken down or taken back (reuptake). | 60
+- The transmitter binds to receptors, then separates and is broken down or taken back (reuptake). | 49
 # Neurotransmitters
 - *Glutamate*: main excitatory transmitter. *GABA*: main inhibitory transmitter. | 52
 - *Catecholamines*: dopamine, norepinephrine, epinephrine; made from phenylalanine and tyrosine. | 50
-- *Serotonin*: made from tryptophan. | 61
-- *Acetylcholine*: made from choline; broken down by acetylcholinesterase. | 60
+- *Serotonin*: made from tryptophan. | 51
+- *Acetylcholine*: made from choline; broken down by acetylcholinesterase. | 54
 # Easily confused
 - *Ionotropic effect*: opens an ion gate at once; fast and brief. | 52
 - *Metabotropic effect*: uses a second messenger inside the cell; slower and longer. | 52
 # Drugs
-- LSD attaches to serotonin receptors; nicotine to acetylcholine receptors; opiates to endorphin receptors. | 54
+- LSD attaches to serotonin receptors; nicotine to acetylcholine receptors; opiates to endorphin receptors. | 57
 - Cannabinoids act on the presynaptic neuron and reduce further release. | 55
 # Hormones
 - *Anterior pituitary*: glandular; makes ACTH, TSH, FSH, LH, prolactin and growth hormone. | 59
@@ -90,7 +90,7 @@
 @ Structure of the Vertebrate Nervous System | Module 3.1 | 66–80
 # Divisions
 - *Central nervous system*: brain and spinal cord. *Peripheral*: somatic and autonomic. | 66
-- *Sympathetic*: prepares for fight or flight; chains of ganglia beside the spinal cord; mostly norepinephrine at the organs. | 68
+- *Sympathetic*: prepares for fight or flight; chains of ganglia beside the spinal cord; mostly norepinephrine at the organs. | 69
 - *Parasympathetic*: rest and digestion; leaves from the brainstem and lower cord; acetylcholine. | 69
 - *Spinal nerve roots*: dorsal roots carry sensory information in, ventral roots carry motor information out. | 68
 # Hindbrain
@@ -114,27 +114,27 @@
 # Lobes
 - *Occipital*: vision. Damage to the primary visual cortex causes cortical blindness. | 83
 - *Parietal*: postcentral gyrus is the primary touch area (Brodmann areas 1, 2, 3); body position and numbers. | 84
-- *Temporal*: hearing, understanding of language, complex vision, emotion. | 85
-- *Frontal*: precentral gyrus is the primary motor area; prefrontal cortex for working memory, planning and decisions. | 86
+- *Temporal*: hearing, understanding of language, complex vision, emotion. | 84
+- *Frontal*: precentral gyrus is the primary motor area; prefrontal cortex for working memory, planning and decisions. | 83
 # Terms
-- *Klüver-Bucy syndrome*: loss of normal fear and anxiety after temporal lobe damage in monkeys. | 86
+- *Klüver-Bucy syndrome*: loss of normal fear and anxiety after temporal lobe damage in monkeys. | 84
 - *Prefrontal lobotomy*: cut the connections of the prefrontal cortex; caused apathy, loss of planning and of emotional expression. | 86
-- *Binding problem*: how separate areas produce one experience of a single object. | 88
+- *Binding problem*: how separate areas produce one experience of a single object. | 87
 = bp14-m3-3
 @ Research Methods | Module 3.3 | 91–102
 # Effects of damage
 - *Paul Broca*: linked loss of speech to damage in the left frontal cortex. | 91
-- *Ablation*: removal of an area. *Lesion*: damage to an area, placed with a stereotaxic instrument. | 92
+- *Ablation*: removal of an area. *Lesion*: damage to an area, placed with a stereotaxic instrument. | 91
 - *Transcranial magnetic stimulation (TMS)*: a strong magnetic field on the scalp can stimulate or inactivate an area for a time. | 92
 # Stimulation
 - *Optogenetics*: turns on targeted neurons by light. | 93
 # Recording activity
-- *EEG*: electrical activity from electrodes on the scalp; good timing. | 94
-- *MEG*: faint magnetic fields; excellent timing. | 94
-- *PET*: radioactive chemicals show active areas; costly, with exposure to radiation. | 95
-- *fMRI*: based on oxygen use of hemoglobin; no radiation; better location, slower timing. | 95
+- *EEG*: electrical activity from electrodes on the scalp; good timing. | 93
+- *MEG*: faint magnetic fields; excellent timing. | 93
+- *PET*: radioactive chemicals show active areas; costly, with exposure to radiation. | 94
+- *fMRI*: based on oxygen use of hemoglobin; no radiation; better location, slower timing. | 94
 # Brain anatomy
-- *CT scan*: x-rays with a dye. *MRI*: magnetic fields; shows more detail. | 97
+- *CT scan*: x-rays with a dye. *MRI*: magnetic fields; shows more detail. | 96
 = bp14-m4-1
 @ Genetics and Evolution of Behavior | Module 4.1 | 104–116
 # Genetics
@@ -146,15 +146,15 @@
 - Estimated by comparing monozygotic with dizygotic twins, and adopted children with both kinds of parents. | 108
 - High heritability does not mean unchangeable: in *phenylketonuria (PKU)* a diet low in phenylalanine prevents most harm. | 109
 # Evolution
-- *Artificial selection*: breeding for a trait. | 111
-- *Kin selection*: a gene spreads because it helps relatives. *Reciprocal altruism*: helping those who may help back. | 114
+- *Artificial selection*: breeding for a trait. | 110
+- *Kin selection*: a gene spreads because it helps relatives. *Reciprocal altruism*: helping those who may help back. | 113
 = bp14-m4-2
 @ Development of the Brain | Module 4.2 | 117–135
 # Steps
 - *Proliferation* (new cells), *migration*, *differentiation*, *myelination*, *synaptogenesis*. | 118
 - Chemical gradients guide axons to their targets (Roger Sperry). | 120
-- *Neural Darwinism*: more synapses form than needed, and the useful ones are kept. | 121
-- *Apoptosis*: programmed cell death. *Nerve growth factor* (Rita Levi-Montalcini) saves axons that reach their target. | 121
+- *Neural Darwinism*: more synapses form than needed, and the useful ones are kept. | 122
+- *Apoptosis*: programmed cell death. *Nerve growth factor* (Rita Levi-Montalcini) saves axons that reach their target. | 122
 # Vulnerable period
 - *Fetal alcohol syndrome*: alertness problems, hyperactivity, intellectual disability, facial abnormalities, heart defects. | 124
 # Experience
@@ -163,15 +163,15 @@
 = bp14-m4-3
 @ Plasticity after Brain Damage | Module 4.3 | 136–146
 # Causes of damage
-- *Ischemic stroke*: blocked artery; more common. *Hemorrhagic stroke*: ruptured artery. | 137
-- *Penumbra*: the region around the damage that may still be saved. | 137
-- *tPA* breaks up clots; helps within about 4.5 hours, and is harmful in hemorrhage. | 137
+- *Ischemic stroke*: blocked artery; more common. *Hemorrhagic stroke*: ruptured artery. | 136
+- *Penumbra*: the region around the damage that may still be saved. | 138
+- *tPA* breaks up clots; helps within about 4.5 hours, and is harmful in hemorrhage. | 136
 # Recovery
 - *Diaschisis*: less activity in surviving neurons after damage to others. | 138
 - *Collateral sprouting*: uninjured axons grow branches to vacant synapses. | 139
 - *Denervation supersensitivity*: receptors become more sensitive after loss of input. | 139
 - *Phantom limb*: cortex that lost its input responds to other axons; people feel the lost limb. | 140
-- Much recovery is learned use of the abilities that were spared. | 141
+- Much recovery is learned use of the abilities that were spared. | 143
 = bp14-m5-1
 @ Visual Coding | Module 5.1 | 148–160
 # Key ideas
@@ -180,8 +180,8 @@
 # Rods and cones
 - *Cones*: in the fovea; bright light, detail, color. *Rods*: in the periphery; dim light. | 152
 # Theories of color vision
-- *Trichromatic theory* (Young-Helmholtz): three kinds of cones, compared as a ratio. Applies to the receptors. | 153
-- *Opponent-process theory* (Hering): red-green, yellow-blue, white-black; explains negative afterimages. Applies beyond the receptors. | 155
+- *Trichromatic theory* (Young-Helmholtz): three kinds of cones, compared as a ratio. Applies to the receptors. | 154
+- *Opponent-process theory* (Hering): red-green, yellow-blue, white-black; explains negative afterimages. Applies beyond the receptors. | 156
 - *Retinex theory*: the cortex compares areas; explains color constancy. | 156
 # Remember
 - Red-green deficiency is the most common kind, more in men, because the gene is on the X chromosome. | 158
@@ -191,14 +191,14 @@
 - Optic nerves meet at the optic chiasm; half of the axons cross. Then lateral geniculate nucleus of the thalamus, then visual cortex. | 161
 - *Lateral inhibition*: active neurons reduce the activity of their neighbors; sharpens borders. | 162
 - *Receptive field*: the part of the visual field where light changes the activity of a cell. | 163
-- *Parvocellular*: small, color and detail. *Magnocellular*: large, movement and broad outline. | 164
+- *Parvocellular*: small, color and detail. *Magnocellular*: large, movement and broad outline. | 165
 # Primary visual cortex (V1)
 - *Hubel and Wiesel*: found cells that respond to bars and edges. | 166
 - *Simple cells*: fixed excitatory and inhibitory zones. *Complex cells*: respond to the pattern anywhere in the field. *End-stopped cells*: with an inhibitory area at one end. | 166
 - *Blindsight*: responds to objects without conscious sight after damage to V1. | 165
 # Development
 - *Critical period*: closing one eye early leaves the cortex unresponsive to it. | 169
-- *Strabismus*: the eyes do not point the same way; no stereoscopic depth develops. | 171
+- *Strabismus*: the eyes do not point the same way; no stereoscopic depth develops. | 170
 - *Astigmatism*: blurred vision for one direction of lines. | 171
 = bp14-m5-3
 @ Specialized Visual Processes | Module 5.3 | 176–186
@@ -206,51 +206,51 @@
 - *Ventral stream* ("what"): to the temporal cortex; recognizes objects. | 176
 - *Dorsal stream* ("how"): to the parietal cortex; guides movements. | 176
 # Terms
-- *Visual agnosia*: cannot recognize objects despite sight; temporal damage. | 176
+- *Visual agnosia*: cannot recognize objects despite sight; temporal damage. | 177
 - *Prosopagnosia*: cannot recognize faces; fusiform gyrus. | 179
 - *Motion blindness*: sees objects but not that they move; area MT (V5). | 181
 - The brain reduces vision during saccades, so the world does not seem to move. | 182
 = bp14-m6-1
 @ Hearing | Module 6.1 | 188–197
 # Path of sound
-- Eardrum, three small bones, oval window, fluid in the cochlea, hair cells. | 188
+- Eardrum, three small bones, oval window, fluid in the cochlea, hair cells. | 189
 # Pitch
 - *Frequency theory*: neurons fire in step with the sound (low pitch). | 189
 - *Place theory*: each frequency has its place on the basilar membrane (high pitch). | 189
 - *Volley principle*: groups of neurons together follow up to about 4000 Hz. | 189
 # Cortex
-- Primary auditory cortex (A1) in the temporal lobe; damage does not cause deafness, but impairs speech and music. | 191
+- Primary auditory cortex (A1) in the temporal lobe; damage does not cause deafness, but impairs speech and music. | 195
 # Localization
 - High frequencies by loudness difference (sound shadow), low frequencies by phase difference, sudden sounds by time of onset. | 194
 # Hearing loss
 - *Conductive (middle-ear)*: bones do not transmit. *Nerve (inner-ear)*: damage to cochlea, hair cells or nerve. | 195
-- *Amusia*: tone deafness. *Tinnitus*: constant ringing in the ears. | 194
+- *Amusia*: tone deafness. *Tinnitus*: constant ringing in the ears. | 195
 = bp14-m6-2
 @ The Mechanical Senses | Module 6.2 | 198–210
 # Vestibular sense
 - Detects the position and acceleration of the head; adjusts posture and eye movements. | 198
 # Touch
 - *Pacinian corpuscles*: vibration or sudden displacement. Free nerve endings: pain, temperature. *Merkel disks*: light touch. | 199
-- *Dermatome*: the area of skin connected to one spinal nerve. | 200
+- *Dermatome*: the area of skin connected to one spinal nerve. | 201
 # Pain
 - Sharp pain uses faster myelinated axons, dull pain slower ones. | 203
-- Two routes: somatosensory cortex (intensity and place) and cingulate cortex (emotional side). | 204
+- Two routes: somatosensory cortex (intensity and place) and cingulate cortex (emotional side). | 203
 - *Gate theory* (Melzack and Wall): other input can close gates for pain in the spinal cord. | 206
 - *Endorphins*: the body's own substances at opiate receptors; released by way of the periaqueductal gray. | 205
 - *Placebo*: less pain by expectation. *Nocebo*: more pain by expectation. | 207
-- Itch uses its own path; opiates reduce pain but increase itch. | 209
+- Itch uses its own path; opiates reduce pain but increase itch. | 207
 = bp14-m6-3
 @ The Chemical Senses | Module 6.3 | 211–224
 # Taste
 - Receptors sit in taste buds in papillae and are modified skin cells. | 211
-- Sweet, sour, salty, bitter, umami (glutamate), possibly fat. | 212
+- Sweet, sour, salty, bitter, umami (glutamate), possibly fat. | 213
 - Salty: sodium ions enter the cell. Sour: acids. Sweet, bitter and umami: second messenger. | 214
-- *Adaptation*: weaker response to the same taste. *Cross-adaptation*: weaker response to another taste after the first. | 212
+- *Adaptation*: weaker response to the same taste. *Cross-adaptation*: weaker response to another taste after the first. | 213
 - *Supertasters* have more taste buds on the tip of the tongue. | 214
 # Smell
 - Hundreds of kinds of receptors in humans; olfactory neurons live about a month and are replaced. | 217
 # Other
-- *Synesthesia*: one sense evokes an experience in another. | 221
+- *Synesthesia*: one sense evokes an experience in another. | 220
 = bp14-m7-1
 @ The Control of Movement | Module 7.1 | 226–232
 # Muscles
@@ -272,7 +272,7 @@
 - *Lateral corticospinal tract*: crosses in the medulla; hands, fingers, feet on the opposite side. | 239
 - *Medial corticospinal tract*: both sides; neck, shoulders, trunk. | 239
 # Cerebellum and basal ganglia
-- *Cerebellum*: aim, timing and attention; damage causes clumsiness, unclear speech, trouble with rapid movements. | 239
+- *Cerebellum*: aim, timing and attention; damage causes clumsiness, unclear speech, trouble with rapid movements. | 240
 - *Basal ganglia*: self-initiated movement, habits, vigor. Direct path starts, indirect path inhibits movements. | 243
 # Conscious decision
 - *Readiness potential* (Libet): motor cortex is active before the reported wish to move. | 245
@@ -284,16 +284,16 @@
 - Causes: genes and toxins, such as MPTP and pesticides. | 250
 - *L-dopa*: crosses the blood-brain barrier and becomes dopamine; relieves symptoms but does not stop the loss. | 251
 # Huntington's disease
-- Jerky, involuntary movements (chorea), then depression, memory and personality change; starts most often between 30 and 50. | 252
-- Dominant gene on chromosome 4; more C-A-G repeats mean earlier onset. | 253
+- Jerky, involuntary movements (chorea), then depression, memory and personality change; starts most often between 30 and 50. | 251
+- Dominant gene on chromosome 4; more C-A-G repeats mean earlier onset. | 252
 # Easily confused
-- Parkinson's: too little movement, dopamine loss. Huntington's: extra movement, loss in the basal ganglia and cortex. | 250
+- Parkinson's: too little movement, dopamine loss. Huntington's: extra movement, loss in the basal ganglia and cortex. | 251
 = bp14-m8-1
 @ Rhythms of Waking and Sleeping | Module 8.1 | 258–268
 # Key ideas
 - *Circadian rhythm*: an internal rhythm of about a day, slightly longer than 24 hours in most people. | 259
-- *Zeitgeber*: a stimulus that resets the rhythm; light is the main one. | 260
-- Traveling west (phase-delay) is easier than traveling east (phase-advance). | 262
+- *Zeitgeber*: a stimulus that resets the rhythm; light is the main one. | 259
+- Traveling west (phase-delay) is easier than traveling east (phase-advance). | 261
 # Mechanism
 - *Suprachiasmatic nucleus (SCN)*: the clock, in the hypothalamus. Gets light through special ganglion cells with melanopsin. | 263
 - *Melatonin*: from the pineal gland; starts to rise 2 to 3 hours before bedtime. | 266
@@ -302,15 +302,15 @@
 @ Stages of Sleep and Brain Mechanisms | Module 8.2 | 269–280
 # Stages
 - Awake and relaxed: alpha waves. Stage 1: light sleep. Stage 2: sleep spindles and K-complexes. Slow-wave sleep: large, slow waves. | 270
-- *REM (paradoxical) sleep*: active brain, rapid eye movements, completely relaxed muscles. | 271
-- One cycle takes about 90 minutes. Slow-wave sleep dominates early, REM late in the night. | 272
+- *REM (paradoxical) sleep*: active brain, rapid eye movements, completely relaxed muscles. | 270
+- One cycle takes about 90 minutes. Slow-wave sleep dominates early, REM late in the night. | 271
 - *Dement and Kleitman*: most people woken from REM sleep report dreams. | 272
 # Brain mechanisms
 - *Reticular formation / pontomesencephalon*: arousal. *Locus coeruleus*: attention to important events. | 273
 - *Orexin (hypocretin)*: keeps you awake. *GABA*: inhibits during sleep. *Adenosine*: builds up; caffeine blocks it. | 274
-- *PGO waves*: pons, geniculate, occipital; go with REM sleep. | 276
+- *PGO waves*: pons, geniculate, occipital; go with REM sleep. | 274
 # Sleep disorders
-- *Insomnia*; *sleep apnea*: breathing stops for a time. | 277
+- *Insomnia*; *sleep apnea*: breathing stops for a time. | 276
 - *Narcolepsy*: sleepiness, cataplexy, sleep paralysis, hallucinations; loss of orexin cells. | 277
 - *REM behavior disorder*: moves and acts out dreams. *Night terror*: in non-REM sleep; not a nightmare. *Sleepwalking*: mostly in slow-wave sleep. | 278
 = bp14-m8-3
@@ -329,7 +329,7 @@
 - *Basal metabolism*: energy used at rest to keep a constant temperature. | 294
 # Mechanism
 - *Preoptic area and anterior hypothalamus (POA/AH)*: control of temperature. | 296
-- *Fever*: the hypothalamus sets a higher point, by way of cytokines and prostaglandins; a moderate fever helps against infection. | 297
+- *Fever*: the hypothalamus sets a higher point, by way of cytokines and prostaglandins; a moderate fever helps against infection. | 296
 = bp14-m9-2
 @ Thirst | Module 9.2 | 300–304
 # Easily confused
@@ -351,7 +351,7 @@
 - *Arcuate nucleus*: hunger-sensitive and satiety-sensitive cells. | 311
 - *Paraventricular nucleus*: inhibits the lateral hypothalamus; damage causes overeating. | 312
 - *Lateral hypothalamus*: drives feeding; damage stops eating and drinking. | 313
-- *Ventromedial hypothalamus*: damage leads to overeating and weight gain. | 314
+- *Ventromedial hypothalamus*: damage leads to overeating and weight gain. | 313
 # Eating disorders
 - *Anorexia nervosa*: refuses to eat enough to keep a healthy weight. *Bulimia nervosa*: alternates overeating with strict dieting or purging. | 316
 = bp14-m10-1
@@ -361,7 +361,7 @@
 - *Wolffian ducts* become male structures; *Müllerian ducts* become the oviducts, uterus and upper vagina. | 326
 - *Müllerian inhibiting hormone* makes the Müllerian ducts degenerate in males. | 326
 # Easily confused
-- *Organizing effects*: early, in a sensitive period, lasting. *Activating effects*: later, temporary. | 326
+- *Organizing effects*: early, in a sensitive period, lasting. *Activating effects*: later, temporary. | 327
 # Adult behavior
 - *Testosterone* supports sexual desire; *oxytocin* is released at orgasm and supports bonding and birth. | 333
 - *Periovulatory period*: middle of the menstrual cycle, with the highest fertility. | 332
@@ -370,35 +370,35 @@
 @ Variations in Sexual Behavior | Module 10.2 | 339–350
 # Terms
 - *Gender identity*: what someone regards themselves as being. *Sex*: biological. | 339
-- *Intersex*: anatomy between typical male and female, or not matching the chromosomes. | 339
-- *Congenital adrenal hyperplasia (CAH)*: low cortisol, overactive adrenals, extra testosterone. | 340
+- *Intersex*: anatomy between typical male and female, or not matching the chromosomes. | 341
+- *Congenital adrenal hyperplasia (CAH)*: low cortisol, overactive adrenals, extra testosterone. | 339
 - *Androgen insensitivity (testicular feminization)*: XY, insensitive to androgens, looks female. | 340
 - *5α-reductase 2 deficiency*: little dihydrotestosterone; looks female at birth, a penis grows at puberty. | 341
 # Sexual orientation
-- Linked with genes, prenatal hormones and, in men, the mother's immune reaction (more older brothers). Adult hormone levels do not explain it. | 342
+- Linked with genes, prenatal hormones and, in men, the mother's immune reaction (more older brothers). Adult hormone levels do not explain it. | 344
 = bp14-m11-1
 @ What Is Emotion? | Module 11.1 | 352–362
 # Feeling and the body
-- People with weak autonomic responses still report emotions, but the feeling is weaker. | 353
+- People with weak autonomic responses still report emotions, but the feeling is weaker. | 354
 - Feedback from the face changes emotion only slightly. | 354
 # Brain
-- No emotion has a single area of its own in the brain. | 355
+- No emotion has a single area of its own in the brain. | 361
 - *Behavioral activation system*: left hemisphere; approach, happiness or anger. | 356
 - *Behavioral inhibition system*: right hemisphere; fear, disgust, attention. | 356
 - *Ventromedial prefrontal damage*: poor prediction of emotional consequences; changes moral decisions. | 360
 = bp14-m11-2
 @ Attack and Escape Behaviors | Module 11.2 | 363–375
 # Aggression
-- Low *serotonin turnover*, measured by 5-HIAA, goes with more impulsive aggression. | 366
+- Low *serotonin turnover*, measured by 5-HIAA, goes with more impulsive aggression. | 365
 - *Dual-hormone hypothesis*: aggression relates to high testosterone together with low cortisol. | 366
 # Fear and the amygdala
 - *Startle reflex*: stronger when someone is anxious; the amygdala is needed for learned fear. | 367
 - *Patient SM* (Urbach-Wiethe disease): amygdala damage; no fear of snakes, does not recognize fear in faces. | 369
 - *Carbon dioxide* still caused panic in SM. | 369
 # Disorders and treatment
-- *PTSD*: smaller hippocampus on average, partly already before the trauma. | 371
+- *PTSD*: smaller hippocampus on average, partly already before the trauma. | 372
 - *Benzodiazepines*: make GABA bind more easily to the GABA-A receptor. | 372
-- *Exposure therapy* builds extinction; *reconsolidation* changes a memory just after it is recalled. | 373
+- People whose injury included the *amygdala* did not develop PTSD in a study of war veterans. | 372
 = bp14-m11-3
 @ Emotional Reactions to Stress | Module 11.3 | 376–382
 # Key ideas
@@ -417,24 +417,24 @@
 - *Karl Lashley*: searched for the engram; proposed equipotentiality and mass action. | 386
 - *Richard Thompson*: eyelid conditioning depends on the lateral interpositus nucleus of the cerebellum. | 387
 # Types of memory
-- *Short-term memory*: limited, fades without rehearsal. *Long-term memory*: larger and lasting. | 388
+- *Short-term memory*: limited, fades without rehearsal. *Long-term memory*: larger and lasting. | 389
 - *Consolidation*: storing for the long term; emotion strengthens it through cortisol, epinephrine and the amygdala. | 389
 - *Working memory* (Baddeley and Hitch): information in use now. | 389
 # Alzheimer's disease
-- *Amyloid plaques* between neurons and *tau tangles* inside them. | 390
+- *Amyloid plaques* between neurons and *tau tangles* inside them. | 391
 - People with Down syndrome, who have three copies of chromosome 21, usually develop it. | 390
 # Infant amnesia
-- Adults remember few events from their first years. | 391
+- Adults remember few events from their first years. | 392
 = bp14-m12-2
-@ The Hippocampus and Other Brain Areas | Module 12.2 | 395–406
+@ The Hippocampus and Other Brain Areas | Module 12.2 | 394–406
 # Patient H.M.
 - Hippocampus removed for epilepsy: severe *anterograde amnesia* (new memories), some *retrograde amnesia* (old memories). | 395
-- Spared: short-term memory, procedural and implicit memory. | 404
+- Spared: short-term memory, procedural and implicit memory. | 403
 # Easily confused
 - *Episodic*: personal events (hippocampus). *Semantic*: facts (anterior temporal lobe). *Procedural*: skills and habits (basal ganglia). | 397
 - *Explicit (declarative)*: known to be a memory. *Implicit*: influences behavior without awareness. | 398
 # Terms
-- *Korsakoff's syndrome*: memory impairment from long lack of thiamine, common in chronic alcoholism. | 395
+- *Korsakoff's syndrome*: memory impairment from long lack of thiamine, common in chronic alcoholism. | 394
 - *Place cells* in the hippocampus, *grid cells* in the entorhinal cortex: navigation. | 401
 - *Semantic dementia*: loss of factual knowledge, from temporal damage. | 404
 = bp14-m12-3
@@ -447,19 +447,19 @@
 - *Specificity*, *cooperativity*, *associativity*. Long-term depression (LTD) is the opposite. | 411
 - Glutamate excites AMPA receptors; this removes magnesium from NMDA receptors; calcium enters and strengthens the synapse. | 412
 # Improving memory
-- Supplements are poorly tested; good study and practice help most. | 413
+- Supplements are poorly tested; good study and practice help most. | 414
 = bp14-m12-4
 @ Intelligence | Module 12.4 | 417–422
 # Key ideas
 - Many genes, each with a small effect. | 417
-- Brain size and intelligence correlate only weakly. | 418
+- Brain size and intelligence correlate only weakly. | 417
 - Men have larger brains on average, but intelligence is equal. | 419
 - Humans have more neurons than other species with larger brains; saving energy in walking, digestion (cooking) and reproduction made this possible. | 420
 = bp14-m13-1
 @ Lateralization and Language | Module 13.1 | 424–440
 # Two hemispheres
 - Each hemisphere sees the opposite half of the visual field. | 425
-- *Split-brain* (corpus callosum cut; Sperry, Gazzaniga): the person can name only what the left hemisphere sees, but the left hand can point to what the right one sees. | 426
+- *Split-brain* (corpus callosum cut; Sperry, Gazzaniga): the person can name only what the left hemisphere sees, but the left hand can point to what the right one sees. | 427
 - *Left hemisphere*: speech in most people. *Right*: emotional tone, recognizing emotion, spatial relations. | 429
 # Language
 - *Williams syndrome*: fairly good speech despite poor skills in other areas. | 433
@@ -477,10 +477,10 @@
 # Research
 - *Masking*: a brief stimulus followed by another is not seen consciously. | 443
 - A conscious stimulus activates wide areas of the brain. | 443
-- *Binocular rivalry*: the two eyes get different pictures; perception alternates. | 444
-- *Phi phenomenon*: two alternating still points look like movement. | 445
+- *Binocular rivalry*: the two eyes get different pictures; perception alternates. | 445
+- *Phi phenomenon*: two alternating still points look like movement. | 446
 # Attention
-- *Spatial neglect*: ignores the left side after damage in the right hemisphere; it is a problem of attention, not of sight. | 448
+- *Spatial neglect*: ignores the left side after damage in the right hemisphere; it is a problem of attention, not of sight. | 449
 - *Bottom-up* attention comes from the stimulus, *top-down* from intention. | 448
 = bp14-m13-3
 @ Making Decisions and Social Neuroscience | Module 13.3 | 453–460
@@ -495,7 +495,7 @@
 @ Substance Abuse | Module 14.1 | 462–469
 # Mechanisms
 - *Antagonist*: blocks a transmitter. *Agonist*: imitates or increases it. *Affinity*: binds. *Efficacy*: activates. | 463
-- Addictive drugs release dopamine in the *nucleus accumbens*. | 463
+- Addictive drugs release dopamine in the *nucleus accumbens*. | 464
 - *Olds and Milner*: rats press a lever to stimulate their own brain. | 463
 - *Wanting* is not the same as *liking*; cues trigger craving even after abstinence. | 464
 - *Tolerance*: the effect becomes weaker. *Withdrawal*: reaction when the drug stops. | 464
@@ -507,34 +507,34 @@
 = bp14-m14-2
 @ Mood Disorders | Module 14.2 | 470–480
 # Major depression
-- Sadness, no pleasure (the main sign), sleep and concentration problems; comes in episodes. | 470
+- Sadness, no pleasure (the main sign), sleep and concentration problems; comes in episodes. | 471
 - REM sleep comes early, and waking is too early. | 471
 - Genes give a predisposition; stress can trigger it by the immune system. | 472
 # Drugs
 - *Tricyclics*: block reuptake of serotonin, dopamine and norepinephrine, and have side effects. | 473
 - *SSRIs*: block reuptake of serotonin only. *SNRIs*: serotonin and norepinephrine. *MAOIs*: block the enzyme MAO; avoid tyramine (cheese). | 473
-- Drugs act on synapses in hours, but help after weeks; *BDNF* may be the reason. | 474
+- Drugs act on synapses in hours, but help after weeks; *BDNF* may be the reason. | 473
 # Other treatment
-- Psychotherapy has longer effects than drugs; also *electroconvulsive therapy*, exercise, changes in sleep, deep brain stimulation. | 475
+- Psychotherapy has longer effects than drugs; also *electroconvulsive therapy*, exercise, changes in sleep, deep brain stimulation. | 476
 # Bipolar disorder
-- Alternates between depression and mania. *Lithium* or anticonvulsants (valproate, carbamazepine). | 477
-- *Seasonal affective disorder*: treated with bright light. | 479
+- Alternates between depression and mania. *Lithium* or anticonvulsants (valproate, carbamazepine). | 478
+- *Seasonal affective disorder*: treated with bright light. | 480
 = bp14-m14-3
 @ Schizophrenia | Module 14.3 | 481–491
 # Symptoms
-- *Positive*: behaviors that are present but should be absent, such as delusions, hallucinations. *Negative*: absent but should be present, such as weak speech, emotion and social contact. | 481
+- *Positive*: behaviors that are present but should be absent, such as delusions, hallucinations. *Negative*: absent but should be present, such as weak speech, emotion and social contact. | 482
 - Cognitive: poor attention and working memory. | 482
 # Causes
-- Concordance is about 50% in monozygotic twins, so genes are not everything. | 484
-- *Neurodevelopmental hypothesis*: problems before or near birth make the brain vulnerable. | 486
+- Concordance is about 50% in monozygotic twins, so genes are not everything. | 483
+- *Neurodevelopmental hypothesis*: problems before or near birth make the brain vulnerable. | 484
 - *Two-hit hypothesis*: a genetic or early problem plus a later problem together lead to schizophrenia. | 484
-- *Season-of-birth effect*: slightly more among those born in winter. | 484
-- Mild brain abnormalities, such as larger ventricles. | 487
+- *Season-of-birth effect*: slightly more among those born in winter. | 485
+- Mild brain abnormalities, such as larger ventricles. | 486
 # Transmitters and drugs
-- *Dopamine hypothesis*: too much activity at dopamine D2 synapses. Chlorpromazine blocks them. | 488
-- *Glutamate hypothesis*: too little activity at NMDA receptors; phencyclidine (PCP) causes positive and negative symptoms. | 489
-- *Mesolimbocortical system*: where the drugs help. Blocking the basal ganglia path causes *tardive dyskinesia*. | 489
-- Second-generation drugs (clozapine, risperidone) cause fewer movement problems. | 489
+- *Dopamine hypothesis*: too much activity at dopamine D2 synapses. Chlorpromazine blocks them. | 486
+- *Glutamate hypothesis*: too little activity at NMDA receptors; phencyclidine (PCP) causes positive and negative symptoms. | 488
+- *Mesolimbocortical system*: where the drugs help. Blocking the basal ganglia path causes *tardive dyskinesia*. | 488
+- Second-generation drugs (clozapine, risperidone) cause fewer movement problems. | 488
 = bp14-m14-4
 @ Autism Spectrum Disorders | Module 14.4 | 492–495
 # Signs
