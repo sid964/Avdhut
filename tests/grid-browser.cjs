@@ -17,7 +17,7 @@ function installGrid() {
     layer.id = 'dev-grid';
     layer.setAttribute('aria-hidden', 'true');
     layer.style.cssText = 'position:fixed;inset:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:var(--gutter);pointer-events:none;z-index:2147483647';
-    const resize = () => {
+    layer.place = () => {
       // The page area has its own columns, beside the sidebar.
       const main = document.getElementById('main'), box = main.getBoundingClientRect(), pad = getComputedStyle(main);
       layer.style.left = box.left + parseFloat(pad.paddingLeft) + 'px';
@@ -32,9 +32,10 @@ function installGrid() {
       }));
     };
     document.body.append(layer);
-    resize();
-    const observer = new ResizeObserver(() => layer.isConnected ? resize() : observer.disconnect());
-    observer.observe(layer); observer.observe(document.getElementById('main'));
+    // A page slides in when its tab opens. That changes its place and not its size, so the grid
+    // follows it with every picture.
+    const follow = () => { if (layer.isConnected) { layer.place(); requestAnimationFrame(follow); } };
+    follow();
   });
 }
 
@@ -44,16 +45,9 @@ async function check(page) {
   for (const width of [1920, 1440, 1024, 768, 390, 360]) {
     await page.setViewportSize({width, height:width < 500 ? 844 : 900});
     const count = width >= 1200 ? 12 : width >= 650 ? 8 : 4;
-    // The columns follow the page one frame later. Their number alone does not show that they have
-    // arrived: 1920 and 1440 both have twelve.
-    await page.waitForFunction(([width, n]) => {
-      const main = document.getElementById('main'), pad = getComputedStyle(main), box = main.getBoundingClientRect();
-      const grid = document.getElementById('dev-grid').getBoundingClientRect();
-      return innerWidth === width && document.querySelectorAll('#dev-grid i').length === n &&
-        Math.abs(grid.left - box.left - parseFloat(pad.paddingLeft)) < 1 &&
-        Math.abs(grid.right - box.right + parseFloat(pad.paddingRight)) < 1;
-    }, [width, count]);
+    await page.waitForFunction(width => innerWidth === width, width);
     const exceptions = await page.evaluate(() => {
+      document.getElementById('dev-grid').place(); // Grid and page are compared as they are at this instant.
       const rects = Array.from(document.querySelectorAll('#dev-grid i'), e => e.getBoundingClientRect());
       const names = ['.desk-bookshelf-section','.desk-explore','.desk-suggest'];
       const gone = names.filter(name => !document.querySelector(name)).map(name => name+' is not on the page');
@@ -63,6 +57,7 @@ async function check(page) {
         return !rects.some(r => Math.abs(r.left-box.left)<1) || !rects.some(r => Math.abs(r.right-box.right)<1);
       }).map(e => e.className));
     });
+    assert.equal(await page.locator('#dev-grid i').count(), count, 'Columns at '+width);
     assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
     assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
     if (width >= 900) {
@@ -73,7 +68,11 @@ async function check(page) {
         for (const name of ['files','dictionary','timeline','research','stickies','focus','reader-fast']) {
           await page.evaluate(name => PsychDeskCore.setTab(name), name);
           await page.waitForTimeout(700);
-          edges.push(Math.round(await page.locator('#main h1').first().evaluate(el => el.getBoundingClientRect().left)));
+          // On a slow computer the page may still be sliding in: it counts where it comes to rest.
+          edges.push(Math.round(await page.locator('#main h1').first().evaluate(el => {
+            for (const slide of document.getElementById('main').getAnimations()) slide.finish();
+            return el.getBoundingClientRect().left;
+          })));
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, name+' overflows at '+width);
         }
         assert.equal(new Set(edges).size, 1, 'Page edges differ at '+width+' '+state+': '+edges);

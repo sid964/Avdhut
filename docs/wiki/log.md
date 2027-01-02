@@ -37,3 +37,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · The grid test measured before its own overlay had moved; it had never run on GitHub before. It waits for the overlay now and checks the book sections again.
 - 2027-01-02 · Two more browser tests were only right on a fast computer (`issues.md` 53, 54): a flight that was over before the test looked, and a game that runs slower where pictures are slow. The app was right both times.
 - 2027-01-02 · The connection dialog after signing in no longer replaces its buttons twice a second: keyboard and slow presses work.
+- 2027-01-02 · Correction: waiting for the overlay was not enough for the grid test. The page slides in when a tab opens, and the overlay kept a place from the middle of that slide (`issues.md` 52).
