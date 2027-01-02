@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),h=core.esc;
 const corpus=window.PSYCHDESK_PSYCHOLOGY_REFERENCE||{definitions:[],timeline:[]};
 const data=()=>core.getData();
 const list=key=>Array.isArray(data()[key])?data()[key]:[];
-const validUrl=value=>{try{const v=new URL(String(value||''));return /^(https?):$/.test(v.protocol)?v.href:''}catch{return''}};
+const validUrl=core.webLink;
 const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
  const index=()=>Array.isArray(window.PsychDeskBiologicalIndex)?window.PsychDeskBiologicalIndex:[];
  function textbookMatches(q=dictQuery){
@@ -20,7 +20,9 @@ const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
   return '<section class="desk-index-results" aria-label="Indexed textbook results"><h2>From your bookshelf <small>'+matches.length+' matches'+(matches.length===18?' shown':'')+'</small></h2>'+
    (matches.length?matches.map(item=>'<a href="./biological-psychology-14e.html" class="desk-index-match" title="Open Biological Psychology study companion"><strong>'+h(item.term)+'</strong><span>'+h(item.chapter)+' · '+h(item.module)+(item.page?' · p. '+h(item.page):'')+'</span>'+(item.summary?'<p>'+h(item.summary)+'</p>':'')+'</a>').join(''):'<p class="note">No indexed book headings matched this search.</p>')+'</section>';
  }
-const history=()=>[...corpus.timeline,...list('timelineEvents')].sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
+// A row from a damaged or foreign backup may lack its name or year. It may not stop the others from being shown.
+const byName=(a,b)=>String(a??'').localeCompare(String(b??''));
+const history=()=>[...corpus.timeline,...list('timelineEvents')].sort((a,b)=>(Number(a.year)||0)-(Number(b.year)||0)||byName(a.title,b.title));
 const categories=['All','Learning','Cognition','Biological','Emotion and motivation','Personality','Development','Social','Work','Research','Clinical'];
 const eras=[['all','All eras'],['foundations','Foundations'],['learning','Learning'],['cognition','Cognition'],['social','Social'],['clinical','Clinical'],['research','Research'],['development','Development']];
 let dictQuery='',dictCategory='All',dictSavedOnly=false,dictSelected='',timelineQuery='',timelineEra='all',timelineSelected='',timelineSavedOnly=false,ownOpen=false;
@@ -59,7 +61,7 @@ function findTerms(q=dictQuery,category=dictCategory,bookmarked=dictSavedOnly){
   (!bookmarked||isMarked('dictionaryBookmarks',entry.id))&&
   (category==='All'||entry.category===category)&&
   (!term||hasWords([entry.term,entry.definition,entry.example,entry.category].join(' '),term))
- ).map(entry=>[term?closeness(entry.term,term):0,entry]).sort((a,b)=>a[0]-b[0]||a[1].term.localeCompare(b[1].term)).map(row=>row[1]);
+ ).map(entry=>[term?closeness(entry.term,term):0,entry]).sort((a,b)=>a[0]-b[0]||byName(a[1].term,b[1].term)).map(row=>row[1]);
 }
 // The words may come in any order. The term itself is first, then terms that begin with the words, then
 // terms that hold them, and last the definitions that only mention them.

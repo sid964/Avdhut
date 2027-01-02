@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const BASE=process.env.BASE_URL||'http://127.0.0.1:8765/';
 const fs=require('node:fs');
 const path=require('node:path');
 (async()=>{
@@ -9,7 +10,9 @@ const path=require('node:path');
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
   await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
   const errors=[];page.on('pageerror',err=>errors.push(String(err)));
-  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+  // The scene and its library come from this site. The Google addresses belong to sign-in.
+  const foreign=new Set();page.on('request',r=>{const {protocol,host}=new URL(r.url());if(/^http/.test(protocol)&&host!==new URL(BASE).host&&!/(^|\.)(gstatic|google|googleapis)\.com$/.test(host))foreign.add(host);});
+  await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.PsychDeskWorldNavigation);
   await page.locator('.rail-link[data-tab="focus"]').click(); // The World opens from the Focus screen.
   await page.locator('#psychWorldLaunch').click();
@@ -29,6 +32,7 @@ const path=require('node:path');
   }
   await page.waitForFunction(()=>document.querySelector('#psychWorldOverlay iframe')?.contentDocument?.getElementById('worldStatus')?.textContent?.startsWith('Living landscape'),{timeout:15000});
   assert.equal(await world.locator('#worldMessage').textContent(),'','3D scene reported a rendering error');
+  assert.deepEqual([...foreign],[],'another server supplied something for the World');
   const dir=path.join(process.cwd(),'browser-audit-artifacts','world');
   fs.mkdirSync(dir,{recursive:true});
   await page.waitForTimeout(1800);
@@ -51,7 +55,7 @@ const path=require('node:path');
   await page.goBack({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>location.hash==='#pd-focus'&&!document.querySelector('#psychWorldOverlay'),{timeout:10000});
   console.log('Back directly from open World closes World without leaving PsychDesk');
-  await page.goto('http://127.0.0.1:8765/#pd-dictionary',{waitUntil:'domcontentloaded'});
+  await page.goto(BASE+'#pd-dictionary',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#main h1')?.textContent?.includes('Dictionary'),{timeout:12000});
   console.log('Direct study deep-link restores Dictionary');
   // Scene initialization above is real WebGL. The remaining checks exercise
@@ -78,7 +82,7 @@ const path=require('node:path');
    await page.evaluate(()=>{window.PsychDeskCore.closeModal();window.PsychDeskCore.setTab('today');});
   }
   const direct=await browser.newPage();
-  await direct.goto('http://127.0.0.1:8765/#pd-world',{waitUntil:'domcontentloaded'});
+  await direct.goto(BASE+'#pd-world',{waitUntil:'domcontentloaded'});
   await direct.locator('#psychWorldOverlay .psychworld-exit').click();
   await direct.waitForFunction(()=>location.hash==='#pd-today'&&!document.querySelector('#psychWorldOverlay'));
   await direct.close();

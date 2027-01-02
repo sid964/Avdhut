@@ -6,7 +6,7 @@ const {chromium} = require('playwright');
 
 async function verify(page) {
   await page.addInitScript(() => localStorage.setItem('psychdesk-tour-v1','done'));
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/');
   await page.locator('.desk-books-grid').waitFor();
   await page.keyboard.press('g');
   assert.equal(await page.locator('#dev-grid').count(),0);

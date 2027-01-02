@@ -6,7 +6,14 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),at=(...p)=>path.join(root,...p),read=(...p)=>fs.readFileSync(at(...p),'utf8');
 const {draw,words}=require('./draw-diagram.cjs'),art=require('./diagram-art.cjs');
-const V={open:'3',data:'4',shell:'student-1'};
+// prepare-release.cjs renews these when the notes (data) or the reader (shell) have changed.
+const V={data:'key-notes-1',shell:'key-notes-1'};
+// Books with key notes (scripts/build-key-notes.cjs). Written out, so that lock-versions.cjs finds the addresses.
+const KEYS={
+ 'abnormal-psychology-butcher':'./key-notes/abnormal-psychology-butcher.js?v=notes-1',
+ 'cognitive-psychology-sternberg-6e':'./key-notes/cognitive-psychology-sternberg-6e.js?v=notes-1',
+ 'icd-11-cddr':'./key-notes/icd-11-cddr.js?v=notes-1',
+};
 
 function parse(text,name){
  const chapters=[];let topic=null;
@@ -96,6 +103,11 @@ function shell(){
  swap('<b>Figure ${escapeHTML(f.number)}</b>','<b>Diagram ${escapeHTML(f.number)}</b>');
  swap("'Figure '+figure.number","'Diagram '+figure.number");
  swap('>Source p. ${f.printedPage}<','>Book p. ${f.printedPage}<');
+ // Key notes (key-notes/reader.js), in the books that have them.
+ swap('function classroomExtraParagraph(part,idx){','function classroomExtraParagraph(part,idx){const key=window.PsychDeskKeyNotes?.text(part.id,idx);if(key!==undefined)return key;');
+ swap('if(!q)return[];const items=[];','if(!q)return[];const items=[...(window.PsychDeskKeyNotes?.search(q,normSearch)||[])];');
+ swap('<div class="study-topic-list">${m.headings.map(','<div class="study-topic-list">${[...window.PsychDeskKeyNotes?.topics(m.readingPartId)||[],...m.headings].map(');
+ swap('applyMode(\'learn\');','window.PsychDeskKeyNotes?.dress(part);applyMode(\'learn\');');
  html=html.replace(/Counseling and Psychotherapy/g,'{{short}}');
  return html;
 }
@@ -105,7 +117,7 @@ function page(b,about){
  const label=b.short||b.title;
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Study notes for ${esc(b.title)}: ${esc(about)}">
 <link rel="canonical" href="https://sid964.github.io/psychdesk/${b.id}.html">
-<title>${esc(label)} · PsychDesk</title><link rel="icon" href="./icons/icon-192.png"><script>/* The page colour of the book, at once; reader-start.js takes over with the book. */try{document.documentElement.dataset.paper=localStorage.getItem('psychdesk-reader-paper-picked')&&localStorage.getItem('psychdesk-reader-paper')||(localStorage.getItem('psychdesk-theme')==='light'?'sepia':'dark')}catch{}</script><link rel="prefetch" href="./reader-start.js?v=student-1"><link rel="prefetch" href="./fonts.css?v=2"><link rel="prefetch" href="./motion-tokens.css?v=silk-1"><link rel="prefetch" href="./silk-reader.css?v=silk-1"><link rel="prefetch" href="./reader-theme.css?v=loop-1"><link rel="prefetch" href="./reader-page.css?v=desk-ui-1"><link rel="prefetch" href="./reader-place.js?v=student-1"><link rel="prefetch" href="./reader-frame.js?v=loop-1"><link rel="prefetch" href="./reader-type.js?v=1"><link rel="prefetch" href="./silk-reader.js?v=desk-ui-1"><style>body{margin:0;background:#f7f4ec;color:#24211c;font:16px/1.6 system-ui,sans-serif}html[data-paper=dark] body{background:#000;color:#efeae0}</style></head><body><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=${V.open}"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}');</script></body></html>
+<title>${esc(label)} · PsychDesk</title><link rel="icon" href="./icons/icon-192.png"><script>/* The page colour of the book, at once; reader-start.js takes over with the book. */try{document.documentElement.dataset.paper=localStorage.getItem('psychdesk-reader-paper-picked')&&localStorage.getItem('psychdesk-reader-paper')||(localStorage.getItem('psychdesk-theme')==='light'?'sepia':'dark')}catch{}</script><link rel="prefetch" href="./reader-start.js?v=safe-1"><link rel="prefetch" href="./fonts.css?v=2"><link rel="prefetch" href="./motion-tokens.css?v=silk-1"><link rel="prefetch" href="./silk-reader.css?v=silk-1"><link rel="prefetch" href="./reader-theme.css?v=loop-1"><link rel="prefetch" href="./reader-page.css?v=key-notes-1"><link rel="prefetch" href="./reader-place.js?v=key-notes-1"><link rel="prefetch" href="./reader-frame.js?v=key-notes-1"><link rel="prefetch" href="./reader-type.js?v=1"><link rel="prefetch" href="./silk-reader.js?v=key-notes-1">${KEYS[b.id]?`<link rel="prefetch" href="${KEYS[b.id]}">`:''}<style>body{margin:0;background:#f7f4ec;color:#24211c;font:16px/1.6 system-ui,sans-serif}html[data-paper=dark] body{background:#000;color:#efeae0}</style></head><body><main id="loadStatus" style="max-width:36rem;padding:12vh 24px;margin:auto" role="status"><h1 style="font:normal 32px Georgia,serif">${esc(label)}</h1><p>Opening your study notes…</p></main><script src="./study-notes/open.js?v=key-notes-1"></script><script>openStudyNotes('${b.id}','${V.data}','${V.shell}'${KEYS[b.id]?`,'${KEYS[b.id]}'`:''});</script></body></html>
 `;
 }
 

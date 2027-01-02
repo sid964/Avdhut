@@ -1,8 +1,8 @@
 'use strict';
 // Open a fresh local workspace, wait for complete installation, then disconnect.
-// PSYCHDESK_URL=http://127.0.0.1:8765/ node tests/student-part1-offline-browser.cjs
+// BASE_URL=http://127.0.0.1:8765/ node tests/student-part1-offline-browser.cjs
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const base=process.env.PSYCHDESK_URL||'http://127.0.0.1:8765/';
+const base=process.env.BASE_URL||'http://127.0.0.1:8765/';
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await ctx.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));

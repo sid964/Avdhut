@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');
 const {draw,words:diagramWords}=require('./draw-diagram.cjs');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const write=(p,v)=>fs.writeFileSync(path.join(root,p),JSON.stringify(v));
+const put=require('./write.cjs'),write=(p,v)=>put(p,JSON.stringify(v));
 const slug=t=>t.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function termForm(t){return slug(t.replace(/behaviour/gi,'behavior').replace(/isation/gi,'ization').replace(/colour/gi,'color').replace(/’s/g,"'s"));}
 function add(id){
@@ -52,3 +52,5 @@ function add(id){
  console.log(id,concepts.length,'concepts ('+at+' original topics, '+(concepts.length-at)+' expansions)',concepts.filter(c=>c.notesPicture||c.extraDrawings).length,'with illustrations');
 }
 module.exports={add};
+// On its own: every book of short notes. With --check: is anything out of date?
+if(require.main===module)for(const {id} of read('study-notes/books.json'))add(id);

@@ -3,7 +3,7 @@
    student-part1-browser.cjs. Google is never contacted. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
-const BASE='http://127.0.0.1:8765/',SIZES={desktop:{width:1280,height:800},phone:{width:390,height:844}};
+const BASE=process.env.BASE_URL||'http://127.0.0.1:8765/',SIZES={desktop:{width:1280,height:800},phone:{width:390,height:844}};
 const old=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/before-student-desk.json'),'utf8'));
 const KEY={bio:'psychdesk-reader:biological-psychology:kalat:14e:9780357798126',pinel:'psychdesk-reader:biopsychology-pinel-11e',dsm:'psychdesk-reader:dsm5:apa:2013:9780890425541:checkpoint'};
 (async()=>{

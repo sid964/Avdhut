@@ -98,7 +98,9 @@ test('connections reflect existing notes, references and maps without writing ac
  };
  const api=f.ctx.window.PsychDeskConnections;
  const matches=api.matchesFor('Working memory');
- assert.deepEqual(Array.from(Object.values(matches).map(x=>x.length)),[1,1,1,1]);
+ assert.deepEqual(Array.from(Object.values(matches).map(x=>x.length)),[1,1,1]);
+ // Mind maps stay in the record. Their screen was withdrawn, so no link may lead to it.
+ assert.doesNotMatch(api.forConcept({term:'Working memory'}),/map/i);assert.equal(f.core.getStudy().mindMaps.length,1);
  assert.match(api.forConcept({term:'Working memory'}),/Your notes/);
  assert.match(api.forNote({title:'',body:'Working memory example'}),/Working memory/);
  assert.equal(api.contains('Notworking memory', 'Working memory'),false);

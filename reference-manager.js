@@ -8,7 +8,7 @@ const take=(v,n=300)=>text(v).slice(0,n);
 const types=[['journal','Journal article'],['book','Book'],['chapter','Book chapter'],['conference','Conference paper'],['thesis','Thesis / dissertation'],['report','Report'],['web','Web page'],['other','Other']];
 const typeName=t=>types.find(a=>a[0]===t)?.[1]||types[0][1];
 const known=new Set(types.map(a=>a[0]));
-const safeURL=value=>{try{const u=new URL(text(value));return /^(http|https):$/.test(u.protocol)?u.href:''}catch{return''}};
+const safeURL=core.webLink;
 const cleanDOI=value=>text(value).replace(/^doi:\s*/i,'').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');
 const validDOI=value=>/^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(value)&&value.length<=190;
 const normalizeType=value=>known.has(value)?value:'journal';
@@ -358,9 +358,7 @@ function confirmImport(){
  pendingImport=[];core.closeModal();core.render();core.toast(count+' reference'+(count===1?'':'s')+' imported');
 }
 function download(name,content,type='text/plain'){
- const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),3000);
+ core.saveFile(name,new Blob([content],{type:type+';charset=utf-8'}));
 }
 async function copy(textValue,button){
  const finish=window.PsychDeskFeedback?.(button);

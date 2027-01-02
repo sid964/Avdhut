@@ -1,7 +1,7 @@
 /* Opening PsychDesk: what is on screen from the first paint onwards. Each check is a glitch that was once visible.
    Needs the local server on port 8765 and playwright. Background: docs/wiki/issues.md */
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
-const BASE='http://127.0.0.1:8765/';
+const BASE=process.env.BASE_URL||'http://127.0.0.1:8765/';
 // Samples the page in every frame, from before its first paint.
 const watch=()=>{
  const seen=window.__seen=[];let n=0;

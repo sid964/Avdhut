@@ -66,9 +66,8 @@ async function rescue(button){
   catch{const field=root.querySelector('[data-rescue-body],[name=body]');field?.focus();field?.select();try{copied=document.execCommand('copy');}catch{}}
   core.toast(copied?'Copied. Paste it somewhere safe before closing.':'The text is selected. Press Ctrl+C or ⌘C to copy it.');
  }else if(button.dataset.rescue==='download'){
-  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');
-  link.href=url;link.download=(title||'psychdesk-note').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60).toLowerCase()+'.txt';
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  const name=(title||'psychdesk-note').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60).toLowerCase()+'.txt';
+  core.saveFile(name,new Blob([text],{type:'text/plain;charset=utf-8'}));
   core.toast('Download started. Check the file before closing.');
  }
 }

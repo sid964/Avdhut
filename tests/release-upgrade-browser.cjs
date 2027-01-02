@@ -1,10 +1,14 @@
 /* From the previous release to this one, in a browser that has the old one open and cached.
-   The previous release is taken from git: PSYCHDESK_PREVIOUS_REF, or the parent commit. */
+   The previous release is taken from git: PSYCHDESK_PREVIOUS_REF, or on a branch the place where it left main,
+   or the parent commit. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
 const {execFileSync}=require('node:child_process'),{chromium}=require('playwright');
 const current=path.resolve(__dirname,'..'),git=(...args)=>execFileSync('git',args,{cwd:current,maxBuffer:1<<28});
-const ref=process.env.PSYCHDESK_PREVIOUS_REF||(git('status','--porcelain','--untracked-files=no').length?'HEAD':'HEAD^1');
+const branchedAt=()=>{try{const at=String(git('merge-base','HEAD','origin/main')).trim();return at===String(git('rev-parse','HEAD')).trim()?'':at;}catch{return '';}};
+const ref=process.env.PSYCHDESK_PREVIOUS_REF||branchedAt()||(git('status','--porcelain','--untracked-files=no').length?'HEAD':'HEAD^1');
+// What visitors receive: not the documents, tests, tools and server code, which are in the same folder.
+const published=require('../scripts/published.cjs');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const stamp=root=>fs.readFileSync(path.join(root,'index.html'),'utf8').match(/app\.css\?v=\w+/)[0];
 const cacheName=root=>/const CACHE='([^']+)'/.exec(fs.readFileSync(path.join(root,'sw.js'),'utf8'))[1];
@@ -13,7 +17,12 @@ const cacheName=root=>/const CACHE='([^']+)'/.exec(fs.readFileSync(path.join(roo
  let server,browser;
  try{
   execFileSync('tar',['-x','-C',previous],{input:git('archive',ref)});
-  if(cacheName(previous)===cacheName(current)){console.log('Same offline release as '+ref+': nothing to upgrade');return;}
+  if(cacheName(previous)===cacheName(current)){
+   // Without a new name, browsers that have been here keep the old files for good.
+   const changed=String(git('diff','--name-only',ref)).split('\n').filter(published);
+   assert.deepEqual(changed,[],'The site changed, but CACHE in sw.js has the same name as in '+ref);
+   console.log('Same offline release as '+ref+': nothing to upgrade');return;
+  }
   let root=previous;
   server=http.createServer((request,response)=>{
    let name=decodeURIComponent(new URL(request.url,'http://x').pathname);if(name.endsWith('/'))name+='index.html';

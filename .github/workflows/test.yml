@@ -10,10 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/*.test.mjs tests/*.test.cjs functions/tests/*.test.cjs
-      - name: Check all application JavaScript
-        run: |
-          for file in *.js autopilot/*.js functions/*.js functions/lib/*.js tests/*.cjs scripts/*.cjs; do node --check "$file"; done
+      - name: Syntax, generated files, versions and unit tests
+        run: node scripts/verify.cjs
 
   baseline-comparison:
     if: github.event_name == 'pull_request'

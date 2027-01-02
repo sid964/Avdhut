@@ -28,6 +28,7 @@
  const TITLES='.reader-title,.reader>h1,.library-heading h1,.library>h1';
  const HEADINGS='.classroom-topic>summary>span:nth-child(2),.reader-copy h2,.reader-copy h3,.reader article h2,.reader article h3,.self-check h2,.deep-topic>summary>.topic-label';
  const INTROS='.reader-subtitle,.reader-opening>p';
+ // Key notes (.kn) are left out: they are there to be looked up, so they stand still.
  const TEXT='.reader-copy p,.reader article p,.classroom-topic-body li,.self-check>p,.glossary-entries>div';
  const RULES='.classroom-topic,.self-check,.reader-outro';
  const TERMS='.classroom-topic-body strong,.glossary-entries strong';
@@ -198,7 +199,7 @@
  function remember(page){const all=[...page.querySelectorAll('mark')];marks=all.length;known=new Set(all.map(el=>el.textContent));}
  // The notes page inside PsychDesk brings its own text into focus: reader-type.js.
  const elsewhere=()=>root.classList.contains('pd-type');
- const targets=page=>elsewhere()?[]:[...page.querySelectorAll([TITLES,INTROS,HEADINGS,TEXT,RULES].join(','))]
+ const targets=page=>elsewhere()?[]:[...page.querySelectorAll([TITLES,INTROS,HEADINGS,TEXT,RULES].join(','))].filter(el=>!el.closest('.kn'))
   .filter(el=>!(el.matches('p')&&el.closest('li,.glossary-entries>div,summary,figure')));
  function watch(page,quiet){
   for(const el of targets(page)){

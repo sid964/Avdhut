@@ -69,7 +69,7 @@ async function firstScreen(browser,size){
  // The optional hosts never answer. Hold back the app's own scripts too, to see the first paint.
  let hold=true;const waiting=[];
  const {context,page,errors,outside}=await visit(browser,size,{tour:true,answer:()=>{}});
- await context.route(/8765\/(?!theme\.js).*\.js/,route=>{if(hold)waiting.push(route);else route.continue();});
+ await context.route(url=>url.href.startsWith(base)&&/\.js$/.test(url.pathname)&&!url.pathname.endsWith('/theme.js'),route=>{if(hold)waiting.push(route);else route.continue();});
  await page.goto(base,{waitUntil:'commit'});await page.locator('#main h1',{hasText:'Bookshelf'}).waitFor();
  assert.equal(await page.evaluate(()=>Boolean(window.PsychDeskCore)),false);
  assert.equal(await page.evaluate(()=>new Set([...document.querySelectorAll('#main a.desk-book-read')].map(a=>a.getAttribute('href'))).size),12,'twelve books before any script');

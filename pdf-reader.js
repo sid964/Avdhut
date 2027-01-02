@@ -3,7 +3,6 @@
 const core=window.PsychDeskCore,cloud=window.PsychDeskCloud;
 if(!core)return;
 const h=core.esc,$=s=>document.querySelector(s),getData=()=>core.getData();
-const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
 let libPromise=null,pdf=null,material=null,localFile=null,page=1,scale=1.1,generation=0,loading=false;
 let selected={text:'',rects:[],page:1},readerError='',fileText='',searchQuery='',searchHits=[];
 let renderSequence=0,searchSequence=0,activeRender=null,requestedPage=0,mobileMode='read',tone='paper';
@@ -48,10 +47,11 @@ function savePageBookmark(){
 }
 
 const owned=()=>allHighlights().filter(x=>x.materialId===materialKey());
-const allowLink=u=>{try{const a=new URL(u);return /^https?:$/.test(a.protocol)?a.href:''}catch{return''}};
+const allowLink=core.webLink;
 async function pdfLib(){
- if(!libPromise)libPromise=import(CDN+'pdf.min.mjs').then(mod=>{
-  mod.GlobalWorkerOptions.workerSrc=CDN+'pdf.worker.min.mjs';
+ if(!libPromise)libPromise=import('./vendor/pdfjs/pdf.min.js?v=4.10.38').then(mod=>{
+  // A module address counts from this script, the worker's from the page; both are the site root.
+  mod.GlobalWorkerOptions.workerSrc='./vendor/pdfjs/pdf.worker.min.js?v=4.10.38';
   return mod;
  }).catch(e=>{libPromise=null;throw Error('PDF rendering library could not load. Check internet access and try again. '+(e.message||''));});
  return libPromise;
@@ -418,5 +418,5 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('psychdesk:tab-changed',e=>{if(e.tab!=='reader'&&(pdf||loading||fileText))resetReader();});
 window.addEventListener('psychdesk:session-reset',resetReader);
-window.PsychDeskReader={render:readerHTML,open:openMaterial,openLocal,capture,annotationCard,relatedNotes,afterRender:tab=>{if(tab==='reader'&&pdf)void renderPage();else if(tab==='reader'&&fileText)restoreMarkdownScroll();}};
+window.PsychDeskReader={library:pdfLib,render:readerHTML,open:openMaterial,openLocal,capture,annotationCard,relatedNotes,afterRender:tab=>{if(tab==='reader'&&pdf)void renderPage();else if(tab==='reader'&&fileText)restoreMarkdownScroll();}};
 })();

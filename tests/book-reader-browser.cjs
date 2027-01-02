@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const base=process.env.PSYCHDESK_TEST_URL||'http://127.0.0.1:8765';
+const base=(process.env.BASE_URL||'http://127.0.0.1:8765/').replace(/\/$/,'');
 
 function sample(id,subject){
  return {id,title:id,subject,author:'Sample Author',edition:'Test edition',chapters:[{

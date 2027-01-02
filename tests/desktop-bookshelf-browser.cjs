@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
  const page=await context.newPage();
  try{
-  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+  await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
   await page.locator('.desktop-bookshelf').waitFor({timeout:20000});
   assert.match(await page.locator('.desktop-bookshelf').innerText(),/Biological Psychology/);
   assert.match(await page.locator('.desktop-bookshelf').innerText(),/Bookshelf/);
@@ -61,6 +61,11 @@ const {chromium}=require('playwright');
   await page.locator('#fastPdfFileInput').setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Count 0/Kids[]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF')});
   await page.locator('#fastPdfFrame').waitFor();
   assert.match(await page.locator('#fastPdfFrame').getAttribute('src'),/^blob:/);
+  // The name ends in .pdf, but the file is a web page. Shown as one, its script would run as part of this site.
+  await page.locator('#fastPdfFileInput').setInputFiles({name:'not-really.pdf',mimeType:'text/html',buffer:Buffer.from('<script>parent.__fromFile=document.contentType</script>')});
+  await page.waitForFunction(()=>/not-really/.test(document.querySelector('.fast-pdf-workspace')?.textContent||'')&&document.querySelector('#fastPdfFrame'));
+  assert.equal(await page.evaluate(async()=>(await fetch(document.querySelector('#fastPdfFrame').src.split('#')[0])).headers.get('content-type')),'application/pdf');
+  assert.equal(await page.evaluate(()=>window.__fromFile),undefined,'a file must never run as a page');
   await page.locator('.desktop-rail [data-tab="today"]').click();
   await page.locator('.desktop-bookshelf').waitFor();
   // Verify the actual shell transition independently of the large companion's content download.
@@ -116,7 +121,7 @@ const {chromium}=require('playwright');
   const failures=[];
   actual.on('pageerror',err=>failures.push(String(err)));
   actual.on('response',response=>{if(response.status()>=400&&response.url().includes('biological-psychology'))failures.push(response.status()+' '+response.url());});
-  await actual.goto('http://127.0.0.1:8765/#companion/biological-psychology-14e',{waitUntil:'domcontentloaded'});
+  await actual.goto((process.env.BASE_URL||'http://127.0.0.1:8765/')+'#companion/biological-psychology-14e',{waitUntil:'domcontentloaded'});
   try{
     await actual.locator('#companionWorkspace').waitFor();
     const real=actual.frameLocator('#companionFrame');

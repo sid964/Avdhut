@@ -17,7 +17,7 @@ function environment(storage=new Map(),writeError=false,tabSession=new Map()) {
  window.PsychDeskCore.toast=message=>toasts.push(message);
  let uid=null,oauth=null;window.PsychDeskFirebase={getUserId:()=>uid,getConnectionStatus:()=>({email:uid?uid+'@example.test':''})};
  context.google=window.google={accounts:{oauth2:{initTokenClient:options=>{oauth=options;return {requestAccessToken(){}}},revoke(){}}}};
- const cloudSource=source('cloud.js').replace('window.PsychDeskCloud=', 'window.__cloud={connectDrive,api,settingsView,openSettings,pullDrive,findFile};window.PsychDeskCloud=');
+ const cloudSource=source('cloud.js').replace('window.PsychDeskCloud=', 'window.__cloud={connectDrive,api,settingsView,openSettings,pullDrive,findFile,cloudAction};window.PsychDeskCloud=');
  vm.runInContext(cloudSource,context);
  const ready=()=>window.dispatchEvent(new Event('psychdesk:account-ready'));
  const saveClient=value=>{window.__cloud.openSettings();const form=document.querySelector('#googleSettingsForm');form.value=value;form.listeners.submit({preventDefault(){}})};
@@ -629,4 +629,45 @@ test('forced sync uses captured account data even if another account opens while
  const next=await callback({get:async()=>({exists:()=>true,data:()=>original}),set:(_,record)=>{uploaded=JSON.parse(record.dataJson)}});
  transaction.resolve(next);await save;
  assert.ok(uploaded.notes.some(n=>n.id==='alice-note'));assert.ok(!uploaded.notes.some(n=>n.id==='bob-note'));
+});
+
+// A Google window lets a person choose any account. `owner` is what Drive answers about the one chosen.
+async function driveOf(owner){
+ const env=environment();env.saveClient(CLIENT);env.setUser('alice');
+ env.core.commitChange(d=>{d.notes.push({id:'n1',title:'Private',body:'note of alice'});});
+ const said=[],sent=[];env.context.alert=message=>said.push(message);env.context.confirm=()=>true;
+ env.context.fetch=async(url,options={})=>{
+  if(String(url).includes('/drive/v3/about')){const email=owner();return {ok:true,status:200,text:async()=>JSON.stringify(email?{user:{emailAddress:email}}:{user:{}})};}
+  if(!options.method)return {ok:true,status:200,text:async()=>JSON.stringify({files:[]})};
+  sent.push(String(url));return {ok:true,status:200,text:async()=>JSON.stringify({id:'file-1',modifiedTime:'2027-01-02T00:00:00Z'})};
+ };
+ await authorize(env);return {env,said,sent};
+}
+const offline=()=>{throw Error('Failed to fetch')};
+test('a Drive backup goes to the signed-in Google account, also after one failed check',async()=>{
+ const direct=await driveOf(()=>'Alice@example.test');await direct.env.cloud.cloudAction('upload');
+ assert.equal(direct.sent.length,3);assert.deepEqual(direct.said,[]);assert.equal(direct.env.window.PsychDeskCloud.isConnected(),true);
+ let first=true;const later=await driveOf(()=>{if(first){first=false;offline();}return 'alice@example.test';});
+ await later.env.cloud.cloudAction('upload');assert.equal(later.sent.length,0);assert.match(later.said[0],/Failed to fetch/);
+ await later.env.cloud.cloudAction('upload');assert.equal(later.sent.length,3);
+});
+test('nothing is sent to a Drive that is not known to belong to the signed-in account',async()=>{
+ for(const [owner,message] of [[()=>'bob@example.test',/different Google account/],[offline,/Failed to fetch/],[()=>'',/could not be verified/]]){
+  const {env,said,sent}=await driveOf(owner);
+  await env.cloud.cloudAction('upload');await env.cloud.cloudAction('download');
+  await assert.rejects(env.window.PsychDeskCloud.uploadMaterial(Object.assign(new Blob(['# Book']),{name:'book.md'}),{id:'bio',name:'Bio'}));
+  assert.deepEqual(sent,[]);assert.match(said[0],message);assert.equal(env.core.getData().notes.length,1);assert.equal(env.window.PsychDeskCloud.isConnected(),false);
+ }
+});
+test('a guest, who has no account to compare with, can still back up to a chosen Drive',async()=>{
+ const {env,sent}=await driveOf(()=>'someone@example.test');env.setUser(null);await env.cloud.cloudAction('upload');assert.equal(sent.length,3);
+});
+test('the cost of a save does not grow with the number of saves before it',()=>{
+ const env=environment(),note={id:'n1',title:'Long note',body:'Working memory has limited capacity. '.repeat(400),updatedAt:'2026-05-01T10:00:00Z'};let steps=0;
+ env.core.commitChange(d=>{d.notes=[note];});
+ // The checksum takes two Math.imul per letter, so their number says how often the record was read.
+ env.context.count=()=>{steps++;};vm.runInContext('{const real=Math.imul;Math.imul=(a,b)=>{count();return real(a,b);};}',env.context);
+ const cost=title=>{steps=0;env.core.commitChange(d=>{d.notes[0].title=title;});return steps;};
+ const first=cost('First title');for(let i=10;i<80;i++)cost('Title '+i);const later=cost('Later title');
+ assert.ok(first>0&&later<first*1.2,`${first} steps at first, ${later} after 70 saves`);
 });

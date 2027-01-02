@@ -25,7 +25,7 @@ test('supplemental definitions load, remain unique and cite further reading',()=
 test('import module can initialize without changing account data',()=>{
  const context={window:{
   PSYCHDESK_PSYCHOLOGY_REFERENCE:{definitions:[]},
-  PsychDeskCore:{esc:String},
+  PsychDeskCore:{esc:String,webLink:require('./support/core-parts.cjs').webLink},
   addEventListener:()=>{}
  },document:{addEventListener:()=>{}}};
  vm.runInNewContext(read('psychology-imports.js'),context,{timeout:1000});

@@ -85,6 +85,71 @@ async function hostileBackup(browser){
  await context.close();
 }
 
+// Rows that hold nothing but an id, as in a damaged file or one from another program. Each screen still opens, and the
+// other rows are there. What a backup lacks may be missing on the screen; it may not take the screen away.
+async function bareRows(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',reducedMotion:'reduce'});await prepare(context);
+ const page=await open(context),errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.evaluate(()=>{
+  const data=structuredClone(PsychDeskCore.getData());
+  for(const key of ['notes','tasks','cards','sessions','reviews','materials','stickies','inkNotes','research','pdfHighlights','dictionaryEntries','timelineEvents','timelineAnnotations'])data[key]=[...(data[key]||[]),{id:'bare-'+key}];
+  data.notes.push({id:'whole',title:'A whole note',body:'With its words',updatedAt:new Date().toISOString()});PsychDeskCore.replaceData(data);
+ });
+ const broken=[];
+ for(const tab of ['today','search','dictionary','timeline','files','research','stickies','ink','focus','tools','recall','planner','connections','subjects','concepts']){
+  const before=errors.length;
+  await page.evaluate(async tab=>{try{await PsychDeskCore.setTab(tab);}catch(error){window.__tabError=String(error);}},tab);await page.waitForTimeout(150);
+  const found=await page.evaluate(()=>{const error=window.__tabError||'';window.__tabError='';return {error,words:(document.querySelector('#main')?.innerText||'').trim().length};});
+  if(found.error||found.words<40||errors.length>before)broken.push(tab+': '+(found.error||errors.slice(before).join()||found.words+' letters'));
+ }
+ await page.evaluate(()=>PsychDeskCore.setTab('search'));const field=page.locator('#main input[type=search]').first();await field.fill('whole');
+ await page.locator('#main').getByText('A whole note').first().waitFor({timeout:5000}).catch(()=>broken.push('search does not find the whole note'));
+ assert.deepEqual(broken,[]);await context.close();
+}
+
+// "Last backup" is a promise: it may not name a backup that was never made.
+async function backupDate(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',acceptDownloads:true});await prepare(context);
+ const page=await open(context),noted=()=>page.evaluate(()=>localStorage.getItem('psychdesk-last-export:psychdesk-v1'));
+ await page.evaluate(()=>{window.__make=URL.createObjectURL;URL.createObjectURL=()=>{throw Error('no room for the file');};PsychDeskCore.settings();});
+ const button=page.locator('#modalRoot [data-action=export]');await button.click();assert.equal(await noted(),null,'no file, no date');
+ await page.evaluate(()=>{URL.createObjectURL=window.__make;});
+ const [file]=await Promise.all([page.waitForEvent('download'),button.click()]);assert.match(file.suggestedFilename(),/^psychdesk-backup-.*\.json$/);
+ assert.ok(Date.now()-Number(await noted())<60000);assert.match(await page.locator('#lastExport').innerText(),/today|just|now/i);
+ await context.close();
+}
+
+/* Background preparation keeps an extract of each note in the browser's database. It may hold text of notes that
+   still exist, in their present wording, and nothing else: not of deleted notes, earlier wordings or other accounts' keys. */
+async function preparedExtracts(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await prepare(context);
+ const page=await open(context);
+ const rows=()=>page.evaluate(async()=>{
+  const db=await new Promise((done,fail)=>{const r=indexedDB.open('psychdesk-autopilot-v1');r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const all=name=>new Promise((done,fail)=>{const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const found={extracts:await all('artifacts'),jobs:await all('jobs')};db.close();return found;
+ });
+ const until=async(what,test)=>{for(let i=0;i<60;i++){const found=await rows();if(test(found))return found;await page.waitForTimeout(150);}const found=await rows();assert.fail(what+': '+JSON.stringify({extracts:found.extracts.map(x=>x.key),jobs:found.jobs.map(x=>x.key+' '+x.state)}));};
+ const note=(id,word)=>`data.notes.push({id:'${id}',title:'${id}',body:'Memory: the ability to keep ${word} for later use.',subjectId:'',updatedAt:new Date().toISOString()})`;
+ // A leftover of an earlier release, one of another account, and the notes of this one.
+ await page.evaluate(async()=>{
+  const db=await new Promise((done,fail)=>{const r=indexedDB.open('psychdesk-autopilot-v1',1);r.onupgradeneeded=()=>{for(const name of ['jobs','artifacts','activity'])r.result.createObjectStore(name,{keyPath:'key'});};r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const tx=db.transaction('artifacts','readwrite');for(const who of ['psychdesk-v1','psychdesk-user-other'])tx.objectStore('artifacts').put({key:who+':note:gone:old',scope:who,sourceId:'gone',revision:'old',result:{text:'leftover'}});
+  await new Promise(done=>{tx.oncomplete=done;});db.close();
+ });
+ await change(page,note('kept','apples'));await change(page,note('removed','secrets'));
+ await until('Both notes are prepared, and the leftover is gone',x=>x.extracts.filter(e=>/:(kept|removed):/.test(e.key)).length===2&&!x.extracts.some(e=>e.key==='psychdesk-v1:note:gone:old'));
+ for(const word of ['pears','plums']){await change(page,`const n=data.notes.find(n=>n.id==='kept');n.body='Memory: the ability to keep ${word} for later use.';n.updatedAt=new Date().toISOString()`);
+  await until('Only the present wording is kept',x=>{const mine=x.extracts.filter(e=>e.key.includes(':kept:'));return mine.length===1&&JSON.stringify(mine).includes(word);});}
+ // Also when background preparation is switched off.
+ await page.evaluate(()=>localStorage.setItem('psychdesk-studio:psychdesk-v1:mode','"calm"'));
+ await change(page,"data.notes=data.notes.filter(n=>n.id!=='removed')");
+ const left=await until('A deleted note leaves nothing behind',x=>!x.extracts.concat(x.jobs).some(e=>e.key.includes(':removed:')));
+ assert.ok(!JSON.stringify(left).includes('secrets'));assert.equal(left.extracts.filter(e=>e.key.includes(':kept:')).length,1,'The other note keeps its extract');
+ assert.ok(left.extracts.some(e=>e.key.startsWith('psychdesk-user-other:')),'Another account’s extracts wait for that account');
+ await context.close();
+}
+
 async function offlineBooks(browser){
  const context=await browser.newContext({viewport:{width:1280,height:800}});await prepare(context);
  const page=await open(context);
@@ -100,6 +165,6 @@ async function offlineBooks(browser){
 }
 (async()=>{
  const browser=await chromium.launch({args:['--disable-3d-apis']});
- try{await Promise.all([twoTabs(browser),hostileBackup(browser),offlineBooks(browser)]);console.log('Data safety passed');}
+ try{await Promise.all([twoTabs(browser),hostileBackup(browser),offlineBooks(browser),preparedExtracts(browser),bareRows(browser),backupDate(browser)]);console.log('Data safety passed');}
  finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

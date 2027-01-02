@@ -12,7 +12,7 @@
  const part=()=>dsm?(screen==='reader'?current:null):currentPart;
  const LINE=140; // The topic that crosses this line is the one being read. reader-frame.js uses it too.
  const MARKS={
-  learn:'.classroom-topic[id],.deep-topic[id],.study-section-title[id],#guide-copy>h2,#guide-copy>.point,#guide-copy>.figure,#guide-copy>.takeaway',
+  learn:'.kn-mark[id],.classroom-topic[id],.deep-topic[id],.study-section-title[id],#guide-copy>h2,#guide-copy>.point,#guide-copy>.figure,#guide-copy>.takeaway',
   revise:'#coreyRevision>h3,.revision-panel>h3,.pd-revision li,.reader article>.point',
   recall:'.self-check-item,.q'
  };

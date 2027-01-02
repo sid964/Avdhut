@@ -180,7 +180,7 @@ Doing two tasks at once usually costs performance.
 ? Why are two verbal tasks harder to combine than one verbal and one spatial? = They compete for the same specific resources.
 @ When attention fails
 Failures show how attention normally works.
-- ADHD: Inattention, hyperactivity and impulsiveness; Barkley stresses response inhibition.
+- ADHD: Inattention, hyperactivity and impulsiveness. There is an inattentive type, a hyperactive-impulsive type and a combined type.
 - Change blindness: Failing to see a change in a scene.
 - Inattentional blindness: Not seeing something in plain view, as in the gorilla study.
 - Spatial neglect: Ignoring half the visual field after a lesion, usually on the right side of the brain.
@@ -449,9 +449,8 @@ Pragmatics is the study of how people use language.
 ? Giving much more detail than was asked breaks which maxim? = The maxim of quantity.
 @ Do animals have language?
 Animals communicate, but whether they have language is debated.
-- Washoe: A chimpanzee who learned many signs.
 - Nim Chimpsky: Terrace concluded that most of his utterances were repetition.
-- Kanzi: A bonobo who seemed to understand symbols and simple syntax.
+- Pygmy chimpanzees: Savage-Rumbaugh's animals combined the visual symbols they were taught without being told to, and one may have had a simple grasp of syntax.
 - Alex: A parrot trained by Pepperberg to name objects.
 ? What is usually missing in animals' signing? = Rule-governed syntax that produces new, structured sentences.
 @ Neuropsychology of language

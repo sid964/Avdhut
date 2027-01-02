@@ -10,10 +10,11 @@ While changing it
 - Plain JavaScript and CSS. No framework, bundler, paid service, tracking or new dependency.
 - Edit the source stylesheets, never `app.css`; then `node scripts/build-styles.cjs`.
 - Seven books are generated from `counseling-psychotherapy-corey-9e.html`; then `node scripts/build-notes.cjs`. Never edit `study-notes/shell.html`.
-- A changed file needs a new `?v=` wherever it is loaded; then `node scripts/lock-versions.cjs`. See [release.md](docs/wiki/release.md).
+- A changed file needs a new `?v=` wherever it is loaded. `node scripts/prepare-release.cjs <name>` does that, every build above and the offline name. See [release.md](docs/wiki/release.md).
 - Saved data must still open: old browser records, old cloud records, old backup files.
 - This repository is public. Never add textbook text or figures, keys or personal data.
 
 After changing it
+- `node scripts/verify.cjs` (seconds), and the browser tests of that part: `node scripts/verify.cjs --browser <names>`.
 - Add or extend a browser test that fails on the old code.
 - Update the wiki page that is no longer true, add a row to `issues.md` or `decisions.md` if it applies, and one line to [log.md](docs/wiki/log.md). A page that disagrees with the code is a bug.

@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  for(const width of[1440,390]){
   const page=await browser.newPage({viewport:{width,height:width===390?844:900},serviceWorkers:'block'});page.setDefaultTimeout(60000);
   const problems=[],at=stage=>console.log('  '+width+' '+stage);page.on('pageerror',e=>problems.push(e.message)); // the last stage printed is the one that did not finish
-  await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));await page.goto('http://127.0.0.1:8765/');
+  await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));await page.goto(process.env.BASE_URL||'http://127.0.0.1:8765/');
   await page.waitForFunction(()=>window.PsychDeskShelf3D);
   const state=()=>page.evaluate(()=>PsychDeskShelf3D.state()),still=async()=>{await page.waitForTimeout(200);await page.waitForFunction(()=>!PsychDeskShelf3D.state().moving);};
   at('still');

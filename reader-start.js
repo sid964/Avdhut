@@ -5,6 +5,10 @@
  'use strict';
  const root=document.documentElement,PICKED='psychdesk-reader-paper-picked',LAST='psychdesk-reader-paper';
  const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+ // An address with a "%" cut off, by a messenger say, stops every reader before it draws. Without it the book opens at
+ // the place it would open at anyway. First in line, so the book's own listeners never see a damaged address.
+ const whole=()=>{try{decodeURIComponent(location.hash);}catch{history.replaceState(history.state,'',location.pathname+location.search);}};
+ whole();addEventListener('hashchange',whole);
  const home=()=>read('psychdesk-theme')==='light'?'sepia':'dark';
  const show=paper=>{root.dataset.paper=paper;root.style.colorScheme=paper==='dark'?'dark':'light';};
  show(read(PICKED)&&read(LAST)||home());

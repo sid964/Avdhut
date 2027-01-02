@@ -12,5 +12,5 @@ for(const file of fs.readdirSync(path.join(root,'study-notes')).filter(x=>x.ends
  const b=read('study-notes/'+file),used=new Set();
  b.chapters.forEach((c,i)=>{const id=b.id+'-ch'+String(i+1).padStart(2,'0');c.topics.forEach(t=>{let key=id+'-'+slug(t.title);while(used.has(key))key+='-2';used.add(key);rows.push([b.id,id+'-m01',key,t.title,c.title])})});
 }
-fs.writeFileSync(path.join(root,'study-notes/search-index.json'),JSON.stringify(rows));
+require('./write.cjs')('study-notes/search-index.json',JSON.stringify(rows));
 console.log(rows.length+' book topics');

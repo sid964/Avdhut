@@ -206,7 +206,7 @@
    small.textContent=gone&&chapter&&!chapter.hidden?chapter.textContent.trim():on&&section?section.textContent.trim():place;
   }
   const line=$('#footer .progress-track span');if(line){const max=root.scrollHeight-innerHeight;line.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';}
-  const topics=$$('.classroom-topic');if(!topics.length)return;
+  const topics=$$('.kn,.classroom-topic');if(!topics.length)return;
   let now=null;if(topics[0].offsetParent)for(const t of topics){if(t.getBoundingClientRect().top>140)break;now=t;}
   const id=now?now.id.replace('classroom-topic-',''):'';if(id===spied&&(!id||$('.study-topic[aria-current]')))return;spied=id;
   for(const b of $$('.study-topic[aria-current]'))b.removeAttribute('aria-current');

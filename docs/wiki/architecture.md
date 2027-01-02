@@ -7,7 +7,7 @@ A static site on GitHub Pages: plain scripts, one stylesheet, no build server. T
 | Layer | Files | Owns |
 | --- | --- | --- |
 | Shell | `index.html` | First paint: sidebar, navigation, the Bookshelf as plain links, the saved theme |
-| Core | `app.js` → `window.PsychDeskCore` | The data, saving, cards, timer, settings, dialogs, `setTab()` and `render()` |
+| Core | `app.js` → `window.PsychDeskCore` | The data, saving, cards, timer, settings, dialogs, `setTab()` and `render()`. Shared by every script: `esc`, `webLink` (which address may become a link), `saveFile` (hand over a file) |
 | Router | `world/world-bridge.js`, `companion-workspace.js` | Address ↔ screen. `#pd-<screen>` and `#companion/<book>/<place>` |
 | Screens | `book-reader.js` (Bookshelf), `psychology-knowledge.js` (Dictionary, Timeline), `concepts.js`, `materials.js` (Library), `reference-manager.js`, … | One screen each; `render()` asks them for HTML |
 | On demand | `feature-loader.js` | Groups of scripts fetched when their screen first opens |
@@ -27,18 +27,29 @@ A static site on GitHub Pages: plain scripts, one stylesheet, no build server. T
 A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#main`, shows the closed book and creates the iframe. The book page calls `parent.PsychDeskCompanion.progress()` while its parts arrive and `.ready()` when its own header has drawn; the cover then opens on it.
 
 - `companion-workspace.js` copies the iframe's place into the address (`syncFrameRoute`). It may do so **only while the address still names a book**; otherwise it undoes the visitor's Back.
-- Every book page loads `reader-start.js` and the reader stylesheets in its `<head>`, and `reader-place.js`, `reader-frame.js`, `reader-type.js`, `silk-reader.js` at the end.
+- Every book page loads `reader-start.js` (the paper colour, and it removes a damaged address before the book reads it) and the reader stylesheets in its `<head>`, and `reader-place.js`, `reader-frame.js`, `reader-type.js`, `silk-reader.js` at the end.
 
 | Books | Source | After an edit |
 | --- | --- | --- |
 | Counseling (Corey) | `counseling-psychotherapy-corey-9e.html` | `node scripts/build-notes.cjs` (it is also the template below) |
 | Seven newer books | `study-notes/source/*.txt`, `books.json`, `pages.json`, diagrams | `node scripts/build-notes.cjs` |
 | Research Methods (Singh) | `singh-research-methods.html` | by hand, same change as Corey |
-| Biological Psychology, Psychopathology, DSM-5 | `*-assets/part-*.txt`, joined in the browser by `<book>.html` | by hand in the parts; keep the part count. Biological Psychology's pictures are beside them in `pictures-<chapter>.txt`. After any change to a part: `build-practice.cjs`, and `build-concepts.cjs` if a picture moved |
+| Key notes of six books (Butcher, Sternberg, ICD-11, Barlow, DSM-5, Kalat) | `key-notes/<book>.txt`, drawn by `key-notes/reader.js` | `node scripts/build-key-notes.cjs`, then `build-topics.cjs` |
+| Biological Psychology, Psychopathology, DSM-5 | `*-assets/part-*.txt`, joined in the browser by `<book>.html` | by hand in the parts; keep the part count. Biological Psychology's pictures are beside them in `pictures-<chapter>.txt`. After any change to a part: `build-practice.cjs`, and `build-concepts.cjs` if a note or a picture changed (Concept Lab shows the notes) |
+
+### Key notes
+
+Six books open with short points for exam study: headings, one fact to a line, the page of the book after it. `key-notes/<book>.js` (the text and `reader.js` in one file) loads before the reader draws, and the reader calls `PsychDeskKeyNotes.dress(part)` in the same step, so nothing flashes. Below the points, under "Full notes", comes the chapter as the book always drew it, open and unchanged: the explanations are there, and Revise, Recall, practice questions, concepts, links and highlights use them.
+
+- A part without key notes looks as it always did. `topics()` puts one line, Key points, above the chapter's own topics in the contents; `text()` and `search()` give the highlighter and the book's search the points.
+- A point has `data-para` from 30000. A highlight is found again by its words, so points may be added or moved. Topic ids start with `key-` and come from the title: a changed title breaks links to it.
+- ◆ marks a point whose passage was jumbled in the scanned text and was put back in order by reasoning. Check those against the book first.
 
 ## Data
 
 One JSON record per account in `localStorage`: `psychdesk-v1` for a guest, `psychdesk-user-<uid>` when signed in. `commitChange(fn)` is the safe way to change it: it restores the old data if saving fails. `replaceData()` swaps the whole record (import, cloud); it redraws the page only when the data is different.
+
+Outside the record, and never in sync or in a backup: `autopilot/studio.js` prepares draft cards from notes and keeps them in the browser's database `psychdesk-autopilot-v1`. They repeat words of the note, so `forget()` removes them when the note is deleted or reworded, for the account that is open, at every scan and also when preparation is off.
 
 ### Work done inside books
 
@@ -55,4 +66,4 @@ One JSON record per account in `localStorage`: `psychdesk-v1` for a guest, `psyc
 
 ### Two indexes
 
-`study-notes/search-index.json` (titles, for Search) and `topic-index.js` (titles and words, for Look up in a book). Both are fetched on first use. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.
+`study-notes/search-index.json` (titles, for Search) and `topic-index.js` (titles and words, for Look up in a book). Both are fetched on first use. The key notes add `key-notes/topics.json` to the first, and their own rows at the end of the second. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.

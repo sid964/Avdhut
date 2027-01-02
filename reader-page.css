@@ -339,3 +339,24 @@ html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h2{
 html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>h3:first-of-type{margin:0 0 6px!important;padding:0!important}
 html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>p:first-of-type{margin-top:0!important}
 html.pd-reading:not(.pd-learn) #viewport :is(#coreyRevision,.revision-panel)>ul:first-of-type{margin-top:4px!important}
+/* Key notes (key-notes/reader.js): short points, the page of the book after each. Same look on phone and computer.
+   Plain text on purpose: nothing to unfold, so a criterion can be found at a glance. */
+html body :is(#viewport,.silk-ghost) .kn{--kn:var(--pd-read,var(--body-font,Georgia,serif));max-width:44rem;margin:20px 0 40px;font-family:var(--kn);color:var(--ink)}
+html body :is(#viewport,.silk-ghost) .kn :is(h2,h3,p,ul,li,small){max-inline-size:none!important;max-width:none!important;letter-spacing:0!important;text-indent:0!important;text-align:left!important}
+html body :is(#viewport,.silk-ghost) .kn-topic+.kn-topic{margin-top:36px;padding-top:24px;border-top:1px solid var(--hair)}
+html body :is(#viewport,.silk-ghost) .kn-title{margin:0!important;padding:0!important;font:650 calc(var(--size)*1.32)/1.25 var(--kn)!important;color:var(--accent)!important;text-wrap:balance}
+html body :is(#viewport,.silk-ghost) .kn-about{margin:4px 0 0!important;font:400 calc(var(--size)*.86)/1.5 var(--kn)!important;color:var(--muted)!important}
+html body :is(#viewport,.silk-ghost) .kn-head{margin:22px 0 6px!important;padding:0!important;font:650 var(--size)/1.35 var(--kn)!important;color:var(--ink)!important}
+html body :is(#viewport,.silk-ghost) .kn ul{margin:0!important;padding:0 0 0 1.15em!important;list-style:disc outside}
+html body :is(#viewport,.silk-ghost) .kn li{margin:0 0 7px!important;padding:0!important;font:400 var(--size)/1.55 var(--kn)!important}
+html body :is(#viewport,.silk-ghost) .kn li.kn-sub{margin-left:1.1em!important;list-style:none}
+html body :is(#viewport,.silk-ghost) .kn li::marker{color:var(--muted)}
+html body :is(#viewport,.silk-ghost) .kn li p{display:inline;margin:0!important;font:inherit!important;color:inherit!important}
+html body :is(#viewport,.silk-ghost) .kn b{font-weight:700;color:var(--ink)}
+html body :is(#viewport,.silk-ghost) .kn small{font:400 calc(var(--size)*.76)/1 var(--kn)!important;color:var(--muted);white-space:nowrap}
+html body :is(#viewport,.silk-ghost) .kn-key{margin:28px 0 0!important;font:400 calc(var(--size)*.82)/1.5 var(--kn)!important;color:var(--muted)!important}
+html body :is(#viewport,.silk-ghost) .kn-mark{scroll-margin-top:84px}
+html body :is(#viewport,.silk-ghost) .kn-name{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px!important;border-bottom:1px solid var(--hair);font:650 calc(var(--size)*.86)/1.4 var(--kn)!important;color:var(--muted)!important}
+html body :is(#viewport,.silk-ghost) .kn-name button{min-height:44px;padding:0 0 0 16px;border:0;background:none;font:inherit;color:var(--accent);cursor:pointer}
+html body :is(#viewport,.silk-ghost) .kn-full{max-width:44rem;margin:0 0 8px!important;padding:18px 0 0!important;border-top:1px solid var(--hair);font:650 calc(var(--size)*1.32)/1.25 var(--pd-read,var(--body-font,Georgia,serif))!important;color:var(--accent)!important;scroll-margin-top:84px}
+html[data-pd-mode=revise] #viewport :is(.kn,.kn-full){display:none!important}

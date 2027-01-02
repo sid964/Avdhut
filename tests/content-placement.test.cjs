@@ -78,3 +78,22 @@ test('every Biological Psychology topic opens with whole sentences in our own wo
   for(const f of p.classroomFigures||[])assert.ok(f.width>0&&f.height>0&&f.alt,p.id+': '+f.title);
  }
 });
+
+// The notes of chapters 2 to 11 and 13 were once cut out of a two-column page by program: sentences began or
+// ended in the middle, and the halves of two columns stood together. They are written by hand now.
+test('biological: notes are whole sentences, and highlights find the text that is shown',()=>{
+ const whole=t=>/^[^a-z\s]/.test(t)&&/[.?!)”"']$/.test(t);let topics=0;
+ for(const part of books.biological.studyParts){
+  const places=new Set();
+  const check=(text,at,id)=>{assert.ok(whole(text),id+': '+text);assert.ok(!places.has(at),id+' shares a place');places.add(at);
+   if(at<20000+part.classroomParagraphs.length)assert.equal(part.classroomParagraphs[at-20000],text,id);};
+  for(const n of part.classroomNotes){topics++;
+   check(n.explanation,n.paragraphIndex,n.headingId);assert.ok(n.bullets.length>1,n.headingId);
+   if(n.followUpExplanation)check(n.followUpExplanation,n.followUpParagraphIndex,n.headingId);
+   for(const b of n.bullets){check(b.explanation,b.paragraphIndex,n.headingId);assert.doesNotMatch(b.label,/^(Additional explanation|Underlying mechanism|Illustrative example|Research evidence)$/,n.headingId);}
+  }
+  for(const d of part.deeperStudy||[])for(const x of d.additionalStudyPoints||[])assert.ok(whole(x.text),d.headingId+': '+x.text);
+  for(const x of part.chapterSummary||[])assert.ok(/[.?!)”"]$/.test(x.text),part.id+': '+x.text);
+ }
+ assert.equal(topics,448);
+});

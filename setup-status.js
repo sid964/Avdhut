@@ -27,6 +27,10 @@
   const icon=status==='ok'?'✓':status==='error'?'!':status==='pending'?'◌':'—';
   return '<div class="setup-step '+status+'"><span class="setup-icon">'+icon+'</span><div><strong>'+esc(label)+'</strong><small>'+esc(detail)+'</small></div></div>';
  }
+ // The status is looked at twice a second. What has not changed stays where it is: a button that is
+ // replaced loses the keyboard's focus and a press that has begun.
+ function put(id,html){const el=byId(id);if(el.shown===html)return;el.shown=html;el.innerHTML=html;}
+ function say(id,text){const el=byId(id);if(el.textContent!==text)el.textContent=text;}
  function repaint(){
   if(!active)return;
   ensure();
@@ -37,18 +41,17 @@
   let driveState=!signed?'pending':driveVerified?'ok':driveError?'error':'pending';
   if(phase==='failed')first='error';
   if(signed&&s.uid!==lastUid){lastUid=s.uid;driveVerified=false;driveError='';checkingDrive=false;generation++;}
-  const steps=byId('setup-steps');
-  steps.innerHTML=
+  put('setup-steps',
    step('Google account',phase==='failed'?error:signed?(s.email||'Signed in'):'Waiting for Google sign-in…',first)+
    step('Study progress & notes',firestore==='ok'?'Saved and synchronized with Firestore':firestore==='error'?(s.conflict?'Different versions need your review':s.error||'Sync error'):'Checking your cloud data…',firestore)+
-   step('Google Drive',driveState==='ok'?'Drive API confirmed'+(driveEmail?' · '+driveEmail:''):driveState==='error'?driveError:checkingDrive?'Verifying Drive permissions…':'Waiting for Drive permission…',driveState);
+   step('Google Drive',driveState==='ok'?'Drive API confirmed'+(driveEmail?' · '+driveEmail:''):driveState==='error'?driveError:checkingDrive?'Verifying Drive permissions…':'Waiting for Drive permission…',driveState));
   const complete=first==='ok'&&firestore==='ok'&&driveState==='ok';
   const failed=first==='error'||firestore==='error'||driveState==='error';
-  byId('setup-title').textContent=complete?'All set — ready to study':failed?'Action needed':'Setting up your workspace';
-  byId('setup-subtitle').textContent=complete?'Google sign-in, study sync and Drive are ready.':failed?'Review the issue below and choose a fix.':'We’re checking each connection before marking it ready.';
-  byId('setup-details').textContent=complete?'Your files remain in your Google account. Drive backups and uploads are not automatic.':failed?
+  say('setup-title',complete?'All set — ready to study':failed?'Action needed':'Setting up your workspace');
+  say('setup-subtitle',complete?'Google sign-in, study sync and Drive are ready.':failed?'Review the issue below and choose a fix.':'We’re checking each connection before marking it ready.');
+  say('setup-details',complete?'Your files remain in your Google account. Drive backups and uploads are not automatic.':failed?
    (first==='error'?error:firestore==='error'?'Your study data needs attention. You can review sync details without overwriting your notes.':driveError):
-   (Date.now()-started>30000?'This is taking longer than expected. You can retry the checks or reconnect Drive.':'Please keep this window open while setup completes.');
+   (Date.now()-started>30000?'This is taking longer than expected. You can retry the checks or reconnect Drive.':'Please keep this window open while setup completes.'));
   let actions='';
   if(first==='error')actions='<button type="button" data-setup="signin" class="setup-button primary">Try Google sign-in again</button>';
   else if(firestore==='error')actions='<button type="button" data-setup="account" class="setup-button primary">Review account & sync</button><button type="button" data-setup="retry" class="setup-button">Check again</button>';
@@ -57,7 +60,7 @@
   else if(Date.now()-started>30000)actions='<button type="button" data-setup="retry" class="setup-button">Retry checks</button>';
   if(first==='error')actions+='<a class="setup-help" target="_blank" rel="noopener noreferrer" href="https://support.google.com/accounts/answer/3466521">Google sign-in help ↗</a>';
   else if(driveState==='error')actions+='<a class="setup-help" target="_blank" rel="noopener noreferrer" href="https://support.google.com/accounts/answer/3466521">Review Google app permissions ↗</a>';
-  byId('setup-actions').innerHTML=actions;
+  put('setup-actions',actions);
   if(signed&&!driveVerified&&!driveError&&!checkingDrive&&drive()?.isConnected?.())verifyDrive();
  }
  function verifyDrive(){

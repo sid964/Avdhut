@@ -178,7 +178,8 @@
 
  function show(){
   reading=null;turn++;
-  const [id,where='',more='']=decodeURIComponent(location.hash.slice(1)).split('/'),b=BOOKS.find(x=>x.id===id);
+  let address=location.hash.slice(1);try{address=decodeURIComponent(address);}catch{address='';} // Damaged: the list of books.
+  const [id,where='',more='']=address.split('/'),b=BOOKS.find(x=>x.id===id);
   if(!b){library();if(id==='add')document.getElementById('add')?.scrollIntoView({block:'center'});else scrollTo({top:0,behavior:'instant'});return;}
   const c=/^c(\d+)$/.exec(where),p=/^p(\d+)$/.exec(where),l=/^l(\d+)$/.exec(more);
   if(c&&b.chapters[c[1]-1])return chapter(b,c[1]-1,{line:l?+l[1]:0});

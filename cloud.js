@@ -10,7 +10,6 @@ for(const field of ['syncStamp','backupId','lastSyncAt']) if(typeof stored[field
 stored=null;
 let accessToken='',tokenExpires=0,driveBusy=false,driveEpoch=0,driveVerified=false,restorePromise=null,driveFromBackend=false;
 let driveAbort=new AbortController(),pendingDriveReject=null;
-let noteQuery='',noteSubject='all';
 const escape=core.esc;
 function persist(){try{localStorage.setItem(CONF,JSON.stringify(config));return true}catch{try{localStorage.removeItem(CONF)}catch{}return false}}
 // Purge unsupported fields, including legacy secret fields, on startup.
@@ -106,14 +105,7 @@ window.addEventListener('psychdesk:data-replaced',()=>{
  if(window.PsychDeskFirebase?.getUserId?.() && validClientId(core.getData().preferences?.driveClientId))syncPublicSettings();
 });
 function validData(d){return d&&[1,2].includes(d.version)&&Array.isArray(d.subjects)&&Array.isArray(d.tasks)&&Array.isArray(d.cards)&&Array.isArray(d.sessions)&&(!d.notes||Array.isArray(d.notes))}
-function subjectName(i){return core.getData().subjects.find(s=>s.id===i)?.name||'General';}
 function whenStamp(stamp){return stamp?new Date(stamp).toLocaleString():'Not synced yet'}
-function noteList(){let all=core.getData().notes||[];let q=noteQuery.toLowerCase().trim();return all.filter(n=>(noteSubject==='all'||n.subjectId===noteSubject)&&(!q||`${n.title} ${n.body} ${n.tags||''}`.toLowerCase().includes(q))).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));}
-function noteCards(){let notes=noteList();return notes.length?notes.map(n=>`<div class="note-card-wrap"><button class="note-card" data-cloud="editNote" data-id="${escape(n.id)}"><strong>${escape(n.title||'Untitled note')}</strong><div class="preview">${escape((n.body||'').trim().slice(0,260)||'Empty note — tap to write')}</div><div class="note-meta"><span>${escape(subjectName(n.subjectId))}${n.tags?' · '+escape(n.tags):''}</span><span>${n.updatedAt?escape(new Date(n.updatedAt).toLocaleDateString()):''}</span></div></button><div class="note-sticky-convert"><button type="button" data-cloud="makeStickyFromNote" data-id="${escape(n.id)}">✳ Make sticky</button></div></div>`).join(''):'<div class="empty"><div class="empty-symbol">✎</div>No matching notes. Add a note or change the search.</div>'}
-function renderNotes(){let d=core.getData();return `<section class="hero"><div class="eyebrow">Notes and research</div><h1>Notes.</h1><p>Capture lectures, summaries, research notes, and questions.</p><div class="notebook-start"><button type="button" class="primary" data-cloud="newNote">+ New page</button><button type="button" class="link-btn" data-tab="ink">Use a pen instead →</button></div></section>
-<div class="section-row notes-toolbar"><h2>Your pages</h2><span class="note">${d.notes.length} saved</span></div>
-<div class="notebook-find"><div class="field"><input aria-label="Search study notes" id="noteSearch" placeholder="Find a page…" value="${escape(noteQuery)}" type="search"></div><div class="field"><select id="noteFilter" aria-label="Filter notes by subject"><option value="all">All subjects</option>${d.subjects.map(s=>`<option value="${escape(s.id)}" ${noteSubject===s.id?'selected':''}>${escape(s.name)}</option>`).join('')}</select></div></div>
-<div id="noteResults">${noteCards()}</div><p class="note notebook-footnote">Your pages save on this device. Account sync is available when you sign in.</p>`}
 function noteEditor(note){let n=note||{id:'',title:'',body:'',subjectId:'',tags:''};n=window.PsychDeskNoteHistory?.restoreDraft(n)||n;if(n.id)window.PsychDeskSession?.noteOpened?.(n.id);core.openModal(n.id?'Your page':'A fresh page',`<form id="noteForm" class="notebook-page" data-rescue-form><input type="hidden" name="id" value="${escape(n.id)}"><p class="notebook-welcome">${n.id?'Review and edit this note.':'Write your note below.'}</p>${window.PsychDeskBooks?.sourceLink(n.sourceInfo)||''}<p id="noteAutosaveStatus" class="note-autosave-status" role="status">${n.draftRestored?'Recovered your unsaved writing.':'Saves as you write.'}</p><div id="noteRescue" class="note-rescue" hidden><p id="noteRescueText" role="alert"></p><div class="button-row">${window.PsychDeskNoteHistory?.rescueActions?.('Retry saving')||''}<button type="button" class="link-btn" data-rescue="leave"></button></div></div><div class="field notebook-writing"><label for="notebookBody">Your page</label><textarea id="notebookBody" class="note-editor notebook-paper" name="body" maxlength="100000" placeholder="A thought, a question, something from class…">${escape(n.body||'')}</textarea></div><div class="notebook-finish"><button type="submit" class="primary">Done</button><span class="note">Organize it later, if you like.</span></div><details class="notebook-details"><summary>Title, subject & tags · optional</summary><div class="field"><label>Page title</label><input name="title" maxlength="140" placeholder="Leave blank to use your first line" value="${escape(n.title)}"></div><div class="field"><label>Subject</label><select name="subjectId">${core.subjectOptions(n.subjectId)}</select></div><div class="field"><label>Tags (comma-separated)</label><input name="tags" maxlength="150" placeholder="e.g. memory, lecture 2" value="${escape(n.tags||'')}"></div></details><details class="note-history-panel"><summary>Previous versions & related concepts</summary><div id="noteHistoryList">${window.PsychDeskNoteHistory?.historyHTML(n.id)||''}</div><div id="noteConceptLinks">${window.PsychDeskConnections?.forNote(n)||''}</div></details>${n.id?`<button class="link-btn notebook-delete" type="button" data-cloud="deleteNote" data-id="${escape(n.id)}">Delete this page</button>`:''}</form>`);
   const form=document.querySelector('#noteForm'),ownerAtOpen=window.PsychDeskFirebase?.getUserId?.()||'guest';
   const history=()=>window.PsychDeskNoteHistory,historyOwner=history()?.owner?.();
@@ -281,16 +273,17 @@ async function connectDrive(){
  });
 }
 // Read-only Drive API check: possession of an OAuth token alone does not prove access.
+const DRIVE_OWNER='https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)';
 async function verifyDriveConnection(){
  if(!accessToken||Date.now()>=tokenExpires)throw Error('Drive permission is missing or expired. Reconnect Google Drive.');
  const epoch=driveEpoch;
- const status=await api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)');
+ const status=await api(DRIVE_OWNER);
  if(epoch!==driveEpoch)throw Error('Drive session changed. Reconnect and retry.');
  const email=status?.user?.emailAddress||'';
  const owner=window.PsychDeskFirebase?.getConnectionStatus?.()?.email||'';
  if(email&&owner&&email.toLowerCase()!==owner.toLowerCase()){
   clearDriveAuthorization();
-  throw Error('Drive belongs to a different Google account. Reconnect with your PsychDesk Google account.');
+  throw Object.assign(Error('Drive belongs to a different Google account. Reconnect with your PsychDesk Google account.'),{otherAccount:true});
  }
  if(!email||!owner)throw Error('Drive identity could not be verified against your PsychDesk account.');
  if(epoch!==driveEpoch)throw Error('Drive authorization changed.');
@@ -366,7 +359,8 @@ async function cloudAction(job,button){
    if(success){finish?.('success');core.toast('Restored from Google Drive');}
   }
  }catch(e){
-  if(requestEpoch===driveEpoch){finish?.('error');core.toast(errorMsg(e));alert(errorMsg(e))}
+  // Another account's Drive is refused by ending the session, which alone would hide the reason.
+  if(requestEpoch===driveEpoch||e?.otherAccount){finish?.('error');core.toast(errorMsg(e));alert(errorMsg(e))}
  }finally{
   finish?.();driveBusy=false;
   window.dispatchEvent(new Event('psychdesk:drive-operation-end'));
@@ -383,8 +377,12 @@ async function disconnectDrive(button){
 }
 function refreshSettings(){core.closeModal();openSettings()}
 let pendingUpload=null;
+// The Google window accepts any account, so a token may open someone else's Drive. While a person is signed in,
+// nothing is read from Drive or written to it before Google has named its owner. A guest has no account to compare.
 async function driveRequest(url,options={}){
- await ensureDriveReady();checkAuth();const epoch=driveEpoch,sessionSignal=driveAbort.signal,controller=new AbortController();
+ await ensureDriveReady();checkAuth();
+ if(!driveVerified&&url!==DRIVE_OWNER&&window.PsychDeskFirebase?.getUserId?.()){await verifyDriveConnection();checkAuth();}
+ const epoch=driveEpoch,sessionSignal=driveAbort.signal,controller=new AbortController();
  const abort=()=>controller.abort();sessionSignal.addEventListener('abort',abort,{once:true});
  const timeout=setTimeout(()=>controller.abort(),120000);
  try{const response=await fetch(url,{...options,signal:controller.signal,headers:{Authorization:`Bearer ${accessToken}`,...options.headers}});
@@ -462,7 +460,5 @@ function handle(event){let button=event.target.closest('[data-cloud]');if(!butto
 
  }}
 document.addEventListener('click',handle);
-document.addEventListener('change',e=>{if(e.target.id==='noteFilter'){noteSubject=e.target.value;document.querySelector('#noteResults').innerHTML=noteCards()}});
-document.addEventListener('input',e=>{if(e.target.id==='noteSearch'){noteQuery=e.target.value;document.querySelector('#noteResults').innerHTML=noteCards()}});
-window.PsychDeskCloud={renderNotes,openSettings,resetSession,connectDrive,verifyDriveConnection,restoreDriveSession,acceptGoogleSignInDriveToken,acceptPersistentDriveToken,fetchStudyMaterial,uploadMaterial,noteEditor,isConnected:()=>Boolean(driveVerified&&accessToken&&Date.now()<tokenExpires),cancelUpload:clearDriveAuthorization};
+window.PsychDeskCloud={openSettings,resetSession,connectDrive,verifyDriveConnection,restoreDriveSession,acceptGoogleSignInDriveToken,acceptPersistentDriveToken,fetchStudyMaterial,uploadMaterial,noteEditor,isConnected:()=>Boolean(driveVerified&&accessToken&&Date.now()<tokenExpires),cancelUpload:clearDriveAuthorization};
 })();

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
+import {webLink} from './support/core-parts.cjs';
 
 const source=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 function env(){
@@ -9,7 +10,7 @@ function env(){
   dictionaryEntries:[],dictionaryBookmarks:[],timelineEvents:[],timelineBookmarks:[],timelineAnnotations:[]};
  let next=0,saves=0,tab='';
  const listeners={};
- const core={esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),
+ const core={webLink,esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),
   getData:()=>state,id:()=>String(++next),save:()=>{saves++;},render:()=>{},setTab:value=>{tab=value;},
   openModal:()=>{},closeModal:()=>{},toast:()=>{},today:()=>'2026-11-01'};
  const doc={addEventListener:(event,cb)=>{(listeners[event] ||= []).push(cb)},querySelector:()=>null,querySelectorAll:()=>[]};
@@ -107,6 +108,7 @@ test('APA-style draft includes author initials, publication year and DOI link',(
  assert.match(rendered,/Turing, A\./);
  assert.match(rendered,/\(2023\)/);
  assert.match(rendered,/https:\/\/doi\.org\/10\.1000\/abc/);
+ assert.equal(api.validDOI('10.1037/ABC-100'),true);assert.equal(api.validDOI('https://evil.test'),false);
  assert.ok(!rendered.includes('<script'));
 });
 test('reference cards escape HTML in imported title and show verified URLs only',()=>{

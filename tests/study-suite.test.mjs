@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
+import {webLink} from './support/core-parts.cjs';
 const code=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 function makeEnv(){
  const storage={subjects:[{id:'cog',name:'Cognitive Psychology'}],notes:[],cards:[],tasks:[],materials:[],stickies:[],pdfHighlights:[],research:[],boardItems:[],mindMaps:[],sessions:[],reviews:[]};
  let saves=0,tab='today',prompts=[];
  const callbacks={},ideaInput={value:''},ideaForm={addEventListener:(type,cb)=>{callbacks['idea:'+type]=cb}};
  const core={
-  esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
+  webLink,esc:value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
   getData:()=>storage,commitChange:fn=>{fn(storage);saves++;return true},removeWithUndo:(message,names,fn)=>{fn(storage);saves++;return true},save:()=>{saves++},render:()=>{},setTab:name=>{tab=name},toast:()=>{},
   id:(()=>{let i=0;return()=>String(++i)})(),today:()=>'2026-10-31',openModal:()=>{},closeModal:()=>{}
  };
@@ -17,6 +18,10 @@ function makeEnv(){
  const env=vm.createContext({window,document:doc,Date,console,URL,URLSearchParams,confirm:()=>true,prompt:()=>prompts.shift()||null,setTimeout:()=>1,clearTimeout:()=>{},setInterval:()=>1,clearInterval:()=>{},navigator:{language:'en-IN'},location:{search:'',pathname:'/psychdesk/'},history:{replaceState(){}}});
  return {storage,core,window,callbacks,env,submitIdea:text=>{ideaInput.value=text;callbacks['idea:submit']({preventDefault(){}})},setPrompts:p=>{prompts=[...p]},get saves(){return saves},get tab(){return tab}};
 }
+test('only a web address becomes a link, wherever a reference, a term or a PDF offers one',()=>{
+ assert.equal(webLink(' https://example.org/a b '),'https://example.org/a%20b');assert.equal(webLink('http://example.org'),'http://example.org/');
+ for(const value of ['javascript:alert(1)',' JaVaScRiPt:alert(1)','java\nscript:alert(1)','data:text/html,<script>1</script>','file:///etc/passwd','blob:https://example.org/1','//example.org','example.org','','  ',null,undefined,0,{}])assert.equal(webLink(value),'',String(value));
+});
 test('universal search indexes every requested study category without leaking HTML',()=>{
  const a=makeEnv();
  a.storage.notes.push({id:'n',title:'Memory',body:'Hippocampus and memory encoding',tags:'learning'});
@@ -38,8 +43,6 @@ test('local flashcard extraction uses exact definitions and enforces limits',()=
  assert.match(cards[0].answer,/association between two stimuli/);
  assert.equal(cards[0].subjectId,'cog');
  assert.equal(cards[0].due,'2026-10-31');
- assert.equal(a.window.PsychDeskExtras.validDOI('10.1037/ABC-100'),true);
- assert.equal(a.window.PsychDeskExtras.validDOI('https://evil.test'),false);
 });
 test('board and mind maps are backed by structured account data',()=>{
  const a=makeEnv();

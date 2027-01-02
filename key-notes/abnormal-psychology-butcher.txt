@@ -1,0 +1,296 @@
+// Key notes: Abnormal Psychology (Butcher, Hooley, Mineka). In our own words, for exam study. Made into key-notes/abnormal-psychology-butcher.js by scripts/build-key-notes.cjs.
+// = reading part   @ topic | code or chapter | pages   # heading   - point | page (R: the scanned text was jumbled, put back in order)
+= abnormal-psychology-butcher-ch01-m01
+@ What makes behavior abnormal | Chapter 1 | 2–11
+# Indicators of abnormality
+- Subjective distress, maladaptiveness, statistical deviancy, violation of the standards of society, social discomfort, irrationality and unpredictability, dangerousness. | 4
+- No single indicator is enough, and what is abnormal changes with time and culture. | 3
+# Classification
+- Advantages: common names, structure, research, treatment. Disadvantages: loss of information, *stigma*, *stereotyping*, *labeling*. | 7
+@ Epidemiology | Chapter 1 | 11–16
+# Easily confused
+- *Point prevalence*: cases at one moment. *1-year prevalence*: in a year. *Lifetime prevalence*: ever in life. *Incidence*: new cases in a period. | 11
+- *Comorbidity*: two or more disorders together; highest in people with severe disorders. | 12
+- *Acute*: short and intense. *Chronic*: long. *Etiology*: causes of a disorder. | 13
+# Results
+- Anxiety disorders are the most common category; major depressive disorder is the most common single disorder in the US study. | 11
+@ Research approaches | Chapter 1 | 16–24
+# Terms
+- *Case study*, *self-report*, *direct observation*; *sampling*: a representative group. | 16
+- *Correlation*: does not prove cause. *Third variable problem*. *Meta-analysis*: combines the results of many studies. | 19
+- *Retrospective* research looks back; *prospective* research follows people forward. | 19
+- *Experiment*: independent and dependent variable, random assignment. *ABAB design*: single case, treatment given and withdrawn twice. *Analogue studies*: in similar but not clinical conditions. | 22
+= abnormal-psychology-butcher-ch02-m01
+@ From ancient times to the asylums | Chapter 2 | 27–37
+# Early views
+- *Hippocrates*: natural causes, brain disease; mania, melancholia, phrenitis. *Galen*: anatomy of the nervous system. | 28
+- *Avicenna*: "Canon of Medicine"; humane treatment in Islamic countries. | 31
+- Middle Ages: demons, *exorcism*; *tarantism* and *lycanthropy* as mass madness. | 31
+# Humanitarian reform
+- *Paracelsus* criticized belief in possession; *Johann Weyer* wrote against the persecution of "witches". | 33
+- Asylums such as *Bedlam* in London. | 33
+- *Pinel* removed chains in Paris; *Tuke* founded the York Retreat; *Rush*, father of American psychiatry, and *moral management*; *Dorothea Dix* and mental hygiene. | 34
+@ Contemporary views | Chapter 2 | 37–47
+# Four developments
+- *Deinstitutionalization*: many patients left the hospitals in the later 20th century. | 39
+- Biological discoveries: *general paresis* came from syphilis; malaria treatment by *Wagner-Jauregg*. | 40
+- Classification: *Kraepelin* described types of disorders as groups of symptoms (syndromes). | 41
+- Psychological basis: *Mesmer*, the *Nancy School* (Liébeault, Bernheim), *Charcot*, then *Freud* and *Breuer*. | 43
+- Experimental research: *Wundt* (first laboratory, 1879), *Cattell*, *Witmer* (first psychological clinic). | 44
+- Behaviorism: *Pavlov*, *Watson*, *Thorndike*, *Skinner*. | 45
+= abnormal-psychology-butcher-ch03-m01
+@ Causes and risk | Chapter 3 | 51–57
+# Easily confused
+- *Necessary cause*: must be there. *Sufficient cause*: guarantees the disorder. *Contributory cause*: raises the chance. | 51
+- *Distal* factors act early in life, *proximal* factors shortly before the disorder. | 52
+# Models
+- *Diathesis-stress model*: *additive* (both add up) or *interactive* (stress matters only with a diathesis). | 53
+- *Protective factors* lead to *resilience*. | 54
+@ Biological viewpoint | Chapter 3 | 57–69
+# Terms
+- Disorders are mostly *polygenic*. *Genotype-environment correlation*: passive, evocative, active. *Genotype-environment interaction*. | 60
+- Methods: family history, twin method, adoption method, *linkage analysis*, *association studies*. | 61
+- *HPA axis*: CRH, ACTH, cortisol. *Temperament*: reactivity and self-regulation in infancy. | 58
+@ Psychological viewpoints | Chapter 3 | 69–81
+# Psychodynamic
+- *Id*, *ego*, *superego*; intrapsychic conflict, anxiety, *ego-defense mechanisms*; psychosexual stages (oral, anal, phallic, latency, genital). | 69
+- *Object-relations theory* (Klein, Mahler, Kernberg); *attachment theory* (Bowlby). | 69
+# Behavioral
+- Classical and *instrumental conditioning*, *generalization*, *discrimination*, *observational learning*. | 73
+# Cognitive-behavioral
+- *Schema*: the basic representation of knowledge. *Assimilation*: fitting new experience into it. *Accommodation*: changing it. | 75
+- *Attribution*: assigning causes. *Aaron Beck* founded cognitive therapy. | 75
+@ Social and cultural causal factors | Chapter 3 | 81–90
+# Parenting styles
+- *Authoritative*: warm with clear limits; best outcome. *Authoritarian*: controlling, little warmth. *Permissive*: warm, few limits. *Neglectful*: neither. | 81
+# Other factors
+- Early deprivation or trauma, divorce, low socioeconomic status, prejudice, peers. | 87
+- Culture shapes the form: in Thailand more *overcontrolled* problems, in the US more *undercontrolled* ones. | 86
+= abnormal-psychology-butcher-ch04-m01
+@ Assessment | Chapter 4 | 94–113
+# Quality
+- *Reliability*: the same result again. *Validity*: measures what it should. | 97
+# Physical
+- *EEG*, *CAT scan*, *MRI*, *PET*, *functional MRI*; neuropsychological tests such as *Halstead-Reitan*. | 101
+# Psychosocial
+- *Structured interview* is more reliable than an unstructured one. Rating scales such as the *BPRS*. | 102
+- *Projective tests*: Rorschach, TAT, sentence completion. *Objective tests*: *MMPI-2*, with validity and clinical scales. | 106
+@ Classifying abnormal behavior | Chapter 4 | 113–118
+# Three approaches
+- *Categorical*, *dimensional*, *prototypal*. | 114
+# Easily confused
+- *Symptoms*: what the patient reports. *Signs*: what the clinician observes. | 115
+= abnormal-psychology-butcher-ch05-m01
+@ Stress and health | Chapter 5 | 121–139
+# Terms
+- *Stressor*: the demand. *Stress*: the effect. *Coping*: the effort. | 122
+- *SAM system*: sympathetic, quick adrenaline. *HPA system*: slower, with cortisol. | 124
+- *Allostatic load*: the wear of the body by stress. | 125
+- *Psychoneuroimmunology*: nervous system and immune system act on each other; *cytokines* carry messages. | 126
+# Heart
+- *Type A* pattern: hostility is the most important part. *Type D*: negative emotion and social inhibition. Depression raises the risk too. | 132
+@ PTSD and adjustment disorder | Chapter 5 | 139–150
+# Easily confused
+- *Adjustment disorder*: common stressor, within 3 months. *Acute stress disorder*: after trauma, 3 days to 4 weeks. *PTSD*: longer than 1 month. | 139
+# Causes
+- More in women; risk: neuroticism, earlier problems, little social support; trauma by other people is worse than disasters. | 145
+- Good intellectual ability before the trauma protects. | 145
+# Treatment
+- *Prolonged exposure*, *cognitive therapy*, antidepressants. *Debriefing* is not supported. *Stress-inoculation training* prevents. | 147
+= abnormal-psychology-butcher-ch06-m01
+@ Fear, anxiety and phobias | Chapter 6 | 154–169
+# Easily confused
+- *Fear*: alarm to present danger. *Anxiety*: unpleasant mood about possible danger ahead. *Panic attack*: alarm without danger. | 155
+# Causes of phobia
+- Classical conditioning, *vicarious conditioning* (Mineka's monkeys learned fear of snakes by watching), *prepared learning* (Öhman). | 161
+# Treatment
+- *Exposure therapy*; *participant modeling*. Social phobia: cognitive therapy, antidepressants. | 161
+@ Panic disorder, agoraphobia and GAD | Chapter 6 | 169–183
+# Panic
+- *Cognitive theory* (Clark): catastrophic misinterpretation of bodily sensations. *Anxiety sensitivity* raises the risk. | 173
+- *Safety behaviors* keep the disorder going. Treatment: *interoceptive exposure*, cognitive restructuring, drugs. | 175
+# GAD
+- Worry about many things; experience of uncontrollable events; *cognitive avoidance*: worry suppresses arousal (Borkovec). | 179
+- *GABA* is functionally deficient; benzodiazepines, buspirone, CBT. | 181
+@ OCD and related disorders | Chapter 6 | 183–194
+# Causes
+- *Mowrer's two-process theory*: fear by classical conditioning, kept by avoidance. | 185
+- Trying to suppress thoughts makes them stronger; *thought-action fusion*. | 186
+- Brain: overactive *orbitofrontal cortex*, *caudate nucleus* and cingulate; *serotonin*. | 187
+# Treatment
+- *Exposure and response prevention*; clomipramine and SSRIs, with frequent relapse after stopping. | 189
+- *Body dysmorphic disorder*: SSRIs and CBT. *Hoarding*, *trichotillomania*. | 183
+= abnormal-psychology-butcher-ch07-m01
+@ Unipolar depressive disorders | Chapter 7 | 198–223
+# Remember
+- *Dysthymic (persistent depressive) disorder*: 2 years; *double depression*. | 207
+- *Relapse*: symptoms return soon. *Recurrence*: a new episode later. | 205
+- *Melancholic features*: no pleasure, early waking, worse in the morning. *Atypical*: mood improves with good events. *Seasonal*. | 206
+# Biological causes
+- *Monoamine theory*: too little norepinephrine or serotonin; too simple today. High cortisol; *hippocampus* smaller; less activity in the left prefrontal cortex. | 209
+# Psychological causes
+- *Beck*: dysfunctional beliefs, *negative automatic thoughts*, *negative cognitive triad*. | 216
+- *Helplessness* (Seligman), reformulated with attributions (Abramson); *hopelessness theory*; *ruminative response style* (Nolen-Hoeksema). | 218
+@ Bipolar disorders and treatment | Chapter 7 | 223–239
+# Remember
+- *Bipolar I*: mania. *Bipolar II*: hypomania and depression. *Cyclothymic disorder*: 2 years. *Rapid cycling*: 4 or more episodes a year. | 226
+- Heritability is very high for bipolar I disorder. | 227
+# Treatment
+- *Tricyclics*, *SSRIs*, *MAO inhibitors*, *lithium*, anticonvulsants, *ECT*, *transcranial magnetic stimulation*, *deep brain stimulation*. | 232
+- *CBT*, *behavioral activation*, *interpersonal therapy*, family therapy. | 234
+@ Suicide | Chapter 7 | 238–244
+# Remember
+- Women attempt more often, men complete more often. *Ambivalence* is common. | 241
+- *Durkheim*: ties to the group and social change influence suicide. | 241
+- *Hopelessness* about the future predicts suicide better over years than over weeks. Also: impulsivity, aggression, pessimism. | 238
+- Prevention: treat the disorder, *crisis intervention*, work with risk groups. | 242
+= abnormal-psychology-butcher-ch08-m01
+@ Somatic symptom disorders | Chapter 8 | 248–263
+# Easily confused
+- *Somatic symptom disorder*: distressing symptoms with excessive thoughts. *Illness anxiety disorder*: fear of illness with few symptoms. | 254
+- *Conversion disorder*: neurological symptoms that do not fit a neurological disease. *Primary gain*: less anxiety. *Secondary gain*: outside benefit. | 255
+- *Malingering*: for external gain. *Factitious disorder*: for the sick role, no external gain. | 258
+# Treatment
+- *CBT* works well for illness worry (hypochondriasis). | 251
+@ Dissociative disorders | Chapter 8 | 263–274
+# Types
+- *Depersonalization/derealization disorder*, *dissociative amnesia* (with *fugue*), *dissociative identity disorder*. | 272
+- In amnesia, *semantic*, *procedural* memory remain; *episodic* memory is lost. | 263
+# Debate about DID
+- *Posttraumatic theory*: childhood abuse. *Sociocognitive theory*: role that is learned and reinforced by suggestion. | 269
+= abnormal-psychology-butcher-ch09-m01
+@ Eating disorders | Chapter 9 | 277–294
+# Easily confused
+- *Anorexia nervosa*: low weight, *restricting* or *binge-eating/purging* type. *Bulimia nervosa*: normal weight, binge and compensate. *Binge-eating disorder*: no compensation. | 282
+- Anorexia has a very high death rate; complications of heart, bones, *lanugo*. | 284
+# Causes
+- Genes; *set point* of weight; *serotonin*; thin ideal; *perfectionism*; body dissatisfaction; dieting; childhood abuse is a general risk. | 291
+# Treatment
+- Anorexia: weight gain first; *family therapy* (Maudsley model) for adolescents. Bulimia: *CBT* is best. | 294
+@ Obesity | Chapter 9 | 294–303
+# Remember
+- *BMI* 30 or above. Genes, *leptin*, food environment, family habits. | 297
+- Treatment: lifestyle change, drugs, *bariatric surgery*. | 302
+= abnormal-psychology-butcher-ch10-m01
+@ Clinical features and Cluster A | Chapter 10 | 307–316
+# Remember
+- Inflexible and lasting. Diagnosis is less reliable and types overlap. | 308
+- *Five-factor model*: neuroticism, extraversion, openness, agreeableness, conscientiousness. | 307
+- *Paranoid*: suspicious. *Schizoid*: no interest in relationships. *Schizotypal*: odd thinking; related to schizophrenia. | 308
+@ Cluster B and C | Chapter 10 | 316–331
+# Cluster B
+- *Histrionic*: attention seeking. *Narcissistic*: grandiose or vulnerable, little empathy. *Antisocial*: disregards the rights of others. | 318
+- *Borderline*: impulsive, unstable relationships, self-image and mood; self-injury. *Dialectical behavior therapy* (Linehan). | 321
+# Cluster C
+- *Avoidant*: fear of criticism, wants contact. *Dependent*: fear of separation. *Obsessive-compulsive*: perfectionism and order. | 327
+@ Antisocial personality and psychopathy | Chapter 10 | 331–342
+# Two dimensions of psychopathy
+- *Cleckley* and *Hare* (PCL-R): affective-interpersonal (no remorse, callous, charming) and behavioral (antisocial, impulsive). | 333
+# Causes
+- Low fear and poor conditioning (*Lykken*), *behavioral inhibition system* deficient; *MAO-A* gene with maltreatment. | 336
+- Begins with *oppositional defiant disorder* and early *conduct disorder*; hard to treat, often better after 40. | 338
+= abnormal-psychology-butcher-ch11-m01
+@ Alcohol related disorders | Chapter 11 | 346–365
+# Terms
+- *Tolerance*, *withdrawal*. *Substance abuse* and *dependence* were the older terms. | 347
+- *Delirium tremens*: after long drinking stops; disorientation, hallucinations, fear. *Korsakoff's syndrome* (alcohol amnestic disorder): memory gaps filled with invented stories; lack of *thiamine*. | 353
+- *Fetal alcohol syndrome*. | 351
+# Causes
+- *Mesocorticolimbic dopamine pathway* (pleasure pathway) from the ventral tegmental area to the *nucleus accumbens*; genes; parents; *expectancy*. | 354
+# Treatment
+- *Disulfiram (Antabuse)*, *naltrexone*, CBT, *controlled drinking* (Sobell), *Alcoholics Anonymous*, *relapse prevention* (Marlatt: abstinence violation effect). | 360
+@ Drugs of abuse | Chapter 11 | 365–378
+# Groups
+- *Opiates* (morphine, heroin): *endorphins*; treatment with *methadone* or buprenorphine. | 366
+- *Stimulants*: cocaine, amphetamine, *methamphetamine*, caffeine, nicotine. *Sedatives*: barbiturates. | 370
+- *Hallucinogens*: LSD, mescaline, psilocybin; *flashbacks*. *Ecstasy*. *Marijuana*: THC. | 372
+- *Gambling disorder* is classed with the addictions. | 377
+= abnormal-psychology-butcher-ch12-m01
+@ Paraphilic disorders and gender dysphoria | Chapter 12 | 382–398
+# Types
+- *Fetishistic*, *transvestic*, *pedophilic*, *voyeuristic*, *exhibitionistic*, *frotteuristic*, *sexual sadism*, *sexual masochism*. | 386
+- Almost all people with a paraphilia are men; often more than one. | 387
+- *Gender dysphoria*: distress about the assigned sex; *transsexualism* in adults. | 394
+@ Sexual abuse and sexual dysfunctions | Chapter 12 | 398–412
+# Abuse
+- *Childhood sexual abuse*, *incest*, *rape*. Most child offenders are known to the child. | 405
+# Dysfunctions
+- Phases: *desire*, *excitement*, *orgasm*, *resolution*. | 406
+- *Erectile disorder* (sildenafil), *early ejaculation* (pause-and-squeeze), *delayed ejaculation*, *female orgasmic disorder*, *genito-pelvic pain/penetration disorder*. | 411
+- *Masters and Johnson*: performance anxiety; sensate focus. | 410
+= abnormal-psychology-butcher-ch13-m01
+@ Clinical picture | Chapter 13 | 416–429
+# Remember
+- *Kraepelin*: dementia praecox. *Bleuler*: schizophrenia, a split within thinking, not split personality. | 418
+- Lifetime risk a little under 1%; earlier and more severe in men. | 417
+- *Delusions*, *hallucinations* (mostly auditory), *disorganized speech*, disorganized behavior, *negative symptoms* (flat affect, alogia, avolition). | 421
+- Others: *schizoaffective*, *schizophreniform*, *delusional*, *brief psychotic disorder*. | 423
+@ Risk and causal factors | Chapter 13 | 429–447
+# Genes
+- Concordance higher in *monozygotic* than in dizygotic twins; *Heston's adoption study*; *endophenotypes*. | 430
+# Prenatal
+- Influenza, *rhesus incompatibility*, birth complications, early malnutrition, mother's stress. | 429
+# Brain
+- Enlarged *ventricles*, less brain volume, frontal and temporal lobes, white matter; *neurocognition* deficits such as eye tracking and *P50* suppression. | 434
+- *Dopamine hypothesis*; *aberrant salience*; *glutamate* (PCP, ketamine block NMDA receptors). | 440
+# Environment
+- *Expressed emotion* (criticism, hostility, emotional overinvolvement), *urban* living, *immigration*, *cannabis* in adolescence. | 445
+@ Treatment and outcome | Chapter 13 | 447–450
+# Treatment
+- *First-generation antipsychotics*: help positive symptoms; *extrapyramidal side effects*, *tardive dyskinesia*. | 447
+- *Second-generation*: clozapine, risperidone, olanzapine; weight gain, diabetes, *agranulocytosis* with clozapine. | 447
+- *Family therapy*, *case management*, *social-skills training*, *cognitive remediation*, *CBT*. | 449
+= abnormal-psychology-butcher-ch14-m01
+@ Delirium and major neurocognitive disorder | Chapter 14 | 454–471
+# Easily confused
+- *Delirium*: quick, fluctuating, disturbed attention; often reversible. *Major neurocognitive disorder (dementia)*: slow decline. | 459
+# Causes of dementia
+- *Alzheimer's disease*: most common. *Amyloid plaques*, *neurofibrillary tangles*, atrophy; loss of *acetylcholine*. | 465
+- Early-onset: genes *APP*, *presenilin 1 and 2*. Late-onset: *APOE-E4*. Depression also raises the risk. | 464
+- *Parkinson's*, *Huntington's*, *HIV*, *vascular* dementia. | 460
+@ Amnestic disorder and head injury | Chapter 14 | 471–475
+# Remember
+- *Amnestic disorder*: recent memory lost, immediate recall and general thinking remain. | 471
+- *Retrograde amnesia*: events before the injury. *Anterograde amnesia*: events after it. | 471
+- *Phineas Gage*: personality change after frontal damage. | 473
+= abnormal-psychology-butcher-ch15-m01
+@ Common disorders of childhood | Chapter 15 | 478–495
+# Key ideas
+- *Developmental psychopathology*: judge behavior against normal development. | 479
+- *ADHD*: impulsive, overactive, inattentive; more in boys; *methylphenidate (Ritalin)*, behavior therapy. | 482
+- *Oppositional defiant disorder* usually comes before *conduct disorder*; *cohesive family model* and parent training. | 486
+- *Separation anxiety disorder* is the most common childhood anxiety disorder; depression in children. | 487
+- *Enuresis* after age 5: bell-and-pad. *Encopresis* after age 4. *Tourette's disorder*. | 493
+@ Neurodevelopmental disorders | Chapter 15 | 495–512
+# Autism
+- Social deficit, *echolalia*, self-stimulation, need for sameness; strongly genetic; *Lovaas*' behavioral treatment. | 496
+# Others
+- *Specific learning disorder*: *dyslexia*. | 500
+- *Intellectual disability*: mild, moderate, severe, profound. *Down syndrome* (trisomy 21), *phenylketonuria (PKU)*, *cultural-familial* causes. | 508
+= abnormal-psychology-butcher-ch16-m01
+@ Evaluating therapy and drugs | Chapter 16 | 516–543
+# Terms
+- *Working alliance*: agreement on goals and a bond; central in all therapies. | 518
+- *Efficacy*: shown in controlled trials (*randomized clinical trial*). *Evidence-based treatment*. | 521
+# Drugs
+- *Antipsychotics*, *antidepressants* (SSRI, SNRI, tricyclics, MAOI), *antianxiety drugs* (benzodiazepines, buspirone), *lithium*. | 540
+- *Half-life*: time until half of the drug has left the body. | 581
+- *ECT*: bilateral is more effective, unilateral has fewer memory effects. *Neurosurgery* rarely. | 543
+@ Psychological approaches | Chapter 16 | 524–533
+# Behavior therapy
+- *Exposure*: *systematic desensitization*, *flooding*. *Aversion therapy*, *modeling*, *response shaping*, *token economy*. | 524
+# Cognitive
+- *Ellis*: rational emotive behavior therapy. *Beck*: cognitive therapy. | 525
+# Others
+- *Client-centered* (Rogers), *motivational interviewing* (Miller, Rollnick), *gestalt* (Perls). | 529
+- *Psychoanalysis*: *free association*, *manifest* and *latent content*, *resistance*, *transference*. | 530
+- *Structural family therapy* (Minuchin), *integrative behavioral couple therapy*. *Eclectic* approach. | 533
+= abnormal-psychology-butcher-ch17-m01
+@ Prevention and legal issues | Chapter 17 | 549–567
+# Prevention
+- *Universal*: everyone. *Selective*: groups at risk. *Indicated*: people with early signs. | 550
+# Law
+- *Civil commitment*: dangerous to self or others, or unable to care for basic needs. | 558
+- *Tarasoff decision*: duty to warn. *NGRI*: not guilty by reason of insanity. | 561
+- *M'Naghten rule* (1843), *irresistible impulse rule*, *product test* (Durham), *American Law Institute standard*, *Insanity Defense Reform Act*; *guilty but mentally ill*. | 563
+- *Competence to stand trial* is about the present state, insanity about the time of the crime. | 564

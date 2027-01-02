@@ -1,10 +1,10 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),{webLink}=require('./support/core-parts.cjs');
 function setup(){
  let data={subjects:[],research:[]},opened=0,resolveText,resolveLookup;
  const file={size:100,name:'private.ris',text:()=>new Promise(resolve=>resolveText=resolve)};
  const docEvents={},winEvents={},nodes={'#refLookupInput':{value:'10.1000/example'},'#refLookupStatus':{textContent:''}};
- const core={getData:()=>data,esc:String,openModal(){opened++},toast(){}};
+ const core={webLink,getData:()=>data,esc:String,openModal(){opened++},toast(){}};
  const window={PsychDeskCore:core,addEventListener:(name,fn)=>winEvents[name]=fn};
  const document={querySelector:s=>nodes[s]||null,addEventListener:(name,fn)=>docEvents[name]=fn};
  vm.runInNewContext(fs.readFileSync('reference-manager.js','utf8'),{window,document,URL,AbortController,console,setTimeout:()=>1,clearTimeout(){},fetch:()=>new Promise(resolve=>resolveLookup=resolve)});

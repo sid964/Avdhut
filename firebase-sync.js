@@ -64,6 +64,12 @@ const browserId=(()=>{
  try{let value=localStorage.getItem('psychdesk-browser-id');if(!value){value=crypto.randomUUID();localStorage.setItem('psychdesk-browser-id',value);}return value;}
  catch{return '';}
 })();
+// A save can arrive although its answer is lost: a tunnel, a closed lid. What is sent is noted before it goes, so that
+// this browser's own save is not taken for work from another device. Only the exact text sent last counts: another tab
+// may have saved since, and its work must not be written over.
+const postedKey=()=>uidKey('posted');
+const lastPosted=()=>{try{return localStorage.getItem(postedKey())}catch{return null}};
+const ownSave=(record,posted)=>Boolean(posted&&browserId&&record?.browser===browserId&&typeof record.dataJson==='string'&&fingerprint(record.dataJson)===posted);
 const storedText=()=>{try{return localStorage.getItem(core.getStorageKey())}catch{return null}};
 const pendingInStorage=()=>{try{return localStorage.getItem(uidKey('pending'))==='1'}catch{return false}};
 function adoptStoredRevision(){
@@ -134,7 +140,7 @@ async function signIn(button){
   };
   console.error('PsychDesk Google sign-in failed',code,e);
   updateBadge();
-  if(window.PsychDeskSetup?.fail) window.PsychDeskSetup.fail('Google sign-in failed: '+lastError, code); else alert('Google sign-in failed.\n\nError: '+lastError+'\n\n'+(hints[code]||'Try Chrome and share the exact error code.')+'\n\nWebsite: https://sid964.github.io/Avdhut/');
+  if(window.PsychDeskSetup?.fail) window.PsychDeskSetup.fail('Google sign-in failed: '+lastError, code); else alert('Google sign-in failed.\n\nError: '+lastError+'\n\n'+(hints[code]||'Try Chrome and share the exact error code.')+'\n\nWebsite: '+location.origin+location.pathname);
  }finally{loginInProgress=false;}
 }
 async function accountChanged(next){
@@ -230,6 +236,7 @@ async function initializeAccount(){
   return;
  }
  if(remote){
+  if(dirty && ownSave(remote,lastPosted()))rememberRevision(remoteRev);
   if(dirty && revision !== remoteRev){
    const merged=reconcileReading(core.getData(),remoteData,cloudBase());
    if(merged){
@@ -284,6 +291,7 @@ async function initializeAccount(){
 async function syncNow(force=false,button){
  if(!user||!signedInReady||busy||(!dirty&&!force)||conflict&&!force)return;
  if(!navigator.onLine){lastError='Offline';updateBadge();return;}
+ const posted=lastPosted(),noteAs=postedKey(); // Read before the stored record, which then holds at least that much.
  adoptStoredRevision();
  const startUid=user.uid, epoch=accountEpoch, ref=refFor(), oldRev=revision, seq=changes, sent=storedText();
  const local=structuredClone(core.getData()),base=cloudBase();
@@ -296,16 +304,17 @@ async function syncNow(force=false,button){
   const newRev=await runTransaction(db,async tx=>{
    const snap=await tx.get(ref),currentRev=snap.exists()?Number(snap.data().revision)||0:0;
    uploaded=local;
-   const record=snap.exists()?snap.data():null;
+   const record=snap.exists()?snap.data():null,elsewhere=currentRev!==oldRev&&!ownSave(record,posted);
    if(record&&(record.data||record.dataJson)){
     const remote=decodeCloudData(record);
-    if(force||currentRev!==oldRev){
+    if(force||elsewhere){
      uploaded=reconcileReading(local,remote,base,force);
      if(!uploaded)throw Error('CHANGED_ELSEWHERE');
     }else if(readingDiff(local,remote))uploaded={...local,readers:core.combineReaders(local.readers,remote.readers)};
-   }else if(!force&&currentRev!==oldRev)throw Error('CHANGED_ELSEWHERE');
+   }else if(!force&&elsewhere)throw Error('CHANGED_ELSEWHERE');
    encoded=encodeCloudData(uploaded);
    const nr=currentRev+1;
+   try{localStorage.setItem(noteAs,fingerprint(encoded.dataJson));}catch{}
    tx.set(ref,{revision:nr,...encoded,browser:browserId,updatedAt:serverTimestamp()});
    return nr;
   });
@@ -357,8 +366,7 @@ async function overwriteCloud(button){
  await syncNow(true,button);if(!dirty){core.closeModal();notify('Device data uploaded to Google account')}else{alert('Cloud upload failed: '+(lastError||'Unknown error'));openAccount()}
 }
 function exportAccountBackup(){
- const blob=new Blob([JSON.stringify({...core.getData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='psychdesk-cloud-safety-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ core.saveFile('psychdesk-cloud-safety-backup.json',new Blob([JSON.stringify({...core.getData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}));
 }
 async function leaveAccount(button){
  if(!user)return;

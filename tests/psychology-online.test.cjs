@@ -10,7 +10,7 @@ function createModule(){
  let requests=0;
  const listeners={};
  const context={
-  window:{PsychDeskCore:{esc:String},addEventListener:(type,fn)=>{listeners[type]=fn;}},
+  window:{PsychDeskCore:{esc:String,webLink:require('./support/core-parts.cjs').webLink},addEventListener:(type,fn)=>{listeners[type]=fn;}},
   document:{addEventListener:(type,fn)=>{listeners[type]=fn;}},
   fetch:()=>{requests++;throw Error('Unexpected automatic network request');},
   URL,AbortController,setTimeout,clearTimeout

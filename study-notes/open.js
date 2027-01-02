@@ -35,13 +35,15 @@
    edition,editionTail:book.edition?', '+book.edition:'',editionDot:edition?' · '+edition:''};
   return shell.replace(/\{\{(\w+)\}\}/g,(_,k)=>esc(words[k])).replace('/*BOOK*/',()=>JSON.stringify(expand(book)).replace(/</g,'\\u003c'));
  }
- async function open(id,data,shell){
+ async function open(id,data,shell,keyNotes){
   const tell=(name,value)=>{try{if(parent!==window)parent.PsychDeskCompanion?.[name]?.(value);}catch{}};
   try{
    let done=0;
    const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Cannot load '+url+' (HTTP '+r.status+')');const text=await r.text();tell('progress',++done/2);return text;};
    const [html,notes]=await Promise.all([get('./study-notes/shell.html?v='+shell),get('./study-notes/'+id+'.json?v='+data)]);
-   const page=join(html,JSON.parse(notes));
+   let page=join(html,JSON.parse(notes));
+   // The key notes have to be there before the reader draws (key-notes/reader.js).
+   if(keyNotes)page=page.replace('</head>',()=>'<script src="'+keyNotes+'"></'+'script></head>');
    document.open();document.write(page);document.close();
   }catch(e){
    document.querySelector('#loadStatus').innerHTML='<h1>Could not open this book</h1><p>Check your connection and reload the page.</p><pre style="white-space:pre-wrap"></pre>';
