@@ -3,7 +3,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),Module=require('node:module');
 const {decrypt,SCOPE}=require('../lib/oauth');
 const KEY=crypto.randomBytes(32).toString('base64'),OTHER_KEY=crypto.randomBytes(32).toString('base64');
-const store=new Map(),people={};let google,revoked;
+const store=new Map(),people={};let google,revoked,used;
 const ref=uid=>({
  get:async()=>{const found=store.get(uid);return {exists:Boolean(found),data:()=>found};},set:async value=>{store.set(uid,value)},
  update:async value=>{store.set(uid,{...store.get(uid),...value})},delete:async()=>{store.delete(uid)}
@@ -19,12 +19,13 @@ test.before(()=>{Module._load=function(name,...rest){return standIns[name]||load
 const person=(uid,provider='google.com')=>({uid,email:uid+'@example.test',email_verified:true,firebase:{sign_in_provider:provider}});
 const realFetch=globalThis.fetch,realError=console.error;
 test.beforeEach(()=>{
- store.clear();revoked=[];Object.assign(people,{alice:person('alice'),bob:person('bob'),visitor:person('visitor','anonymous')});
+ store.clear();revoked=[];used=[];Object.assign(people,{alice:person('alice'),bob:person('bob'),visitor:person('visitor','anonymous')});
  google={owner:'alice@example.test',grant:{access_token:'access',refresh_token:'refresh-of-alice',scope:SCOPE,expires_in:3600}};
  process.env.DRIVE_TOKEN_KEY=KEY;process.env.GOOGLE_DRIVE_CLIENT_SECRET='made-up';console.error=()=>{};
  globalThis.fetch=async(url,options={})=>{
   const body=new URLSearchParams(String(options.body||''));
   if(String(url).endsWith('/revoke')){revoked.push(body.get('token'));return {ok:true,json:async()=>({})};}
+  if(body.get('refresh_token'))used.push(body.get('refresh_token'));
   if(String(url).endsWith('/token'))return {ok:!google.error,json:async()=>google.error?{error:google.error}:google.grant};
   if(String(url).includes('/about'))return {ok:true,json:async()=>({user:{emailAddress:google.owner}})};
   throw Error('unexpected request');
@@ -59,7 +60,7 @@ test('a Drive of a different Google account is not connected',async()=>{
 });
 test('a grant copied to another person gives that person nothing',async()=>{
  await ask('alice','exchange');store.set('bob',{...store.get('alice')});
- assert.equal((await ask('bob','token')).error,'WRONG_GOOGLE_ACCOUNT');
+ assert.equal((await ask('bob','token')).error,'WRONG_GOOGLE_ACCOUNT');assert.deepEqual(used,[],'the other person’s permission is not even tried');
  store.get('bob').email='bob@example.test';assert.equal((await ask('bob','token')).error,'WRONG_GOOGLE_ACCOUNT');
 });
 test('after the encryption key was replaced, or a grant was damaged, a person can still disconnect and reconnect',async()=>{
