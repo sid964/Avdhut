@@ -34,4 +34,4 @@ Short records: what, why, and what was not chosen.
 
 **16. Deleting one item offers Undo and does not ask first.** `removeWithUndo` in `app.js` is used for cards, notes, stickies, terms, milestones, references, topics and PDF highlights; the message stays for 8 seconds. Whatever replaces or removes much at once (a backup, a subject, a map, a library file) still asks.
 
-**17. No code from public code servers.** PDF.js and the World's Three.js came from cdnjs and jsdelivr, which could have changed them for every visitor, and learned who opened a PDF. They are in `vendor/` now, unchanged from npm (2.5 MB, fetched only when used). Only Google sign-in still loads code from elsewhere, because Google does not allow a copy.
+**17. No code from public code servers.** PDF.js and the World's Three.js came from cdnjs and jsdelivr, which could have changed them for every visitor, and learned who opened a PDF. They are in `vendor/` now, unchanged from npm (2.5 MB, fetched only when used). Google sign-in and Firebase still load their code from Google's own servers, which sign-in needs anyway.

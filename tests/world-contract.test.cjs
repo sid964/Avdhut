@@ -18,7 +18,13 @@ test('world assets are self-contained static pages with accessible destinations'
  const routes=[...html.matchAll(/data-visit="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(routes.sort(),['dictionary','focus','garden','materials','notes','recall'].sort());
  assert.match(html,/aria-label="Visit a place"/);
- assert.match(html,/three\.module\.js/);
+ // Every address in the import map, and every file those files ask for, is in this repository.
+ const map=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+ for(const address of Object.values(map)){
+  const file=address.replace(/^\.\.\//,'').split('?')[0],code=read(file);
+  for(const [,wanted] of code.matchAll(/(?:from|import)\s*["']([^"']+)["']/g))wanted.startsWith('./')?read(require('node:path').join(require('node:path').dirname(file),wanted)):assert.ok(map[wanted],file+' asks for '+wanted);
+ }
+ assert.doesNotMatch(html,/https?:/);
  assert.match(html,/world\.js\?v=phase5-natural-1/);
 });
 test('world scripts parse and have origin-checked navigation',()=>{
