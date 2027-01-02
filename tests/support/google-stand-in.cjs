@@ -31,19 +31,21 @@ export const runTransaction=async(_db,work)=>{for(let i=0;i<5;i++){
 export const onSnapshot=(ref,tell,fail)=>{const id=++next;watching.set(id,tell);ask('watch',ref.path,id).then(answer=>watching.get(id)?.(seen(answer)),fail);return()=>{watching.delete(id);__google('unwatch',id);};};`
 };
 function google(){
- const records=new Map(),devices=new Set(),refused=[];
+ const records=new Map(),devices=new Set(),refused=[],versions=[];
  const allowed=(device,path)=>device.user&&path==='users/'+device.user.uid+'/psychdesk/state';
  const answer=path=>records.get(path)||{data:null,version:0};
  const news=path=>{for(const device of devices)for(const [key,watch] of device.watches)if(watch.path===path){
   if(device.offline)watch.missed=true;else void device.page(key)?.evaluate(([id,found])=>window.__googleNews(id,found),[watch.id,answer(path)]).catch(()=>{});
  }};
  return {
-  refused,record:name=>records.get('users/'+person(name).uid+'/psychdesk/state')?.data||null,
+  refused,versions, // every version that was saved, oldest first
+  record:name=>records.get('users/'+person(name).uid+'/psychdesk/state')?.data||null,
   study:name=>{const data=records.get('users/'+person(name).uid+'/psychdesk/state')?.data;return data?JSON.parse(data.dataJson):null;},
   put(name,data){const path='users/'+person(name).uid+'/psychdesk/state';records.set(path,{data,version:answer(path).version+1});news(path);},
   /** A browser on which this stand-in answers for Google. `choose` is the account its Google window offers. */
   async device(context,{choose=''}={}){
-   const device={user:null,choose,offline:false,fail:'',watches:new Map(),pages:new Map(),page:key=>device.pages.get(key.split(':')[0]),
+   // `hold(page)` keeps back the next answer to that page until the returned function is called.
+   const device={user:null,choose,offline:false,fail:'',held:null,hold(page){let release;device.held={page,asked:null,wait:new Promise(done=>{release=done;})};device.held.reached=new Promise(done=>{device.held.asked=done;});return {reached:device.held.reached,release};},watches:new Map(),pages:new Map(),page:key=>device.pages.get(key.split(':')[0]),
     async goOffline(){device.offline=true;await context.setOffline(true);},
     async goOnline(){device.offline=false;await context.setOffline(false);for(const watch of device.watches.values())if(watch.missed){watch.missed=false;news(watch.path);}}};
    devices.add(device);context.on('close',()=>devices.delete(device));
@@ -57,13 +59,15 @@ function google(){
      if(!allowed(device,path)){refused.push(path);return {error:'permission-denied'};}
      if(device.fail==='before')return {error:'unavailable'};
      if(answer(path).version!==version)return {moved:true};
-     records.set(path,{data,version:version+1});news(path);
+     records.set(path,{data,version:version+1});versions.push({path,study:JSON.parse(data.dataJson)});news(path);
      return device.fail==='after'?{error:'unavailable'}:{};
     },
     watch:(page,path,id)=>{if(!allowed(device,path)){refused.push(path);return {error:'permission-denied'};}device.watches.set(ids.get(page)+':'+id,{path,id});return answer(path);},
     unwatch:(page,id)=>{device.watches.delete(ids.get(page)+':'+id);return {};}
    };
-   await context.exposeBinding('__google',({page},action,...args)=>{if(!ids.has(page)){ids.set(page,String(++pages));device.pages.set(ids.get(page),page);}return actions[action](page,...args);});
+   await context.exposeBinding('__google',({page},action,...args)=>{if(!ids.has(page)){ids.set(page,String(++pages));device.pages.set(ids.get(page),page);}
+    const answer=actions[action](page,...args),held=device.held;if(held?.page!==page)return answer;
+    device.held=null;held.asked();return held.wait.then(()=>answer);});
    await context.route(/^https:\/\/(?!localhost)/,route=>{
     const url=route.request().url(),name=url.match(/firebasejs\/[\d.]+\/firebase-(\w+)\.js$/)?.[1];
     if(MODULES[name])return route.fulfill({contentType:'text/javascript',body:MODULES[name],headers:{'access-control-allow-origin':'*'}});

@@ -12,7 +12,7 @@ node tests/startup-browser.cjs                                             # one
 
 | If you changed | Run |
 | --- | --- |
-| Start-up, routing, `index.html`, `sw.js` | `startup`, `site-screens`, `release-upgrade`, `service-worker-routing` |
+| Start-up, routing, `index.html`, `sw.js` | `startup`, `addresses` (every page with a damaged address), `site-screens`, `release-upgrade`, `service-worker-routing` |
 | The 3D shelf | `startup`, `shelf-3d`, `desktop-bookshelf` |
 | Saving, sync | `data-safety`, `study-safety`, `account-sync` (`ONLY=<word>` for one part), `persistence`, `audit-regressions` |
 | A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |

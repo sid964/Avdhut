@@ -27,7 +27,7 @@ A static site on GitHub Pages: plain scripts, one stylesheet, no build server. T
 A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#main`, shows the closed book and creates the iframe. The book page calls `parent.PsychDeskCompanion.progress()` while its parts arrive and `.ready()` when its own header has drawn; the cover then opens on it.
 
 - `companion-workspace.js` copies the iframe's place into the address (`syncFrameRoute`). It may do so **only while the address still names a book**; otherwise it undoes the visitor's Back.
-- Every book page loads `reader-start.js` and the reader stylesheets in its `<head>`, and `reader-place.js`, `reader-frame.js`, `reader-type.js`, `silk-reader.js` at the end.
+- Every book page loads `reader-start.js` (the paper colour, and it removes a damaged address before the book reads it) and the reader stylesheets in its `<head>`, and `reader-place.js`, `reader-frame.js`, `reader-type.js`, `silk-reader.js` at the end.
 
 | Books | Source | After an edit |
 | --- | --- | --- |

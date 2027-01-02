@@ -27,7 +27,7 @@
     const match = /^#companion\/([a-z0-9-]+)(?:\/(.*))?$/.exec(location.hash);
     if (!match || !own(match[1])) return null;
     try { return { id: match[1], anchor: decodeURIComponent(match[2] || '') }; }
-    catch { return null; }
+    catch { return { id: match[1], anchor: '' }; } // The place in the book is damaged, the book is not.
   };
   const bookURL = (id, anchor = '') => {
     const url = new URL(id + '.html', root);
@@ -513,5 +513,8 @@
   window.addEventListener('psychdesk:account-ready', refreshAccount);
   window.addEventListener('psychdesk:changed', () => { if (toolsOpen) renderNotes(); });
   readRoute();
-  if (route()) core()?.routed?.(); // the Bookshelf waits behind the open book
+  // No other router settles an address that begins like a book's. A book that is not here leaves the Bookshelf.
+  const unknown = !route() && /^#companion\/./.test(location.hash);
+  if (unknown) history.replaceState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
+  if (unknown || route()) core()?.routed?.(); // the Bookshelf waits behind the open book
 })();

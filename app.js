@@ -624,7 +624,9 @@ function lastExport(){
  const day=ms=>new Date(ms).setHours(0,0,0,0),days=Math.round((day(Date.now())-day(at))/864e5);
  return 'Last backup file: '+(days<1?'today':days===1?'yesterday':days+' days ago')+'.';
 }
-function exportBackup(){try{localStorage.setItem(exportKey(),String(Date.now()));}catch{}const said=$('#lastExport');if(said)said.textContent=lastExport();let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);return}let blob=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='psychdesk-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Backup file prepared')}
+// The date is noted only when the file has really been made.
+function noteExport(){try{localStorage.setItem(exportKey(),String(Date.now()));}catch{}const said=$('#lastExport');if(said)said.textContent=lastExport();}
+function exportBackup(){let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);noteExport();return}let blob=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='psychdesk-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);noteExport();toast('Backup file prepared')}
 function importBackup(raw){
  try{
   const d=JSON.parse(raw);

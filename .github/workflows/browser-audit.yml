@@ -55,6 +55,8 @@ jobs:
         run: node tests/transitions-browser.cjs
       - name: Two tabs, hostile backups and offline books
         run: node tests/data-safety-browser.cjs
+      - name: Damaged and unknown addresses, on every page
+        run: node tests/addresses-browser.cjs
       - name: Sign in, sync between devices, switch account, with a stand-in for Google
         run: node tests/account-sync-browser.cjs
       - name: Full storage, slow Google hosts, dictionary privacy and card review

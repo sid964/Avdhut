@@ -75,6 +75,21 @@ const parts={
   await laptop.has('Shared: phone');await laptop.says('✓ Synced');assert.match(laptop.asked.at(-1),/UNSYNCED/);
   await laptop.close();await phone.close();
  },
+ async 'two tabs that save at the same moment'(){
+  const cloud=google(),one=await device(cloud,'Alice');await one.signIn();await one.ready();await one.write('First','a');await one.write('Second','b');await until('saved',()=>noted(cloud,'Alice').length===2);await one.says('✓ Synced');
+  const two=await one.page.context().newPage(),change=(page,title,body)=>page.evaluate(([title,body])=>PsychDeskCore.commitChange(d=>{d.notes.find(n=>n.title===title).body=body;}),[title,body]);
+  await two.goto(BASE);await two.waitForFunction(()=>document.querySelector('#accountBtn')?.textContent==='✓ Synced');
+  // The second tab has read the record and is about to write, when the first tab saves another note.
+  const late=one.link.hold(two);await change(two,'Second','from the second tab');await late.reached;
+  await change(one.page,'First','from the first tab');await until('the first tab is saved',()=>noted(cloud,'Alice').includes('First: from the first tab'));
+  late.release();await two.waitForFunction(()=>{const text=document.querySelector('#accountBtn').textContent;return text!=='Saving…'&&text!=='Connecting…';});
+  assert.deepEqual(noted(cloud,'Alice'),['First: from the first tab','Second: from the second tab']);
+  // Not even for a moment: another device could have taken over a version without it.
+  const texts=cloud.versions.map(v=>v.study.notes.map(n=>n.body).join()),first=texts.findIndex(text=>text.includes('from the first tab'));
+  assert.ok(texts.slice(first).every(text=>text.includes('from the first tab')),'a later version lacks the first tab’s note');
+  for(const page of [one.page,two])assert.equal(await page.evaluate(()=>PsychDeskCore.getData().notes.filter(n=>/from the/.test(n.body)).length),2);
+  await one.close();
+ },
  async 'two people on one computer'(){
   const cloud=google(),shared=await device(cloud,'Alice');
   await shared.signIn();await shared.ready();await shared.write('Diary','only for Alice');await until('saved',()=>noted(cloud,'Alice').length===1);

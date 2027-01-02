@@ -15,8 +15,8 @@ function matchesFor(term){
  const notes=(d.notes||[]).filter(n=>contains((n.title||'')+' '+(n.body||''),term)).slice(0,limit);
  const references=(d.research||[]).filter(r=>contains((r.title||'')+' '+(r.notes||'')+' '+(r.keywords||''),term)).slice(0,limit);
  const timeline=window.PsychDeskKnowledge?.history?.().filter(e=>contains(e.title+' '+e.description,term)).slice(0,limit)||[];
- const maps=(d.mindMaps||[]).filter(m=>contains(m.title+' '+(m.nodes||[]).map(n=>n.label||'').join(' '),term)).slice(0,limit);
- return {notes,references,timeline,maps};
+ // Mind maps stay in the record, but the screen that showed them was withdrawn: no link is offered.
+ return {notes,references,timeline};
 }
 function pills(label,items,kind,text){
  if(!items.length)return '';
@@ -29,8 +29,7 @@ function forConcept(entry){
  const m=matchesFor(entry.term);
  const body=pills('Your notes',m.notes,'note',n=>n.title||'Untitled note')+
   pills('Saved research',m.references,'reference',r=>r.title||'Untitled reference')+
-  pills('Timeline events',m.timeline,'event',e=>e.title)+
-  pills('Your mind maps',m.maps,'map',m=>m.title||'Untitled map');
+  pills('Timeline events',m.timeline,'event',e=>e.title);
  return '<section class="psy-linked-section"><h3>Connected in your PsychDesk</h3>'+
   (body||'<p class="psy-links-empty">No linked notes or research yet. Connections appear automatically when the same concept is mentioned.</p>')+
   '</section>';
@@ -73,13 +72,7 @@ document.addEventListener('click',event=>{
   if(note){core.closeModal();core.setTab('notes');window.PsychDeskCloud?.noteEditor?.(note);}
   return;
  }
- if(kind==='reference'){core.closeModal();core.setTab('research');core.toast('Research Shelf opened. Find the linked paper by title.');return;}
- if(kind==='map'){
-  const selector=document.getElementById('mindMapSelect');
-  core.closeModal();core.setTab('mindmap');
-  const target=document.getElementById('mindMapSelect');
-  if(target){target.value=id;target.dispatchEvent(new Event('change',{bubbles:true}));}
- }
+ if(kind==='reference'){core.closeModal();core.setTab('research');core.toast('Research Shelf opened. Find the linked paper by title.');}
 });
 window.PsychDeskConnections={forConcept,forNote,relatedTerms,matchesFor,contains};
 })();
