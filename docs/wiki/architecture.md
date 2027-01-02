@@ -40,6 +40,8 @@ A click on a book pushes `#companion/<id>`; `companion-workspace.js` hides `#mai
 
 One JSON record per account in `localStorage`: `psychdesk-v1` for a guest, `psychdesk-user-<uid>` when signed in. `commitChange(fn)` is the safe way to change it: it restores the old data if saving fails. `replaceData()` swaps the whole record (import, cloud); it redraws the page only when the data is different.
 
+Outside the record, and never in sync or in a backup: `autopilot/studio.js` prepares draft cards from notes and keeps them in the browser's database `psychdesk-autopilot-v1`. They repeat words of the note, so `forget()` removes them when the note is deleted or reworded, for the account that is open, at every scan and also when preparation is off.
+
 ### Work done inside books
 
 `data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`). It is part of the record, so it is in the backup, in sync, and separate for each account.

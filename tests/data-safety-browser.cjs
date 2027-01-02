@@ -85,6 +85,37 @@ async function hostileBackup(browser){
  await context.close();
 }
 
+/* Background preparation keeps an extract of each note in the browser's database. It may hold text of notes that
+   still exist, in their present wording, and nothing else: not of deleted notes, earlier wordings or other accounts' keys. */
+async function preparedExtracts(browser){
+ const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block'});await prepare(context);
+ const page=await open(context);
+ const rows=()=>page.evaluate(async()=>{
+  const db=await new Promise((done,fail)=>{const r=indexedDB.open('psychdesk-autopilot-v1');r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const all=name=>new Promise((done,fail)=>{const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const found={extracts:await all('artifacts'),jobs:await all('jobs')};db.close();return found;
+ });
+ const until=async(what,test)=>{for(let i=0;i<60;i++){const found=await rows();if(test(found))return found;await page.waitForTimeout(150);}const found=await rows();assert.fail(what+': '+JSON.stringify({extracts:found.extracts.map(x=>x.key),jobs:found.jobs.map(x=>x.key+' '+x.state)}));};
+ const note=(id,word)=>`data.notes.push({id:'${id}',title:'${id}',body:'Memory: the ability to keep ${word} for later use.',subjectId:'',updatedAt:new Date().toISOString()})`;
+ // A leftover of an earlier release, one of another account, and the notes of this one.
+ await page.evaluate(async()=>{
+  const db=await new Promise((done,fail)=>{const r=indexedDB.open('psychdesk-autopilot-v1',1);r.onupgradeneeded=()=>{for(const name of ['jobs','artifacts','activity'])r.result.createObjectStore(name,{keyPath:'key'});};r.onsuccess=()=>done(r.result);r.onerror=()=>fail(r.error);});
+  const tx=db.transaction('artifacts','readwrite');for(const who of ['psychdesk-v1','psychdesk-user-other'])tx.objectStore('artifacts').put({key:who+':note:gone:old',scope:who,sourceId:'gone',revision:'old',result:{text:'leftover'}});
+  await new Promise(done=>{tx.oncomplete=done;});db.close();
+ });
+ await change(page,note('kept','apples'));await change(page,note('removed','secrets'));
+ await until('Both notes are prepared, and the leftover is gone',x=>x.extracts.filter(e=>/:(kept|removed):/.test(e.key)).length===2&&!x.extracts.some(e=>e.key==='psychdesk-v1:note:gone:old'));
+ for(const word of ['pears','plums']){await change(page,`const n=data.notes.find(n=>n.id==='kept');n.body='Memory: the ability to keep ${word} for later use.';n.updatedAt=new Date().toISOString()`);
+  await until('Only the present wording is kept',x=>{const mine=x.extracts.filter(e=>e.key.includes(':kept:'));return mine.length===1&&JSON.stringify(mine).includes(word);});}
+ // Also when background preparation is switched off.
+ await page.evaluate(()=>localStorage.setItem('psychdesk-studio:psychdesk-v1:mode','"calm"'));
+ await change(page,"data.notes=data.notes.filter(n=>n.id!=='removed')");
+ const left=await until('A deleted note leaves nothing behind',x=>!x.extracts.concat(x.jobs).some(e=>e.key.includes(':removed:')));
+ assert.ok(!JSON.stringify(left).includes('secrets'));assert.equal(left.extracts.filter(e=>e.key.includes(':kept:')).length,1,'The other note keeps its extract');
+ assert.ok(left.extracts.some(e=>e.key.startsWith('psychdesk-user-other:')),'Another account’s extracts wait for that account');
+ await context.close();
+}
+
 async function offlineBooks(browser){
  const context=await browser.newContext({viewport:{width:1280,height:800}});await prepare(context);
  const page=await open(context);
@@ -100,6 +131,6 @@ async function offlineBooks(browser){
 }
 (async()=>{
  const browser=await chromium.launch({args:['--disable-3d-apis']});
- try{await Promise.all([twoTabs(browser),hostileBackup(browser),offlineBooks(browser)]);console.log('Data safety passed');}
+ try{await Promise.all([twoTabs(browser),hostileBackup(browser),offlineBooks(browser),preparedExtracts(browser)]);console.log('Data safety passed');}
  finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

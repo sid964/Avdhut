@@ -97,17 +97,30 @@ function getDb(){
 async function operate(name,verb,value){
  const db=await getDb();
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(name,verb==='get'||verb==='all'?'readonly':'readwrite');
-  const store=tx.objectStore(name),req=verb==='get'?store.get(value):verb==='all'?store.getAll():store.put(value);
-  let result;
-  req.onsuccess=()=>{result=req.result};
+  const reads={get:()=>store.get(value),all:()=>store.getAll(),keys:()=>store.getAllKeys()};
+  const tx=db.transaction(name,reads[verb]?'readonly':'readwrite'),store=tx.objectStore(name);
+  let result,req;
+  if(verb==='remove')for(const item of value)store.delete(item);
+  else{req=reads[verb]?reads[verb]():store.put(value);req.onsuccess=()=>{result=req.result};}
   tx.oncomplete=()=>resolve(result);
-  tx.onerror=()=>reject(tx.error||req.error||Error('Autopilot storage error'));
+  tx.onerror=()=>reject(tx.error||req?.error||Error('Autopilot storage error'));
   tx.onabort=()=>reject(tx.error||Error('Autopilot storage aborted'));
  });
 }
-const log=async(title)=>{try{const a=await operate('activity','all');if(a.length>=60){const db=await getDb();const old=a.sort((x,y)=>String(x.at).localeCompare(String(y.at))).slice(0,a.length-59);for(const x of old){await new Promise((resolve,reject)=>{const t=db.transaction('activity','readwrite'),q=t.objectStore('activity').delete(x.key);q.onsuccess=resolve;q.onerror=reject})}}await operate('activity','put',{key:scope()+':'+Date.now()+':'+Math.random().toString(36).slice(2),scope:scope(),at:new Date().toISOString(),title})}catch{}};
+const log=async(title)=>{try{const a=await operate('activity','all');if(a.length>=60){await operate('activity','remove',a.sort((x,y)=>String(x.at).localeCompare(String(y.at))).slice(0,a.length-59).map(x=>x.key));}await operate('activity','put',{key:scope()+':'+Date.now()+':'+Math.random().toString(36).slice(2),scope:scope(),at:new Date().toISOString(),title})}catch{}};
+/* An extract repeats words of its note, so it may not outlive the note, nor an earlier wording of it. Only this
+   account's extracts are looked at: the others wait until their own notes are open to compare with. Nothing is lost
+   that cannot be made again, for instance when a deletion is undone. */
+async function forget(){
+ const current=scope(),mine=current+':note:';
+ for(const name of ['artifacts','jobs']){
+  const stored=await operate(name,'keys');if(scope()!==current)return;
+  const live=new Set((info().notes||[]).map(n=>mine+n?.id+':'+rev(n||{})));
+  await operate(name,'remove',stored.filter(k=>String(k).startsWith(mine)&&!live.has(k)));
+ }
+}
 async function scan(){
+ try{await forget();}catch(error){console.warn('Autopilot clean-up:',error);}
  if(mode()==='calm')return;
  const current=scope(),notes=(info().notes||[]).slice().sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||''))).slice(0,350);
  try{
