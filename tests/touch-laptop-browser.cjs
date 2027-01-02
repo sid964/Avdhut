@@ -92,7 +92,10 @@ function smallPDF(sentence){
    const page=await open({solid:true});await page.evaluate(()=>PsychDeskCore.setTab('concepts'));await page.locator('.clab-scene').waitFor();
    await page.evaluate(()=>document.querySelector('.clab-story').scrollIntoView({block:'start',behavior:'instant'}));
    const b=await page.locator('.clab-scene').boundingBox(),x=b.x+b.width*.68,y=b.y+b.height*.45;
-   for(let i=0;i<40&&!await page.locator('.clab-tip.is-on').count();i++){await page.tap(x,y);await page.waitForTimeout(250);} // The model is fetched and drawn first.
+   // The model is fetched and drawn first, which takes long without a graphics card. Pointing with the mouse opens nothing, so it can ask again and again.
+   const tip=page.locator('.clab-tip.is-on');for(const end=Date.now()+90000;!await tip.count();){assert.ok(Date.now()<end,'The brain is ready');await page.mouse.move(x+Date.now()%2,y);await page.waitForTimeout(200);}
+   await page.mouse.move(5,5);await tip.waitFor({state:'detached'});
+   await page.tap(x,y);await tip.waitFor({state:'attached'});
    assert.equal(await page.evaluate(()=>document.querySelector('.clab').dataset.page),'home','One tap does not open anything');
    assert.match(await page.locator('.clab-tip').innerText(),/Tap again to open/);const name=await page.locator('.clab-tip strong').innerText();
    await page.tap(x,y);await page.waitForFunction(()=>document.querySelector('.clab')?.dataset.page==='lesson');
