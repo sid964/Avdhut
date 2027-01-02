@@ -59,7 +59,11 @@ async function check(page) {
     });
     assert.equal(await page.locator('#dev-grid i').count(), count, 'Columns at '+width);
     assert.deepEqual(exceptions, [], 'Off grid at '+width+': '+exceptions);
-    assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+    // The first moment of the slide is 24 px to the right, cut off by the page: what counts is where it rests.
+    assert.equal(await page.evaluate(() => {
+      for (const slide of document.getElementById('main').getAnimations()) slide.finish();
+      return document.body.scrollWidth <= innerWidth;
+    }), true, 'The page is wider than the screen at '+width);
     if (width >= 900) {
       // Every page starts at the same edge, with the sidebar full, slim or hidden.
       for (const state of ['open','closed','hidden']) {
