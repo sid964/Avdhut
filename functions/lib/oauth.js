@@ -23,6 +23,12 @@ function decrypt(value,secret){
  decipher.setAuthTag(tag);
  return Buffer.concat([decipher.update(payload),decipher.final()]).toString('utf8');
 }
+// The stored token, or '' when the grant was made with another key or is damaged. A key that is not a key still throws:
+// that is a fault of the server, and no reason to ask anyone to connect again.
+function openGrant(value,secret){
+ keyFromSecret(secret);
+ try{return decrypt(value,secret);}catch{return '';}
+}
 function originAllowed(origin){return ORIGINS.has(origin);}
 function normalizeEmail(value){return String(value||'').trim().toLocaleLowerCase();}
 function verifyIdentity(decoded){
@@ -30,4 +36,4 @@ function verifyIdentity(decoded){
  return true;
 }
 function scopeAllowed(scopes){return String(scopes||'').split(/\s+/).includes(SCOPE);}
-module.exports={CLIENT_ID,SCOPE,ORIGINS,encrypt,decrypt,originAllowed,normalizeEmail,verifyIdentity,scopeAllowed};
+module.exports={CLIENT_ID,SCOPE,ORIGINS,encrypt,decrypt,openGrant,originAllowed,normalizeEmail,verifyIdentity,scopeAllowed};

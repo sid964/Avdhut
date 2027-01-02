@@ -24,3 +24,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-01 · Cycle 14: a Library file or link can be moved to another subject; links work without typing https://; the Library without subjects offers to add one. Not tried in a browser.
 - 2027-01-01 · Cycle 15: the account window says in plain words how the sync stands; the two actions that replace a whole copy are folded away unless there is a conflict. Not tried in a browser.
 - 2027-01-02 · A Drive is used only when it belongs to the signed-in Google account (`issues.md` row 40). Tried with a stand-in for Google, not with a real account.
+- 2027-01-02 · The Drive service (not deployed) survives a replaced encryption key, and its request handler has tests: owner, other user, anonymous, other site (`issues.md` row 41).

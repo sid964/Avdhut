@@ -5,7 +5,7 @@ const {onRequest}=require('firebase-functions/v2/https');
 const {initializeApp}=require('firebase-admin/app');
 const {getAuth}=require('firebase-admin/auth');
 const {getFirestore,FieldValue}=require('firebase-admin/firestore');
-const {CLIENT_ID,SCOPE,ORIGINS,encrypt,decrypt,originAllowed,normalizeEmail,verifyIdentity,scopeAllowed}=require('./lib/oauth');
+const {CLIENT_ID,SCOPE,ORIGINS,encrypt,openGrant,originAllowed,normalizeEmail,verifyIdentity,scopeAllowed}=require('./lib/oauth');
 initializeApp();
 const db=getFirestore();
 const URL_TOKEN='https://oauth2.googleapis.com/token';
@@ -52,10 +52,11 @@ exports.psychdeskDriveAuth=onRequest({
   if(action==='disconnect'){
    const snap=await ref.get();
    if(snap.exists){
-    const refresh=decrypt(snap.data().token,key);
+    // Delete first: a grant that the present key cannot open must still be removable.
     await ref.delete();
+    let refresh='';try{refresh=openGrant(snap.data().token,key);}catch{/* the key is wrong; the grant is gone all the same */}
     // Best effort: local delete blocks reuse even if Google revocation is unreachable.
-    await fetch('https://oauth2.googleapis.com/revoke',{method:'POST',
+    if(refresh)await fetch('https://oauth2.googleapis.com/revoke',{method:'POST',
      headers:{'Content-Type':'application/x-www-form-urlencoded'},
      body:new URLSearchParams({token:refresh})}).catch(()=>{});
    }
@@ -71,7 +72,7 @@ exports.psychdeskDriveAuth=onRequest({
    const googleEmail=await getDriveOwner(grant.access_token);
    if(!googleEmail||googleEmail!==normalizeEmail(decoded.email))return send(res,403,{error:'WRONG_GOOGLE_ACCOUNT'});
    const old=await ref.get();
-   const refresh=grant.refresh_token||(old.exists?decrypt(old.data().token,key):'');
+   const refresh=grant.refresh_token||(old.exists?openGrant(old.data().token,key):'');
    if(!refresh)return send(res,409,{error:'REFRESH_TOKEN_NOT_ISSUED',
     message:'Remove this app from Google Account third-party connections, then reconnect to grant offline access.'});
    await ref.set({token:encrypt(refresh,key),email:googleEmail,scope:SCOPE,updatedAt:FieldValue.serverTimestamp()});
@@ -82,9 +83,12 @@ exports.psychdeskDriveAuth=onRequest({
    if(!snapshot.exists)return send(res,404,{error:'NOT_CONNECTED'});
    const grant=snapshot.data();
    if(normalizeEmail(grant.email)!==normalizeEmail(decoded.email))return send(res,403,{error:'WRONG_GOOGLE_ACCOUNT'});
+   // Kept, not deleted: putting the former key back makes it usable again. Reconnecting replaces it.
+   const refresh=openGrant(grant.token,key);
+   if(!refresh)return send(res,401,{error:'RECONNECT_REQUIRED'});
    let refreshed;
    try{
-    refreshed=await postToken({refresh_token:decrypt(grant.token,key),client_id:CLIENT_ID,
+    refreshed=await postToken({refresh_token:refresh,client_id:CLIENT_ID,
      client_secret:secret,grant_type:'refresh_token'});
    }catch(error){
     if(error.code==='invalid_grant'){await ref.delete();return send(res,401,{error:'RECONNECT_REQUIRED'});}

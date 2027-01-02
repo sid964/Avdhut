@@ -35,7 +35,7 @@ Google's browser-only access tokens expire and cannot renew without a user gestu
 4. Set two private Secret Manager values via CLI, without writing them to source code:
    - firebase functions:secrets:set GOOGLE_DRIVE_CLIENT_SECRET
    - firebase functions:secrets:set DRIVE_TOKEN_KEY
-   Generate the second as a random 32-byte key encoded in base64 (for example, use a trusted local execution of openssl rand -base64 32). Do **not** paste either secret into ChatGPT, GitHub, or frontend JavaScript. Rotating the encryption key without re-encrypting stored grants requires users to reconnect.
+   Generate the second as a random 32-byte key encoded in base64 (for example, use a trusted local execution of openssl rand -base64 32). Do **not** paste either secret into ChatGPT, GitHub, or frontend JavaScript. Rotating the encryption key without re-encrypting stored grants requires users to reconnect. Disconnecting still removes a stored grant that the new key cannot open, but Google cannot be told: such a person can end the access under third-party connections in their Google Account.
 5. **Deny browser/client reads and writes to Firestore collection psychdeskDriveGrants in your existing Firestore security rules.** Only the Firebase Admin server code should access these documents. Do not overwrite your existing study data rules.
 6. Run: firebase deploy --only functions:drive-auth
 7. After the function is deployed, in firebase-config.js set the exact public URL:
