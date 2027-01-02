@@ -41,3 +41,16 @@ Short records: what, why, and what was not chosen.
 **19. One command checks, one prepares, and a person publishes.** `verify.cjs` and `prepare-release.cjs` do what always goes the same way, without new packages. Judgement is in the skill `release-review`, which Claude Code loads only when somebody types it. None of them commits, pushes or merges, because a merge to `main` is live at once: Pages does not wait for the tests (on 1 January 2027 a commit with a failing browser test was published). Making it wait is a setting of the repository.
 
 **20. Short points first, the full notes open below them.** The owner asked for the six books that matter most for the M.Phil. entrance to be read again. For a day the new points stood alone, with the old notes folded away; the owner missed the size and the explanations, so the full notes are open again and the points are their short version. What the new reading found wrong is corrected in the full notes. The points are in our own words: a check looked for runs of eight words or more that are also in the book, and what was left is names, numbers and fixed clinical terms.
+
+**21. A page with key points is for looking things up, and each book has its own layout.** The notes were laid out as one large thought at a time: a title across the screen, 40 px letters, a number alone in the middle. With short points on top, the first of them stood at the bottom edge of a laptop screen. The owner chose, for computers: a smaller title, the empty right side in use, full notes in the letters of the points without empty screens between them, and a layout of its own for each book. What the points say decides which:
+
+| Book | Layout | Why |
+|---|---|---|
+| DSM-5 | criteria on the left, quick facts beside them | the criteria are learned with their letters |
+| ICD-11 | disorder, what it needs, what differs from DSM-5 | it is read to compare |
+| Butcher | one card for each heading | small separate groups: causes, treatment, easily confused |
+| Sternberg | two columns, like a newspaper | many short headings about theories and experiments |
+| Kalat | the word, and what it means | most points explain a term |
+| Barlow | headings in the margin, *Remember* and *Easily confused* in a box | nearly every module has such a part |
+
+The six other books keep the large opening. The phone is unchanged: the order in the page stays that of the text. Nothing has to be laid out by hand for a new point.

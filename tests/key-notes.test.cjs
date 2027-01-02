@@ -12,6 +12,13 @@ test('every part of the key notes is a chapter of its book, and the full notes a
   assert.ok(parts.length>10,book);for(const part of parts)assert.ok(known.has(part),book+' has no part '+part);
  }
 });
+test('every DSM-5 section has key points, except pages without content of their own',()=>{
+ // Broken headings of the scan, a second copy of a heading, and the lists and the index at the end of the book.
+ const empty=['c05-and-other-psychotic-disorders','c18-disruptive-impuise-control-and-conduct-disorders','c19-disorders','c19-other-or-unknown','c20-llfilll-s','c25-other-conditions-that-ivlay-be-a-focus-of-ciinicai-attention','c25-child-63-6-and-neglect-problems','c25-circumstances',
+  'c33-alphabetical-listing-of-dsm-5-diagnoses-and-codes-icd-9-cm-and-icd-10-cm','c34-numerical-listing-of-dsm-5-diagnoses-and-codes-icd-9-cm','c35-numerical-listing-of-dsm-5-diagnoses-and-codes-icd-10-cm','c36-dsm-5-advisors-and-other-contributors','c37-index'];
+ const made=read('dsm5-2013'),all=[...new Set(index.filter(r=>r[0]==='dsm5-2013').map(r=>r[1]))];assert.ok(all.length>400);
+ assert.deepEqual(all.filter(id=>!made[id]).map(id=>id.replace('dsm5-2013-','')).sort(),empty.sort());
+});
 test('the book loads exactly this text, with one id for each topic',()=>{
  for(const book of books){
   const window={};vm.runInNewContext(file('key-notes/'+book+'.js'),{window});const made=window.PsychDeskKeyNotes,source=read(book);
