@@ -9,5 +9,6 @@ Project `psystudy-e4854`. Hosting is GitHub Pages, not Firebase. The web configu
 - **Rules** (`firestore.rules`): a signed-in person can read and write only their own `state` document; everything else is closed.
 - **Listener clean-up:** `accountEpoch` is raised on every account change; late answers from an earlier account are ignored and the old listener is stopped.
 - **Drive:** the optional Functions service (`functions/`) is not deployed; `PSYCHDESK_DRIVE_BACKEND_URL` is empty, so Drive asks again when its short permission ends.
+- **Whose Drive:** the Google window lets a person choose any account. While someone is signed in, `driveRequest()` in `cloud.js` sends nothing to Drive, and reads nothing from it, before Google has named the same account as its owner; a check that fails is tried again at the next request. A guest has no account to compare with, so for a guest any chosen Drive is used.
 
 Do not: block the page on Firebase, call `replaceData()` with data the page already shows and expect a redraw, or store anything in the record without checking `validateSnapshot()` in `app.js` and `valid()` in `firebase-sync.js`.

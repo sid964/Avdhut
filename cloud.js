@@ -281,16 +281,17 @@ async function connectDrive(){
  });
 }
 // Read-only Drive API check: possession of an OAuth token alone does not prove access.
+const DRIVE_OWNER='https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)';
 async function verifyDriveConnection(){
  if(!accessToken||Date.now()>=tokenExpires)throw Error('Drive permission is missing or expired. Reconnect Google Drive.');
  const epoch=driveEpoch;
- const status=await api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)');
+ const status=await api(DRIVE_OWNER);
  if(epoch!==driveEpoch)throw Error('Drive session changed. Reconnect and retry.');
  const email=status?.user?.emailAddress||'';
  const owner=window.PsychDeskFirebase?.getConnectionStatus?.()?.email||'';
  if(email&&owner&&email.toLowerCase()!==owner.toLowerCase()){
   clearDriveAuthorization();
-  throw Error('Drive belongs to a different Google account. Reconnect with your PsychDesk Google account.');
+  throw Object.assign(Error('Drive belongs to a different Google account. Reconnect with your PsychDesk Google account.'),{otherAccount:true});
  }
  if(!email||!owner)throw Error('Drive identity could not be verified against your PsychDesk account.');
  if(epoch!==driveEpoch)throw Error('Drive authorization changed.');
@@ -366,7 +367,8 @@ async function cloudAction(job,button){
    if(success){finish?.('success');core.toast('Restored from Google Drive');}
   }
  }catch(e){
-  if(requestEpoch===driveEpoch){finish?.('error');core.toast(errorMsg(e));alert(errorMsg(e))}
+  // Another account's Drive is refused by ending the session, which alone would hide the reason.
+  if(requestEpoch===driveEpoch||e?.otherAccount){finish?.('error');core.toast(errorMsg(e));alert(errorMsg(e))}
  }finally{
   finish?.();driveBusy=false;
   window.dispatchEvent(new Event('psychdesk:drive-operation-end'));
@@ -383,8 +385,12 @@ async function disconnectDrive(button){
 }
 function refreshSettings(){core.closeModal();openSettings()}
 let pendingUpload=null;
+// The Google window accepts any account, so a token may open someone else's Drive. While a person is signed in,
+// nothing is read from Drive or written to it before Google has named its owner. A guest has no account to compare.
 async function driveRequest(url,options={}){
- await ensureDriveReady();checkAuth();const epoch=driveEpoch,sessionSignal=driveAbort.signal,controller=new AbortController();
+ await ensureDriveReady();checkAuth();
+ if(!driveVerified&&url!==DRIVE_OWNER&&window.PsychDeskFirebase?.getUserId?.()){await verifyDriveConnection();checkAuth();}
+ const epoch=driveEpoch,sessionSignal=driveAbort.signal,controller=new AbortController();
  const abort=()=>controller.abort();sessionSignal.addEventListener('abort',abort,{once:true});
  const timeout=setTimeout(()=>controller.abort(),120000);
  try{const response=await fetch(url,{...options,signal:controller.signal,headers:{Authorization:`Bearer ${accessToken}`,...options.headers}});
