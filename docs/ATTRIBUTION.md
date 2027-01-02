@@ -7,6 +7,8 @@ What this repository contains from others, and what records it. An item is liste
 | GSAP 3.15.1, SplitText, Flip, CustomEase (GreenSock) | GSAP standard "no charge" licence, https://gsap.com/standard-license | `vendor/README.md`, file headers |
 | Motion 15.0.3 (subset) | MIT | `vendor/README.md`, file header |
 | three.js r160 (subset) | MIT | `vendor/README.md`, file header |
+| three.js r180 with OrbitControls | MIT | `vendor/three-world/LICENSE` |
+| PDF.js 4.10.38 (Mozilla) | Apache 2.0 | `vendor/pdfjs/LICENSE` |
 | Fraunces, Literata, Manrope, Instrument Sans, Geist Mono, Caveat | SIL Open Font License 1.1 | `vendor/README.md` |
 | Interface icons (Lucide) | ISC | `vendor/README.md` |
 | Heart, ear, larynx and inner-brain models, adapted from BodyParts3D, © The Database Center for Life Science | CC BY-SA 2.1 Japan; the adaptations and pictures of them carry the same licence | `concepts/models/README.md` |
@@ -18,7 +20,7 @@ What this repository contains from others, and what records it. An item is liste
 
 - **Wikipedia** extracts, only after **Search Wikipedia** is pressed: by Wikipedia contributors, CC BY-SA 4.0. Each result links to its article, and saved entries keep the link.
 - **Europe PMC, OpenAlex and Crossref** metadata, only on request. Each result links to its record.
-- **Firebase and Google Identity Services** come from Google's servers, and **PDF.js** from cdnjs, under their own terms.
+- **Firebase and Google Identity Services** come from Google's servers, under their own terms.
 
 ## Textbooks
 

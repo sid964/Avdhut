@@ -9,6 +9,8 @@ const path=require('node:path');
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
   await page.addInitScript(()=>localStorage.setItem('psychdesk-tour-v1','done'));
   const errors=[];page.on('pageerror',err=>errors.push(String(err)));
+  // The scene and its library come from this site. The Google addresses belong to sign-in.
+  const foreign=new Set();page.on('request',r=>{const {protocol,host}=new URL(r.url());if(/^http/.test(protocol)&&host!=='127.0.0.1:8765'&&!/(^|\.)(gstatic|google|googleapis)\.com$/.test(host))foreign.add(host);});
   await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.PsychDeskWorldNavigation);
   await page.locator('.rail-link[data-tab="focus"]').click(); // The World opens from the Focus screen.
@@ -29,6 +31,7 @@ const path=require('node:path');
   }
   await page.waitForFunction(()=>document.querySelector('#psychWorldOverlay iframe')?.contentDocument?.getElementById('worldStatus')?.textContent?.startsWith('Living landscape'),{timeout:15000});
   assert.equal(await world.locator('#worldMessage').textContent(),'','3D scene reported a rendering error');
+  assert.deepEqual([...foreign],[],'another server supplied something for the World');
   const dir=path.join(process.cwd(),'browser-audit-artifacts','world');
   fs.mkdirSync(dir,{recursive:true});
   await page.waitForTimeout(1800);

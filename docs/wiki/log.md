@@ -27,3 +27,4 @@ Newest last. Add lines; do not rewrite old ones.
 - 2027-01-02 · The Drive service (not deployed) survives a replaced encryption key, and its request handler has tests: owner, other user, anonymous, other site (`issues.md` row 41).
 - 2027-01-02 · Drafts prepared from a note are removed with the note and when it is reworded, also those already left in people's browsers (`issues.md` row 42).
 - 2027-01-02 · The simple PDF reader shows every file as a PDF, never as a page (`issues.md` row 43). The dictionary workflow may only read the repository, and axe-core has a fixed version.
+- 2027-01-02 · PDF.js 4.10.38 and the World's Three.js 0.180.0 are kept in `vendor/` instead of coming from cdnjs and jsdelivr at every visit. The same published versions; opened PDFs now also work without a connection. `pdf-reader-browser` opens a real, made-up PDF.

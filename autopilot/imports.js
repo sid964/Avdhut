@@ -15,9 +15,7 @@ function open(){
  $('#studioCopyImport')?.addEventListener('click',()=>{const text=$('#studioImportText')?.value||'';if(text&&navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>core.toast('Extracted text copied')).catch(()=>core.toast('Copy unavailable'));});
 }
 async function extractPDF(file){
- const url='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
- const pdfjs=await import(url);
- pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+ const pdfjs=await window.PsychDeskReader.library();
  const bytes=new Uint8Array(await file.arrayBuffer());
  const task=pdfjs.getDocument({data:bytes,useSystemFonts:true}),pdf=await task.promise;
  try{

@@ -2,7 +2,7 @@
  "app.css?v=7ec1d3aa53": "7ec1d3aa539359a8",
  "app.js?v=loop-1": "45a6bc56edd581c9",
  "autopilot/garden.js?v=repair-20261112": "bb8b108db11077eb",
- "autopilot/imports.js?v=phase2-1": "d9be4325d5c76bcb",
+ "autopilot/imports.js?v=safe-1": "4c9d90a2a5d8b36b",
  "autopilot/preparation.js?v=phase2-1": "f3f724356a7e0efd",
  "autopilot/studio.js?v=safe-1": "7dd62dff7344d400",
  "autopilot/worker.js?v=repair-20261112": "e978d620f3b49456",
@@ -34,7 +34,7 @@
  "motion-tokens.css?v=silk-1": "94e55148b24aaa62",
  "motion.js?v=loop-1": "27b63cc2535e06f8",
  "note-history.js?v=audit-1": "acdf33b73212aa60",
- "pdf-reader.js?v=loop-1": "3c48a41e8d40bca4",
+ "pdf-reader.js?v=safe-1": "3cd0425ba2be35b5",
  "phase3-knowledge.js?v=desk-ui-1": "0afecc0c0322a187",
  "phase4-garden.js?v=loop-1": "95f7aef48dab0b1e",
  "phase5-chapters.js?v=release-1": "bf288fc607359446",
@@ -80,6 +80,8 @@
  "vendor/gsap/SplitText.min.js?v=3.15.1": "7b299a6b26b36fd5",
  "vendor/gsap/gsap.min.js?v=3.15.1": "3d1bea374ab1b703",
  "vendor/motion/spring.min.js?v=15.0.3": "f2482d9cffb76220",
+ "vendor/pdfjs/pdf.min.js?v=4.10.38": "27fc2a057a00f92a",
+ "vendor/pdfjs/pdf.worker.min.js?v=4.10.38": "1baa1844c89c80a5",
  "vendor/three/three.subset.min.js?v=0.160.0-3": "331f55b72f052170",
  "world/world-bridge.js?v=student-5": "bce00c378f458f43"
 }
