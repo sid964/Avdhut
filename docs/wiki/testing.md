@@ -14,7 +14,7 @@ node tests/startup-browser.cjs                                             # one
 | --- | --- |
 | Start-up, routing, `index.html`, `sw.js` | `startup`, `site-screens`, `release-upgrade`, `service-worker-routing` |
 | The 3D shelf | `startup`, `shelf-3d`, `desktop-bookshelf` |
-| Saving, sync | `data-safety`, `study-safety`, `persistence`, `audit-regressions` |
+| Saving, sync | `data-safety`, `study-safety`, `account-sync` (`ONLY=<word>` for one part), `persistence`, `audit-regressions` |
 | A reader | `startup`, `student-part1` (all twelve books, two sizes; `BOOK=<id>` for one), `student-desk`, `book-reader`, `companion-reading`, `biological-companion` |
 | Cards, timer, look-up, search, backup | `student-desk` (`ONLY=5` for one section), `student-part1` with `FLOWS=1` |
 | Styles | `interface` (the shared look on a computer; `ONLY=search` for one part), `site-screens`, `accessibility`, `transitions` |
@@ -23,7 +23,7 @@ Writing one
 - Make it fail on the old code first. `git worktree add ../base origin/main`, serve that folder on another port and point the test at it.
 - For a glitch, sample **every frame** from before the first paint (`watch()` in `startup-browser.cjs`). A screenshot after loading shows nothing.
 - Wait for a state, never for a time. Screens load their code when first opened, so `await PsychDeskCore.setTab(...)`.
-- Google is always mocked. Real sign-in, sync between two devices and Drive can only be checked by hand.
+- Google is always mocked. `tests/support/google-stand-in.cjs` answers for sign-in, the cloud record (it refuses what `firestore.rules` refuses, and a commit to a record that has moved on) and the Drive owner check, so the real `firebase-sync.js` runs on several "devices" at once. It says nothing about Google's own behaviour: a real sign-in and a real Drive still have to be tried by hand.
 - Software 3D in a test machine takes about 80 ms a frame, so long tasks measured there say nothing about a real computer.
 
 `tests/fixtures/before-student-desk.json` was made by the release before books joined the record: what a browser had saved, and a backup it exported. Keep it. If the way data is saved changes again, make a new one with the **old** code first and test both.
