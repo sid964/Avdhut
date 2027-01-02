@@ -27,7 +27,7 @@ test('lazy groups request scripts once, in dependency order',async()=>{
  vm.runInNewContext(fs.readFileSync('feature-loader.js','utf8'),{window,document});
  const api=window.PsychDeskFeatures;assert(api.needed('dictionary'));assert.equal(requested.length,0);
  await Promise.all([api.load('dictionary'),api.load('search'),api.load('timeline')]);
- assert.equal(requested.length,5);assert.match(requested[0],/^psychology-data/);assert.match(requested[4],/^psychology-online/);assert(!api.needed('timeline'));
+ assert.equal(requested.length,7);assert.match(requested[0],/^psychology-data/);assert.match(requested[4],/^psychology-online/);assert.match(requested[5],/^concept-search/);assert.match(requested[6],/^site-search/);assert(!api.needed('timeline'));
  assert(api.needed('concepts'));await api.load('concepts');assert.match(requested.at(-1),/^concepts.js/);
 });
 test('all generated offline manifest paths exist',()=>{

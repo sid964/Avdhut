@@ -111,7 +111,7 @@
   const resizer = host.querySelector('.companion-resizer');
   const core = () => window.PsychDeskCore;
   const textNode = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
-  let toolsOpen = false, lastSaved = '', ready = false; // ready: the search data has been fetched, which happens on first use
+  let toolsOpen = false, ready = false; // ready: the search data has been fetched, which happens on first use
   let width = 320;
   // `slide` is for the reader's own open and close. Focus mode clears the desk at once.
   function setTools(value, slide = false) {
@@ -240,10 +240,6 @@
       // Only while the address is still the book's: on the way out it already names the page being returned to.
       if (route() && location.hash !== next) history.replaceState(history.state, '', next);
       active.anchor = url.hash.slice(1);
-      if (active.anchor.startsWith('read=')) {
-        const heading = frame.contentDocument.querySelector('.reader-title,.reader h1')?.textContent.trim();
-        if (heading && frame.contentWindow.PsychDeskPlace?.begun() && heading + active.anchor !== lastSaved) { lastSaved = heading + active.anchor; localStorage.setItem('psychdesk-last-read:'+core().getStorageKey(), JSON.stringify({ id: active.id, anchor: active.anchor.split('&')[0], title: heading })); }
-      }
     } catch { /* The standalone link remains available if the frame is inaccessible. */ }
   }
   function watchFrame() {
@@ -454,7 +450,7 @@
     // Explicit bookshelf navigation must not walk the iframe's chapter history.
     history.pushState({...history.state,psychdeskViewV1:{kind:'tab',tab:'today'}}, '', '#pd-today');
     hide();
-    if (!main.querySelector('.desktop-bookshelf')) { scroll = 0; window.PsychDeskCore?.setTab('today'); } // The Today strip refreshes itself on psychdesk:reader-returned.
+    if (!main.querySelector('.desktop-bookshelf')) { scroll = 0; window.PsychDeskCore?.setTab('today'); }
   }
   back.addEventListener('click', exitToShelf);
   focus.addEventListener('click', () => setFocus(!focused));

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {webLink} from './support/core-parts.cjs';
+import conceptSearch from '../concept-search.js';
 const code=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 function makeEnv(){
  const storage={subjects:[{id:'cog',name:'Cognitive Psychology'}],notes:[],cards:[],tasks:[],materials:[],stickies:[],pdfHighlights:[],research:[],boardItems:[],mindMaps:[],sessions:[],reviews:[]};
@@ -28,12 +29,13 @@ test('universal search indexes every requested study category without leaking HT
  a.storage.stickies.push({id:'s',title:'Memory sticky',lines:['Encoding']});
  a.storage.research.push({id:'r',title:'Memory research',authors:'Researcher',doi:'10.1234/memory'});
  a.storage.pdfHighlights.push({id:'h',text:'Memory consolidation',note:'sleep'});
- vm.runInContext(code('study-extras.js'),a.env);
- const all=a.window.PsychDeskExtras.searchItems('memory');
+ a.storage.notes.push(null,{id:'x'},{id:'y',title:null,body:7}); // damaged rows do not stop the others
+ a.window.PsychDeskConceptSearch=conceptSearch;vm.runInContext(code('site-search.js'),a.env);
+ const all=a.window.PsychDeskSearch.items('memory');
  assert.equal(all.length,4);
- assert.equal(a.window.PsychDeskExtras.searchItems('memory','research').length,1);
- assert.equal(a.window.PsychDeskExtras.searchItems('memory','cards').length,0);
- assert.match(a.window.PsychDeskExtras.renderSearch(),/Search your desk/);
+ assert.equal(a.window.PsychDeskSearch.items('memory','research').length,1);
+ assert.equal(a.window.PsychDeskSearch.items('memory','cards').length,0);
+ assert.match(a.window.PsychDeskSearch.render(),/Search everything/);
 });
 test('local flashcard extraction uses exact definitions and enforces limits',()=>{
  const a=makeEnv();

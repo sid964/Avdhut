@@ -8,6 +8,7 @@ Study notes for twelve psychology textbooks, with the tools to learn from them. 
 
 | Screen | What it does |
 | --- | --- |
+| Search everything | The button at the top. Finds words in the notes of all books, concepts, terms, questions, dates, pages and settings, and in everything you wrote or saved. |
 | Bookshelf | The twelve books in 3D, as an index, a wave or a shelf. Each opens its study notes in the reader. |
 | Concept Lab | Interactive experiments and 3D models for concepts from the notes, and "Test yourself". |
 | My cards | Your own flashcards, brought back by spaced repetition. Open it from Concept Lab, Dictionary or More. |
@@ -26,7 +27,7 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 
 | Keys | Action |
 | --- | --- |
-| Ctrl/Cmd + K | Search across PsychDesk (inside a book, search that book) |
+| Ctrl/Cmd + K | Search everything (inside a book, search that book) |
 | Ctrl/Cmd + Alt + N | New note |
 | Ctrl/Cmd + `\` | Fold or open the sidebar |
 | Alt + 1 to 9 | Bookshelf, Concept Lab, Dictionary, Timeline, Library, PDF reader, References, Sticky notes, Focus |
@@ -36,7 +37,7 @@ The books: Abnormal Psychology (Butcher), Biological Psychology (Kalat), Biopsyc
 
 - As a guest, everything stays in this browser. With Google sign-in, study data syncs to a Firestore document only your account can read. The synced copy is limited to 750,000 bytes; reader notes, places, studied chapters, highlights and bookmarks count toward that limit. Book files stay outside the snapshot.
 - Notes save as you type. A recovery draft and up to eight earlier versions of each note are kept on the device. If the browser's storage is full, the editor stays open and offers **Retry saving**, **Copy text** and **Download .txt**.
-- **Dictionary searches stay on the device.** Only the **Search Wikipedia** button sends the words you typed to wikipedia.org. **Find research** sends them to Europe PMC and OpenAlex, also only when pressed.
+- **Searches stay on the device**, in Search everything and in the Dictionary. Only the **Search Wikipedia** button sends the words you typed to wikipedia.org. **Find research** sends them to Europe PMC and OpenAlex, also only when pressed.
 - Imported glossaries (`.csv`, `.jsonl` or `.ndjson`, with `term` and `definition`; `category`, `example` and `source` are optional) are kept in this browser and are not synced.
 - Backups contain notes, cards, study logs, reading places, studied chapters, bookmarks, highlights, book notes and settings, not book files. Legacy browser-only book records are copied to the guest workspace, not silently assigned to a Google account. Export a guest backup and import it into your account only if you want to transfer that work.
 - The app works offline after the first visit. The service worker downloads the larger readers in the background during first installation. Allow the service worker to become active before disconnecting; this ensures all twelve readers are cached. A failed installation leaves the previous offline release intact.

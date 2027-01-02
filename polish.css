@@ -59,6 +59,13 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
  .app-shell .desktop-rail .rail-link {display:flex!important;align-items:center!important;gap:12px!important;width:100%;min-height:42px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:10px!important;background:none!important;color:var(--muted)!important;font:500 14px/1.2 var(--font-ui)!important;text-align:left;box-shadow:none!important;transform:none!important}
  .app-shell .desktop-rail .rail-link.active {background:var(--paper)!important;color:var(--ink)!important;font-weight:650!important;box-shadow:var(--raise)!important}
  .app-shell .desktop-rail .rail-link.active .pd-icon {color:var(--accent)}
+ /* Search everything: always at the top, so the small magnifier at the foot is only for phones. */
+ .app-shell .desktop-rail .rail-search {display:flex!important;flex:none;align-items:center!important;gap:10px!important;width:100%;min-height:42px!important;margin:-6px 0 20px!important;padding:0 10px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--paper)!important;color:var(--muted)!important;font:500 14px/1.2 var(--font-ui)!important;text-align:left}
+ .app-shell .desktop-rail .rail-search.active {border-color:var(--muted)!important;color:var(--ink)!important}
+ .rail-search span {flex:1;white-space:nowrap;overflow:hidden}
+ .rail-search kbd {font:500 12px/1 var(--font-ui);color:var(--muted);white-space:nowrap}
+ .app-shell .topbar .icon-btn[data-tab=search] {display:none!important}
+ .app-shell.academic-rail-collapsed .desktop-rail .rail-search {justify-content:center!important;margin:0 0 14px!important;padding:0!important}
  .academic-rail-collapsed :is(.rail-brand strong,.academic-rail-label,.rail-group-label) {display:none!important}
  .academic-rail-collapsed .rail-brand {flex-direction:column;padding:0!important}
  .app-shell.academic-rail-collapsed .desktop-rail .rail-link {justify-content:center;padding:0!important}
@@ -86,7 +93,7 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 }
 @media (min-width:900px) and (max-width:1199px) {:root{--edge:40px!important}}
 @media (hover:hover) {
- .app-shell .desktop-rail .rail-link:not(.active):hover,.app-shell .topbar :is(.icon-btn,.drive-status-chip):hover,.app-shell .academic-rail-toggle:hover {background:var(--hover)!important;color:var(--ink)!important;opacity:1!important}
+ .app-shell .desktop-rail :is(.rail-link,.rail-search):not(.active):hover,.app-shell .topbar :is(.icon-btn,.drive-status-chip):hover,.app-shell .academic-rail-toggle:hover {background:var(--hover)!important;color:var(--ink)!important;opacity:1!important}
  :is(#main,#modalRoot,.modal-exit) .secondary:hover {border-color:var(--ink)!important;opacity:1!important}
 }
 
@@ -197,11 +204,6 @@ html[data-theme=dark] .if-light,html:not([data-theme=dark]) .if-dark {display:no
 #main .has-shelf3d .desk-bookshelf-section {margin:0 0 72px!important;padding:0!important}
 #main .has-shelf3d .desk-bookshelf-header {display:flex!important;flex-direction:column-reverse!important;align-items:center!important;gap:10px!important}
 #main .has-shelf3d .desk-bookshelf-header p {margin:0!important}
-#main .desk-continue {grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;width:min(100%,560px);margin:0 0 48px;padding:14px 22px 14px 14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);text-decoration:none}
-#main .desk-continue img {width:58px;height:74px;border-radius:4px;display:block;box-shadow:0 3px 10px #0003}
-#main .desk-continue :is(small,em) {display:block;font:500 13px/1.4 var(--font-ui)!important;color:var(--muted)}
-#main .desk-continue strong {display:block;font:600 17px/1.35 var(--font-ui)}
-#main .desk-continue .pd-icon {color:var(--accent)}
 #main .desk-book-copy h3 {font:600 16px/1.35 var(--font-ui)!important;margin:0!important}
 #main .desk-book-copy>span {font:500 13px/1.4 var(--font-ui)!important;color:var(--muted)!important}
 #main .desk-book-copy p {margin:4px 0 0!important;font:400 14px/1.5 var(--font-ui)!important;color:var(--muted)!important}
@@ -333,7 +335,7 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
 }
 @layer polish {
 #psychdeskTour h2 {font-family:var(--font-display)!important;font-weight:300!important;letter-spacing:-.035em!important}
-@media (min-width:900px) and (min-height:736px) and (max-height:759px) {
+@media (min-width:900px) and (min-height:736px) and (max-height:879px) {
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite {top:auto!important;right:auto!important;left:12px!important;bottom:124px!important;width:calc(var(--rail) - 24px)!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:8px 12px!important;box-shadow:none!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite :is(.tour-invite-symbol,.tour-invite-copy span) {display:none!important}
  body:has(.app-shell:not(.academic-rail-collapsed,.rail-hidden)) #psychdeskTourInvite .tour-invite-copy {grid-column:1/-1;padding-right:36px}
@@ -359,6 +361,13 @@ html:not([data-theme=dark]) .tour-scroll .tour-welcome-symbol::after {color:#242
  .app-shell.rail-hidden :is(.clab-back,.clab-mark) {margin-left:64px!important}
 }
 @media (min-width:900px) and (max-width:1199px) {.app-shell.rail-hidden {--edge:60px!important}}
+/* A laptop screen holds the search button, every link and the welcome card, one above the other. */
+@media (min-width:900px) and (max-height:899px) {
+ .app-shell:not(.academic-rail-collapsed) .rail-brand {margin-bottom:16px!important}
+ .app-shell:not(.academic-rail-collapsed) .desktop-rail .rail-search {min-height:38px!important;margin-bottom:14px!important}
+ .app-shell:not(.academic-rail-collapsed) .desktop-rail .rail-link {min-height:36px!important}
+ .app-shell:not(.academic-rail-collapsed) .rail-nav {gap:12px!important}
+}
 }
 @layer polish {#main #stickyCharCount {color:var(--muted)!important;opacity:1!important}}
 
@@ -372,7 +381,8 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
   .app-shell.academic-rail-collapsed .rail-brand {gap:2px!important;margin-bottom:10px!important}
   .app-shell.academic-rail-collapsed .rail-nav {gap:8px!important}
   .app-shell.academic-rail-collapsed .rail-nav .rail-group+.rail-group {padding-top:8px}
-  .app-shell.academic-rail-collapsed .desktop-rail .rail-link {min-height:36px!important}
+  .app-shell.academic-rail-collapsed .desktop-rail :is(.rail-link,.rail-search) {min-height:36px!important}
+  .app-shell.academic-rail-collapsed .desktop-rail .rail-search {margin-bottom:8px!important}
   .app-shell.academic-rail-collapsed .topbar {gap:0!important;padding:8px!important}
  }
 }
@@ -382,6 +392,11 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
 }
 /* The books stand on a shelf: their titles are on the spines, so the row gets the height and the label goes. */
 .shelf3d.is-line .shelf3d-tag {display:none}
+/* In the wave the words lie flat under the books: a wide summary, and a long name a little smaller. */
+@layer polish {
+ #main .shelf3d:not(.is-line) .shelf3d-about {max-width:64ch!important}
+ #main .shelf3d:not(.is-line) .shelf3d-title.is-long {font-size:clamp(25px,2.7vw,46px)!important}
+}
 @media (min-width:1100px) {
  .shelf3d.is-line .shelf3d-info {right:var(--edge)!important;width:auto!important}
  #main .shelf3d.is-line .shelf3d-about {position:absolute;right:0;bottom:62px;width:min(34%,400px);margin:0}
@@ -402,8 +417,10 @@ html:has(.app-shell.companion-open) {scrollbar-gutter:auto!important}
 
 /* On a short window the title gives way to the books. */
 @media (min-width:900px) {#main .desk-bookshelf-header h1 {font-size:clamp(72px,min(14.5vw,18.5svh),210px)!important}}
-@media (min-width:900px) and (max-height:860px) {
+@media (min-width:900px) and (max-height:860px),(max-width:899px) and (max-height:820px) {
  #main .has-shelf3d .desk-bookshelf-header p {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+}
+@media (min-width:900px) and (max-height:860px) {
  #main .has-shelf3d .desk-bookshelf-header h1 {font-size:clamp(64px,min(12vw,13svh),110px)!important}
 }
 
@@ -480,23 +497,11 @@ html[data-theme=dark] {--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 #main .fold-mark::before {content:"+";color:var(--accent);font:400 20px/1 var(--font-ui)}
 #main details[open]>summary>.fold-mark::before {content:"–"}
 @media (hover:hover) {
- #main :is(.study-tool-launcher,.note-card,.desk-continue,.desk-today-stat,.psy-tabs button):hover {border-color:color-mix(in srgb,var(--ink) 45%,var(--line))!important;opacity:1!important}
+ #main :is(.study-tool-launcher,.note-card,.psy-tabs button):hover {border-color:color-mix(in srgb,var(--ink) 45%,var(--line))!important;opacity:1!important}
  #main :is(.studio-disclosure,.psy-own,.ref-advanced,.studio-spark)>summary:hover {color:var(--accent)!important}
 }
 #toast {padding:12px 18px!important;border:0!important;border-radius:12px!important;background:var(--ink)!important;color:var(--bg)!important;font:500 14px/1.4 var(--font-ui)!important;box-shadow:0 8px 28px #0004}
 
-/* 17. Today: what is waiting. Absent until there is something to show. The wrapper is the grid's child. */
-#main :is(#deskToday,.desk-today) {grid-column:1/-1!important;min-width:0}
-#main .desk-today {margin:0 0 40px;padding:0}
-#main .desk-today h2 {font:600 17px/1.4 var(--font-ui)!important;letter-spacing:0!important;margin:0 0 12px}
-#main .desk-today>div {display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
-#main .desk-today .desk-continue {flex:2 1 300px;width:auto;margin:0;gap:16px}
-#main .desk-today .desk-continue img {width:44px;height:56px}
-#main .desk-today .desk-continue>span {min-width:0}
-#main .desk-today-stat {display:flex!important;flex-direction:column;justify-content:center;gap:4px;flex:1 1 150px;min-width:0;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);text-align:left}
-#main .desk-today-stat strong {font:300 26px/1.1 var(--font-display)!important;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-#main .desk-today-stat span {color:var(--muted);font:500 13px/1.3 var(--font-ui)!important}
-#main .desk-today-bar {display:block;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(var(--accent),var(--accent)) 0 0/var(--done,0%) 100% no-repeat,var(--line)}
 /* The links under a row of books stand on one line, however long the titles are. */
 #main .desktop-bookshelf .desk-books-grid {align-items:stretch!important}
 #main .desktop-bookshelf .desk-book-item>.desk-book-copy {display:flex!important;flex:1;flex-direction:column;align-items:flex-start;gap:4px}
@@ -564,6 +569,10 @@ html[data-theme=dark] {--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 #main .study-search-bar>.pd-icon {color:var(--muted)}
 #main .study-search-bar input {min-height:56px!important;padding:0!important;border:0!important;outline:0!important;background:none!important;font-size:18px!important}
 #main .study-key-hint {border-color:var(--line)!important;color:var(--muted)!important}
+@media (max-width:899px),(pointer:coarse) {#main .study-key-hint {display:none}}
+#main #searchCount {font:500 13px/1 var(--font-ui);color:var(--muted);white-space:nowrap}
+#main .study-filter-row button span {margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+#main .study-filter-row button.active span {color:inherit}
 #main .study-filter-row {gap:8px!important;padding:16px 0 20px!important}
 #main .study-filter-row button {min-height:36px!important;padding:0 12px!important;border:1px solid var(--line)!important;border-radius:99px!important;background:none!important;color:var(--ink)!important;font:500 13px/1 var(--font-ui)!important}
 #main .study-filter-row button.active {border-color:var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important}
@@ -573,7 +582,13 @@ html[data-theme=dark] {--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 #main .study-search-hit {display:block!important;margin:0!important;padding:12px 14px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;color:var(--ink)!important;text-decoration:none!important}
 #main .study-search-hit strong {margin:0 0 2px!important;font:600 15px/1.4 var(--font-ui)!important;color:var(--ink)!important}
 #main .study-search-hit small {font:400 13px/1.5 var(--font-ui)!important;color:var(--muted)!important}
-@media (hover:hover) {#main .study-search-hit:hover {background:var(--hover)!important}}
+#main .study-search-hit .study-search-text {margin-top:4px;color:var(--ink)!important}
+#main .study-search-hit mark {background:none;color:inherit;font-weight:650;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-decoration-thickness:1px;text-underline-offset:3px}
+#main .study-search-more {justify-self:start;min-height:44px;margin:4px 0 0!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:none!important;color:var(--ink)!important;font:600 13px/1 var(--font-ui)!important}
+#main .study-search-note {margin:0!important;font:400 14px/1.5 var(--font-ui);color:var(--muted)}
+#main .study-search-try {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+@media (max-width:599px) {#main #searchCount {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (hover:hover) {#main :is(.study-search-hit,.study-search-more):hover {background:var(--hover)!important}}
 #main .study-empty {padding:40px 24px!important;border:1px dashed var(--line)!important;border-radius:16px!important;color:var(--muted)!important;font:400 15px/1.6 var(--font-ui)!important}
 /* Syllabus */
 #main .prep-syllabus {display:grid;gap:12px;margin:0!important}

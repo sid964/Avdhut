@@ -34,7 +34,7 @@ test('instant search supports exact title, multiple terms, book names, abbreviat
 });
 test('search is lazy, offline-cached, has keyboard controls and leaves the catalogue independent',()=>{
  const loader=fs.readFileSync('feature-loader.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('concepts.js','utf8');
- assert.match(loader,/concept-search\.js\?v=1.*concepts\.js\?v=/);
+ assert.match(loader,/concept-search\.js\?v=.*concepts\.js\?v=/);
  assert.match(sw,/'\.\/concept-search\.js'/);assert.doesNotMatch(html,/src="concept-search\.js/);
  assert.match(js,/id="clabSearchResults"/);assert.match(js,/aria-live="polite"/);
  assert.match(js,/data-search-book/);assert.match(js,/data-search-more/);

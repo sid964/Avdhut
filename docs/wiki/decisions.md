@@ -54,3 +54,7 @@ Short records: what, why, and what was not chosen.
 | Barlow | headings in the margin, *Remember* and *Easily confused* in a box | nearly every module has such a part |
 
 The six other books keep the large opening. The phone is unchanged: the order in the page stays that of the text. Nothing has to be laid out by hand for a new point.
+
+**22. The Bookshelf has no Today section.** The owner asked for it to go: the strip with "Continue reading", cards due, minutes and the next exam. The Bookshelf is the shelf, the notes and the books. Every book still opens where it was left, due cards are counted in My cards and All tools, and exam dates are on the Syllabus page.
+
+**23. One search for everything, and its button is always in sight.** Search knew titles only, and its button was a small icon at the foot of the sidebar. It now finds the words inside the notes too, and everything in PsychDesk that can be opened (the list is in `architecture.md`). Results stay in groups with a fixed order, because one mixed list would bury a reader's own note under hundreds of topics; only a group with the exact title goes first. Left out: PDFs, and ink pages, boards and mind maps, which no screen opens any more.

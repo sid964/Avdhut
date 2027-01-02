@@ -137,7 +137,7 @@
  async function chapter(b,c,{pageNo=0,line=0}={}){
   const mine=++turn,kinds=have[b.id]||[];
   if(!kinds.length)return overview(b);
-  const as=kinds.length>1?(look.as==='pdf'?'pdf':'md'):kinds[0],[title,start]=b.chapters[c],next=b.chapters[c+1]?.[1];
+  const as=kinds.length>1?(look.as==='pdf'&&!line?'pdf':'md'):kinds[0],[title,start]=b.chapters[c],next=b.chapters[c+1]?.[1];
   document.title=title+' · '+b.title;let body='';
   try{
    if(as==='pdf'){

@@ -167,17 +167,6 @@
  const printed=(b,lazy)=>hardcover(esc(b.spine),'<img src="./book-covers/'+b.id+'.webp" alt="" loading="'+(lazy?'lazy':'eager')+'" decoding="'+(lazy===undefined?'sync':'async')+'" width="506" height="648">');
  // The same bound book, for the reading workspace to show while it opens.
  function cover(id){const b=SHELF.find(item=>item.id===id);return b?{style:boards(b),html:printed(b),words:b.words,name:b.spine}:null;}
- // Where this browser last had a book open. Written by companion-workspace.js.
- function lastRead(){
-  try{
-   const latest=Object.values(window.PsychDeskCore.getData().readers||{}).filter(r=>r.readAt&&r.bookId&&r.resume?.partId).sort((a,b)=>b.readAt-a.readAt)[0];
-   if(latest){
-    const book=SHELF.find(b=>b.id===latest.bookId);
-    if(book)return {book,anchor:'read='+encodeURIComponent(latest.resume.partId),title:String(latest.lastTitle||book.title).slice(0,140)};
-   }
-   const v=JSON.parse(localStorage.getItem('psychdesk-last-read:'+window.PsychDeskCore.getStorageKey())||(window.PsychDeskCore.getStorageKey()==='psychdesk-v1'&&localStorage.getItem('psychdesk-last-read'))||'null'),book=v&&SHELF.find(b=>b.id===v.id);
-   return book&&typeof v.anchor==='string'&&/^read=[\w%.-]+(?:&topic=[\w%.-]+)?$/.test(v.anchor)&&typeof v.title==='string'?{book,anchor:v.anchor,title:v.title.slice(0,140)}:null;}catch{return null;}
- }
  // The books themselves, chapter by chapter. The text comes from the reader's own files (textbooks.js).
  function renderBooks(){
   const books=window.PsychDeskTextbooks||[];if(!books.length)return '';
@@ -188,23 +177,6 @@
  }
  // Flat covers stand on the stage until the 3D books are ready. index.html paints the same five first.
  const still='<div class="shelf3d-still" aria-hidden="true">'+[10,11,0,1,2].map(i=>'<img src="./book-covers/'+SHELF[i].id+'.webp" alt="" width="506" height="648">').join('')+'</div>';
- function todayStrip(){
-  const last=lastRead(),d=core.getData(),due=core.dueCards?.().length||0;
-  const minutes=(d.sessions||[]).filter(s=>s.day===core.today()).reduce((n,s)=>n+Number(s.minutes||0),0);
-  const goal=d.preferences?.dailyGoal||60,exam=core.nextExam?.()??null;
-  const rows=[
-   (last?'<a class="desk-continue" href="./'+last.book.id+'.html#'+esc(last.anchor)+'"><img src="./book-covers/'+last.book.id+'.webp" alt="" width="76" height="97"><span><small>Continue reading</small><strong>'+esc(last.title)+'</strong><em>'+esc(last.book.spine)+'</em></span><svg class="pd-icon" aria-hidden="true"><use href="#i-go"/></svg></a>':''),
-   due?'<button type="button" class="desk-today-stat" data-action="reviewCards"><strong>'+due+'</strong><span>'+(due===1?'Card':'Cards')+' due</span></button>':'',
-   minutes||d.sessions?.length?'<button type="button" class="desk-today-stat" data-tab="focus"><strong>'+minutes+' / '+goal+' min</strong><span>'+(minutes>=goal?'Daily goal reached':'Daily study goal')+'</span><i class="desk-today-bar" aria-hidden="true" style="--done:'+Math.min(100,Math.round(minutes/goal*100))+'%"></i></button>':''
-   ,exam!==null?'<button type="button" class="desk-today-stat" data-tab="syllabus"><strong>'+(exam===0?'Today':exam===1?'Tomorrow':exam+' days')+'</strong><span>'+(exam<2?'Next exam':'To the next exam')+'</span></button>':''
-  ].filter(Boolean);
-  return rows.length?'<section class="desk-today" aria-label="Today"><h2>Today</h2><div>'+rows.join('')+'</div></section>':'';
- }
- function refreshToday(){const el=document.getElementById('deskToday');if(el)el.innerHTML=todayStrip();}
- window.addEventListener('psychdesk:changed',refreshToday);
- window.addEventListener('psychdesk:data-replaced',refreshToday);
- window.addEventListener('psychdesk:reader-returned',refreshToday);
- window.addEventListener('storage',refreshToday);
  function renderHome(){
   const solid=window.PsychDeskMotionEngine?.canDraw3D?.(),first=SHELF[0];
   const notes='<section class="desk-bookshelf-section" aria-labelledby="deskAllBooks"><h2 id="deskAllBooks">Notes</h2><p class="desk-section-lead">Every topic explained in short, with key points and questions.</p>'+
@@ -215,7 +187,7 @@
    '<header class="desk-bookshelf-header"><h1>Bookshelf</h1><p>Twelve psychology textbooks: study notes to read, search and test yourself on, and the books themselves, chapter by chapter.</p></header>'+
    // The stage keeps its size and its words from the first paint; the books arrive in it.
    (solid?'<div class="shelf3d shelf3d-wait">'+still+'<div class="shelf3d-info"><p class="shelf3d-meta"><b>01 / '+String(SHELF.length).padStart(2,'0')+'</b><span>James W. Kalat</span><span>14th edition · 2024</span></p><h2 class="shelf3d-title">'+first.title+'</h2><p class="shelf3d-about">Notes on every topic in all 14 chapters: 448 explanations with key points, figures and a glossary.</p><div class="shelf3d-go"><a class="primary shelf3d-open" href="./'+first.id+'.html" aria-label="Open study notes: '+first.title+'">Open study notes</a></div></div></div>':'')+
-   '<div id="deskToday">'+todayStrip()+'</div>'+notes+renderBooks()+
+   notes+renderBooks()+
    renderExplore()+
    '<p class="desk-suggest">Is there a book you need? <button type="button" class="link-btn" data-book-suggest="open">Suggest a book</button></p></section>';
  }

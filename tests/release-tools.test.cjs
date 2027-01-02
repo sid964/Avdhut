@@ -51,7 +51,7 @@ test('verify names everything that is wrong, not only the first',()=>{
  assert.match(r.said,/world-ui\.js/);assert.match(r.said,/ok {5}generated: notes/);clean();
 });
 test('a generator asked to --check names the stale file and leaves it alone',()=>{
- for(const [script,file] of [['build-search','study-notes/search-index.json'],['build-key-notes','key-notes/topics.json'],['build-topics','topic-index.js'],['build-practice','study-notes/practice-index.json'],['build-offline','offline-assets.js'],['build-concepts-notes','concepts/icd-11-cddr.json']]){
+ for(const [script,file] of [['build-search','study-notes/search-index.json'],['build-key-notes','key-notes/topics.json'],['build-topics','topic-index.js'],['build-topics','topic-parts.json'],['build-practice','study-notes/practice-index.json'],['build-offline','offline-assets.js'],['build-concepts-notes','concepts/icd-11-cddr.json']]){
   assert.equal(tool(script,'--check').code,0,script);add(file,' ');const stale=read(file),r=tool(script,'--check');
   assert.equal(r.code,1,script);assert.match(r.said,new RegExp('Out of date: '+file+'. Run node scripts/'+script+'.cjs'));assert.equal(read(file),stale);
   assert.equal(tool(script).code,0);assert.equal(git('status','--porcelain').trim(),'','building puts it right');

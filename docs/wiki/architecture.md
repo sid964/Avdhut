@@ -9,7 +9,7 @@ A static site on GitHub Pages: plain scripts, one stylesheet, no build server. T
 | Shell | `index.html` | First paint: sidebar, navigation, the Bookshelf as plain links, the saved theme |
 | Core | `app.js` → `window.PsychDeskCore` | The data, saving, cards, timer, settings, dialogs, `setTab()` and `render()`. Shared by every script: `esc`, `webLink` (which address may become a link), `saveFile` (hand over a file) |
 | Router | `world/world-bridge.js`, `companion-workspace.js` | Address ↔ screen. `#pd-<screen>` and `#companion/<book>/<place>` |
-| Screens | `book-reader.js` (Bookshelf), `psychology-knowledge.js` (Dictionary, Timeline), `concepts.js`, `materials.js` (Library), `reference-manager.js`, … | One screen each; `render()` asks them for HTML |
+| Screens | `book-reader.js` (Bookshelf), `psychology-knowledge.js` (Dictionary, Timeline), `concepts.js`, `materials.js` (Library), `reference-manager.js`, `site-search.js` (Search), … | One screen each; `render()` asks them for HTML |
 | On demand | `feature-loader.js` | Groups of scripts fetched when their screen first opens |
 | Books | `<book>.html`, `study-notes/`, `*-assets/` | The twelve readers, each a page of its own shown in an iframe |
 | Motion | `motion-runtime.js` → `PsychDeskMotionEngine` | The only place animations are started; see [animation.md](animation.md) |
@@ -56,7 +56,7 @@ Outside the record, and never in sync or in a backup: `autopilot/studio.js` prep
 
 `data.readers["psychdesk-reader:…"]` holds, per book: studied chapters, bookmarks, highlights, notes, and the place in each chapter (`places[<chapter>] = {topic, into, mode, at}`). It is part of the record, so it is in the backup, in sync, and separate for each account.
 
-- A book gets its copy from `parent.PsychDeskReading.open(key)` and saves through it. `reader-place.js` keeps the place and marks `readAt`, `bookId` and `lastTitle`, which is what "Continue reading" uses.
+- A book gets its copy from `parent.PsychDeskReading.open(key)` and saves through it. `reader-place.js` keeps the place and marks `readAt`, `bookId` and `lastTitle`: the time decides which of two copies is newer, and Search uses the book's id to lead back to a highlight or note.
 - Two copies are combined by `mergeReaderRecord()`: marks are joined, a removal is remembered (`itemChanges`), two different notes are both kept, the newest place wins.
 - Before 2027 these records lived under their own `localStorage` keys, shared by every account. `migrateReaders()` copies them into the guest record once and leaves the originals.
 - A book page opened **on its own** still uses its bare key. `takeStandalone()` and `psychdeskReaderRaw()` hand a guest the newer of the two. A signed-in reader's record is never shown outside PsychDesk.
@@ -65,6 +65,20 @@ Outside the record, and never in sync or in a backup: `autopilot/studio.js` prep
 
 `#companion/<book>/read%3D<chapter>%26topic%3D<topic>` in the app, `<book>.html#read=<chapter>&topic=<topic>` on its own. Make them with `PsychDeskTopics.href(book, chapter, topic)`. `topic=question-<n>` opens a question in Recall. The topic is taken out of the address once it has been reached, so that a reload returns to the reader's own place.
 
-### Two indexes
+### Search
 
-`study-notes/search-index.json` (titles, for Search) and `topic-index.js` (titles and words, for Look up in a book). Both are fetched on first use. The key notes add `key-notes/topics.json` to the first, and their own rows at the end of the second. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.
+`site-search.js` is the page "Search everything", loaded when it first opens (the button at the top of the sidebar, the magnifier on a phone, Ctrl/Cmd + K, "All books" in a reader). It looks in these places, each loaded by itself so that one failure leaves the others:
+
+| Kind | From |
+| --- | --- |
+| Book topics | `study-notes/search-index.json` and `key-notes/topics.json` (titles), `topic-index.js` (the words of each topic; also Look up in a book) |
+| Books and chapters | `topic-parts.json`: every part of the twelve notes, and the words a part has outside its topics (objectives, key terms, summaries, questions, captions, years); `textbooks-data.js` for the chapters of the books themselves |
+| Concept Lab, Questions | `concepts/index.json`, `study-notes/practice-index.json` |
+| Dictionary, Timeline | `psychology-knowledge.js`, with the reader's own terms, events and imported glossaries |
+| The reader's own work | the record: notes, stickies, cards, study plan, library, PDF highlights, references, and the highlights, notes and saved places inside books (`data.readers`) |
+| Pages and tools | the list `PAGES` in the file. **A new screen or setting needs a line there** |
+| Book files | only when asked for: the reader's own `.md` files in the browser's database. The text of PDFs is not searched |
+
+- The index files hold single words with the places they occur, never sentences: this repository is public. `topic-parts.json` also covers the questions of the three books whose questions are not copied.
+- Words may come in any order and match the beginning of a word; `concept-search.js` evens out spelling and knows the abbreviations. Order: exact title, title, chapter, text.
+- Nothing typed is sent anywhere. After changing notes: `node scripts/build-search.cjs` and `node scripts/build-topics.cjs`.

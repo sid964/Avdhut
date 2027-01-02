@@ -13,6 +13,21 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   at('still');
   await still(); // the loop stops when nothing moves
   const canvas=page.locator('.shelf3d canvas');
+  // In the wave no book stands behind the words under it, however long the name is. Measured in the picture itself, with
+  // the words hidden: what is left where they stood has to be the bare page.
+  at('names clear of the books');
+  for(const book of [0,2,4,10]){
+   await page.locator('.shelf3d-tools [data-shelf=index]').click();await page.locator('[data-go="'+book+'"]').click();await still();assert.equal((await state()).active,book);
+   const lines=await page.evaluate(()=>['title','meta','about','go'].flatMap(name=>{const e=document.querySelector('.shelf3d-'+name);if(!e?.offsetWidth)return [];const r=document.createRange();r.selectNodeContents(e);return [...r.getClientRects()].filter(b=>b.width>1).map(b=>[name,b.x,b.y,b.width,b.height]);}));
+   assert.ok(lines.some(l=>l[0]==='title')&&lines.every(l=>l[2]>0&&l[2]+l[4]<=(width===390?844:900)),'the words are on the first screen');
+   const hide=await page.addStyleTag({content:'.shelf3d-info,.shelf3d-tools,.shelf3d-tag{visibility:hidden!important}'}),shot=(await page.screenshot()).toString('base64');await hide.evaluate(e=>e.remove());
+   const covered=await page.evaluate(async([shot,lines])=>{
+    const picture=new Image();picture.src='data:image/png;base64,'+shot;await picture.decode();const c=document.createElement('canvas');c.width=picture.width;c.height=picture.height;const x=c.getContext('2d');x.drawImage(picture,0,0);
+    return lines.map(([name,l,t,w,h])=>{const d=x.getImageData(Math.max(0,Math.round(l)),Math.round(t),Math.max(1,Math.round(w)),Math.max(1,Math.round(h))).data;let n=0;for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])>40)n++;return [name,Math.round(n/(d.length/4)*100)];}).filter(r=>r[1]>1);
+   },[shot,lines]);
+   assert.deepEqual(covered,[],'book '+book+': covers behind its words (% of each line)');
+  }
+  await page.locator('.shelf3d-tools [data-shelf=index]').click();await page.locator('[data-go="0"]').click();await still();
   await canvas.press('ArrowRight');await still();assert.equal((await state()).active,1);
   await canvas.press('ArrowLeft');await canvas.press('ArrowLeft');await still();assert.equal((await state()).active,11,'the row is endless');
   // An ordinary wheel over the books scrolls the page.

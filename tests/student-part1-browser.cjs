@@ -43,7 +43,7 @@ async function reader(browser,id,width,height){
   const original=await saved();assert.ok(original.anchor&&original.scrolled>0,id+' saved reading anchor');
   async function check(label){const state=await saved();assert.deepEqual(state.anchor,original.anchor,id+' '+label+' changed saved anchor');assert.equal(state.part,original.part);assert.ok(Math.abs(state.y-original.y)<=12,id+' '+label+' moved '+original.y+' → '+state.y);}
   for(let i=0;i<3;i++){await page.reload();({frame,f}=await ready(page,id));await check('reload '+(i+1));}
-  await f.locator('.pd-back').click();await page.locator('.desk-continue').waitFor({timeout:8000});await page.locator('.desk-continue').click();({frame,f}=await ready(page,id));await check('Continue reading');
+  await f.locator('.pd-back').click();await page.locator('.desk-book-read[href*="'+id+'"]').first().click({timeout:8000});({frame,f}=await ready(page,id));await check('back on the shelf, opened again');
   await page.evaluate(()=>window.PsychDeskCore.setTab('dictionary'));await page.locator('#psyDictionaryQuery').waitFor();await page.goBack();({frame,f}=await ready(page,id));await check('browser back');
   const url=page.url();await page.close();const reopened=await ctx.newPage();await reopened.goto(url);({frame,f}=await ready(reopened,id));await check('closed tab');
   await f.locator('.pd-modes [data-pd-mode=revise]').click();await reopened.waitForTimeout(100);
