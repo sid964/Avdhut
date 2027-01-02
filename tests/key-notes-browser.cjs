@@ -94,6 +94,9 @@ async function look(browser,book,width){
   // A chapter without key notes stays as it was: its notes open, nothing above them.
   const tab=await browser.newPage();await tab.addInitScript(()=>{if(location.protocol!=='about:')localStorage.setItem('psychdesk-tour-v1','done');});const page=await open(tab,'psychopathology-9e','psych9-c02-m08');
   assert.equal(await page.locator('.kn').count(),0);assert.ok(await visible(page,'.classroom-topic'));
+  // The longest title of DSM-5 breaks at its stroke, so the page does not move sideways on a phone.
+  await tab.setViewportSize({width:320,height:740});const long=await open(tab,'dsm5-2013','dsm5-2013-c11-depersonalization-derealization-disorder');
+  assert.ok(await long.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'a long title is wider than a phone');
   console.log('Key notes: six books, the full notes, modes, marks, links and search passed');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

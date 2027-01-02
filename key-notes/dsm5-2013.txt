@@ -1,5 +1,54 @@
 // Key notes: DSM-5 (American Psychiatric Association, 2013). In our own words, for exam study. Made into key-notes/dsm5-2013.js by scripts/build-key-notes.cjs.
 // = reading part   @ topic | code or chapter | pages   # heading   - point | page (R: the scanned text was jumbled, put back in order)
+= dsm5-2013-c01-introduction
+@ Introduction |  | 5–17
+# Key ideas
+- The first forerunner of the DSM (1844) was a count of patients in mental hospitals. | 6
+- Field trials test reliability: how well two clinicians agree. It is measured with kappa. | 7
+- DSM-5 was planned together with ICD-11, so that research and statistics from different countries can be compared. | 11
+- Chapters follow the lifespan: neurodevelopmental disorders come first, neurocognitive disorders last. | 13R
+- Disorders are still categories, but DSM-5 adds dimensions such as severity ratings. | 13R
+# Three cultural concepts
+- Cultural syndrome: symptoms that occur together in a cultural group. | 14R
+- Cultural idiom of distress: a shared way of talking about suffering. | 14R
+- Cultural explanation: a shared idea of what causes the symptoms. | 14R
+# Changes to remember
+- The five axes of DSM-IV are gone. Axes I, II and III are recorded together. | 16R
+- The GAF score (Axis V) was dropped. WHODAS 2.0 can be used to measure disability. | 16R
+- "Not otherwise specified" (NOS) became two options: other specified and unspecified. | 15
+- Other specified: the clinician writes the reason. Unspecified: the clinician does not. | 15
+
+= dsm5-2013-c02-use-of-the-manual
+@ Use of the Manual |  | 19–24
+# What a mental disorder is
+- A clinically significant disturbance in thinking, emotion regulation or behavior. | 20
+- It comes from a dysfunction in psychological, biological or developmental processes. | 20
+- It usually brings distress or disability. | 20
+- Not a mental disorder: an expected reaction to loss, or a conflict with society alone. | 20
+# Words used in the criteria
+- Subtypes ("specify whether") exclude each other: only one fits. | 21
+- Specifiers ("specify if") do not exclude each other: several can be given. | 21
+- Principal diagnosis: the main reason for the admission or the visit. It is listed first. | 22
+- When a medical condition causes the disorder, the medical condition is coded first. | 23
+# Remember
+- A diagnosis does not mean that treatment is needed. That is a separate clinical decision. | 20R
+- Disorder and disability are different things. WHO covers disability in the ICF, not in the ICD. | 21
+
+= dsm5-2013-c03-cautionary-statement-for-forensic-use-of-dsm-5
+@ Cautionary Statement for Forensic Use of DSM-5 |  | 25
+# Key ideas
+- DSM-5 was written for clinicians, public health and research, not for courts. | 25R
+- A diagnosis alone does not show that a person meets a legal standard, such as competence or criminal responsibility. | 25R
+- A diagnosis says nothing certain about the cause, or about control over behavior. | 25R
+- People without clinical training should not use DSM-5 to diagnose. | 25R
+
+= dsm5-2013-c04-intellectual-disabilities
+@ Intellectual Disabilities |  | 33–41
+# What belongs here
+- Intellectual disability: deficits in intellectual and adaptive functioning that begin in the developmental period. | 33
+- Global developmental delay: under 5 years, when severity cannot be judged reliably yet. | 41
+- Unspecified intellectual disability: over 5 years, when testing is not possible. | 41
+
 = dsm5-2013-c04-intellectual-disability-intellectual-developmental-disorder
 @ Intellectual Disability (Intellectual Developmental Disorder) | 319 (F70–F73) | 33–41
 # Criteria
@@ -17,6 +66,34 @@
 - Neurocognitive disorders: a loss of cognitive functioning that was there before. | 40
 - Communication and specific learning disorders: limited to those skills, without deficits in intellectual and adaptive behavior. | 40
 - Autism spectrum disorder: often occurs together with intellectual disability. | 40
+
+= dsm5-2013-c04-global-developmental-delay
+@ Global Developmental Delay | 315.8 (F88) | 41
+# When to use it
+- Only for children under 5 years. | 41
+- The child misses milestones in several areas of intellectual functioning. | 41
+- Severity cannot be tested reliably yet, for example because the child is too young for standard tests. | 41
+# Remember
+- It is a temporary diagnosis: the child must be assessed again later. | 41
+
+= dsm5-2013-c04-unspecified-intellectual-disability-intellectual-developmental-disorder
+@ Unspecified Intellectual Disability (Intellectual Developmental Disorder) | 319 (F79) | 41
+# When to use it
+- For people over 5 years when the degree of disability cannot be assessed with the usual methods. | 41
+- Reasons: blindness, deafness from before speech, movement disability, severe problem behavior or another mental disorder. | 41
+# Remember
+- Only in exceptional cases, and the person must be assessed again later. | 41
+# Tell it apart from
+- Global developmental delay: the same problem under the age of 5. | 41
+
+= dsm5-2013-c04-communication-disorders
+@ Communication Disorders |  | 41–49
+# Three words
+- Speech: making sounds (articulation, fluency, voice, resonance). | 41
+- Language: using a system of symbols with rules (spoken words, signs, writing, pictures). | 41
+- Communication: any behavior, verbal or not, that influences another person. | 41
+# Remember
+- Consider the person's culture and languages, above all in children who grow up with two languages. | 41
 
 = dsm5-2013-c04-language-disorder
 @ Language Disorder | 315.39 (F80.9) | 42–44
@@ -59,6 +136,12 @@
 # Tell it apart from
 - Autism spectrum disorder: also has restricted, repetitive patterns of behavior. | 49R
 - Social anxiety disorder: communication skills developed, but fear prevents their use. | 49
+
+= dsm5-2013-c04-unspecified-communication-disorder
+@ Unspecified Communication Disorder | 307.9 (F80.9) | 49
+# When to use it
+- There are symptoms of a communication disorder with distress or impairment, but no disorder of this group fits fully. | 49
+- The clinician does not give the reason, for example because information is missing. | 49
 
 = dsm5-2013-c04-autism-spectrum-disorder
 @ Autism Spectrum Disorder | ASD; 299.00 (F84.0) | 50–59
@@ -104,6 +187,20 @@
 - Intermittent explosive disorder: serious aggression, without problems in sustaining attention. | 63
 - Specific learning disorder: inattention only in academic work. | 64
 
+= dsm5-2013-c04-other-specified-attention-deficit-hyperactivity-disorder
+@ Other Specified Attention-Deficit/ Hyperactivity Disorder | 314.01 (F90.8) | 65–66
+# When to use it
+- There are symptoms of ADHD with distress or impairment, but the full criteria are not met. | 65
+- The clinician writes down the reason. | 65
+# Example
+- ADHD with insufficient inattention symptoms. | 66
+
+= dsm5-2013-c04-unspecified-attention-deficit-hyperactivity-disorder
+@ Unspecified Attention-Deficit/ Hyperactivity Disorder | 314.01 (F90.9) | 66
+# When to use it
+- There are symptoms of ADHD with distress or impairment, but the full criteria are not met. | 66
+- The clinician does not give the reason, for example because information is missing. | 66
+
 = dsm5-2013-c04-specific-learning-disorder
 @ Specific Learning Disorder | 315.xx (F81.x) | 66–74
 # Criteria
@@ -119,6 +216,13 @@
 - More common in males, with ratios from about 2:1 to 3:1. | 73
 # Tell it apart from
 - Intellectual disability: here intellectual functioning is normal (IQ of at least 70 ± 5). | 73
+
+= dsm5-2013-c04-motor-disorders
+@ Motor Disorders |  | 74–85
+# What belongs here
+- Developmental coordination disorder: clumsy, slow or inaccurate movements. | 74
+- Stereotypic movement disorder: repetitive, purposeless movements. | 77
+- Tic disorders: Tourette's, persistent (chronic), provisional, other specified and unspecified. | 81
 
 = dsm5-2013-c04-developmental-coordination-disorder
 @ Developmental Coordination Disorder | 315.4 (F82) | 74–77
@@ -143,6 +247,16 @@
 - Tics: start later (mean 5–7 years) and vary; stereotypies are fixed in pattern. | 80
 - Obsessive-compulsive disorder: has obsessions. | 80
 
+= dsm5-2013-c04-tic-disorders
+@ Tic Disorders |  | 81–85
+# Key ideas
+- A tic is sudden, fast and repeated, but without a rhythm. It can be a movement or a sound. | 81
+# Which tic disorder?
+- Tourette's: several motor tics and at least one vocal tic, for more than 1 year. | 81
+- Persistent (chronic): motor or vocal tics, not both, for more than 1 year. | 81
+- Provisional: tics for less than 1 year. | 81
+- All three begin before the age of 18. | 81
+
 = dsm5-2013-c04-tourette-s-disorder
 @ Tourette's Disorder | 307.23 (F95.2) | 81–85
 # Criteria
@@ -166,6 +280,40 @@
 # Criteria
 - Motor and/or vocal tics for less than 1 year; onset before age 18. | 81R
 
+= dsm5-2013-c04-other-specified-tic-disorder
+@ Other Specified Tic Disorder | 307.20 (F95.8) | 85
+# When to use it
+- There are symptoms of a tic disorder with distress or impairment, but no disorder of this group fits fully. | 85
+- The clinician writes down the reason. | 85
+# Example
+- Tics that begin after the age of 18. | 85
+
+= dsm5-2013-c04-unspecified-tic-disorder
+@ Unspecified Tic Disorder | 307.20 (F95.9) | 85
+# When to use it
+- There are symptoms of a tic disorder with distress or impairment, but no disorder of this group fits fully. | 85
+- The clinician does not give the reason, for example because information is missing. | 85
+
+= dsm5-2013-c04-other-neurodevelopmental-disorders
+@ Other Neurodevelopmental Disorders |  | 86
+# What belongs here
+- Other specified neurodevelopmental disorder: the reason is written down. | 86
+- Unspecified neurodevelopmental disorder: no reason is given. | 86
+
+= dsm5-2013-c04-other-specified-neurodevelopmental-disorder
+@ Other Specified Neurodevelopmental Disorder | 315.8 (F88) | 86
+# When to use it
+- There are symptoms of a neurodevelopmental disorder with distress or impairment, but no disorder of this group fits fully. | 86
+- The clinician writes down the reason. | 86
+# Example
+- Neurodevelopmental disorder associated with prenatal alcohol exposure. | 86R
+
+= dsm5-2013-c04-unspecified-neurodevelopmental-disorder
+@ Unspecified Neurodevelopmental Disorder | 315.9 (F89) | 86
+# When to use it
+- There are symptoms of a neurodevelopmental disorder with distress or impairment, but no disorder of this group fits fully. | 86
+- The clinician does not give the reason, for example in an emergency room with too little information. | 86
+
 = dsm5-2013-c05-psychotic-symptom-domains
 @ Psychotic symptom domains | | 87–88
 # The 5 domains
@@ -174,6 +322,13 @@
 - Disorganized thinking (speech): derailment, tangentiality, incoherence. | 88
 - Grossly disorganized or abnormal motor behavior, including catatonia. | 88
 - Negative symptoms: diminished emotional expression and avolition are prominent in schizophrenia; also alogia, anhedonia and asociality. | 88
+
+= dsm5-2013-c05-schizotypal-personality-disorder
+@ Schizotypal (Personality) Disorder | 301.22 (F21) | 90
+# Remember
+- It is listed in two chapters, because it belongs to the schizophrenia spectrum. | 90
+- Its criteria are in the chapter on personality disorders. | 90
+- ICD-9 and ICD-10 call it schizotypal disorder. | 90
 
 = dsm5-2013-c05-delusional-disorder
 @ Delusional Disorder | 297.1 (F22) | 90–93
@@ -263,12 +418,72 @@
 # Numbers and course
 - 7%–25% of people with a first episode of psychosis. | 113
 
+= dsm5-2013-c05-psychotic-disorder-due-to-another-medical-condition
+@ Psychotic Disorder Due to Another Medical Condition | 293.81 (F06.2) with delusions; 293.82 (F06.0) with hallucinations | 115–118
+# Criteria
+- A. Prominent hallucinations or delusions. | 115R
+- B. History, examination or laboratory findings show that a medical condition causes them directly. | 115R
+- C–E. Not better explained by another mental disorder, not only during delirium, and with distress or impairment. | 115R
+# Causes to remember
+- Temporal lobe epilepsy: smelling things that are not there (olfactory hallucinations) is typical. | 116R
+- Untreated endocrine and metabolic disorders, lupus, NMDA receptor encephalitis. | 117
+- In epilepsy, psychosis after a seizure (postictal) is the most common form. | 117
+# Numbers and course
+- Lifetime prevalence 0.21% to 0.54%; over the age of 65 it is 0.74%. | 117
+- The psychosis often clears when the medical condition is treated, but not always. | 117R
+# Remember
+- The best clue is time: psychosis that starts or worsens together with the medical condition. | 116
+
+= dsm5-2013-c05-catatonia
+@ Catatonia |  | 119–121
+# Key ideas
+- Catatonia needs 3 or more of 12 psychomotor signs. | 119R
+- It is not a separate class. It occurs with many mental disorders and medical conditions. | 119R
+# Three ways to diagnose it
+- With another mental disorder: a specifier. | 119R
+- Due to another medical condition: its own diagnosis. | 119R
+- Unspecified catatonia. | 119R
+# Risks
+- Malnutrition, exhaustion, high fever and self-injury are possible, so the person needs careful supervision. | 119
+
 = dsm5-2013-c05-catatonia-associated-with-another-mental-disorder-catatonia-specifier
 @ Catatonia Associated With Another Mental Disorder (Catatonia Specifier) | 293.89 (F06.1) | 119–120
 # Criteria
 - Three or more of 12: stupor, catalepsy, waxy flexibility, mutism, negativism, posturing, mannerism, stereotypy, agitation, grimacing, echolalia, echopraxia. | 119
 # Remember
 - Not an independent class: a specifier for other disorders, a disorder due to a medical condition, or unspecified. | 119R
+
+= dsm5-2013-c05-catatonic-disorder-due-to-another-medical-condition
+@ Catatonic Disorder Due to Another Medical Condition | 293.89 (F06.1) | 120–121
+# Criteria
+- A. Three or more of the 12 catatonic signs, such as stupor, mutism, waxy flexibility, posturing or echolalia. | 120
+- B. Findings show that a medical condition causes them directly. | 120
+- C–E. Not better explained by another mental disorder, not only during delirium, and with distress or impairment. | 120
+# Causes to remember
+- Neurological: tumor, head trauma, cerebrovascular disease, encephalitis. | 121
+- Metabolic: high calcium, hepatic encephalopathy, homocystinuria, diabetic ketoacidosis. | 121
+
+= dsm5-2013-c05-unspecified-catatonia
+@ Unspecified Catatonia | 781.99 (R29.818), then 293.89 (F06.1) | 121
+# When to use it
+- The cause behind the catatonia is unclear, the criteria are not fully met, or information is missing. | 121
+
+= dsm5-2013-c05-other-specified-schizophrenia-spectrum-and-other-psychotic-disorder
+@ Other Specified Schizophrenia Spectrum and Other Psychotic Disorder | 298.8 (F28) | 122
+# When to use it
+- There are symptoms of a psychotic disorder with distress or impairment, but no disorder of this group fits fully. | 122
+- The clinician writes down the reason. | 122
+# Examples
+- Persistent auditory hallucinations without any other psychotic feature. | 122R
+- Delusions with mood episodes that overlap for a large part of the time. | 122R
+- Attenuated psychosis syndrome: milder, shorter symptoms, and insight is mostly kept. | 122R
+- Delusions taken over from a partner with a delusional disorder. | 122R
+
+= dsm5-2013-c05-unspecified-schizophrenia-spectrum-and-other-psychotic-disorder
+@ Unspecified Schizophrenia Spectrum and Other Psychotic Disorder | 298.9 (F29) | 122
+# When to use it
+- There are symptoms of a psychotic disorder with distress or impairment, but no disorder of this group fits fully. | 122
+- The clinician does not give the reason, for example because information is missing. | 122
 
 = dsm5-2013-c06-bipolar-i-disorder
 @ Bipolar I Disorder | 296.xx (F31.x) | 123–132
@@ -320,6 +535,36 @@
 - Elevated, expansive or irritable mood that developed during or soon after intoxication, withdrawal or exposure to a medication. | 142R
 # Remember
 - Typical causes: stimulants, phencyclidine and corticosteroids. | 145
+
+= dsm5-2013-c06-bipolar-and-related-disorder-due-to-another-medical-condition
+@ Bipolar and Related Disorder Due to Another Medical Condition | 293.83 (F06.33 or F06.34) | 145–147
+# Criteria
+- A. A lasting period of elevated, expansive or irritable mood with more activity or energy. | 145
+- B. Findings show that a medical condition causes it directly. | 145
+- C–D. Not better explained by another mental disorder, and not only during delirium. | 145
+# Causes to remember
+- Cushing's disease, multiple sclerosis, stroke and traumatic brain injury. | 146
+# Numbers and course
+- Most often it begins in the first weeks of the medical condition, or within a month. | 146
+# Remember
+- Steroids and interferon can also cause mania. Ask whether the illness or its treatment is the cause. | 147
+
+= dsm5-2013-c06-other-specified-bipolar-and-related-disorder
+@ Other Specified Bipolar and Related Disorder | 296.89 (F31.89) | 148
+# When to use it
+- There are symptoms of a bipolar disorder with distress or impairment, but no disorder of this group fits fully. | 148
+- The clinician writes down the reason. | 148
+# Examples
+- Hypomania of only 2–3 days, together with major depressive episodes. | 148R
+- Hypomania with too few symptoms, together with major depressive episodes. | 148R
+- Hypomania without any major depressive episode. | 148R
+- Cyclothymia for less than 24 months. | 148R
+
+= dsm5-2013-c06-unspecified-bipolar-and-related-disorder
+@ Unspecified Bipolar and Related Disorder | 296.80 (F31.9) | 149
+# When to use it
+- There are symptoms of a bipolar disorder with distress or impairment, but no disorder of this group fits fully. | 149
+- The clinician does not give the reason, for example in an emergency room with too little information. | 149
 
 = dsm5-2013-c06-specifiers-for-bipolar-and-related-disorders
 @ Specifiers for Bipolar and Related Disorders | | 149–154
@@ -501,6 +746,12 @@
 - Episode with too few symptoms: depressed affect and at least one of the other eight symptoms, for at least 2 weeks. | 183R
 # Unspecified: the reason is not stated
 - Used when the clinician chooses not to give the reason, or there is too little information, such as in an emergency room. | 184
+
+= dsm5-2013-c07-unspecified-depressive-disorder
+@ Unspecified Depressive Disorder | 311 (F32.9) | 184
+# When to use it
+- There are symptoms of a depressive disorder with distress or impairment, but no disorder of this group fits fully. | 184
+- The clinician does not give the reason, for example in an emergency room with too little information. | 184
 
 = dsm5-2013-c07-specifiers-for-depressive-disorders
 @ Specifiers for Depressive Disorders | For the depressive disorders | 184–188
@@ -746,6 +997,12 @@
 - Other specified: the reason is stated. Examples are limited-symptom attacks, generalized anxiety on too few days, khyâl cap (wind attacks) and ataque de nervios. | 233
 - Unspecified: the reason is not stated, or there is too little information, such as in an emergency room. | 233
 
+= dsm5-2013-c08-unspecified-anxiety-disorder
+@ Unspecified Anxiety Disorder | 300.00 (F41.9) | 233
+# When to use it
+- There are symptoms of an anxiety disorder with distress or impairment, but no disorder of this group fits fully. | 233
+- The clinician does not give the reason, for example in an emergency room with too little information. | 233
+
 = dsm5-2013-c09-obsessive-compulsive-disorder
 @ Obsessive-Compulsive Disorder | OCD; 300.3 (F42) | 237–242
 # Criteria
@@ -896,6 +1153,12 @@
 # Unspecified: the reason is not stated
 - Also used when there is too little information, such as in an emergency room. | 264
 
+= dsm5-2013-c09-unspecified-obsessive-compulsive-and-related-disorder
+@ Unspecified Obsessive-Compulsive and Related Disorder | 300.3 (F42) | 264
+# When to use it
+- There are symptoms of an obsessive-compulsive or related disorder with distress or impairment, but no disorder of this group fits fully. | 264
+- The clinician does not give the reason, for example because information is missing. | 264
+
 = dsm5-2013-c10-reactive-attachment-disorder
 @ Reactive Attachment Disorder | RAD; 313.89 (F94.1) | 265–268
 # Criteria
@@ -945,6 +1208,17 @@
 - Acute stress disorder: 3 days to 1 month after the trauma. | 279
 - Adjustment disorder: the stressor or the symptoms do not meet the PTSD criteria. | 279
 
+= dsm5-2013-c10-posttraumatic-stress-disorder-includes-posttraumatic-stress-disorder-for-children-6-years-and-younger
+@ Posttraumatic Stress Disorder (includes Posttraumatic Stress Disorder for Children 6 Years and Younger) | PTSD; 309.81 (F43.10) | 271–280
+# Children 6 years and younger
+- The trauma can be direct, witnessed, or learned about when it happened to a parent or caregiver. | 272R
+- Intrusion, 1 or more: memories can show in play. Bad dreams need not have a recognizable content. | 273R
+- Avoidance or negative changes in thinking and mood: 1 or more is enough. | 273R
+- Arousal, 2 or more, such as temper tantrums, startle, poor concentration or poor sleep. | 273R
+- Longer than 1 month, with distress or problems with parents, siblings, peers or in school. | 274R
+# Tell it apart from
+- Older children and adults: avoidance is required, and two negative changes as well. | 271R
+
 = dsm5-2013-c10-acute-stress-disorder
 @ Acute Stress Disorder | ASD; 308.3 (F43.0) | 280–286
 # Criteria
@@ -968,6 +1242,23 @@
 - With depressed mood, anxiety, mixed anxiety and depressed mood, disturbance of conduct, mixed emotions and conduct, or unspecified. | 287
 # Numbers and course
 - 5%–20% of people in outpatient mental health treatment; often up to 50% in hospital psychiatric consultation. | 287
+
+= dsm5-2013-c10-other-specified-trauma-and-stressor-related-disorder
+@ Other Specified Trauma- and Stressor-Related Disorder | 309.89 (F43.8) | 289
+# When to use it
+- There are symptoms of a trauma- or stressor-related disorder with distress or impairment, but no disorder of this group fits fully. | 289
+- The clinician writes down the reason. | 289
+# Examples
+- Adjustment-like disorder that begins more than 3 months after the stressor. | 289
+- Adjustment-like disorder that lasts more than 6 months, although the stressor did not last that long. | 289
+- Ataque de nervios and other cultural syndromes. | 289
+- Persistent complex bereavement disorder. | 289
+
+= dsm5-2013-c10-unspecified-trauma-and-stressor-related-disorder
+@ Unspecified Trauma- and Stressor-Related Disorder | 309.9 (F43.9) | 290
+# When to use it
+- There are symptoms of a trauma- or stressor-related disorder with distress or impairment, but no disorder of this group fits fully. | 290
+- The clinician does not give the reason, for example because information is missing. | 290
 
 = dsm5-2013-c11-dissociative-identity-disorder
 @ Dissociative Identity Disorder | DID; 300.14 (F44.81) | 292–298
@@ -1005,6 +1296,23 @@
 # Numbers and course
 - Mean age at onset is 16 years; less than 20% begin after age 20. | 303
 - About one-half of all adults have had at least 1 such episode in their life. | 303
+
+= dsm5-2013-c11-other-specified-dissociative-disorder
+@ Other Specified Dissociative Disorder | 300.15 (F44.89) | 306
+# When to use it
+- There are symptoms of a dissociative disorder with distress or impairment, but no disorder of this group fits fully. | 306
+- The clinician writes down the reason. | 306
+# Examples
+- Repeated mixed dissociative symptoms with milder breaks in the sense of self. | 306R
+- Identity disturbance after long, intense coercion, such as brainwashing, torture or a sect. | 306R
+- Acute dissociative reactions to stress. They last less than 1 month, sometimes only hours or days. | 306R
+- Dissociative trance: a sudden narrowing or loss of awareness of the surroundings. | 307
+
+= dsm5-2013-c11-unspecified-dissociative-disorder
+@ Unspecified Dissociative Disorder | 300.15 (F44.9) | 307
+# When to use it
+- There are symptoms of a dissociative disorder with distress or impairment, but no disorder of this group fits fully. | 307
+- The clinician does not give the reason, for example in an emergency room with too little information. | 307
 
 = dsm5-2013-c12-somatic-symptom-disorder
 @ Somatic Symptom Disorder | 300.82 (F45.1) | 311–315
@@ -1069,6 +1377,33 @@
 - About 1% of patients in hospital settings. | 326
 # Tell it apart from
 - Malingering: intentional, for personal gain such as money or time off work. | 326
+
+= dsm5-2013-c12-factitious-disorder-includes-factitious-disorder-imposed-on-self-factitious-disorder-imposed-on-another
+@ Factitious Disorder (includes Factitious Disorder Imposed on Self, Factitious Disorder Imposed on Another) | 300.19 (F68.10) | 324–326
+# Two forms
+- Imposed on self: the person fakes or causes the illness in themselves. | 324R
+- Imposed on another: the person does it to someone else. The perpetrator gets the diagnosis, not the victim. | 325R
+# Tell it apart from
+- Malingering: there is a reward, such as money or time off work. In factitious disorder there is none. | 326
+
+= dsm5-2013-c12-other-specified-somatic-symptom-and-related-disorder
+@ Other Specified Somatic Symptom and Related Disorder | 300.89 (F45.8) | 327
+# When to use it
+- There are symptoms of a somatic symptom disorder with distress or impairment, but no disorder of this group fits fully. | 327
+- The clinician writes down the reason. | 327
+# Examples
+- Brief somatic symptom disorder: under 6 months. | 327
+- Brief illness anxiety disorder: under 6 months. | 327
+- Illness anxiety without excessive checking or avoidance. | 327
+- Pseudocyesis: the false belief of being pregnant, with real signs of pregnancy. | 327
+
+= dsm5-2013-c12-unspecified-somatic-symptom-and-related-disorder
+@ Unspecified Somatic Symptom and Related Disorder | 300.82 (F45.9) | 327
+# When to use it
+- There are symptoms of a somatic symptom disorder with distress or impairment, but no disorder of this group fits fully. | 327
+- The clinician does not give the reason, for example because information is missing. | 327
+# Remember
+- Use it only in clearly unusual situations. | 327
 
 = dsm5-2013-c13-pica
 @ Pica | 307.52 (F98.3; adults F50.8) | 329–331
@@ -1135,6 +1470,23 @@
 # Numbers and course
 - 12-month prevalence 1.6% in females and 0.8% in males. | 351
 
+= dsm5-2013-c13-other-specified-feeding-or-eating-disorder
+@ Other Specified Feeding or Eating Disorder | 307.59 (F50.8) | 353
+# When to use it
+- There are symptoms of a feeding or eating disorder with distress or impairment, but no disorder of this group fits fully. | 353
+- The clinician writes down the reason. | 353
+# Examples
+- Atypical anorexia nervosa: all criteria, but the weight is normal or above normal in spite of weight loss. | 353R
+- Bulimia nervosa or binge-eating disorder of low frequency (less than once a week) or short duration (under 3 months). | 353R
+- Purging disorder: purging to change weight or shape, without binge eating. | 353R
+- Night eating syndrome: eating after waking up at night, or too much after the evening meal. | 354
+
+= dsm5-2013-c13-unspecified-feeding-or-eating-disorder
+@ Unspecified Feeding or Eating Disorder | 307.50 (F50.9) | 354
+# When to use it
+- There are symptoms of a feeding or eating disorder with distress or impairment, but no disorder of this group fits fully. | 354
+- The clinician does not give the reason, for example in an emergency room with too little information. | 354
+
 = dsm5-2013-c14-enuresis
 @ Enuresis | 307.6 (F98.0) | 355–357
 # Criteria
@@ -1157,6 +1509,20 @@
 - D. Not due to laxatives or a medical condition, except through constipation. | 357R
 # Numbers and course
 - About 1% of 5-year-olds; more common in males. | 359
+
+= dsm5-2013-c14-other-specified-elimination-disorder
+@ Other Specified Elimination Disorder | 788.39 (N39.498) urine; 787.60 (R15.9) feces | 359
+# When to use it
+- There are symptoms of an elimination disorder with distress or impairment, but no disorder of this group fits fully. | 359
+- The clinician writes down the reason. | 359
+# Example
+- Low-frequency enuresis. | 359
+
+= dsm5-2013-c14-unspecified-elimination-disorder
+@ Unspecified Elimination Disorder | 788.30 (R32) urine; 787.60 (R15.9) feces | 360
+# When to use it
+- There are symptoms of an elimination disorder with distress or impairment, but no disorder of this group fits fully. | 360
+- The clinician does not give the reason, for example in an emergency room with too little information. | 360
 
 = dsm5-2013-c15-insomnia-disorder
 @ Insomnia Disorder | 780.52 (G47.00) | 362–368
@@ -1190,6 +1556,13 @@
 # Remember
 - Cataplexy: brief, sudden loss of muscle tone with consciousness kept, often set off by laughter or joking. | 372
 
+= dsm5-2013-c15-breathing-related-sleep-disorders
+@ Breathing-Related Sleep Disorders |  | 378–390
+# Three disorders
+- Obstructive sleep apnea hypopnea: the airway closes although the person tries to breathe. | 378
+- Central sleep apnea: the effort to breathe varies or stops. | 383
+- Sleep-related hypoventilation: breathing is too weak, and carbon dioxide rises. | 387
+
 = dsm5-2013-c15-obstructive-sleep-apnea-hypopnea
 @ Obstructive Sleep Apnea Hypopnea | 327.23 (G47.33) | 378–383
 # Criteria
@@ -1198,6 +1571,28 @@
 - Apnea hypopnea index: mild less than 15, moderate 15–30, severe greater than 30. | 378
 # Numbers and course
 - 1%–2% of children, 2%–15% of middle-age adults, more than 20% of older people. | 379
+
+= dsm5-2013-c15-central-sleep-apnea
+@ Central Sleep Apnea | 327.21 (G47.31) idiopathic | 383–386
+# Criteria
+- A. Polysomnography shows 5 or more central apneas in each hour of sleep. | 383
+- B. Not better explained by another sleep disorder. | 383
+# Subtypes
+- Idiopathic: breathing effort varies, without a blocked airway. | 383
+- Cheyne-Stokes breathing: breaths grow and shrink in a cycle. It goes with heart failure and stroke. | 383
+- With opioid use: opioids act on the breathing centers in the medulla. | 383
+# Remember
+- Cheyne-Stokes breathing that also occurs while awake is a sign of a poor outcome. | 384
+
+= dsm5-2013-c15-sleep-related-hypoventilation
+@ Sleep-Related Hypoventilation | 327.24 (G47.34) idiopathic | 387–390
+# Criteria
+- A. Polysomnography shows weak breathing with raised carbon dioxide. | 387
+- B. Not better explained by another sleep disorder. | 387
+# Subtypes
+- Idiopathic: no cause is found. Very uncommon in adults. | 388
+- Congenital central alveolar hypoventilation: rare, seen from birth, PHOX2B gene. | 387
+- Comorbid: due to lung, nerve, muscle or chest wall disease, medicines or obesity. The most common form. | 387
 
 = dsm5-2013-c15-circadian-rhythm-sleep-wake-disorders
 @ Circadian Rhythm Sleep-Wake Disorders | 307.45 (G47.2x) | 390–398
@@ -1209,6 +1604,60 @@
 # Numbers and course
 - Delayed type: about 0.17% of the population but greater than 7% of adolescents. | 391
 - Non-24-hour type: about 50% of blind people. | 396
+
+= dsm5-2013-c15-delayed-sleep-phase-type
+@ Delayed Sleep Phase Type | 307.45 (G47.21) | 391–392
+# Key facts
+- Sleep comes late: usually more than 2 hours after the desired time. Waking up is late too. | 391
+- With a free schedule, sleep is normal in quality and length. | 391
+# Numbers and course
+- About 0.17% of the general population, but more than 7% of adolescents. | 391
+- It usually begins in adolescence or early adulthood and may get milder with age. | 391R
+
+= dsm5-2013-c15-advanced-sleep-phase-type
+@ Advanced Sleep Phase Type | 307.45 (G47.22) | 393–394
+# Key facts
+- Sleep comes early: the person falls asleep and wakes up hours before the desired time. | 393
+- "Morning types": melatonin and body temperature run 2–4 hours early. | 393
+- The familial form is autosomal dominant. | 393
+# Tell it apart from
+- Delayed type: the clock runs late, above all in adolescents. | 391
+
+= dsm5-2013-c15-irregular-sleep-wake-type
+@ Irregular Sleep-Wake Type | 307.45 (G47.23) | 394–396
+# Key facts
+- There is no main sleep period: sleep is broken into at least 3 parts in 24 hours. | 395
+- Insomnia at night and naps during the day. The longest sleep is usually under 4 hours. | 395
+- Common in dementia and in children with neurodevelopmental disorders. | 395
+- Little daylight and little daily structure make it worse. | 395
+
+= dsm5-2013-c15-non-24-hour-sleep-wake-type
+@ Non-24-Hour Sleep-Wake Type | 307.45 (G47.24) | 396–397
+# Key facts
+- The inner clock does not follow the 24-hour day, so the sleep time moves from day to day. | 396
+- Periods with insomnia or sleepiness alternate with short periods without symptoms. | 396
+# Numbers
+- About 50% of blind people have it. It is rare in people who can see. | 396
+
+= dsm5-2013-c15-shift-work-type
+@ Shift Work Type | 307.45 (G47.26) | 397–398
+# Key facts
+- Regular work outside 8 A.M. to 6 P.M., above all at night. | 397
+- Sleepiness at work and poor sleep at home, both lasting. It usually clears after a return to day work. | 397
+# Numbers and course
+- About 5%–10% of night workers. More common after the age of 50. | 397
+# Remember
+- Risk of accidents at work and on the way home. | 398
+- In bipolar disorder, missed nights of sleep can set off mania. | 398
+
+= dsm5-2013-c15-parasomnias
+@ Parasomnias |  | 399–410
+# Key ideas
+- Abnormal behavior, experiences or body events in connection with sleep. | 399
+- Sleep and waking can mix: it is not "either asleep or awake" for the whole brain. | 399
+# Two to compare
+- NREM arousal disorders (sleepwalking, sleep terrors): first third of the night, no dream story. | 399
+- REM sleep behavior disorder: the person acts out dreams, later in the night. | 407
 
 = dsm5-2013-c15-non-rapid-eye-movement-sleep-arousal-disorders
 @ Non-Rapid Eye Movement Sleep Arousal Disorders | 307.46 (F51.3, F51.4) | 399–404
@@ -1244,6 +1693,66 @@
 - B. At least 3 times per week for at least 3 months. | 410R
 # Numbers and course
 - 2%–7.2%. Onset is typically in the second or third decade. | 411
+
+= dsm5-2013-c15-substance-medication-induced-sleep-disorder
+@ Substance/Medication-Induced Sleep Disorder | Depends on the substance (table on p. 415) | 413–420
+# Criteria
+- A. A prominent and severe sleep disturbance. | 413
+- B. It began during or soon after intoxication, withdrawal or use of a medicine that can cause it. | 414R
+- C–E. Not an independent sleep disorder, not only during delirium, and with distress or impairment. | 414
+# Specify
+- Insomnia, daytime sleepiness, parasomnia or mixed type. | 414
+- Onset during intoxication, or during discontinuation or withdrawal. | 414
+# Typical effects
+- Alcohol: first sleepy, with more deep sleep and less REM sleep; later restless sleep with vivid dreams. | 417
+- Caffeine: insomnia that grows with the dose. | 417
+- Cannabis: more slow-wave sleep and less REM sleep. Bad dreams in withdrawal. | 417
+- Opioids: sleepiness at first, later insomnia. They make sleep apnea worse. | 417
+
+= dsm5-2013-c15-other-specified-insomnia-disorder
+@ Other Specified Insomnia Disorder | 780.52 (G47.09) | 420
+# When to use it
+- There are symptoms of insomnia disorder with distress or impairment, but the full criteria are not met. | 420
+- The clinician writes down the reason. | 420
+# Examples
+- Brief insomnia disorder: less than 3 months. | 420
+- Only nonrestorative sleep: the person sleeps, but does not feel rested. | 420
+
+= dsm5-2013-c15-unspecified-insomnia-disorder
+@ Unspecified Insomnia Disorder | 780.52 (G47.00) | 420
+# When to use it
+- There are symptoms of insomnia disorder with distress or impairment, but the full criteria are not met. | 420
+- The clinician does not give the reason, for example because information is missing. | 420
+
+= dsm5-2013-c15-other-specified-hypersomnolence-disorder
+@ Other Specified Hypersomnolence Disorder | 780.54 (G47.19) | 421
+# When to use it
+- There are symptoms of hypersomnolence disorder with distress or impairment, but the full criteria are not met. | 421
+- The clinician writes down the reason. | 421
+# Example
+- Short periods of hypersomnolence, as in Kleine-Levin syndrome. | 421
+
+= dsm5-2013-c15-unspecified-hypersomnolence-disorder
+@ Unspecified Hypersomnolence Disorder | 780.54 (G47.10) | 421
+# When to use it
+- There are symptoms of hypersomnolence disorder with distress or impairment, but the full criteria are not met. | 421
+- The clinician does not give the reason, for example because information is missing. | 421
+
+= dsm5-2013-c15-other-specified-sleep-wake-disorder
+@ Other Specified Sleep-Wake Disorder | 780.59 (G47.8) | 421
+# When to use it
+- There are symptoms of a sleep-wake disorder with distress or impairment, but no disorder of this group fits fully. | 421
+- The clinician writes down the reason. | 421
+# Example
+- Repeated waking from REM sleep without polysomnography or a history of Parkinson's disease. | 421
+# Remember
+- Only when the insomnia and hypersomnolence versions do not fit. | 421
+
+= dsm5-2013-c15-unspecified-sleep-wake-disorder
+@ Unspecified Sleep-Wake Disorder | 780.59 (G47.9) | 422
+# When to use it
+- There are symptoms of a sleep-wake disorder with distress or impairment, but no disorder of this group fits fully. | 422
+- The clinician does not give the reason, for example because information is missing. | 422
 
 = dsm5-2013-c16-delayed-ejaculation
 @ Delayed Ejaculation | 302.74 (F52.32) | 424–426
@@ -1292,6 +1801,33 @@
 # Numbers and course
 - 20%–30% of men aged 18–70 report concern; with the new definition only 1%–3% would be diagnosed. | 444
 
+= dsm5-2013-c16-substance-medication-induced-sexual-dysfunction
+@ Substance/Medication-Induced Sexual Dysfunction | Depends on the substance (table on p. 447) | 446–450
+# Criteria
+- A. A significant disturbance in sexual function. | 446
+- B. It began during or soon after intoxication, withdrawal or use of a medicine that can cause it. | 446R
+- C–E. Not an independent sexual dysfunction, not only during delirium, and with distress. | 446
+# Common causes
+- Antidepressants: most often problems with orgasm or ejaculation. They can start after only 8 days. | 449
+- Antipsychotics: about 50% of users have sexual side effects. | 449R
+- Alcohol, opioids, sedatives and stimulants. | 448R
+# Remember
+- The key is timing: start, higher dose or stopping of the substance. | 448
+
+= dsm5-2013-c16-other-specified-sexual-dysfunction
+@ Other Specified Sexual Dysfunction | 302.79 (F52.8) | 450
+# When to use it
+- There are symptoms of a sexual dysfunction with distress or impairment, but no disorder of this group fits fully. | 450
+- The clinician writes down the reason. | 450
+# Example
+- Sexual aversion. | 450
+
+= dsm5-2013-c16-unspecified-sexual-dysfunction
+@ Unspecified Sexual Dysfunction | 302.70 (F52.9) | 450
+# When to use it
+- There are symptoms of a sexual dysfunction with distress or impairment, but no disorder of this group fits fully. | 450
+- The clinician does not give the reason, for example because information is missing. | 450
+
 = dsm5-2013-c17-gender-dysplioria
 @ Gender Dysphoria | 302.6 (F64.2) children; 302.85 (F64.1) adults | 451–459
 # Criteria
@@ -1300,6 +1836,20 @@
 - B. Clinically significant distress or impairment. | 453R
 # Remember
 - The focus is on the distress (dysphoria), not on identity itself. The name replaces "gender identity disorder". | 451
+
+= dsm5-2013-c17-other-specified-gender-dysphoria
+@ Other Specified Gender Dysphoria | 302.6 (F64.8) | 459
+# When to use it
+- There are symptoms of gender dysphoria with distress or impairment, but the full criteria are not met. | 459
+- The clinician writes down the reason. | 459
+# Example
+- Brief gender dysphoria: the symptoms have lasted less than 6 months. | 459R
+
+= dsm5-2013-c17-unspecified-gender-dysphoria
+@ Unspecified Gender Dysphoria | 302.6 (F64.9) | 459
+# When to use it
+- There are symptoms of gender dysphoria with distress or impairment, but the full criteria are not met. | 459
+- The clinician does not give the reason, for example because information is missing. | 459
 
 = dsm5-2013-c18-oppositional-defiant-disorder
 @ Oppositional Defiant Disorder | ODD; 313.81 (F91.3) | 462–466
@@ -1336,6 +1886,12 @@
 # Numbers and course
 - 1-year prevalence from 2% to more than 10%, median 4%. Higher in males. | 473
 
+= dsm5-2013-c18-antisocial-personality-disorder
+@ Antisocial Personality Disorder | 301.7 (F60.2) | 476
+# Remember
+- It is listed in two chapters, because it is close to conduct disorder and to substance use disorders. | 476
+- Its criteria are in the chapter on personality disorders. | 476
+
 = dsm5-2013-c18-pyromania
 @ Pyromania | 312.33 (F63.1) | 476–477
 # Criteria
@@ -1347,6 +1903,29 @@
 - Recurrent failure to resist stealing objects that are not needed, with tension before and pleasure or relief at the theft. | 478R
 # Numbers and course
 - 0.3%–0.6% of the population; females to males 3:1. | 478
+
+= dsm5-2013-c18-other-specified-disruptive-impulse-control-and-conduct-disorder
+@ Other Specified Disruptive, Impulse-Control, and Conduct Disorder | 312.89 (F91.8) | 479
+# When to use it
+- There are symptoms of a disruptive, impulse-control or conduct disorder with distress or impairment, but no disorder of this group fits fully. | 479
+- The clinician writes down the reason. | 479
+# Example
+- Repeated outbursts that are not frequent enough for intermittent explosive disorder. | 479
+
+= dsm5-2013-c18-unspecified-disruptive-impulse-control-and-conduct-disorder
+@ Unspecified Disruptive, Impulse-Control, and Conduct Disorder | 312.9 (F91.9) | 480
+# When to use it
+- There are symptoms of a disruptive, impulse-control or conduct disorder with distress or impairment, but no disorder of this group fits fully. | 480
+- The clinician does not give the reason, for example because information is missing. | 480
+
+= dsm5-2013-c19-substance-related-disorders
+@ Substance-Related Disorders |  | 483–585
+# Two groups
+- Substance use disorders: the person keeps using although it causes serious problems. | 483
+- Substance-induced disorders: intoxication, withdrawal, and mental disorders caused by a substance. | 485
+# Remember
+- All the drugs act directly on the reward system of the brain. | 481
+- There are 10 classes of substances. Gambling disorder is in the same chapter, without a substance. | 481
 
 = dsm5-2013-c19-substance-use-disorders
 @ Substance Use Disorders | 10 classes of drugs | 483–485
@@ -1372,6 +1951,11 @@
 - Faster routes (intravenous, smoking, snorting) give stronger intoxication. | 486
 - Short-acting substances have a higher potential for withdrawal; longer-acting ones have a longer withdrawal. | 486
 
+= dsm5-2013-c19-alcohol-related-disorders
+@ Alcohol-Related Disorders |  | 490–503
+# What belongs here
+- Alcohol use disorder, intoxication, withdrawal, other alcohol-induced disorders and the unspecified form. | 490
+
 = dsm5-2013-c19-alcohol-use-disorder
 @ Alcohol Use Disorder | AUD | 490–497
 # Criteria
@@ -1394,6 +1978,28 @@
 # Numbers and course
 - Usually lasts 4–5 days. | 501
 
+= dsm5-2013-c19-other-alcohol-induced-disorders
+@ Other Alcohol-Induced Disorders |  | 502–503
+# Which disorders
+- Psychotic, bipolar, depressive, anxiety and sleep disorders, sexual dysfunction and neurocognitive disorder. | 502
+- Delirium can occur in intoxication and in withdrawal. | 502
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 502
+- They look like the independent disorder, but they usually clear without formal treatment within days to weeks. | 502R
+- To be counted as alcohol-induced, they should not last much longer than about 1 month after drinking stops. | 502R
+
+= dsm5-2013-c19-unspecified-alcohol-related-disorder
+@ Unspecified Alcohol-Related Disorder | 291.9 (F10.99) | 503
+# When to use it
+- Alcohol-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 503
+
+= dsm5-2013-c19-caffeine-related-disorders
+@ Caffeine-Related Disorders |  | 503–509
+# What belongs here
+- Caffeine intoxication, withdrawal, other caffeine-induced disorders and the unspecified form. | 503
+# Remember
+- Caffeine use disorder is not an official diagnosis. It is a condition for further study. | 792
+
 = dsm5-2013-c19-caffeine-intoxication
 @ Caffeine Intoxication | 305.90 (F15.929) | 503–506
 # Criteria
@@ -1403,6 +2009,23 @@
 @ Caffeine Withdrawal | 292.0 (F15.93) | 506–508
 # Criteria
 - Three or more within 24 hours: headache, marked fatigue, dysphoric mood, difficulty concentrating, flu-like symptoms. | 506R
+
+= dsm5-2013-c19-other-caffeine-induced-disorders
+@ Other Caffeine-Induced Disorders |  | 508
+# Which disorders
+- Caffeine-induced anxiety disorder and sleep disorder. | 508
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 508
+
+= dsm5-2013-c19-unspecified-caffeine-related-disorder
+@ Unspecified Caffeine-Related Disorder | 292.9 (F15.99) | 509
+# When to use it
+- Caffeine-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 509
+
+= dsm5-2013-c19-cannabis-related-disorders
+@ Cannabis-Related Disorders |  | 509–519
+# What belongs here
+- Cannabis use disorder, intoxication, withdrawal, other cannabis-induced disorders and the unspecified form. | 509
 
 = dsm5-2013-c19-cannabis-use-disorder
 @ Cannabis Use Disorder | | 509–515
@@ -1419,6 +2042,166 @@
 # Criteria
 - Three or more within about 1 week: irritability, anxiety, sleep difficulty, decreased appetite, restlessness, depressed mood, physical symptoms. | 518R
 
+= dsm5-2013-c19-other-cannabis-induced-disorders
+@ Other Cannabis-Induced Disorders |  | 519
+# Which disorders
+- Cannabis-induced psychotic, anxiety and sleep disorders. | 519
+- Delirium is described in the chapter on neurocognitive disorders. | 519
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 519
+
+= dsm5-2013-c19-unspecified-cannabis-related-disorder
+@ Unspecified Cannabis-Related Disorder | 292.9 (F12.99) | 519
+# When to use it
+- Cannabis-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 519
+
+= dsm5-2013-c19-hallucinogen-related-disorders
+@ Hallucinogen-Related Disorders |  | 520–533
+# Two groups
+- Phencyclidine (PCP, "angel dust") and similar drugs such as ketamine. | 521
+- Other hallucinogens: LSD, MDMA (ecstasy), psilocybin, mescaline, DMT and salvia. | 524
+# Remember
+- No withdrawal diagnosis exists for either group. | 484
+- Cannabis is not in this group. | 524
+
+= dsm5-2013-c19-phencyclidine-use-disorder
+@ Phencyclidine Use Disorder | PCP | 520–523
+# Criteria
+- At least 2 of the substance use criteria within 12 months. Withdrawal is not one of them. | 520
+# Key facts
+- Developed as dissociative anesthetics in the 1950s, sold as street drugs in the 1960s. | 521
+- Low dose: the person feels separated from mind and body. High dose: stupor and coma. | 521
+- The main effects last a few hours, but the drug stays in the body for 8 days or longer. | 521
+- It can set off a lasting psychosis that looks like schizophrenia. | 521
+# Numbers
+- About 2.5% of people report that they have ever used it. | 522
+
+= dsm5-2013-c19-other-hallucinogen-use-disorder
+@ Other Hallucinogen Use Disorder |  | 523–527
+# Criteria
+- At least 2 of the substance use criteria within 12 months. Withdrawal is not one of them. | 523R
+# Key facts
+- Groups: phenylalkylamines (mescaline, MDMA), indoleamines (psilocybin, DMT), ergolines (LSD). | 524
+# Numbers
+- One of the rarest substance use disorders: 0.5% at ages 12–17 and 0.1% in adults. | 525R
+
+= dsm5-2013-c19-phencyclidine-intoxication
+@ Phencyclidine Intoxication | 292.89 | 527–529
+# Criteria
+- Problem behavior after recent use: fighting, impulsive acts, agitation, poor judgment. | 527R
+- Two or more within 1 hour: nystagmus (also vertical), high blood pressure or fast pulse, less feeling of pain, ataxia, slurred speech, stiff muscles, seizures or coma, sensitive hearing. | 527R
+# Remember
+- Vertical nystagmus and feeling little pain are typical clues. | 527R
+- It can be found in the urine for up to 8 days. | 528
+
+= dsm5-2013-c19-other-hallucinogen-intoxication
+@ Other Hallucinogen Intoxication | 292.89 | 529–530
+# Criteria
+- Strong anxiety or depression, ideas of reference, fear of "losing one's mind", paranoid ideas or poor judgment. | 529R
+- Changes in perception while fully awake: stronger senses, illusions, hallucinations, synesthesias, depersonalization. | 529R
+- Two or more: wide pupils, fast pulse, sweating, palpitations, blurred vision, tremor, poor coordination. | 529R
+# Numbers and course
+- Salvia works for minutes; LSD and MDMA for several hours or longer. | 529
+
+= dsm5-2013-c19-hallucinogen-persisting-perception-disorder
+@ Hallucinogen Persisting Perception Disorder | HPPD; 292.89 (F16.983) | 531–532
+# Criteria
+- A. After use has stopped, the perceptual symptoms of the intoxication come back while the person is sober. | 531R
+- B–C. They cause distress or impairment and have no other medical or mental explanation. | 531R
+# Typical symptoms
+- Flashes of color, trails behind moving objects, halos, afterimages, things that look too big or too small. | 531R
+# Remember
+- Mostly after LSD. It can occur after only a few uses. | 531R
+- It can last for weeks, months or years. Reality testing stays intact. | 532
+
+= dsm5-2013-c19-other-phencyclidine-induced-disorders
+@ Other Phencyclidine-Induced Disorders |  | 532
+# Which disorders
+- Phencyclidine-induced psychotic, bipolar, depressive and anxiety disorders. | 532
+- Delirium is described in the chapter on neurocognitive disorders. | 532
+# Remember
+- Diagnose them instead of intoxication only when the symptoms need treatment of their own. | 532
+
+= dsm5-2013-c19-other-hallucinogen-induced-disorders
+@ Other Hallucinogen-Induced Disorders |  | 532
+# Which disorders
+- Hallucinogen-induced psychotic, bipolar, depressive and anxiety disorders. | 532
+- Delirium is described in the chapter on neurocognitive disorders. | 532
+# Remember
+- Diagnose them instead of intoxication only when the symptoms need treatment of their own. | 532
+
+= dsm5-2013-c19-unspecified-phencyclidine-related-disorder
+@ Unspecified Phencyclidine-Related Disorder | 292.9 (F16.99) | 533
+# When to use it
+- Phencyclidine-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 533
+
+= dsm5-2013-c19-unspecified-hallucinogen-related-disorder
+@ Unspecified Hallucinogen-Related Disorder | 292.9 (F16.99) | 533
+# When to use it
+- Hallucinogen-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 533
+
+= dsm5-2013-c19-inhalant-related-disorders
+@ Inhalant-Related Disorders |  | 533–540
+# What belongs here
+- Inhalant use disorder, intoxication, other inhalant-induced disorders and the unspecified form. | 533
+# Remember
+- There is no diagnosis of inhalant withdrawal. | 484
+
+= dsm5-2013-c19-inhalant-use-disorder
+@ Inhalant Use Disorder |  | 533–538
+# Criteria
+- At least 2 of the substance use criteria within 12 months. Withdrawal is not one of them. | 533
+- The substances are volatile hydrocarbons, as in glue, shoe polish, gasoline and spray paint. | 536R
+# Numbers and course
+- 12-month prevalence about 0.4% at ages 12–17. It is rare before puberty and uncommon in adults. | 536R
+- It usually ends in early adulthood. | 536R
+# Risks
+- "Sudden sniffing death" from a heart rhythm problem. It can happen at the first use. | 537R
+
+= dsm5-2013-c19-inhalant-intoxication
+@ Inhalant Intoxication | 292.89 | 538–540
+# Criteria
+- Problem behavior during or soon after use: fighting, apathy, poor judgment. | 538R
+- Two or more of 13 signs, such as dizziness, nystagmus, slurred speech, unsteady gait, lethargy, tremor, blurred vision, euphoria, stupor or coma. | 538R
+# Risks
+- Breathing from a bag over the head can lead to unconsciousness and death. | 539
+# Remember
+- It lasts only a short time. Repeated use can leave lasting medical and neurological damage. | 539
+
+= dsm5-2013-c19-other-inhalant-induced-disorders
+@ Other Inhalant-Induced Disorders |  | 540
+# Which disorders
+- Inhalant-induced psychotic, depressive, anxiety and neurocognitive disorders. | 540
+- Delirium is described in the chapter on neurocognitive disorders. | 540
+# Remember
+- Diagnose them instead of intoxication only when the symptoms need treatment of their own. | 540
+
+= dsm5-2013-c19-unspecified-inhalant-related-disorder
+@ Unspecified Inhalant-Related Disorder | 292.9 (F18.99) | 540
+# When to use it
+- Inhalant-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 540
+
+= dsm5-2013-c19-opioid-related-disorders
+@ Opioid-Related Disorders |  | 540–550
+# What belongs here
+- Opioid use disorder, intoxication, withdrawal, other opioid-induced disorders and the unspecified form. | 540
+# Two to compare
+- Intoxication: small pupils, drowsiness, slurred speech. | 546R
+- Withdrawal: wide pupils, runny nose, goose bumps, yawning, muscle aches, diarrhea. | 547R
+
+= dsm5-2013-c19-opioid-use-disorder
+@ Opioid Use Disorder |  | 541–546
+# Criteria
+- At least 2 of the 11 substance use criteria within 12 months. | 541
+- Tolerance and withdrawal do not count when opioids are taken only as prescribed. | 541R
+# Numbers and course
+- 12-month prevalence about 0.37% in adults in the United States. | 543R
+- It often begins in the late teens or early 20s, and relapse is common. | 543R
+- About 20%–30% reach long-term abstinence. Up to 2% die per year. | 543
+- "Maturing out": it becomes less common after the age of 40. | 543R
+# Risks
+- HIV, hepatitis C and other infections from injecting, and death from overdose. | 544
+
 = dsm5-2013-c19-opioid-intoxication
 @ Opioid Intoxication | 292.89 (F11.x29) | 546–547
 # Criteria
@@ -1428,6 +2211,95 @@
 @ Opioid Withdrawal | 292.0 (F11.23) | 547–549
 # Criteria
 - Three or more: dysphoric mood, nausea, muscle aches, lacrimation or rhinorrhea, dilated pupils, diarrhea, yawning, fever, insomnia. | 548
+
+= dsm5-2013-c19-other-opioid-induced-disorders
+@ Other Opioid-Induced Disorders |  | 549
+# Which disorders
+- Opioid-induced depressive, anxiety and sleep disorders, and sexual dysfunction. | 549
+- Delirium is described in the chapter on neurocognitive disorders. | 549
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 549
+
+= dsm5-2013-c19-unspecified-opioid-related-disorder
+@ Unspecified Opioid-Related Disorder | 292.9 (F11.99) | 550
+# When to use it
+- Opioid-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 550
+
+= dsm5-2013-c19-sedative-hypnotic-or-anxiolytic-related-disorders
+@ Sedative-, Hypnotic-, or Anxiolytic-Related Disorders |  | 550–560
+# What belongs here
+- Use disorder, intoxication, withdrawal, other induced disorders and the unspecified form. | 550
+- The substances: benzodiazepines and similar drugs, barbiturates and other sleeping pills. | 552
+# Remember
+- They calm the brain as alcohol does. Intoxication and withdrawal look like those of alcohol. | 556
+
+= dsm5-2013-c19-sedative-hypnotic-or-anxiolytic-use-disorder
+@ Sedative, Hypnotic, or Anxiolytic Use Disorder |  | 550–556
+# Criteria
+- At least 2 of the 11 substance use criteria within 12 months. | 550
+- Tolerance and withdrawal do not count when the medicine is taken as prescribed. | 551
+# Numbers and course
+- 12-month prevalence about 0.3% at ages 12–17 and 0.2% in adults. | 553R
+- Two paths: young people who use it at parties, and patients who slowly raise a prescribed dose. | 553R
+# Risks
+- Tolerance to the calming effect grows faster than tolerance to the effect on breathing, so a rising dose can stop the breathing. | 554
+- Older people: memory problems and falls, even at normal doses. | 555R
+
+= dsm5-2013-c19-sedative-hypnotic-or-anxiolytic-intoxication
+@ Sedative, Hypnotic, or Anxiolytic Intoxication | 292.89 | 556–557
+# Criteria
+- Problem behavior after recent use: inappropriate sexual or aggressive behavior, mood swings, poor judgment. | 556R
+- One or more: slurred speech, incoordination, unsteady gait, nystagmus, poor attention or memory, stupor or coma. | 556R
+# Remember
+- Memory loss for what happened is a main sign, like a "blackout". | 556
+- Alcohol makes the effect much stronger. | 557
+# Tell it apart from
+- Alcohol intoxication: the same picture, but with the smell of alcohol. | 557
+
+= dsm5-2013-c19-sedative-hypnotic-or-anxiolytic-withdrawal
+@ Sedative, Hypnotic, or Anxiolytic Withdrawal | 292.0 (F13.239) | 557–560
+# Criteria
+- Two or more within hours to a few days: sweating or pulse over 100, hand tremor, insomnia, nausea or vomiting, short hallucinations or illusions, agitation, anxiety, grand mal seizures. | 557R
+# Numbers and course
+- Without treatment, as many as 20%–30% may have a seizure. | 558
+- Short-acting drugs: it begins within hours. Long-acting drugs such as diazepam: it may take more than a week. | 559
+# Remember
+- The signs are almost the same as in alcohol withdrawal. | 558
+- Withdrawal delirium can be life-threatening. | 559R
+
+= dsm5-2013-c19-other-sedative-hypnotic-or-anxiolytic-induced-disorders
+@ Other Sedative-, Hypnotic-, or Anxiolytic-Induced Disorders |  | 560
+# Which disorders
+- Psychotic, bipolar, depressive, anxiety, sleep and neurocognitive disorders, and sexual dysfunction. | 560
+- Delirium is described in the chapter on neurocognitive disorders. | 560
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 560
+
+= dsm5-2013-c19-unspecified-sedative-hypnotic-or-anxiolytic-related-disorder
+@ Unspecified Sedative-, Hypnotic-, or Anxiolytic-Related Disorder | 292.9 (F13.99) | 560
+# When to use it
+- Sedative-, hypnotic- or anxiolytic-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 560
+
+= dsm5-2013-c19-stimulant-related-disorders
+@ Stimulant-Related Disorders |  | 561–570
+# What belongs here
+- Stimulant use disorder, intoxication, withdrawal, other stimulant-induced disorders and the unspecified form. | 561
+- The substances: amphetamine-type stimulants, cocaine and similar drugs. | 561
+# Two to compare
+- Intoxication: wide pupils, fast pulse, high blood pressure, euphoria. | 567R
+- Withdrawal: low mood with fatigue, vivid bad dreams, much sleep and more appetite. | 569R
+
+= dsm5-2013-c19-stimulant-use-disorder
+@ Stimulant Use Disorder |  | 561–567
+# Criteria
+- At least 2 of the 11 substance use criteria within 12 months. | 561
+- Tolerance and withdrawal do not count when the medicine is taken as prescribed, for example for ADHD. | 562
+# Numbers and course
+- Amphetamine-type: 12-month prevalence 0.2% at ages 12–17 and 0.2% in adults. | 564
+- Cocaine: 0.2% at ages 12–17 and 0.3% in adults. More common in men. | 564
+- Smoking and injecting lead to severe use fast, within weeks to months. | 565R
+# Risks
+- Heart attack, stroke, seizures, "meth mouth", and damage to the nasal septum from snorting. | 566R
 
 = dsm5-2013-c19-stimulant-intoxication
 @ Stimulant Intoxication | | 567–569
@@ -1439,10 +2311,105 @@
 # Criteria
 - Dysphoric mood with 2 or more: fatigue, vivid unpleasant dreams, insomnia or hypersomnia, increased appetite, psychomotor retardation or agitation. | 569
 
+= dsm5-2013-c19-other-stimulant-induced-disorders
+@ Other Stimulant-Induced Disorders |  | 570
+# Which disorders
+- Stimulant-induced psychotic, bipolar, depressive, anxiety, obsessive-compulsive and sleep disorders, and sexual dysfunction. | 570
+- Delirium is described in the chapter on neurocognitive disorders. | 570
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 570
+
+= dsm5-2013-c19-unspecified-stimulant-related-disorder
+@ Unspecified Stimulant-Related Disorder | 292.9 (F15.99); cocaine F14.99 | 570
+# When to use it
+- Stimulant-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 570
+
+= dsm5-2013-c19-tobacco-related-disorders
+@ Tobacco-Related Disorders |  | 571–577
+# What belongs here
+- Tobacco use disorder, withdrawal, tobacco-induced sleep disorder and the unspecified form. | 571
+# Remember
+- There is no diagnosis of tobacco intoxication. | 482
+
+= dsm5-2013-c19-tobacco-use-disorder
+@ Tobacco Use Disorder |  | 571–574
+# Criteria
+- At least 2 of the 11 substance use criteria within 12 months. | 571
+# Clues
+- Smoking within 30 minutes after waking up, smoking every day, and waking at night to smoke. | 573
+# Numbers and course
+- 12-month prevalence of nicotine dependence (DSM-IV) is 13% of adults in the United States. | 573R
+- More than 80% try to stop. 60% relapse within 1 week, and fewer than 5% stay abstinent for life. | 573
+- After several attempts, about one-half do stop in the end. | 573
+# Risks
+- One-half of the smokers who do not stop die early from a tobacco-related illness. | 574
+
 = dsm5-2013-c19-tobacco-withdrawal
 @ Tobacco Withdrawal | 292.0 (F17.203) | 575–576
 # Criteria
 - Four or more within 24 hours: irritability, anxiety, difficulty concentrating, increased appetite, restlessness, depressed mood, insomnia. | 575
+
+= dsm5-2013-c19-other-tobacco-induced-disorders
+@ Other Tobacco-Induced Disorders |  | 576
+# Which disorders
+- Only tobacco-induced sleep disorder. It is described in the chapter on sleep. | 576
+
+= dsm5-2013-c19-unspecified-tobacco-related-disorder
+@ Unspecified Tobacco-Related Disorder | 292.9 (F17.209) | 577
+# When to use it
+- Tobacco-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 577
+
+= dsm5-2013-c19-other-or-unknown-substance-related-disorders
+@ Other (or Unknown) Substance-Related Disorders |  | 577–585
+# What belongs here
+- Substances that fit none of the other nine classes, such as anabolic steroids, nitrous oxide and some medicines. | 578
+- Also cases in which the substance is not known. | 578
+
+= dsm5-2013-c19-other-or-unknown-substance-use-disorder
+@ Other (or Unknown) Substance Use Disorder |  | 577–580
+# Criteria
+- At least 2 of the 11 substance use criteria within 12 months. | 577
+# Examples
+- Anabolic steroids, anti-inflammatory drugs, antiparkinson drugs, nitrous oxide, betel nut, kava. | 579
+# Remember
+- When the substance is identified later, the diagnosis is changed to the right class. | 580
+
+= dsm5-2013-c19-other-or-unknown-substance-intoxication
+@ Other (or Unknown) Substance Intoxication | 292.89 | 581–582
+# Criteria
+- Reversible changes in behavior or mind, typical for the substance, during or soon after use. | 581R
+# Numbers and course
+- Fastest when inhaled or injected, slower when swallowed. Most effects end within hours to a few days. | 582
+# Remember
+- MPTP, a by-product of an illegal opioid, leaves lasting parkinsonism. | 582
+
+= dsm5-2013-c19-other-or-unknown-substance-withdrawal
+@ Other (or Unknown) Substance Withdrawal | 292.0 (F19.239) | 583–584
+# Criteria
+- A typical syndrome soon after stopping or reducing heavy, long use, with distress or impairment. | 583R
+# Numbers and course
+- From mild discomfort to life-threatening, depending on the drug. It fades over days, weeks or months. | 583
+
+= dsm5-2013-c19-other-or-unknown-substance-induced-disorders
+@ Other (or Unknown) Substance-Induced Disorders |  | 584
+# Which disorders
+- Psychotic, bipolar, depressive, anxiety, obsessive-compulsive, sleep and neurocognitive disorders, and sexual dysfunction. | 584
+- Delirium is described in the chapter on neurocognitive disorders. | 584
+# Remember
+- Diagnose them instead of intoxication or withdrawal only when the symptoms need treatment of their own. | 584
+
+= dsm5-2013-c19-unspecified-other-or-unknown-substance-related-disorder
+@ Unspecified Other (or Unknown) Substance-Related Disorder | 292.9 (F19.99) | 585
+# When to use it
+- Other (or unknown) substance-related symptoms with distress or impairment, but no specific disorder of this chapter fits fully. | 585
+
+= dsm5-2013-c19-non-substance-related-disorders
+@ Non-Substance-Related Disorders |  | 585–589
+# What belongs here
+- Only gambling disorder. It is the first addiction in the DSM without a substance. | 585
+# Remember
+- Gambling was added because it acts on the brain's reward system as drugs do. | 481
+- Internet gaming is not included. It is a condition for further study. | 481
 
 = dsm5-2013-c19-gambling-disorder
 @ Gambling Disorder | 312.31 (F63.0) | 585–589
@@ -1471,6 +2438,32 @@
 - Up to 40% of hospitalized people with delirium die within a year of diagnosis. | 601
 # Tell it apart from
 - Dementia: slow onset and attention mostly kept at first. Delirium: acute onset with disturbed attention. | 601
+
+= dsm5-2013-c20-other-specified-delirium
+@ Other Specified Delirium | 780.09 (R41.0) | 602
+# When to use it
+- There are symptoms of delirium with distress or impairment, but the full criteria are not met. | 602
+- The clinician writes down the reason. | 602
+# Example
+- Attenuated delirium syndrome: milder problems, or only some of the criteria are met. | 602R
+
+= dsm5-2013-c20-unspecified-delirium
+@ Unspecified Delirium | 780.09 (R41.0) | 602
+# When to use it
+- There are symptoms of delirium with distress or impairment, but the full criteria are not met. | 602
+- The clinician does not give the reason, for example in an emergency room with too little information. | 602
+
+= dsm5-2013-c20-major-and-mild-neurocognitive-disorders
+@ Major and Mild Neurocognitive Disorders | NCD | 602–643
+# Major or mild?
+- Major: large decline, and the person needs help in daily life, for example with bills or medicines. | 602R
+- Mild: small decline, and the person stays independent with more effort or tricks. | 605
+- Neither occurs only during delirium. | 602R
+# Causes (subtypes)
+- Alzheimer's, frontotemporal, Lewy body, vascular, traumatic brain injury. | 603
+- Substances, HIV, prion, Parkinson's, Huntington's, another medical condition, several causes, unspecified. | 603
+# Remember
+- The term dementia may still be used for the major forms. | 591
 
 = dsm5-2013-c20-major-neurocognitive-disorder
 @ Major Neurocognitive Disorder | NCD; dementia | 602–611
@@ -1531,6 +2524,115 @@
 - Second most common cause of NCD after Alzheimer's disease. | 622
 - Typically acute stepwise decline. | 623
 
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-traumatic-brain-injury
+@ Major or Mild Neurocognitive Disorder Due to Traumatic Brain Injury | TBI | 624–627
+# Criteria
+- A. Criteria for a major or mild neurocognitive disorder are met. | 624
+- B. Injury to the brain with 1 or more: loss of consciousness, posttraumatic amnesia, confusion, neurological signs. | 624R
+- C. It begins right after the injury, or after waking up, and lasts beyond the acute period. | 624
+# How severe is the injury?
+- Mild: unconscious under 30 minutes, amnesia under 24 hours, Glasgow Coma Scale 13–15. | 626
+- Moderate: 30 minutes to 24 hours, amnesia 24 hours to 7 days, scale 9–12. | 626
+- Severe: more than 24 hours, amnesia more than 7 days, scale 3–8. | 626
+# Numbers and course
+- About 2% of people in the United States live with a disability from a brain injury. Men: 59% of the injuries. | 625
+- Falls are the most common cause, then traffic accidents. | 626
+- After mild injury, symptoms usually clear within days to weeks, completely by 3 months. | 626R
+# Remember
+- Rate the cognitive disorder, not the injury: the two can differ in severity. | 625
+
+= dsm5-2013-c20-substance-medication-induced-major-or-mild-neurocognitive-disorder
+@ Substance/Medication-Induced Major or Mild Neurocognitive Disorder | Depends on the substance (table on p. 628) | 627–632
+# Criteria
+- B. The impairment lasts longer than intoxication and acute withdrawal. | 627R
+- C–D. The substance can cause it, and the timing fits the use and the abstinence. | 627R
+# Which substance does what
+- Alcohol: executive functions, memory and learning. | 630R
+- Alcohol, amnestic-confabulatory type (Korsakoff's): severe memory loss and made-up memories. | 630R
+- Sedatives: memory more than other abilities. | 630R
+- Methamphetamine: can look like vascular disorder, because it damages blood vessels. | 630R
+# Numbers and course
+- Alcohol: mild disorder in about 30%–40% in the first 2 months after stopping. | 630R
+- It is more likely to stay when heavy use goes on after the age of 50. | 631
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-hiv-infection
+@ Major or Mild Neurocognitive Disorder Due to HIV Infection |  | 632–634
+# Criteria
+- A–B. Major or mild neurocognitive disorder, and HIV infection is documented. | 632R
+- C. Not better explained by another brain disease, such as cryptococcal meningitis. | 632R
+# Typical picture
+- "Subcortical": slow thinking and weak executive functions. New learning is hard, recall of old learning is less affected. | 632R
+- Aphasia and other language problems are uncommon. | 632R
+# Numbers and course
+- About 25% of people with HIV have the mild form, fewer than 5% the major form. | 633
+- It can improve, stay the same, go up and down, or slowly get worse. | 633R
+- HIV treatment has made the severe form much rarer, but not the mild form. | 633
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-prion-disease
+@ Major or Mild Neurocognitive Disorder Due to Prion Disease |  | 634–636
+# Criteria
+- B. Insidious onset, and then fast progression. | 634R
+- C. Motor signs such as myoclonus or ataxia, or biomarker evidence. | 634R
+# Key facts
+- Creutzfeldt-Jakob disease (CJD) is the most common type. Variant CJD comes from "mad cow disease". | 635
+- Major impairment can develop within only 6 months. | 635
+- Certain proof is possible only by biopsy or autopsy. | 635
+# Clues
+- MRI with DWI, 14-3-3 or tau protein in the spinal fluid, triphasic waves in the EEG. | 635
+# Numbers
+- About 1–2 new cases of sporadic CJD per million people each year. Peak age about 67. | 635
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-parkinson-s-disease
+@ Major or Mild Neurocognitive Disorder Due to Parkinson’s Disease |  | 636–638
+# Criteria
+- B. Parkinson's disease is already established. | 636R
+- C. Insidious onset and gradual decline. | 636R
+- Probable: no sign of another cause, and Parkinson's disease clearly came first. Possible: only one of the two. | 636R
+# Numbers and course
+- As many as 75% of people with Parkinson's disease develop the major form. The mild form: about 27%. | 637
+- The mild form often comes early, the major form late. | 637
+# Tell it apart from
+- Lewy bodies: cognitive symptoms come before or together with the motor symptoms. In Parkinson's, motor symptoms come at least 1 year earlier. | 638
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-huntington-s-disease
+@ Major or Mild Neurocognitive Disorder Due to Huntington’s Disease |  | 638–641
+# Criteria
+- B. Insidious onset and gradual progression. | 638R
+- C. Huntington's disease is established, or there is a risk from family history or a genetic test. | 638R
+# Key facts
+- Executive functions suffer first, before learning and memory. | 639
+- Depression, irritability and apathy often come before the movements (chorea). | 639
+- Autosomal dominant: CAG repeats in the huntingtin gene on chromosome 4. With 36 or more, the disease always develops. | 640
+- Volume loss in the basal ganglia: caudate nucleus and putamen. | 640
+# Numbers and course
+- Diagnosis at about 40 years on average. Median survival about 15 years after the motor symptoms. | 639R
+- More repeats mean an earlier onset. Before the age of 20 it is the juvenile form. | 639R
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-another-medical-condition
+@ Major or Mild Neurocognitive Disorder Due to Another Medical Condition |  | 641–642
+# Criteria
+- B. Findings show that the disorder is the direct result of another medical condition. | 641R
+- C. Not better explained by another mental disorder or a specific type, such as Alzheimer's disease. | 641R
+# Causes to remember
+- Brain tumor, subdural hematoma, normal-pressure hydrocephalus. | 641
+- Low thyroid, low blood sugar, lack of thiamine or niacin. | 641
+- Neurosyphilis, lupus, liver or kidney failure, epilepsy, multiple sclerosis. | 641
+# Remember
+- When the cause can be treated, such as low thyroid, the thinking may improve. | 642
+
+= dsm5-2013-c20-major-or-mild-neurocognitive-disorder-due-to-multiple-etiologies
+@ Major or Mild Neurocognitive Disorder Due to Multiple Etiologies |  | 642–643
+# Criteria
+- B. Evidence for more than one cause, for example Alzheimer's disease and later vascular disease. Substances do not count here. | 642R
+- C. Not better explained by another mental disorder, and not only during delirium. | 642R
+# Remember
+- List every cause. Vascular disorder is listed in addition. | 642R
+
+= dsm5-2013-c20-unspecified-neurocognitive-disorder
+@ Unspecified Neurocognitive Disorder | 799.59 (R41.9) | 643
+# When to use it
+- A neurocognitive problem causes distress or impairment, but the cause cannot be found with enough certainty. | 643R
+
 = dsm5-2013-c21-general-personality-disorder
 @ General Personality Disorder | | 646–649
 # Criteria
@@ -1543,6 +2645,15 @@
 - Cluster B, dramatic, emotional or erratic: antisocial, borderline, histrionic, narcissistic. | 646
 - Cluster C, anxious or fearful: avoidant, dependent, obsessive-compulsive. | 646
 - Before age 18 the pattern must have been present for at least 1 year. Antisocial is never diagnosed before 18. | 647
+
+= dsm5-2013-c21-cluster-a-personality-disorders
+@ Cluster A Personality Disorders |  | 649–659
+# Odd or eccentric
+- Paranoid: distrust; other people's motives are seen as bad. | 645R
+- Schizoid: detached from relationships, shows little emotion. | 645R
+- Schizotypal: discomfort in close relationships, strange thinking and eccentric behavior. | 645R
+# Numbers
+- About 5.7% of people. | 646R
 
 = dsm5-2013-c21-paranoid-personality-disorder
 @ Paranoid Personality Disorder | 301.0 (F60.0) | 649–652
@@ -1570,6 +2681,16 @@
 - 0.6%–4.6% in community studies. Only a small proportion develop schizophrenia. | 657
 # Remember
 - Also listed in the schizophrenia spectrum chapter. | 90
+
+= dsm5-2013-c21-cluster-b-personality-disorders
+@ Cluster B Personality Disorders |  | 659–672
+# Dramatic, emotional or erratic
+- Antisocial: ignores and violates the rights of others. | 645R
+- Borderline: unstable relationships, self-image and emotions, and impulsive. | 645R
+- Histrionic: too emotional, seeks attention. | 645R
+- Narcissistic: grandiose, needs admiration, lacks empathy. | 645R
+# Numbers
+- About 1.5% of people. | 646R
 
 = dsm5-2013-c21-antisocial-personality-disorder
 @ Antisocial Personality Disorder | ASPD; 301.7 (F60.2) | 659–663
@@ -1604,6 +2725,15 @@
 # Numbers and course
 - 0%–6.2% in community samples. 50%–75% of those diagnosed are male. | 671
 
+= dsm5-2013-c21-cluster-c-personality-disorders
+@ Cluster C Personality Disorders |  | 672–682
+# Anxious or fearful
+- Avoidant: inhibited, feels not good enough, very sensitive to criticism. | 645R
+- Dependent: submissive and clinging, needs to be taken care of. | 645R
+- Obsessive-compulsive: order, perfectionism and control. | 645R
+# Numbers
+- About 6.0% of people: the most common cluster. Any personality disorder: 9.1%. | 646R
+
 = dsm5-2013-c21-avoidant-personality-disorder
 @ Avoidant Personality Disorder | 301.82 (F60.6) | 672–675
 # Criteria
@@ -1628,6 +2758,40 @@
 - 2.1%–7.9%, one of the most prevalent personality disorders. Diagnosed about twice as often in males. | 681
 # Tell it apart from
 - OCD: has true obsessions and compulsions. | 681
+
+= dsm5-2013-c21-other-personality-disorders
+@ Other Personality Disorders |  | 682–684
+# What belongs here
+- Personality change due to another medical condition. | 682
+- Other specified and unspecified personality disorder. | 684
+
+= dsm5-2013-c21-personality-change-due-to-another-medical-condition
+@ Personality Change Due to Another Medical Condition | 310.1 (F07.0) | 682–684
+# Criteria
+- A. A lasting change from the person's earlier personality. In children: at least 1 year. | 682
+- B. Findings show that a medical condition causes it directly. | 682
+- C–E. Not better explained by another mental disorder, not only during delirium, and with distress or impairment. | 682
+# Types
+- Labile, disinhibited, aggressive, apathetic, paranoid, other, combined, unspecified. | 682
+# Causes to remember
+- Brain tumor, head trauma, stroke, Huntington's disease, epilepsy, HIV, endocrine disease, lupus. | 683
+- Frontal lobe damage: poor judgment, disinhibition, apathy, euphoria. | 683R
+# Tell it apart from
+- A personality disorder: no clear change from before, and no medical cause. | 684
+
+= dsm5-2013-c21-other-specified-personality-disorder
+@ Other Specified Personality Disorder | 301.89 (F60.89) | 684
+# When to use it
+- There are symptoms of a personality disorder with distress or impairment, but no disorder of this group fits fully. | 684
+- The clinician writes down the reason. | 684
+# Example
+- Mixed personality features. | 684
+
+= dsm5-2013-c21-unspecified-personality-disorder
+@ Unspecified Personality Disorder | 301.9 (F60.9) | 684
+# When to use it
+- There are symptoms of a personality disorder with distress or impairment, but no disorder of this group fits fully. | 684
+- The clinician does not give the reason, for example because information is missing. | 684
 
 = dsm5-2013-c22-voyeuristic-disorder
 @ Voyeuristic Disorder | 302.82 (F65.3) | 686–688
@@ -1671,12 +2835,108 @@
 # Criteria
 - For at least 6 months, arousal from cross-dressing, with distress or impairment. | 702
 
+= dsm5-2013-c22-other-specified-paraphilic-disorder
+@ Other Specified Paraphilic Disorder | 302.89 (F65.89) | 705
+# When to use it
+- There are symptoms of a paraphilic disorder with distress or impairment, but no disorder of this group fits fully. | 705
+- The clinician writes down the reason. | 705
+# Examples
+- Telephone scatologia (obscene calls), necrophilia (corpses), zoophilia (animals). | 705
+- Coprophilia (feces), klismaphilia (enemas), urophilia (urine). | 705
+# Remember
+- The sexual interest must have been there for at least 6 months. | 705
+
+= dsm5-2013-c22-unspecified-paraphilic-disorder
+@ Unspecified Paraphilic Disorder | 302.9 (F65.9) | 705
+# When to use it
+- There are symptoms of a paraphilic disorder with distress or impairment, but no disorder of this group fits fully. | 705
+- The clinician does not give the reason, for example because information is missing. | 705
+
+= dsm5-2013-c23-other-specified-mental-disorder-due-to-another-medical-condition
+@ Other Specified Mental Disorder Due to Another Medical Condition | 294.8 (F06.8) | 707
+# When to use it
+- A medical condition causes the symptoms, but no specific "due to a medical condition" disorder fits fully. | 707
+- The clinician writes down the reason. The medical condition is coded first. | 707
+# Example
+- Dissociative symptoms in complex partial seizures. | 707
+
+= dsm5-2013-c23-unspecified-mental-disorder-due-to-another-medical-condition
+@ Unspecified Mental Disorder Due to Another Medical Condition | 294.9 (F09) | 708
+# When to use it
+- A medical condition causes the symptoms, no specific disorder fits fully, and the clinician does not give the reason. | 708
+- The medical condition is coded first. | 708
+
+= dsm5-2013-c23-other-specified-mental-disorder
+@ Other Specified Mental Disorder | 300.9 (F99) | 708
+# When to use it
+- Distress or impairment, but the symptoms do not fully meet the criteria for any mental disorder in DSM-5. | 708
+- The clinician writes down the reason. | 708
+
+= dsm5-2013-c23-unspecified-mental-disorder
+@ Unspecified Mental Disorder | 300.9 (F99) | 708
+# When to use it
+- Distress or impairment, but no mental disorder in DSM-5 fits fully, and the clinician does not give the reason. | 708
+
+= dsm5-2013-c24-neuroleptic-induced-parkinsonism-other-medication-induced-parkinsonism
+@ Medication-Induced Parkinsonism: Shared Description | 332.1 (G21.11 or G21.19) | 709
+# Key facts
+- Tremor, stiff muscles, and slow movement or loss of movement. | 709
+- It begins within a few weeks after starting the medicine or raising the dose. | 709
+- It can also begin when a medicine against such side effects is reduced. | 709
+
+= dsm5-2013-c24-neuroleptic-induced-parkinsonism
+@ Neuroleptic-Induced Parkinsonism | 332.1 (G21.11) | 709
+# Key facts
+- Parkinson-like signs (tremor, stiffness, slowness) caused by a neuroleptic, that is, an antipsychotic. | 709
+
+= dsm5-2013-c24-other-medication-induced-parkinsonism
+@ Other Medication-Induced Parkinsonism | 332.1 (G21.19) | 709
+# Key facts
+- The same signs, but caused by a medicine that is not a neuroleptic. | 709
+
 = dsm5-2013-c24-neuroleptic-malignant-syndrome
 @ Neuroleptic Malignant Syndrome | 333.92 (G21.0) | 709–711
 # Key facts
 - Hyperthermia above 38.0°C with profuse sweating, generalized rigidity, changed mental status and raised creatine kinase. | 710
 - Some cases begin within 24 hours of starting the antipsychotic, most within the first week, and nearly all within 30 days. | 710
 - Fatality rates 10%–20%. | 710
+
+= dsm5-2013-c24-diagnostic-features
+@ Neuroleptic Malignant Syndrome: Diagnostic Features | NMS; 333.92 (G21.0) | 710
+# Four main signs
+- High fever: over 38.0 °C on at least two occasions, with heavy sweating. | 710R
+- Severe stiffness of the whole body ("lead-pipe"). | 710R
+- Creatine kinase (CK) at least 4 times the upper limit. | 710R
+- Change in mental state, often an early sign: delirium, stupor or coma. | 710R
+# Remember
+- A dopamine antagonist was usually taken within the 72 hours before. | 710R
+- Fast pulse, unstable blood pressure and fast breathing are also typical. | 710R
+
+= dsm5-2013-c24-development-and-course
+@ Neuroleptic Malignant Syndrome: Development and Course | NMS | 710–711
+# Numbers
+- It occurs in 0.01%–0.02% of people treated with antipsychotics. | 710
+- After the drug is stopped, recovery takes 7–10 days on average. Nearly all recover within 30 days. | 710R
+# Remember
+- After a long-acting depot injection, it can last longer. | 710R
+- When it is not recognized, 10%–20% die. | 710
+- Many people can take an antipsychotic again later, but for some it comes back. | 710
+
+= dsm5-2013-c24-risk-and-prognostic-factors
+@ Neuroleptic Malignant Syndrome: Risk and Prognostic Factors | NMS | 711
+# Risk factors
+- Agitation, exhaustion, dehydration and iron deficiency. | 711R
+- An earlier episode: reported in 15%–20% of cases. | 711R
+- Injections, fast increases and high total doses. | 711R
+# Remember
+- Every dopamine antagonist can cause it, also medicines against nausea such as metoclopramide. | 711
+
+= dsm5-2013-c24-differential-diagnosis
+@ Neuroleptic Malignant Syndrome: Differential Diagnosis | NMS | 711
+# Tell it apart from
+- Infections of the brain, such as viral encephalitis, and status epilepticus. | 711R
+- Serotonin syndrome, malignant hyperthermia, malignant catatonia and heat stroke. | 711R
+- Withdrawal from alcohol, sedatives or dopamine medicines. | 711R
 
 = dsm5-2013-c24-medication-induced-acute-dystonia
 @ Medication-Induced Acute Dystonia | 333.72 (G24.02) | 711
@@ -1692,3 +2952,964 @@
 @ Tardive Dyskinesia | 333.85 (G24.01) | 712
 # Key facts
 - Involuntary movements, usually of the tongue, lower face, jaw and limbs, after at least a few months of a neuroleptic. They can persist after it is stopped. | 712
+
+= dsm5-2013-c24-tardive-dystonia-tardive-akathisia
+@ Tardive Dystonia and Tardive Akathisia: Shared Description |  | 712
+# Key facts
+- "Tardive" means late: it appears late in treatment. | 712
+- It can last for months to years, even after the medicine is stopped or reduced. | 712
+
+= dsm5-2013-c24-tardive-dystonia
+@ Tardive Dystonia | 333.72 (G24.09) | 712
+# Key facts
+- Late muscle contractions caused by medicine. | 712
+
+= dsm5-2013-c24-tardive-akathisia
+@ Tardive Akathisia | 333.99 (G25.71) | 712
+# Key facts
+- Late restlessness caused by medicine. | 712
+
+= dsm5-2013-c24-medication-induced-postural-tremor
+@ Medication-Induced Postural Tremor | 333.1 (G25.1) | 712
+# Key facts
+- A fine tremor, usually 8–12 Hz, when the person tries to hold a posture, for example stretched-out hands. | 712
+- Typical causes: lithium, antidepressants and valproate. | 712
+
+= dsm5-2013-c24-other-medication-induced-movement-disorder
+@ Other Medication-Induced Movement Disorder | 333.99 (G25.79) | 712
+# When to use it
+- Movement problems from medicines that fit none of the types above. | 712
+- Examples: NMS-like pictures from other medicines, and other tardive conditions. | 712
+
+= dsm5-2013-c24-antidepressant-discontinuation-syndrome
+@ Antidepressant Discontinuation Syndrome | 995.29 (T43.205A) | 712–714
+# Key facts
+- It follows a sudden stop or a large dose cut of an antidepressant taken for at least 1 month. | 712
+- It begins within 2–4 days. | 712
+# Typical symptoms
+- Flashes of light, "electric shock" feelings, nausea. | 713
+- Strong sensitivity to noise and light, anxiety and dread. | 713
+# Remember
+- The symptoms were not there before, and they go away when the same medicine is taken again. | 713
+
+= dsm5-2013-c24-prevalence
+@ Antidepressant Discontinuation Syndrome: Prevalence | Antidepressant discontinuation | 713
+# Key facts
+- The exact prevalence is not known. | 713
+- It depends on the dose, the half-life and how fast the medicine is stopped. | 713R
+- Short-acting medicines such as paroxetine carry the highest risk. | 713R
+
+= dsm5-2013-c24-course-and-development
+@ Antidepressant Discontinuation Syndrome: Course and Development | Antidepressant discontinuation | 713
+# Key facts
+- Little is known about how it goes on over time. | 713
+- It seems to improve with a very slow reduction of the dose. | 713
+# Tell it apart from
+- Relapse: the anxiety or depression that was treated returns. | 713
+- Substance use disorder: antidepressants do not cause euphoria or drug seeking. | 714
+
+= dsm5-2013-c24-comorbidity
+@ Antidepressant Discontinuation Syndrome: Comorbidity | Antidepressant discontinuation | 714
+# Key facts
+- The medicine was usually started for major depressive disorder. Its symptoms can come back during discontinuation. | 714
+
+= dsm5-2013-c24-other-adverse-effect-of-medication
+@ Other Adverse Effect of Medication | 995.20 (T50.905A) | 714
+# When to use it
+- For side effects other than movement problems, when they become a main focus of care. | 714
+- Examples: severe low blood pressure, heart rhythm problems, priapism. | 714
+
+= dsm5-2013-c25-relational-problems
+@ Relational Problems |  | 715–717
+# Key ideas
+- Close relationships protect health, or harm it. Partners and parents or caregivers matter most. | 715
+- A relational problem is not a mental disorder. It is noted when it is the reason for the visit, or when it affects the treatment. | 715
+
+= dsm5-2013-c25-problems-related-to-family-upbringing
+@ Problems Related to Family Upbringing |  | 715–716
+# What belongs here
+- Parent-child problem, sibling problem, upbringing away from parents, and a child affected by parental distress. | 715
+
+= dsm5-2013-c25-parent-child-relational-problem
+@ Parent-Child Relational Problem | V61.20 (Z62.820) | 715–716
+# Key facts
+- Problems between a child and a main caregiver: biological, adoptive or foster parent, or a relative in that role. | 715
+- Behavior: too little control or supervision, too much protection or pressure, arguments or threats. | 715
+- Thinking: seeing bad intentions in the other, hostility, blaming. | 716
+- Feelings: sadness, apathy or anger about the other person. | 716
+
+= dsm5-2013-c25-sibling-relational-problem
+@ Sibling Relational Problem | V61.8 (Z62.891) | 716
+# Key facts
+- A pattern between siblings that harms daily life or causes symptoms in one of them. | 716
+- It can be used for children and for adults, also for half-, step-, foster and adopted siblings. | 716
+
+= dsm5-2013-c25-upbringing-away-from-parents
+@ Upbringing Away From Parents | V61.8 (Z62.29) | 716
+# Key facts
+- A child grows up in foster care, with relatives or friends, in a group home or in an orphanage. | 716
+# Not included
+- Children in boarding school. | 716
+
+= dsm5-2013-c25-child-affected-by-parental-relationship-distress
+@ Child Affected by Parental Relationship Distress | V61.29 (Z62.898) | 716
+# Key facts
+- The child suffers from strong conflict between the parents, for example constant belittling. | 716
+
+= dsm5-2013-c25-other-problems-related-to-primary-support-group
+@ Other Problems Related to Primary Support Group |  | 716–717
+# What belongs here
+- Partner distress, separation or divorce, high expressed emotion and uncomplicated bereavement. | 716
+
+= dsm5-2013-c25-relationship-distress-with-spouse-or-intimate-partner
+@ Relationship Distress With Spouse or Intimate Partner | V61.10 (Z63.0) | 716
+# Key facts
+- The problem is the quality of the relationship, whether the partners are of different or the same gender. | 716
+- Behavior: hard to solve conflicts, withdrawal. Thinking: seeing bad intentions. Feelings: sadness, apathy, anger. | 716
+# Not included
+- Visits because of partner abuse, and sex counseling. | 716
+
+= dsm5-2013-c25-disruption-of-family-by-separation-or-divorce
+@ Disruption of Family by Separation or Divorce | V61.03 (Z63.5) | 716
+# Key facts
+- The partners live apart because of relationship problems, or they are getting divorced. | 716
+
+= dsm5-2013-c25-high-expressed-emotion-level-within-family
+@ High Expressed Emotion Level Within Family | V61.8 (Z63.8) | 716
+# Key facts
+- Expressed emotion = hostility, too much emotional involvement and criticism toward a family member who is a patient. | 716
+# Remember
+- The code is used when this affects the course or the treatment of the illness. | 716
+
+= dsm5-2013-c25-uncomplicated-bereavement
+@ Uncomplicated Bereavement | V62.82 (Z63.4) | 716–717
+# Key facts
+- Normal grief after a loved person has died. | 716
+- It can look like a depressive episode: sadness, poor sleep, poor appetite, weight loss. | 717R
+- The person usually sees the low mood as normal. How long grief lasts differs between cultures. | 717
+
+= dsm5-2013-c25-abuse-and-neglect
+@ Abuse and Neglect |  | 717–722
+# Key ideas
+- Abuse and neglect have their own codes for confirmed and for suspected cases. | 717
+- ICD-10-CM: T74 = confirmed, T76 = suspected. | 717
+- The last letter: A = first encounter (active treatment), D = subsequent encounter (recovery phase). | 717
+- Separate codes exist for the victim, the perpetrator and a past history. | 717
+
+= dsm5-2013-c25-child-maltreatment-and-neglect-problems
+@ Child Maltreatment and Neglect Problems |  | 717–719
+# What belongs here
+- Physical abuse, sexual abuse, neglect and psychological abuse of a child. | 717
+- The person responsible is a parent, another caregiver or someone in charge of the child. | 717
+
+= dsm5-2013-c25-child-physical-abuse
+@ Child Physical Abuse | 995.54 | 717–718
+# Key facts
+- An injury that was not an accident, from small bruises to death. | 717
+- It counts as abuse even when the caregiver did not want to hurt the child. | 717
+- Reasonable spanking without an injury is not counted as abuse. | 717
+
+= dsm5-2013-c25-child-physical-abuse-confirmed
+@ Child Physical Abuse, Confirmed | 995.54 (T74.12XA; later visits T74.12XD) | 717
+# When to use it
+- There is proof of physical abuse of a child. | 717
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-child-physical-abuse-suspected
+@ Child Physical Abuse, Suspected | 995.54 (T76.12XA; later visits T76.12XD) | 717
+# When to use it
+- There is only a suspicion of physical abuse of a child. | 717
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-child-physical-abuse
+@ Other Circumstances Related to Child Physical Abuse |  | 718
+# Codes for related visits
+- Care for the child as a victim: V61.21 (Z69.010 by a parent, Z69.020 by someone else). | 718
+- Care for the perpetrator: V61.22 (Z69.011) parent, V62.83 (Z69.021) someone else. | 718
+- Abuse in the past: V15.41 (Z62.810). | 718
+
+= dsm5-2013-c25-child-sexual-abuse
+@ Child Sexual Abuse | 995.53 | 718
+# Key facts
+- Any sexual act with a child for the sexual satisfaction of a parent, a caregiver or someone in charge of the child. | 718
+- It also covers exploitation without touch, for example pressing a child to take part in sexual acts for others. | 718
+
+= dsm5-2013-c25-child-sexual-abuse-confirmed
+@ Child Sexual Abuse, Confirmed | 995.53 (T74.22XA; later visits T74.22XD) | 718
+# When to use it
+- There is proof of sexual abuse of a child. | 718
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-child-sexual-abuse-suspected
+@ Child Sexual Abuse, Suspected | 995.53 (T76.22XA; later visits T76.22XD) | 718
+# When to use it
+- There is only a suspicion of sexual abuse of a child. | 718
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-child-sexual-abuse
+@ Other Circumstances Related to Child Sexual Abuse |  | 718
+# Codes for related visits
+- Care for the child as a victim: V61.21 (Z69.010 by a parent, Z69.020 by someone else). | 718
+- Care for the perpetrator: V61.22 (Z69.011) parent, V62.83 (Z69.021) someone else. | 718
+- Abuse in the past: V15.41 (Z62.810). | 718
+
+= dsm5-2013-c25-child-neglect
+@ Child Neglect | 995.52 | 718–719
+# Key facts
+- A serious act, or a failure to act, that takes away the basic needs of the child and can harm the child. | 718
+- Examples: abandonment, no supervision, no food, clothing, home, school or medical care, no emotional care. | 718
+
+= dsm5-2013-c25-child-neglect-confirmed
+@ Child Neglect, Confirmed | 995.52 (T74.02XA; later visits T74.02XD) | 718
+# When to use it
+- There is proof of neglect of a child. | 718
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-child-neglect-suspected
+@ Child Neglect, Suspected | 995.52 (T76.02XA; later visits T76.02XD) | 719
+# When to use it
+- There is only a suspicion of neglect of a child. | 719
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-child-neglect
+@ Other Circumstances Related to Child Neglect |  | 719
+# Codes for related visits
+- Care for the child as a victim: V61.21 (Z69.010 by a parent, Z69.020 by someone else). | 719
+- Care for the perpetrator: V61.22 (Z69.011) parent, V62.83 (Z69.021) someone else. | 719
+- Neglect in the past: V15.42 (Z62.812). | 719
+
+= dsm5-2013-c25-child-psychological-abuse
+@ Child Psychological Abuse | 995.51 | 719
+# Key facts
+- Words or symbolic acts, not accidents, that can cause serious psychological harm. | 719
+- Examples: humiliating or threatening the child, tying the child up, blaming the child for everything. | 719
+# Not included
+- Physical and sexual acts. They have their own codes. | 719
+
+= dsm5-2013-c25-child-psychological-abuse-confirmed
+@ Child Psychological Abuse, Confirmed | 995.51 (T74.32XA; later visits T74.32XD) | 719
+# When to use it
+- There is proof of psychological abuse of a child. | 719
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-child-psychological-abuse-suspected
+@ Child Psychological Abuse, Suspected | 995.51 (T76.32XA; later visits T76.32XD) | 719
+# When to use it
+- There is only a suspicion of psychological abuse of a child. | 719
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-child-psychological-abuse
+@ Other Circumstances Related to Child Psychological Abuse |  | 719
+# Codes for related visits
+- Care for the child as a victim: V61.21 (Z69.010 by a parent, Z69.020 by someone else). | 719
+- Care for the perpetrator: V61.22 (Z69.011) parent, V62.83 (Z69.021) someone else. | 719
+- Abuse in the past: V15.42 (Z62.811). | 719
+
+= dsm5-2013-c25-adult-maltreatment-and-neglect-problems
+@ Adult Maltreatment and Neglect Problems |  | 720–722
+# What belongs here
+- By a partner: physical violence, sexual violence, neglect and psychological abuse. | 720
+- By another adult who is not a partner: physical, sexual and psychological abuse. | 722
+# Remember
+- The partner codes are for acts within the past year. | 720
+
+= dsm5-2013-c25-spouse-or-partner-violence-physical
+@ Spouse or Partner Violence, Physical | 995.81 | 720
+# Key facts
+- Physical force within the past year that hurts the partner, could hurt the partner, or causes great fear. | 720
+# Not included
+- Acts only to protect oneself or the partner. | 720
+
+= dsm5-2013-c25-spouse-or-partner-violence-physical-confirmed
+@ Spouse or Partner Violence, Physical, Confirmed | 995.81 (T74.11XA; later visits T74.11XD) | 720
+# When to use it
+- There is proof of physical violence by a partner. | 720
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-spouse-or-partner-violence-physical-suspected
+@ Spouse or Partner Violence, Physical, Suspected | 995.81 (T76.11XA; later visits T76.11XD) | 720
+# When to use it
+- There is only a suspicion of physical violence by a partner. | 720
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-spouse-or-partner-violence-physical
+@ Other Circumstances Related to Spouse or Partner Violence, Physical |  | 720
+# Codes for related visits
+- Care for the victim: V61.11 (Z69.11). | 720
+- Care for the perpetrator: V61.12 (Z69.12). | 720
+- Violence in the past: V15.41 (Z91.410). | 720
+
+= dsm5-2013-c25-spouse-or-partner-violence-sexual
+@ Spouse or Partner Violence, Sexual | 995.83 | 720
+# Key facts
+- Forced sexual acts with a partner within the past year, by physical force or psychological pressure. | 720
+- It counts whether or not the act is completed, and also when the partner cannot consent. | 720
+
+= dsm5-2013-c25-spouse-or-partner-violence-sexual-confirmed
+@ Spouse or Partner Violence, Sexual, Confirmed | 995.83 (T74.21XA; later visits T74.21XD) | 720
+# When to use it
+- There is proof of sexual violence by a partner. | 720
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-spouse-or-partner-violence-sexual-suspected
+@ Spouse or Partner Violence, Sexual, Suspected | 995.83 (T76.21XA; later visits T76.21XD) | 720
+# When to use it
+- There is only a suspicion of sexual violence by a partner. | 720
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-spouse-or-partner-violence-sexual
+@ Other Circumstances Related to Spouse or Partner Violence, Sexual |  | 720
+# Codes for related visits
+- Care for the victim: V61.11 (Z69.81). | 720
+- Care for the perpetrator: V61.12 (Z69.12). | 720
+- Violence in the past: V15.41 (Z91.410). | 720
+
+= dsm5-2013-c25-spouse-or-partner-neglect
+@ Spouse or Partner Neglect | 995.85 | 721
+# Key facts
+- One partner depends on the other for care, and the other does not meet basic needs, within the past year. | 721
+- Example: a partner who cannot care for themselves because of illness, disability or a new language and culture. | 721
+
+= dsm5-2013-c25-spouse-or-partner-neglect-confirmed
+@ Spouse or Partner Neglect, Confirmed | 995.85 (T74.01XA; later visits T74.01XD) | 721
+# When to use it
+- There is proof of neglect by a partner. | 721
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-spouse-or-partner-neglect-suspected
+@ Spouse or Partner Neglect, Suspected | 995.85 (T76.01XA; later visits T76.01XD) | 721
+# When to use it
+- There is only a suspicion of neglect by a partner. | 721
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-spouse-or-partner-neglect
+@ Other Circumstances Related to Spouse or Partner Neglect |  | 721
+# Codes for related visits
+- Care for the victim: V61.11 (Z69.11). | 721
+- Care for the perpetrator: V61.12 (Z69.12). | 721
+- Neglect in the past: V15.42 (Z91.412). | 721
+
+= dsm5-2013-c25-spouse-or-partner-abuse-psychological
+@ Spouse or Partner Abuse, Psychological | 995.82 | 721
+# Key facts
+- Words or symbolic acts within the past year that can seriously harm the partner. | 721
+- Examples: humiliating, controlling where the partner goes, blocking help, threats, stalking, isolating from friends and family. | 721
+
+= dsm5-2013-c25-spouse-or-partner-abuse-psychological-confirmed
+@ Spouse or Partner Abuse, Psychological, Confirmed | 995.82 (T74.31XA; later visits T74.31XD) | 721
+# When to use it
+- There is proof of psychological abuse by a partner. | 721
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-spouse-or-partner-abuse-psychological-suspected
+@ Spouse or Partner Abuse, Psychological, Suspected | 995.82 (T76.31XA; later visits T76.31XD) | 721
+# When to use it
+- There is only a suspicion of psychological abuse by a partner. | 721
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-spouse-or-partner-abuse-psychological
+@ Other Circumstances Related to Spouse or Partner Abuse, Psychological |  | 721–722
+# Codes for related visits
+- Care for the victim: V61.11 (Z69.11). | 722
+- Care for the perpetrator: V61.12 (Z69.12). | 722
+- Abuse in the past: V15.42 (Z91.411). | 722
+
+= dsm5-2013-c25-adult-abuse-by-nonspouse-or-nonpartner
+@ Adult Abuse by Nonspouse or Nonpartner |  | 722
+# Key facts
+- The person who harms the adult is another adult, but not the partner. | 722
+- It can be physical, sexual or psychological. | 722
+# Not included
+- Acts to protect oneself or another person. | 722
+
+= dsm5-2013-c25-adult-physical-abuse-by-nonspouse-or-nonpartner-confirmed
+@ Adult Physical Abuse by Nonspouse or Nonpartner, Confirmed | 995.81 (T74.11XA; later visits T74.11XD) | 722
+# When to use it
+- There is proof of physical abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-adult-physical-abuse-by-nonspouse-or-nonpartner-suspected
+@ Adult Physical Abuse by Nonspouse or Nonpartner, Suspected | 995.81 (T76.11XA; later visits T76.11XD) | 722
+# When to use it
+- There is only a suspicion of physical abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-adult-sexual-abuse-by-nonspouse-or-nonpartner-confirmed
+@ Adult Sexual Abuse by Nonspouse or Nonpartner, Confirmed | 995.83 (T74.21XA; later visits T74.21XD) | 722
+# When to use it
+- There is proof of sexual abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-adult-sexual-abuse-by-nonspouse-or-nonpartner-suspected
+@ Adult Sexual Abuse by Nonspouse or Nonpartner, Suspected | 995.83 (T76.21XA; later visits T76.21XD) | 722
+# When to use it
+- There is only a suspicion of sexual abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-adult-psychological-abuse-by-nonspouse-or-nonpartner-confirmed
+@ Adult Psychological Abuse by Nonspouse or Nonpartner, Confirmed | 995.82 (T74.31XA; later visits T74.31XD) | 722
+# When to use it
+- There is proof of psychological abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T74 means confirmed. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-adult-psychological-abuse-by-nonspouse-or-nonpartner-suspected
+@ Adult Psychological Abuse by Nonspouse or Nonpartner, Suspected | 995.82 (T76.31XA; later visits T76.31XD) | 722
+# When to use it
+- There is only a suspicion of psychological abuse by an adult who is not the partner. | 722
+- ICD-10-CM: T76 means suspected. The last letter A is the first encounter, D a later one. | 717
+
+= dsm5-2013-c25-other-circumstances-related-to-adult-abuse-by-nonspouse-or-nonpartner
+@ Other Circumstances Related to Adult Abuse by Nonspouse or Nonpartner |  | 722
+# Codes for related visits
+- Care for the victim: V65.49 (Z69.81). | 722
+- Care for the perpetrator: V62.83 (Z69.82). | 722
+
+= dsm5-2013-c25-educational-and-occupational-problems
+@ Educational and Occupational Problems |  | 723
+# What belongs here
+- Problems in school or studies, problems at work, and problems from military service. | 723
+
+= dsm5-2013-c25-educational-problems
+@ Educational Problems |  | 723
+# What belongs here
+- Academic or educational problem. | 723
+
+= dsm5-2013-c25-academic-or-educational-problem
+@ Academic or Educational Problem | V62.3 (Z55.9) | 723
+# Examples
+- Illiteracy, no school nearby, failed exams, poor marks, performance below ability. | 723
+- Trouble with teachers or other students. | 723
+
+= dsm5-2013-c25-occupational-problems
+@ Occupational Problems |  | 723
+# What belongs here
+- Problem with military deployment, and other problems at work. | 723
+
+= dsm5-2013-c25-problem-related-to-current-military-deployment-status
+@ Problem Related to Current Military Deployment Status | V62.21 (Z56.82) | 723
+# Key facts
+- The problem comes directly from the person's military deployment. | 723
+# Tell it apart from
+- Psychological reactions to deployment: they are recorded as adjustment disorder or another mental disorder. | 723
+
+= dsm5-2013-c25-other-problem-related-to-employment
+@ Other Problem Related to Employment | V62.29 (Z56.9) | 723
+# Examples
+- Unemployment, a new job, fear of losing the job, stressful hours. | 723
+- Conflict with the boss or coworkers, sexual harassment at work. | 723
+
+= dsm5-2013-c25-housing-and-economic-problems
+@ Housing and Economic Problems |  | 723–724
+# What belongs here
+- Housing: homelessness, bad housing, conflict with neighbors, life in an institution. | 723
+- Money: lack of food or water, poverty, low income, too little insurance or support. | 724
+
+= dsm5-2013-c25-housing-problems
+@ Housing Problems |  | 723
+# What belongs here
+- Homelessness, inadequate housing, discord with neighbors or a landlord, and living in a residential institution. | 723
+
+= dsm5-2013-c25-homelessness
+@ Homelessness | V60.0 (Z59.0) | 723
+# Key facts
+- The main place to sleep at night is a shelter, a public place such as a station, or a place not meant for living, such as a car or an empty building. | 723
+
+= dsm5-2013-c25-inadequate-housing
+@ Inadequate Housing | V60.1 (Z59.1) | 723
+# Examples
+- No heating, no electricity, insects or rats, broken pipes, too many people, too much noise. | 723
+# Remember
+- Consider what is normal in the person's culture before using this code. | 723
+
+= dsm5-2013-c25-discord-with-neighbor-lodger-or-landlord
+@ Discord With Neighbor, Lodger, or Landlord | V60.89 (Z59.2) | 723
+# When to use it
+- Conflict with neighbors or a landlord is the focus of care, or it affects the treatment. | 723
+
+= dsm5-2013-c25-problem-related-to-living-in-a-residential-institution
+@ Problem Related to Living in a Residential Institution | V60.6 (Z59.3) | 723
+# When to use it
+- Living in a home or institution is itself the problem. | 723
+# Tell it apart from
+- Psychological reactions to the move: they are recorded as adjustment disorder. | 723
+
+= dsm5-2013-c25-economic-problems
+@ Economic Problems |  | 724
+# What belongs here
+- Lack of food or safe water, extreme poverty, low income, and too little insurance or welfare support. | 724
+
+= dsm5-2013-c25-lack-of-adequate-food-or-safe-drinking-water
+@ Lack of Adequate Food or Safe Drinking Water | V60.2 (Z59.4) | 724
+# When to use it
+- The person does not have enough food or no safe water to drink. | 724
+
+= dsm5-2013-c25-extreme-poverty
+@ Extreme Poverty | V60.2 (Z59.5) | 724
+# When to use it
+- The person lives in extreme poverty. | 724
+
+= dsm5-2013-c25-low-income
+@ Low Income | V60.2 (Z59.6) | 724
+# When to use it
+- The income is so low that it matters for care. | 724
+
+= dsm5-2013-c25-insufficient-social-insurance-or-welfare-support
+@ Insufficient Social Insurance or Welfare Support | V60.2 (Z59.7) | 724
+# When to use it
+- The person has a right to support but does not get it, or the support is not enough. | 724
+# Examples
+- Missing papers or address, or no insurance because of age or an earlier illness. | 724
+
+= dsm5-2013-c25-unspecified-housing-or-economic-problem
+@ Unspecified Housing or Economic Problem | V60.9 (Z59.9) | 724
+# When to use it
+- A housing or money problem that fits none of the codes above. | 724
+
+= dsm5-2013-c25-other-problems-related-to-the-social-enviroriment
+@ Other Problems Related to the Social Environment |  | 724
+# What belongs here
+- Phase of life, living alone, acculturation, social exclusion, discrimination, and the unspecified form. | 724
+
+= dsm5-2013-c25-phase-of-life-problem
+@ Phase of Life Problem | V62.89 (Z60.0) | 724
+# Key facts
+- It is hard to adjust to a new stage of life. | 724
+# Examples
+- Starting or finishing school, leaving home, marriage, a new career, a first child, children moving out, retirement. | 724
+
+= dsm5-2013-c25-problem-related-to-living-alone
+@ Problem Related to Living Alone | V60.3 (Z60.2) | 724
+# Examples
+- Loneliness, isolation, and no structure in the day, such as irregular meals and sleep. | 724
+
+= dsm5-2013-c25-acculturation-difficulty
+@ Acculturation Difficulty | V62.4 (Z60.3) | 724
+# Key facts
+- It is hard to adjust to a new culture, for example after migration. | 724
+
+= dsm5-2013-c25-social-exclusion-or-rejection
+@ Social Exclusion or Rejection | V62.4 (Z60.4) | 724
+# Key facts
+- Others exclude or reject the person again and again, and there is an imbalance of power. | 724
+# Examples
+- Bullying, teasing, humiliation, being left out on purpose. | 724
+
+= dsm5-2013-c25-target-of-perceived-adverse-discrimination-or-persecution
+@ Target of (Perceived) Adverse Discrimination or Persecution | V62.4 (Z60.5) | 724–725
+# Key facts
+- The person is, or feels, treated badly because of belonging to a group. | 724
+# Examples
+- Gender, race, religion, sexual orientation, country of origin, disability, weight or political beliefs. | 725
+
+= dsm5-2013-c25-unspecified-problem-related-to-social-environment
+@ Unspecified Problem Related to Social Environment | V62.9 (Z60.9) | 725
+# When to use it
+- A problem with the social environment that fits none of the codes above. | 725
+
+= dsm5-2013-c25-problems-related-to-crime-or-interaction-with-the-legal-system
+@ Problems Related to Crime or Interaction With the Legal System |  | 725
+# What belongs here
+- Victim of crime, conviction without prison, imprisonment, release from prison, other legal problems. | 725
+
+= dsm5-2013-c25-victim-of-crime
+@ Victim of Crime | V62.89 (Z65.4) | 725
+# When to use it
+- The person was the victim of a crime. | 725
+
+= dsm5-2013-c25-conviction-in-civil-or-criminal-proceedings-without-imprisonment
+@ Conviction in Civil or Criminal Proceedings Without Imprisonment | V62.5 (Z65.0) | 725
+# When to use it
+- The person was convicted in court, but did not go to prison. | 725
+
+= dsm5-2013-c25-imprisonment-or-other-incarceration
+@ Imprisonment or Other Incarceration | V62.5 (Z65.1) | 725
+# When to use it
+- The person is in prison or held in another way. | 725
+
+= dsm5-2013-c25-problems-related-to-release-from-prison
+@ Problems Related to Release From Prison | V62.5 (Z65.2) | 725
+# When to use it
+- The problem comes from leaving prison. | 725
+
+= dsm5-2013-c25-problems-related-to-other-legal-circumstances
+@ Problems Related to Other Legal Circumstances | V62.5 (Z65.3) | 725
+# When to use it
+- Another problem with the law is the focus of care. | 725
+
+= dsm5-2013-c25-other-health-service-encounters-for-counseling-and-medical-advice
+@ Other Health Service Encounters for Counseling and Medical Advice |  | 725
+# What belongs here
+- Sex counseling, and other counseling or consultation. | 725
+
+= dsm5-2013-c25-sex-counseling
+@ Sex Counseling | V65.49 (Z70.9) | 725
+# When to use it
+- The person wants advice on sex education, sexual behavior, orientation, attitudes or enjoyment. | 725
+
+= dsm5-2013-c25-other-counseling-or-consultation
+@ Other Counseling or Consultation | V65.40 (Z71.9) | 725
+# When to use it
+- Advice on something that has no other code here. | 725
+# Examples
+- Spiritual advice, diet, or nicotine. | 725
+
+= dsm5-2013-c25-problems-related-to-other-psychosocial-personal-and-environmental-circumstances
+@ Problems Related to Other Psychosocial, Personal, and Environmental Circumstances |  | 725
+# What belongs here
+- Problems with faith, pregnancy, many children, social services, torture, disaster or war. | 725
+
+= dsm5-2013-c25-religious-or-spiritual-problem
+@ Religious or Spiritual Problem | V62.89 (Z65.8) | 725
+# Examples
+- Losing or questioning one's faith, or problems after changing to a new faith. | 725
+
+= dsm5-2013-c25-problems-related-to-unwanted-pregnancy
+@ Problems Related to Unwanted Pregnancy | V61.7 (Z64.0) | 725
+# When to use it
+- A pregnancy that the person did not want is the focus of care. | 725
+
+= dsm5-2013-c25-problems-related-to-multiparity
+@ Problems Related to Multiparity | V61.5 (Z64.1) | 725
+# When to use it
+- The problem comes from having given birth to several children. | 725
+
+= dsm5-2013-c25-discord-with-social-service-provider-including-probation-officer-case-manager-or-social-services-worker
+@ Discord With Social Service Provider, Including Probation Officer, Case Manager, or Social Services Worker | V62.89 (Z64.4) | 725
+# When to use it
+- Conflict with a probation officer, case manager or social worker is the focus of care. | 725
+
+= dsm5-2013-c25-victim-of-terrorism-or-torture
+@ Victim of Terrorism or Torture | V62.89 (Z65.4) | 725
+# When to use it
+- The person was the victim of terrorism or torture. | 725
+
+= dsm5-2013-c25-exposure-to-disaster-war-or-other-hostilities
+@ Exposure to Disaster, War, or Other Hostilities | V62.22 (Z65.5) | 725
+# When to use it
+- The person has lived through a disaster, a war or other fighting. | 725
+
+= dsm5-2013-c25-other-problem-related-to-psychosocial-circumstances
+@ Other Problem Related to Psychosocial Circumstances | V62.89 (Z65.8) | 725
+# When to use it
+- A psychosocial problem that has no code of its own. | 725
+
+= dsm5-2013-c25-unspecified-problem-related-to-unspecified-psychosocial-circumstances
+@ Unspecified Problem Related to Unspecified Psychosocial Circumstances | V62.9 (Z65.9) | 725
+# When to use it
+- A psychosocial problem that is not described further. | 725
+
+= dsm5-2013-c25-other-circumstances-of-personal-history
+@ Other Circumstances of Personal History |  | 726
+# What belongs here
+- Past trauma, self-harm, military deployment, other risk factors, lifestyle, and antisocial behavior without a disorder. | 726
+
+= dsm5-2013-c25-other-personal-history-of-psychological-trauma
+@ Other Personal History of Psychological Trauma | V15.49 (Z91.49) | 726
+# When to use it
+- A trauma in the past matters for today's care. | 726
+
+= dsm5-2013-c25-personal-history-of-self-harm
+@ Personal History of Self-Harm | V15.59 (Z91.5) | 726
+# When to use it
+- The person harmed themselves in the past. | 726
+
+= dsm5-2013-c25-personal-history-of-military-deployment
+@ Personal History of Military Deployment | V62.22 (Z91.82) | 726
+# When to use it
+- The person was deployed with the military in the past. | 726
+
+= dsm5-2013-c25-other-personal-risk-factors
+@ Other Personal Risk Factors | V15.89 (Z91.89) | 726
+# When to use it
+- Another personal risk matters for care. | 726
+
+= dsm5-2013-c25-problem-related-to-lifestyle
+@ Problem Related to Lifestyle | V69.9 (Z72.9) | 726
+# Examples
+- Too little exercise, unhealthy food, risky sexual behavior, poor sleep habits. | 726
+# Remember
+- Do not use it when the problem is a symptom of a mental disorder. | 726
+
+= dsm5-2013-c25-adult-antisocial-behavior
+@ Adult Antisocial Behavior | V71.01 (Z72.811) | 726
+# Key facts
+- An adult breaks the law or harms others, but no mental disorder explains it. | 726
+# Examples
+- Professional thieves, racketeers and drug dealers. | 726
+
+= dsm5-2013-c25-child-or-adolescent-antisocial-behavior
+@ Child or Adolescent Antisocial Behavior | V71.02 (Z72.810) | 726
+# Key facts
+- Single antisocial acts of a child or adolescent, not a pattern, and no mental disorder explains them. | 726
+# Tell it apart from
+- Conduct disorder: a repeated, lasting pattern. | 469
+
+= dsm5-2013-c25-problems-related-to-access-to-medical-and-other-health-care
+@ Problems Related to Access to Medical and Other Health Care |  | 726
+# What belongs here
+- Health care or other help is missing or cannot be reached. | 726
+
+= dsm5-2013-c25-unavailability-or-inaccessibility-of-health-care-facilities
+@ Unavailability or Inaccessibility of Health Care Facilities | V63.9 (Z75.3) | 726
+# When to use it
+- There is no health care nearby, or the person cannot reach it. | 726
+
+= dsm5-2013-c25-unavailability-or-inaccessibility-of-other-helping-agencies
+@ Unavailability or Inaccessibility of Other Helping Agencies | V63.8 (Z75.4) | 726
+# When to use it
+- Other helping services are missing or cannot be reached. | 726
+
+= dsm5-2013-c25-nonadherence-to-medical-treatment
+@ Nonadherence to Medical Treatment | V15.81 (Z91.19) | 726
+# Key facts
+- The person does not follow an important treatment. | 726
+# Examples of reasons
+- Side effects, cost, personal beliefs, old age with memory problems, or a mental disorder. | 726
+# Remember
+- Use it only when the problem needs attention of its own. | 726
+
+= dsm5-2013-c25-overweight-or-obesity
+@ Overweight or Obesity | 278.00 (E66.9) | 726
+# When to use it
+- The weight is a focus of care. | 726
+# Remember
+- Obesity is not a mental disorder in DSM-5. | 329
+
+= dsm5-2013-c25-malingering
+@ Malingering | V65.2 (Z76.5) | 726–727
+# Key facts
+- The person invents or exaggerates symptoms on purpose, for an outside reward. | 726
+- Typical rewards: avoiding military duty or work, money, escaping punishment, getting drugs. | 726
+# Suspect it when several of these occur
+- A lawyer sent the person, or the person is going to court. | 727
+- The complaints do not fit the findings. | 727
+- The person does not cooperate with the examination or the treatment. | 727
+- Antisocial personality disorder is present. | 727
+# Tell it apart from
+- Factitious disorder: no outside reward. | 727
+- Conversion disorder: the symptoms are not produced on purpose. | 727
+
+= dsm5-2013-c25-wandering-associated-with-a-mental-disorder
+@ Wandering Associated With a Mental Disorder | V40.31 (Z91.83) | 727
+# Key facts
+- A person with a mental disorder walks away, and this is a safety risk. Common in major neurocognitive and neurodevelopmental disorders. | 727
+- The mental disorder is coded first, then the wandering. | 727
+# Not included
+- Running away from an unwanted home, and walking because of akathisia. | 727
+
+= dsm5-2013-c25-borderline-intellectual-functioning
+@ Borderline Intellectual Functioning | V62.89 (R41.83) | 727
+# Key facts
+- The person's borderline intelligence is the focus of care, or it affects the treatment. | 727
+# Remember
+- To tell it apart from mild intellectual disability, compare intellectual and adaptive functions carefully. | 727
+
+= dsm5-2013-c26-assessment-measures
+@ Assessment Measures |  | 733–748
+# Cross-cutting symptom measures
+- They work like a "check-up" of all main symptom areas, whatever the diagnosis. | 733
+- Level 1 for adults: 23 questions in 13 domains. | 734
+- Level 1 for children aged 6–17, answered by a parent: 25 questions in 12 domains. | 734
+- Each question is rated 0–4 for the past 2 weeks. | 734
+- A score of 2 (mild) or more needs a closer look. For suicidal ideas, psychosis and substance use, 1 (slight) is enough. | 734
+- Level 2 measures then ask more about one domain. | 734
+# Other tools
+- Clinician-rated psychosis scale: 8 items, each 0–4, for the past 7 days. | 742R
+- WHODAS 2.0: disability in adults, 36 items in 6 domains, for the past 30 days. | 745
+# Remember
+- WHODAS 2.0 domains: understanding, getting around, self-care, getting along, life activities, taking part in society. | 745
+
+= dsm5-2013-c27-cultural-formulation
+@ Cultural Formulation |  | 749–759
+# The outline has five parts
+- Cultural identity of the person. | 749R
+- Cultural ideas about the distress. | 750R
+- Stressors and sources of strength. | 750R
+- Culture in the relationship between the person and the clinician. | 750R
+- Overall cultural assessment. | 750R
+# Cultural Formulation Interview (CFI)
+- 16 questions, asked at the first meeting and useful for everyone, not only for minorities. | 750
+- 1–3: what the problem is, in the person's own words. | 751R
+- 4–10: causes, context and support, and the role of identity. | 751R
+- 11–13: what the person has done and tried before. | 751R
+- 14–16: what help the person wants now. | 751R
+# Remember
+- An informant version exists for children, or when the person cannot answer. | 751
+
+= dsm5-2013-c28-alternative-dsm-5-model-for-personality-disorders
+@ Alternative DSM-5 Model for Personality Disorders |  | 761–781
+# Main criteria
+- A. Moderate or greater problems in personality functioning. | 761
+- B. One or more pathological personality traits. | 761
+- C–D. They are fairly inflexible and stable over time. | 761
+# Personality functioning
+- Self: identity and self-direction. | 762
+- Others (interpersonal): empathy and intimacy. | 762
+- The scale runs from 0 (healthy) to 4 (extreme). Level 2 (moderate) is needed. | 762
+# The 5 trait domains (25 facets)
+- Negative affectivity, detachment, antagonism, disinhibition and psychoticism. | 762
+# Only 6 personality disorders remain
+- Schizotypal, antisocial, borderline, narcissistic, avoidant and obsessive-compulsive. | 764
+- Everything else: personality disorder–trait specified. | 770
+# How many traits are needed?
+- Antisocial: 6 of 7. | 764
+- Avoidant: 3 of 4, and anxiousness is a must. | 765
+- Borderline: 4 of 7, one of them impulsivity, risk taking or hostility. | 766
+- Narcissistic: both grandiosity and attention seeking. | 767
+- Obsessive-compulsive: 3 of 4, and rigid perfectionism is a must. | 768
+- Schizotypal: 4 of 6. | 769
+
+= dsm5-2013-c29-conditions-for-further-study
+@ Conditions for Further Study |  | 783–806
+# Key ideas
+- These eight conditions are proposals. More research is needed. | 783
+- The criteria are for research only, not for clinical diagnosis. | 783
+# The conditions
+- Attenuated psychosis, depression with short hypomania, persistent complex bereavement, caffeine use. | 783
+- Internet gaming, prenatal alcohol exposure, suicidal behavior, nonsuicidal self-injury. | 783
+
+= dsm5-2013-c29-attenuated-psychosis-syndrome
+@ Attenuated Psychosis Syndrome | For further study | 783–786
+# Proposed criteria
+- A. Delusions, hallucinations or disorganized speech in a mild form, 1 or more. Insight is mostly kept. | 783R
+- B–C. At least once a week in the past month, and begun or worse in the past year. | 783R
+- D–F. Distressing enough to need care, not better explained by something else, and never a full psychosis. | 783R
+# Numbers and course
+- It mostly begins between the middle teens and early adulthood. | 785
+- In people who sought help, 18% developed a psychotic disorder within 1 year and 32% within 3 years. | 785R
+
+= dsm5-2013-c29-depressive-episodes-with-short-duration-hypomania
+@ Depressive Episodes With Short-Duration Hypomania | For further study | 786–789
+# Proposed criteria
+- At least one major depressive episode, and at least two hypomanic periods of 2 or 3 days. | 786R
+# Numbers
+- About 2.8% of people have had it at some time. | 787
+# Tell it apart from
+- Bipolar II disorder: hypomania lasts at least 4 days. | 788
+
+= dsm5-2013-c29-persistent-confiplex-bereavement-disorder
+@ Persistent Complex Bereavement Disorder | For further study | 789–792
+# Proposed criteria
+- A. A close person has died. | 789
+- B. One or more: lasting yearning, strong sorrow, thoughts about the person, thoughts about how they died. | 789R
+- C. Six or more symptoms of distress about the death, or of social or identity problems. | 790R
+- B–C. For at least 12 months in adults and 6 months in children. | 789R
+- D–E. Impairment, and more than is normal for the culture or religion. | 790R
+# Specify
+- With traumatic bereavement: the death was a homicide or suicide. | 790R
+# Numbers
+- About 2.4%–4.8% of people. More common in females. | 791
+# Tell it apart from
+- Major depression: a general low mood. Here, the focus is the loss. | 792
+
+= dsm5-2013-c29-caffeine-use-disorder
+@ Caffeine Use Disorder | For further study | 792–795
+# Proposed criteria
+- All three must be met within 12 months, and with impairment or distress. | 792
+- 1. The person wants to cut down, but fails. | 792R
+- 2. The person goes on although caffeine causes physical or psychological problems. | 792R
+- 3. Withdrawal. | 792R
+# Remember
+- The rule is stricter than for other substances, so that normal coffee drinkers do not get a diagnosis. | 793
+
+= dsm5-2013-c29-internet-gaming-disorder
+@ Internet Gaming Disorder | For further study | 795–798
+# Proposed criteria
+- Five or more of nine signs within 12 months. | 795
+- Such as: constant thoughts about games, withdrawal, tolerance, failed attempts to stop, lost interests, lying, gaming to escape, a lost job or relationship. | 795R
+# Not included
+- Gambling on the internet, work on the internet, social media and sexual websites. | 796
+# Numbers
+- In one Asian study of ages 15–19: 8.4% of males and 4.5% of females. | 797
+# Remember
+- Internet gaming is the only part of internet use that was proposed. | 796
+
+= dsm5-2013-c29-neurobehavioral-disorder-associated-with-prenatal-alcohol-exposure
+@ Neurobehavioral Disorder Associated With Prenatal Alcohol Exposure | ND-PAE; for further study | 798–801
+# Proposed criteria
+- A. More than minimal exposure to alcohol before birth. | 798R
+- B. Impaired thinking, 1 or more: low IQ, executive functions, learning, memory, visual-spatial reasoning. | 798R
+- C. Impaired self-regulation, 1 or more: mood or behavior, attention, impulse control. | 798R
+- D. Impaired adaptive functioning, 2 or more. Communication or social skills must be one of them. | 798R
+- E. It begins in childhood. | 798R
+# Remember
+- It can be given with or without the physical signs of fetal alcohol syndrome. | 799
+# Numbers
+- About 2%–5% of people in the United States. | 800
+- More than 90% have had conduct or other mental health problems. ADHD is the most common. | 800R
+
+= dsm5-2013-c29-suicidal-behavior-disorder
+@ Suicidal Behavior Disorder | For further study | 801–803
+# Proposed criteria
+- A. A suicide attempt within the last 24 months: an act that the person expected to lead to death. | 801
+- B. The act is not nonsuicidal self-injury. | 801
+- C. Suicidal ideas or preparations alone are not enough. | 801
+- D–E. Not during delirium or confusion, and not only for a political or religious goal. | 801
+# Specify
+- Current: up to 12 months since the last attempt. In early remission: 12–24 months. | 801
+
+= dsm5-2013-c29-nonsuicidal-self-lnjuiy
+@ Nonsuicidal Self-Injury | NSSI; for further study | 803–806
+# Proposed criteria
+- A. On 5 or more days in the past year, damage to one's own body without wanting to die. | 803
+- B. The person expects 1 or more: relief from bad feelings, help with a relationship problem, or a good feeling. | 803R
+- C. It goes with 1 or more: negative feelings just before, thinking hard about the act, frequent thoughts about it. | 803R
+# Not included
+- Tattoos, piercings and religious acts, and only picking a scab or biting nails. | 803R
+# Numbers and course
+- It often starts in the early teens. Hospital admissions peak at 20–29 years. | 804
+# Tell it apart from
+- Suicidal behavior disorder: there, the person wants to die. | 806
+- Borderline personality disorder: NSSI can occur without it. | 805R
+
+= dsm5-2013-c30-highlights-of-changes-from-dsm-iv-to-dsm-5
+@ Highlights of Changes From DSM-IV to DSM-5 |  | 809–816
+# New names and mergers
+- Mental retardation became intellectual disability. | 809R
+- Autism, Asperger's and two other disorders became one: autism spectrum disorder. | 809R
+- Chronic major depression and dysthymia became persistent depressive disorder. | 810R
+- Substance abuse and dependence became one substance use disorder. Craving was added, legal problems were removed. | 815R
+- Dementia became major neurocognitive disorder. The mild form is new. | 816R
+- Hypochondriasis and somatization disorder were replaced. | 812R
+# New disorders
+- Disruptive mood dysregulation, premenstrual dysphoric, hoarding, skin-picking (excoriation) and binge-eating disorder. | 810–813
+- Gambling disorder moved into the chapter on addictions. | 815R
+# Changed rules
+- Schizophrenia: two symptoms are needed, one of them delusions, hallucinations or disorganized speech. The subtypes are gone. | 810R
+- Depression: the bereavement exclusion was removed. | 811R
+- Panic disorder and agoraphobia are two separate diagnoses. | 811R
+- PTSD: four symptom clusters instead of three. Strong fear at the event is no longer required. | 812R
+- Anorexia nervosa: missed periods are no longer required. Bulimia nervosa: once a week is enough. | 813
+
+= dsm5-2013-c31-glossary-to-technical-terms
+@ Glossary of Technical Terms |  | 817–831
+# Words that are easily confused
+- Affect: changing feelings that others can see. Mood: a lasting emotion that colors everything. | 824
+- Hallucination: perceiving something without a stimulus. Illusion: misreading something that is really there. | 823
+- Delusion: a fixed false belief. Obsession: unwanted, intrusive thoughts. | 826
+- Compulsion: an act or mental act that the person feels driven to do. | 819
+- Depersonalization: feeling detached from oneself. Derealization: the surroundings feel unreal. | 820
+- Echolalia: repeating words of others. Echopraxia: copying their movements. | 821
+- Catalepsy: staying in a posture in which one was placed. Cataplexy: sudden loss of muscle tone after strong emotion. | 818
+# Negative symptoms and insight
+- Alogia: little or empty speech. Avolition: no drive. Anhedonia: no pleasure. | 817
+- Anosognosia: not being aware of one's own illness. | 817
+# Speech and thought
+- Flight of ideas: fast speech that jumps from topic to topic. | 821
+- Ideas of reference: chance events seem to have a special personal meaning. | 823
+- Magical thinking: believing that one's thoughts or words can make things happen. | 824
+
+= dsm5-2013-c32-glossary-of-cultural-concepts-of-distress
+@ Glossary of Cultural Concepts of Distress |  | 833–837
+# Nine concepts
+- Ataque de nervios (Latino): strong upset, shouting, crying, trembling, heat rising in the body. | 833R
+- Dhat (South Asia): weakness and worry, blamed on loss of semen. | 833R
+- Khyâl cap (Cambodia): "wind attacks", similar to panic attacks. | 834R
+- Kufungisisa (Shona, Zimbabwe): "thinking too much". | 834R
+- Maladi moun (Haiti): illness sent by another person out of envy or malice. | 835R
+- Nervios (Latino): being vulnerable to stress. It covers many symptoms. | 835R
+- Shenjing shuairuo (China): weakness of the nervous system, with fatigue, pain and poor sleep. | 835R
+- Susto (Latino): "fright". The soul leaves the body after a frightening event. | 836R
+- Taijin kyofusho (Japan): fear that one's looks, smell or actions offend others. | 837R
+# Similar ideas
+- Dhat in China is called shen-k'uei, and in Southeast Asia koro is related. | 834
