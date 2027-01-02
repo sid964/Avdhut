@@ -35,6 +35,19 @@ const base=(process.env.BASE_URL||'http://127.0.0.1:8765/').replace(/\/$/,'');
    }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    assert.deepEqual(errors,[]);
+   if(width===1280){
+    // A mark in a rewritten note stays after a reload. An old mark whose words are gone is skipped, and the page still opens.
+    const KEY=await page.evaluate(()=>Object.keys(localStorage).find(k=>/"highlights"/.test(localStorage[k])));
+    const open=async()=>{await page.goto(base+'/biological-psychology-14e.html?again='+Math.random()+'#read=bp14-m7-1',{waitUntil:'domcontentloaded'});await page.locator('#classroom-topic-bp14-m7-1-h07').waitFor();};
+    await open();
+    const quote=await page.evaluate(()=>{const p=[...document.querySelectorAll('.classroom-bullets p[data-para]')].sort((a,b)=>b.dataset.para-a.dataset.para)[0],r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));return p.textContent;});
+    await page.waitForFunction(()=>!document.querySelector('#selectionMenu').hidden);await page.evaluate(()=>document.querySelector('#highlightAction').click());
+    await page.evaluate(k=>{const v=JSON.parse(localStorage[k]);v.highlights.push({id:'hl-old',partId:'bp14-m7-1',paragraphIndex:20036,start:0,end:20,quote:'They include the mec'});localStorage[k]=JSON.stringify(v);},KEY);
+    await open();
+    assert.deepEqual(await page.locator('.classroom-topic mark').allTextContents(),[quote]);
+    assert.match(await page.locator('#classroom-topic-bp14-m7-1-h07').textContent(),/A cat scratches itself three to four times per second, whatever caused the itch\./);
+    assert.deepEqual(errors,[]);
+   }
    await ctx.close();
   }
   console.log('BIOLOGICAL_COMPANION_LAYOUT_SMOKE_OK');
