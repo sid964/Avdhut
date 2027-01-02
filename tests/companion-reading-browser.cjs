@@ -47,7 +47,9 @@ async function read(browser, id) {
     };
   });
   assert.equal(look.modes, 'Learntrue,Revisefalse,Recallfalse');
-  assert.ok(look.title < 300 && look.size >= 26 && look.dim >= 4.5, JSON.stringify(look));
+  // One large thought at a time; where a book has key points, its notes have the same size of letters as the points.
+  const points = await frame().evaluate(() => { const p = document.querySelector('.kn li'); return p && parseFloat(getComputedStyle(p).fontSize); });
+  assert.ok(look.title < 300 && (points ? look.size === points : look.size >= 26) && look.dim >= 4.5, JSON.stringify([look,points]));
   assert.ok(look.off <= 2 && look.over <= 0, JSON.stringify(look));
   assert.ok(look.named && !look.twice, JSON.stringify(look)); assert.equal(look.words, 'Search,Save,Notes,Text,'+(id==='biopsychology-pinel-11e'?'Book':'PDF')+',All books,Tools,Focus');
 

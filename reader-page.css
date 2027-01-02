@@ -360,3 +360,80 @@ html body :is(#viewport,.silk-ghost) .kn-name{display:flex;align-items:center;ju
 html body :is(#viewport,.silk-ghost) .kn-name button{min-height:44px;padding:0 0 0 16px;border:0;background:none;font:inherit;color:var(--accent);cursor:pointer}
 html body :is(#viewport,.silk-ghost) .kn-full{max-width:44rem;margin:0 0 8px!important;padding:18px 0 0!important;border-top:1px solid var(--hair);font:650 calc(var(--size)*1.32)/1.25 var(--pd-read,var(--body-font,Georgia,serif))!important;color:var(--accent)!important;scroll-margin-top:84px}
 html[data-pd-mode=revise] #viewport :is(.kn,.kn-full){display:none!important}
+/* On a computer a page with key points is for looking things up, not one large thought at a time: a smaller title, the
+   points on the first screen and in two columns, and the full notes in the same size of letters, without empty screens
+   between them. The other books keep the large opening above. */
+@media (min-width:900px) {
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) :is(.reader-shell,.reader):has(.kn){padding-top:92px!important}
+ html.pd-reading.pd-learn body :has(.kn)>:is(.reader-meta-row,.meta).pd-dressed{margin-bottom:16px!important}
+ html.pd-reading.pd-learn body :is(.reader-shell,.reader):has(.kn) :is(.reader-title,h1){max-width:none!important;font-size:clamp(34px,3.5vw,54px)!important;line-height:1.06!important;letter-spacing:-.04em!important}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) :is(.reader-shell,.reader):has(.kn) :is(.pd-note,.reader-subtitle){width:auto;margin:10px 0 0!important;font:400 14px/1.5 var(--type)!important;letter-spacing:0!important;text-transform:none!important}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn{margin:16px 0 48px}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn-full{max-width:none;margin:0 0 20px!important;padding-top:24px!important;font-size:calc(var(--size)*1.6)!important;letter-spacing:-.02em}
+
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .reader article:has(.kn){gap:20px clamp(32px,6vw,88px)}
+ html.pd-reading.pd-learn body .workspace :is(#viewport,.silk-ghost) .reader article:has(.kn)>h2:not(.kn-full){margin:28px 0 -8px!important;font-size:calc(var(--size)*1.26)!important;letter-spacing:-.015em}
+ html.pd-reading.pd-learn body .reader article:has(.kn)>h2::before{content:none}
+ html.pd-reading.pd-learn body .reader article:has(.kn) .takeaway{margin-top:28px!important}
+ html.pd-reading.pd-learn body .reader:has(.kn)>details{margin-top:64px!important}
+
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn~.reader-opening{margin:0 0 40px!important}
+ html.pd-reading.pd-learn body[data-screen=reader] .kn~.classroom-module .classroom-topic[data-depth]{margin-bottom:56px!important;scroll-margin-top:72px}
+ html.pd-reading.pd-learn body[data-screen=reader] .kn~.classroom-module .classroom-topic[data-depth]>summary{grid-template:auto/auto minmax(0,1fr) auto!important;gap:0 16px!important;align-items:baseline!important;padding:16px 0 8px!important;font-size:calc(var(--size)*1.26)!important;letter-spacing:-.015em}
+ html.pd-reading.pd-learn body .kn~.classroom-module .classroom-topic>summary>:is(.classroom-counter,span:nth-child(2)){grid-area:auto;letter-spacing:inherit}
+ html.pd-reading.pd-learn body .kn~.classroom-module .classroom-topic .topic-study-grid{margin-top:28px!important}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) :is(.reader-shell,.reader):has(.kn) :is(.classroom-topic-body>p,.reader-opening>p,article>p:not(.subtle),.takeaway p){max-width:44rem!important;font-size:var(--size)!important;line-height:1.6!important;letter-spacing:0}
+}
+/* Each book has the layout that fits what its points say (the list is in key-notes/reader.js). */
+@media (min-width:1100px) {
+ html.pd-reading.pd-learn{--kn-wide:calc(-1*clamp(0px,calc((100vw - var(--column))/2 - 2*var(--edge)),170px))}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn{max-width:none}
+ html.pd-reading.pd-learn:not([data-book=biological-psychology-14e],[data-book=psychopathology-9e]) body :is(#viewport,.silk-ghost) .kn{margin-right:var(--kn-wide)}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn :is(.kn-parts,.kn-side)>.kn-part:first-child>.kn-head{margin-top:0!important}
+ html.pd-reading.pd-learn body :is(#viewport,.silk-ghost) .kn-about+.kn-parts{margin-top:22px}
+
+ /* DSM-5: a sheet of criteria, their letters in a column of their own, and the quick facts beside it. */
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn-topic:has(.kn-side){display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:0 40px}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn-topic>:is(.kn-title,.kn-about){grid-column:1/-1}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn-side{margin-top:22px;padding-left:32px;border-left:1px solid var(--hair)}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn-parts:last-child{max-width:44rem}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn ul:has(>.kn-letter){padding-left:0!important}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn ul:has(>.kn-letter)>li{margin-left:2.9em!important}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn li.kn-letter{list-style:none}
+ html.pd-learn[data-book=dsm5-2013] body :is(#viewport,.silk-ghost) .kn li.kn-letter p>:first-child{float:left;margin-left:-2.9em}
+
+ /* ICD-11: a table to compare. The disorder, what it needs, and what is different in DSM-5. */
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic{display:grid;grid-template:auto 1fr/minmax(0,14rem) minmax(0,1.5fr) minmax(0,1fr);gap:0 40px}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic+.kn-topic{margin-top:28px}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-title{font-size:calc(var(--size)*1.1)!important}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic>:is(.kn-title,.kn-about){grid-column:1}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic>:is(.kn-parts,.kn-side){grid-area:1/2/3/3;margin-top:0}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic>.kn-parts:last-child{grid-column:2/-1;max-width:44rem}
+ html.pd-learn[data-book=icd-11-cddr] body :is(#viewport,.silk-ghost) .kn-topic>.kn-side{grid-column:3;padding-left:32px;border-left:1px solid var(--hair)}
+
+ /* Butcher: one card for each heading. */
+ html.pd-learn[data-book=abnormal-psychology-butcher] body :is(#viewport,.silk-ghost) .kn-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:18px}
+ html.pd-learn[data-book=abnormal-psychology-butcher] body :is(#viewport,.silk-ghost) .kn-part{padding:20px 24px 16px;border:1px solid var(--hair);border-radius:16px}
+ html.pd-learn[data-book=abnormal-psychology-butcher] body :is(#viewport,.silk-ghost) .kn-part:only-child{max-width:44rem}
+ html.pd-learn[data-book=abnormal-psychology-butcher] body :is(#viewport,.silk-ghost) .kn-part>.kn-head{margin-top:0!important}
+
+ /* Sternberg: theories and experiments in two columns, like a newspaper. */
+ html.pd-learn[data-book=cognitive-psychology-sternberg-6e] body :is(#viewport,.silk-ghost) .kn-parts:has(>:nth-child(2)){columns:2;column-gap:64px;column-rule:1px solid var(--hair)}
+ html.pd-learn[data-book=cognitive-psychology-sternberg-6e] body :is(#viewport,.silk-ghost) .kn-parts:not(:has(>:nth-child(2))){max-width:44rem}
+ html.pd-learn[data-book=cognitive-psychology-sternberg-6e] body :is(#viewport,.silk-ghost) .kn-part{break-inside:avoid;padding-bottom:20px}
+ html.pd-learn[data-book=cognitive-psychology-sternberg-6e] body :is(#viewport,.silk-ghost) .kn-part>.kn-head{margin-top:0!important}
+
+ /* Kalat: a list of words. The word on the left, what it means on the right, a line under each. */
+ html.pd-learn[data-book=biological-psychology-14e] body :is(#viewport,.silk-ghost) .kn-part>.kn-head{margin:32px 0 0!important;padding-bottom:10px!important;border-bottom:1px solid var(--ink)}
+ html.pd-learn[data-book=biological-psychology-14e] body :is(#viewport,.silk-ghost) .kn ul{padding:0!important;list-style:none}
+ html.pd-learn[data-book=biological-psychology-14e] body :is(#viewport,.silk-ghost) .kn li{display:flow-root;margin:0!important;padding:10px 0!important;border-bottom:1px solid var(--hair)}
+ html.pd-learn[data-book=biological-psychology-14e] body :is(#viewport,.silk-ghost) .kn li:has(.kn-word){padding-left:15rem!important}
+ html.pd-learn[data-book=biological-psychology-14e] body :is(#viewport,.silk-ghost) .kn-word{float:left;width:14rem;margin-left:-15rem;font-weight:700}
+
+ /* Barlow: the heading stands in the margin of its points; what must not be forgotten is in a box. */
+ html.pd-learn[data-book=psychopathology-9e] body :is(#viewport,.silk-ghost) .kn-part{display:grid;grid-template-columns:13rem minmax(0,44rem);gap:0 32px;padding:20px 0 14px;border-top:1px solid var(--hair)}
+ html.pd-learn[data-book=psychopathology-9e] body :is(#viewport,.silk-ghost) .kn-about+.kn-parts>.kn-part:first-child{border-top:0;padding-top:0}
+ html.pd-learn[data-book=psychopathology-9e] body :is(#viewport,.silk-ghost) .kn-part>.kn-head{margin:0!important}
+ html.pd-learn[data-book=psychopathology-9e] body :is(#viewport,.silk-ghost) .kn-part.kn-box{margin:8px 0;padding:20px 24px 14px;border:0;border-radius:16px;background:color-mix(in srgb,var(--ink) 7%,var(--canvas))}
+ html.pd-learn[data-book=psychopathology-9e] body :is(#viewport,.silk-ghost) .kn-part.kn-box{grid-template-columns:calc(13rem - 24px) minmax(0,44rem)}
+}

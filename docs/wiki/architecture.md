@@ -43,6 +43,7 @@ Six books open with short points for exam study: headings, one fact to a line, t
 
 - A part without key notes looks as it always did. `topics()` puts one line, Key points, above the chapter's own topics in the contents; `text()` and `search()` give the highlighter and the book's search the points.
 - A point has `data-para` from 30000. A highlight is found again by its words, so points may be added or moved. Topic ids start with `key-` and come from the title: a changed title breaks links to it.
+- From 1100 px each book has its own layout (`reader-page.css`, at the end; the list is in `decisions.md`, 21). `html()` only marks the pieces: `.kn-parts`, `.kn-part`, `.kn-side` (DSM-5, ICD-11), `.kn-letter`, `.kn-word` (Kalat), `.kn-box`. Their order stays that of the text, so a phone shows them one below the other.
 - ◆ marks a point whose passage was jumbled in the scanned text and was put back in order by reasoning. Check those against the book first.
 
 ## Data

@@ -4,6 +4,8 @@ const {chromium}=require('playwright');
 const {read,books}=require('../scripts/build-key-notes.cjs');
 const base=(process.env.BASE_URL||'http://127.0.0.1:8765/').replace(/\/$/,'');
 const FIRST={'abnormal-psychology-butcher':'abnormal-psychology-butcher-ch01-m01','biological-psychology-14e':'bp14-m1-1','cognitive-psychology-sternberg-6e':'cognitive-psychology-sternberg-6e-ch05-m01','dsm5-2013':'dsm5-2013-c08-panic-disorder','icd-11-cddr':'icd-11-cddr-ch08-m01','psychopathology-9e':'psych9-c05-m02'};
+// What a computer shows: criteria beside quick facts, a table to compare, cards, newspaper columns, a word list, headings in the margin.
+const LAYOUT={'dsm5-2013':'sheet','icd-11-cddr':'table','abnormal-psychology-butcher':'cards','cognitive-psychology-sternberg-6e':'columns','biological-psychology-14e':'words','psychopathology-9e':'margin'};
 
 // As a student opens it: inside PsychDesk. Every open is a fresh one.
 async function open(page,book,part,topic=''){
@@ -38,6 +40,22 @@ async function look(browser,book,width){
  assert.equal(await top('.kn-full'),false,book+': nothing to go to');await page.evaluate(()=>{dispatchEvent(new WheelEvent('wheel'));document.querySelector('.kn-name button').click();});assert.equal(await top('.kn-full'),true,book+': the button does not lead to the full notes');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),book+': wider than the screen at '+width);
  const low=await page.evaluate(()=>{const g=getComputedStyle(document.querySelector('.kn li'));return parseFloat(g.fontSize);});assert.ok(low>=15,book+': text of '+low+' px');
+
+ // On a computer the points start on the first screen, each book has the layout that fits its points, and nothing but a
+ // little room is between the full notes and their first words. On a phone everything stays one below the other.
+ const plan=await page.evaluate(()=>{
+  const all=s=>[...document.querySelectorAll('.kn '+s)],box=e=>{const r=e.getBoundingClientRect();return {left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top+scrollY),bottom:Math.round(r.bottom+scrollY)};};
+  const beside=(a,b)=>!!a&&!!b&&box(a).right<=box(b).left&&box(b).top<box(a).bottom,line=(e,side)=>!!e&&parseFloat(getComputedStyle(e)['border'+side+'Width'])>0;
+  const parts=all('.kn-part'),side=all('.kn-side')[0],word=all('.kn-word')[0],letter=all('.kn-letter b')[0],full=document.querySelector('.kn-full'),next=[...document.querySelectorAll('#guide-copy p')].find(p=>!p.closest('.kn')&&p.getClientRects().length&&p.textContent.trim());
+  const is={sheet:beside(side?.previousElementSibling,side)&&!!letter&&getComputedStyle(letter).float==='left',table:beside(all('.kn-title')[0],all('.kn-parts')[0])&&beside(side?.previousElementSibling,side),cards:line(parts[0],'Left')&&parts.slice(1).some((p,i)=>beside(parts[i],p)),
+   columns:!line(parts[0],'Left')&&!side&&parts.slice(1).some((p,i)=>box(p).left>box(parts[i]).right),words:!!word&&getComputedStyle(word).float==='left'&&line(all('li')[0],'Bottom'),margin:!!parts.length&&parts.every(p=>beside(p.firstElementChild,p.lastElementChild))};
+  return {is:Object.keys(is).filter(k=>is[k]).join(),stacked:parts.every((p,i)=>box(p).left===box(parts[0]).left&&(!i||box(p).top>=box(parts[i-1]).bottom-1)&&box(p.lastElementChild).top>=box(p.firstElementChild).bottom-1),first:box(document.querySelector('.kn li')).top,
+   gap:box(next).top-box(full).bottom,sizes:[getComputedStyle(next).fontSize,getComputedStyle(document.querySelector('.kn li')).fontSize],numbers:getComputedStyle(full,'::before').content};
+ });
+ if(width>=1100){
+  assert.equal(plan.is,LAYOUT[book],book+': '+JSON.stringify(plan));
+  assert.ok(plan.first<450,book+': the first point is at '+plan.first);assert.ok(plan.gap<140,book+': '+plan.gap+' px before the full notes');assert.equal(plan.sizes[0],plan.sizes[1],book+': two sizes of letters');assert.equal(plan.numbers,'none');
+ }else{assert.equal(plan.is,'',book+': a computer layout on a phone');assert.ok(plan.stacked,book+': points side by side on a phone');}
 
  // Revise and Recall still show what they showed.
  await mode(page,'revise');assert.equal(await visible(page,'.kn')||await visible(page,'.kn-full'),false,book+': key points stay in Revise');
