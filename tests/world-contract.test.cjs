@@ -22,7 +22,7 @@ test('world assets are self-contained static pages with accessible destinations'
  const map=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
  for(const address of Object.values(map)){
   const file=address.replace(/^\.\.\//,'').split('?')[0],code=read(file);
-  for(const [,wanted] of code.matchAll(/(?:from|import)\s*["']([^"']+)["']/g))wanted.startsWith('./')?read(require('node:path').join(require('node:path').dirname(file),wanted)):assert.ok(map[wanted],file+' asks for '+wanted);
+  for(const [,wanted] of code.matchAll(/(?:from|import)\s*["']([^"']+)["']/g))wanted.startsWith('./')?read(path.join(path.dirname(file),wanted)):assert.ok(map[wanted],file+' asks for '+wanted);
  }
  assert.doesNotMatch(html,/https?:/);
  assert.match(html,/world\.js\?v=phase5-natural-1/);

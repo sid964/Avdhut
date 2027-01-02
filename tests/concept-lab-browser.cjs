@@ -7,6 +7,8 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.URL||'http://127.0.0.1:8765/');await page.click('[data-tab=concepts]:visible');await page.waitForSelector('.clab-card');
  const y=()=>page.evaluate(()=>Math.round(scrollY)),settle=ms=>page.waitForTimeout(ms);
+ // The slider shows the same value for six frames in a row, so nothing is moving it.
+ const still=()=>page.evaluate(()=>new Promise(done=>{let last,same=0;const look=()=>{const v=document.querySelector('.clab-panel input')?.value;same=v===last?same+1:0;last=v;same>5?done():requestAnimationFrame(look);};look();}));
  assert.match(await page.textContent('.clab-count'),/448 concepts in 14 chapters/);assert.match(await page.textContent('.clab-hero'),new RegExp(require('../concepts/index.json').reduce((n,b)=>n+b.concepts.length,0).toLocaleString('en-US')+' concepts'));
  // Nothing holds the page still: the experiments follow straight after the first screen.
  assert(await page.evaluate(()=>{const s=document.querySelector('.clab-story'),l=document.querySelector('.clab-labs');return l.getBoundingClientRect().top-s.getBoundingClientRect().bottom<2&&s.offsetHeight<=Math.max(innerWidth<700?1500:0,innerHeight);}),'the first screen is no taller than the window');
@@ -33,7 +35,9 @@ for(const width of (process.env.WIDTHS||'1440,390').split(',').map(Number)){
  const spill=()=>page.evaluate(()=>[...document.querySelectorAll('.clab *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('svg')).length);
  assert.equal(await spill(),0,'home overflows at '+width);
  for(let i=0;i<10;i++){await page.evaluate(i=>PsychDeskConcepts.openLab(i),i);await page.waitForSelector('.clab-bay');const act=page.locator('.clab-actions button').first();if(await act.count())await act.click();
-  const range=page.locator('.clab-panel input').first();if(await range.count()){const before=await page.textContent('.clab-panel dl');await range.focus();await range.press(await range.evaluate(r=>+r.value-r.min<(r.max-r.min)/2)?'End':'Home');assert.notEqual(await page.textContent('.clab-panel dl'),before,'experiment '+i+' ignores its control');}
+  // A hand on the slider ends what the button started: the slider stays where it is put. Only then are two readings compared.
+  const range=page.locator('.clab-panel input').first();if(await range.count()){await range.press('End');const top=await range.inputValue();await still();assert.equal(await range.inputValue(),top,'experiment '+i+' takes its slider back');
+   const before=await page.textContent('.clab-panel dl');await range.press('Home');assert.notEqual(await page.textContent('.clab-panel dl'),before,'experiment '+i+' ignores its control');}
   assert.equal(await spill(),0,'experiment '+i+' overflows at '+width);assert(await page.textContent('.clab-lead'));await page.goBack();await page.waitForSelector('.clab-story');}
  // The number keys answer the memory game.
  await page.evaluate(()=>PsychDeskConcepts.openLab(2));await page.waitForSelector('.clab-keys');await page.click('[data-act=hold]');await page.waitForFunction(()=>/number keys/.test(document.querySelector('.clab-say').textContent),null,{timeout:15000});for(let k=0;k<4;k++)await page.keyboard.press('5');await page.waitForFunction(()=>/It was|Correct/.test(document.querySelector('.clab-panel dl').textContent));
