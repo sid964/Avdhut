@@ -66,6 +66,12 @@ Newest last. Each was reproduced in a browser before it was fixed. "Guard" is th
 | 60 | Phone: the DSM-5 page "Depersonalization/Derealization Disorder" moves sideways | Low | A title with a stroke counts as one word of 430 px, wider than the screen | The title may break after a stroke (`<wbr>`) | `key-notes` |
 | 61 | Bookshelf in Wave: the book's name is printed over the covers (Counseling, Research Methods, ICD-11, Ahuja; laptop and phone) | High | The wave had one fixed place, chosen for a name of one line. A name of two lines grows upwards into the books | The wave takes its place from the measured words (`clearWords` in `shelf-3d.js`) | `shelf-3d`, "names clear of the books" |
 | 62 | Books: a line found in the text opens the PDF at the chapter's first page when both files are kept | Low | The choice "PDF" went before the line that was asked for | A link to a line opens the text | `site-search` files |
+| 63 | Laptop with a touchscreen: a tapped button stays lit and dimmed until something else is touched | Medium | A finger leaves `:hover` behind, and `@media(hover:hover)` is true because there is a mouse too | `<html data-input="touch">` says which hand is in use; `build-styles.cjs` lets every `:hover` wait for a mouse or pen | `touch-laptop` hover |
+| 64 | Bookshelf by touch: a short quick flick springs back to the same book | Medium | Only the distance counted, and it had to be half a book (about 120 px) | The speed of a finger or pen counts as well; the mouse is as before | `touch-laptop` shelf |
+| 65 | Annotated PDF reader by touch: words chosen with the selection handles are not the ones that get highlighted | High | The selection was read on `pointerup`; the handles belong to the browser and send no event to the page | It follows `selectionchange` | `touch-laptop` pdf |
+| 66 | Concept Lab by touch: a tap on the brain opens a concept without having shown its name | Medium | Names appeared only under a mouse | The first tap names it, the second opens it | `touch-laptop` brain |
+| 67 | Card review by touch: the browser also takes the sideways swipe (its own gesture for Back), and the hint speaks of keys | Medium | No `touch-action`; the hint followed the main pointer | `pan-y pinch-zoom`; the hint follows `data-input` | `touch-laptop` review |
+| 68 | The edge of the Tools panel beside a book is hard to catch with a finger | Low | It is 8 px wide | 14 px more on the panel's side, invisible, only with a touchscreen | `touch-laptop` book |
 
 ## Known and open
 

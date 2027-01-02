@@ -137,7 +137,7 @@
  // --- Pictures -------------------------------------------------------------------
  function fitCanvas(canvas){const r=canvas.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);if(!r.width)return null;canvas.width=Math.round(r.width*k);canvas.height=Math.round(r.height*k);const x=canvas.getContext('2d');x.scaleBy=k;x.setTransform(k,0,0,k,0,0);return {x,w:r.width,h:r.height,k};}
  const fresh=e=>{const s={};for(const c of e.controls)s[c.id]=c.value;e.start(s,e);return s;};
- const scenes=()=>import('./concept-scene.js?v=7');
+ const scenes=()=>import('./concept-scene.js?v=touch-laptop-1');
  let live=null;
  // A figure of the book is read from the book's own file, where its place is known.
  const pages=new Map(),page=url=>{if(!pages.has(url))pages.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('missing');return r.text();}).catch(e=>{pages.delete(url);throw e;}));return pages.get(url);};
@@ -212,7 +212,7 @@
   fill();quiz(root);
   scenes().then(async({mountModel})=>{if(gone)return;
    const scene=await mountModel(q('.clab-scene'),{lights:flat.length,still:calm(),frame,
-    onHover(i,at){tip.classList.toggle('is-on',i>=0);if(i<0)return;tip.innerHTML='<strong>'+esc(flat[i][2])+'</strong>'+esc(BOOKS[flat[i][0]].name);const w=story.clientWidth,left=at.x>w-300;tip.style.transform='translate('+(at.x+(left?-16:16)).toFixed(0)+'px,'+(at.y-14).toFixed(0)+'px)'+(left?' translateX(-100%)':'');},onPick(i){openConcept(flat[i][0],flat[i][1]);}});
+    onHover(i,at,touch){tip.classList.toggle('is-on',i>=0);tip.classList.toggle('is-tapped',i>=0&&!!touch);tip.onclick=touch&&i>=0?()=>openConcept(flat[i][0],flat[i][1]):null;if(i<0)return;tip.innerHTML='<strong>'+esc(flat[i][2])+'</strong>'+esc(BOOKS[flat[i][0]].name)+(touch?' · Tap again to open':'');const w=story.clientWidth,left=at.x>w-300;tip.style.transform='translate('+(at.x+(left?-16:16)).toFixed(0)+'px,'+(at.y-14).toFixed(0)+'px)'+(left?' translateX(-100%)':'');},onPick(i){openConcept(flat[i][0],flat[i][1]);}});
    if(gone)return scene.destroy();field=scene;light();
    // The model beside the list becomes whichever experiment you point at.
    const bench=q('.clab-bench'),canvas=q('.clab-stage');let now=0;const show=i=>{if(i===now)return;now=i;bench.querySelectorAll('[data-lab]').forEach((b,n)=>b.classList.toggle('is-on',n===i));stage?.form(icons.labs[i]);};

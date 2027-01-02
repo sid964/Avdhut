@@ -103,7 +103,7 @@
  .pd-reading :is(.book-figure,.figure) button:has(img) {display:block;width:100%;padding:0!important;border:0;background:none}
  .pd-reading :is(.book-figure,.figure) img {display:block;width:100%;height:auto;max-height:none!important;border-radius:7px;transition:filter .3s ease}
  .pd-reading body[data-theme=dark] :is(.book-figure,.figure) img {filter:brightness(.82)}
- .pd-reading body[data-theme=dark] :is(.book-figure,.figure) :is(button:hover,button:focus-visible) img {filter:none}
+ .pd-reading body[data-theme=dark] :is(.book-figure,.figure) :is(button:hover:where(html:not([data-input=touch]) *),button:focus-visible) img {filter:none}
  .pd-reading figcaption {display:flex;justify-content:space-between;gap:24px;padding:12px 0 0!important;color:var(--quiet)!important}
  .pd-reading .figure-enlarge {display:none!important}
  .pd-reading :is(.classroom-source,figcaption button,.fact-link) {width:auto;min-height:0!important;margin:32px 0 0!important;padding:4px 0!important;border:0!important;background:none!important;color:var(--quiet)!important;text-decoration:none!important}
@@ -224,15 +224,15 @@
  .pd-reading .workspace .section-label {margin:32px 0 8px;color:var(--quiet)}
 
  @media (hover:hover) {
-  .pd-reading body :is(#topbar,body>header,.footerbar,.footer) button:not(:disabled):hover,.pd-reading .pd-dressed button:hover,.pd-reading :is(.classroom-source,figcaption button,.reading-context button,.reader-outro button):hover,.pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary:hover {background:none!important;color:var(--ink)!important}
-  .pd-reading .pd-dressed button:hover {border-color:var(--ink)!important}
-  .pd-reading body :is(.study-chapter,details.chapter,.study-module)>summary:hover,.pd-reading body :is(.study-topic,.topic,.study-module-open):hover {background:none!important;color:var(--ink)}
+  .pd-reading body :is(#topbar,body>header,.footerbar,.footer) button:not(:disabled):hover:where(html:not([data-input=touch]) *),.pd-reading .pd-dressed button:hover:where(html:not([data-input=touch]) *),.pd-reading :is(.classroom-source,figcaption button,.reading-context button,.reader-outro button):hover:where(html:not([data-input=touch]) *),.pd-reading :is(.reader-copy,.reader-shell,.reader)>details>summary:hover:where(html:not([data-input=touch]) *) {background:none!important;color:var(--ink)!important}
+  .pd-reading .pd-dressed button:hover:where(html:not([data-input=touch]) *) {border-color:var(--ink)!important}
+  .pd-reading body :is(.study-chapter,details.chapter,.study-module)>summary:hover:where(html:not([data-input=touch]) *),.pd-reading body :is(.study-topic,.topic,.study-module-open):hover:where(html:not([data-input=touch]) *) {background:none!important;color:var(--ink)}
  }
  .pd-reading :is(button,summary,input):focus-visible {outline:1px solid var(--ink)!important;outline-offset:4px!important}
 
  /* Focus: the frame steps back until it is needed. */
  .pd-reading.pd-focused :is(#topbar,body>header,.footerbar,.footer)>* {opacity:.28;transition:opacity .24s ease}
- .pd-reading.pd-focused :is(#topbar,body>header,.footerbar,.footer):is(:hover,:focus-within)>* {opacity:1}
+ .pd-reading.pd-focused :is(#topbar,body>header,.footerbar,.footer):is(:hover:where(html:not([data-input=touch]) *),:focus-within)>* {opacity:1}
 }
 @media (min-width:900px) and (max-width:1240px) {
  .pd-reading {--large:calc(var(--size)*1.9)}
@@ -274,7 +274,7 @@ html.is-embedded body :is(#topbar,header) button.pd-more{display:none!important}
 .pd-options{width:min(88vw,310px);background:var(--paper,#121211);color:var(--ink,#fff);padding:8px;border:1px solid var(--hair,#333);border-radius:16px}
 .pd-options::backdrop{background:#0009}
 .pd-options button{display:block;width:100%;min-height:46px;padding:0 14px;text-align:left;color:inherit;background:none;border:0;border-radius:10px;font:500 16px/1.3 var(--pd-ui,system-ui)}
-.pd-options button:is(:hover,:focus-visible){background:var(--soft,#1e1d1b)}
+.pd-options button:is(:hover:where(html:not([data-input=touch]) *),:focus-visible){background:var(--soft,#1e1d1b)}
 .pd-options button:last-child{margin-top:6px;border-top:1px solid var(--hair,#333);border-radius:0 0 10px 10px;color:var(--muted,#aaa)}
 html.is-embedded body :is(#topbar,header) button.pd-search-all{width:auto!important;padding:0 10px!important;gap:6px!important;white-space:nowrap!important}
 html.is-embedded.pd-reading body :is(#topbar,header) button.pd-search-all{padding:0!important}

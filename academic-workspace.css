@@ -73,6 +73,8 @@ html[data-theme=dark] #companionFrame{background:#000}
 .companion-notes{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .companion-resizer{position:absolute;inset:0 auto 0 -4px;width:8px;cursor:col-resize;touch-action:none;z-index:3}
 .companion-resizer:hover,.companion-resizer:focus-visible{background:var(--muted);opacity:.55}
+/* Room for a finger, on the side of the panel: the other side is the book's own scroll bar. */
+@media(any-pointer:coarse){.companion-resizer::after{content:"";position:absolute;inset:0 -14px 0 0}}
 .companion-resizing iframe{pointer-events:none}
 .companion-focused .companion-standalone{display:none}
 .companion-focused .companion-toolbar{opacity:.8}

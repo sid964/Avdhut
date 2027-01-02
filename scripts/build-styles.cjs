@@ -3,9 +3,12 @@
    `--check` reports whether app.css is up to date (used by tests/style-system.test.cjs). */
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),root=path.join(__dirname,'..');
 const order=JSON.parse(fs.readFileSync(path.join(root,'styles.order.json'),'utf8'));
+// A finger leaves ":hover" on whatever it touched last. On a laptop with a touchscreen "@media(hover:hover)" is true as
+// well, so every :hover waits for a mouse or a pen (data-input, see design-accessibility.js). Its weight stays the same.
+const pointed=css=>css.replace(/(?<!hover):hover(?![\w-])/g,':hover:where(html:not([data-input=touch]) *)');
 // Comments and spare whitespace only. Strings and data URLs are left alone.
 function squeeze(css){
- return css.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\*[\s\S]*?\*\/)/).map((part,i)=>i%2?(part.startsWith('/*')?'':part):part.replace(/\s+/g,' ').replace(/ ?([{};,]) ?/g,'$1').replace(/;}/g,'}')).join('').trim();
+ return css.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\*[\s\S]*?\*\/)/).map((part,i)=>i%2?(part.startsWith('/*')?'':part):pointed(part.replace(/\s+/g,' ').replace(/ ?([{};,]) ?/g,'$1').replace(/;}/g,'}'))).join('').trim();
 }
 const out='/* Built by scripts/build-styles.cjs from styles.order.json. Edit the source files, not this one. */\n'+order.map(file=>{
  const dir=path.posix.dirname(file);

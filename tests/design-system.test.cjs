@@ -56,7 +56,7 @@ test('mobile header retains brand and five operable controls', () => {
   for (const state of ['ready', 'connecting', 'reconnect']) assert.match(read('app.css'), new RegExp('\\.drive-status-chip\\[data-state="' + state + '"\\]'), 'Drive shows ' + state);
   assert.match(js, /Google account and sync:/);
   assert.match(js, /accountObserver\.observe\(account/);
-  assert.match(read('index.html'), /design-accessibility\.js\?v=design-skill-2/);
+  assert.match(read('index.html'), /design-accessibility\.js\?v=[\w-]+/);
 });
 
 // The garden homepage was retired in favour of the Bookshelf (#93). The checks on its old

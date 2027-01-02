@@ -31,7 +31,7 @@ body {font-family:var(--pd-ui)!important;-webkit-font-smoothing:antialiased}
 .pd-bar[aria-pressed=true],.topbar .iconbtn[aria-pressed=true] {background:var(--study-active,var(--soft))!important;color:var(--warm)!important}
 .pd-split {width:1px;height:22px;margin:0 6px;background:var(--hair);flex:none}
 .is-embedded :is(.topbar .brand,#libraryBack,body>header .brand) {display:none!important}
-@media (hover:hover) {.topbar .iconbtn:hover,.pd-bar:hover,body>header button:hover {background:var(--soft)!important;color:var(--ink)!important}}
+@media (hover:hover) {.topbar .iconbtn:hover:where(html:not([data-input=touch]) *),.pd-bar:hover:where(html:not([data-input=touch]) *),body>header button:hover:where(html:not([data-input=touch]) *) {background:var(--soft)!important;color:var(--ink)!important}}
 .study-sidebar,.workspace>aside {top:60px!important;background:var(--canvas)!important;border-right:1px solid var(--hair)!important}
 .study-sidebar {height:calc(100dvh - 60px)!important}
 .study-sidebar :is(strong,span,button,summary,h2,h3),.workspace>aside :is(strong,summary,button) {font-family:var(--pd-ui)!important}
