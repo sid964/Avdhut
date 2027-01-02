@@ -47,7 +47,7 @@ function savePageBookmark(){
 }
 
 const owned=()=>allHighlights().filter(x=>x.materialId===materialKey());
-const allowLink=u=>{try{const a=new URL(u);return /^https?:$/.test(a.protocol)?a.href:''}catch{return''}};
+const allowLink=core.webLink;
 async function pdfLib(){
  if(!libPromise)libPromise=import('./vendor/pdfjs/pdf.min.js?v=4.10.38').then(mod=>{
   // A module address counts from this script, the worker's from the page; both are the site root.

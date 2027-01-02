@@ -7,7 +7,7 @@ A static site on GitHub Pages: plain scripts, one stylesheet, no build server. T
 | Layer | Files | Owns |
 | --- | --- | --- |
 | Shell | `index.html` | First paint: sidebar, navigation, the Bookshelf as plain links, the saved theme |
-| Core | `app.js` → `window.PsychDeskCore` | The data, saving, cards, timer, settings, dialogs, `setTab()` and `render()` |
+| Core | `app.js` → `window.PsychDeskCore` | The data, saving, cards, timer, settings, dialogs, `setTab()` and `render()`. Shared by every script: `esc`, `webLink` (which address may become a link), `saveFile` (hand over a file) |
 | Router | `world/world-bridge.js`, `companion-workspace.js` | Address ↔ screen. `#pd-<screen>` and `#companion/<book>/<place>` |
 | Screens | `book-reader.js` (Bookshelf), `psychology-knowledge.js` (Dictionary, Timeline), `concepts.js`, `materials.js` (Library), `reference-manager.js`, … | One screen each; `render()` asks them for HTML |
 | On demand | `feature-loader.js` | Groups of scripts fetched when their screen first opens |

@@ -15,6 +15,8 @@ function markCorrupt(key,raw,reason){
  blockedKey=key;blockedRaw=String(raw||'');blockedReason=String(reason?.message||reason||'Cannot read study data').slice(0,170);
  recoveryDownloaded=false;
 }
+// What every study record has. `lists` names the parts that may be missing, but not be something else than a list.
+const studyShape=(d,lists=[])=>Boolean(d)&&[1,2].includes(d.version)&&['subjects','tasks','cards','sessions'].every(key=>Array.isArray(d[key]))&&lists.every(key=>d[key]==null||Array.isArray(d[key]));
 function validateSnapshot(value){
  checkReaders(value?.readers);
  const bookRecords=value?.bookReading;
@@ -32,7 +34,7 @@ function validateSnapshot(value){
    (row.visitedAt!=null&&typeof row.visitedAt!=='string'))))
    throw Error('Invalid PDF reading positions. Your original study data is unchanged.');
   const collections=['subjects','tasks','cards','sessions','notes','reviews','materials','stickies','inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','timelineEvents','timelineAnnotations'];
- if(!value||![1,2].includes(value.version)||!['subjects','tasks','cards','sessions'].every(key=>Array.isArray(value[key])))throw Error('Invalid PsychDesk snapshot');
+ if(!studyShape(value))throw Error('Invalid PsychDesk snapshot');
  for(const key of collections){
   const rows=value[key];if(rows==null)continue;
   if(!Array.isArray(rows)||rows.some(row=>!row||typeof row!=='object'||Array.isArray(row)))throw Error('Invalid PsychDesk records in '+key+'. Your original data is unchanged.');
@@ -92,8 +94,7 @@ function remember(raw,from){
 try{
  const raw=localStorage.getItem(storageKey),saved=raw&&storedLine(raw);remember(raw,saved?.line||[]);gone=new Map(Object.entries(saved?.gone||{}));
  data=raw?JSON.parse(raw):initial();
- if(!data||![1,2].includes(data.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(data[k]))||
-   ['notes','stickies','inkNotes','research','boardItems','mindMaps','pdfHighlights'].some(k=>data[k]!=null&&!Array.isArray(data[k])))
+ if(!studyShape(data,['notes','stickies','inkNotes','research','boardItems','mindMaps','pdfHighlights']))
   throw Error('Saved study data has an incompatible structure');
  validateSnapshot(data);
 }catch(e){
@@ -112,7 +113,7 @@ function normalizePreferences(raw={}){
 }
 data.materials=Array.isArray(data.materials)?data.materials:[];data.stickies=Array.isArray(data.stickies)?data.stickies:[];data.inkNotes=Array.isArray(data.inkNotes)?data.inkNotes:[];for(const key of ['inkNotes','research','boardItems','mindMaps','pdfHighlights','pdfReading','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'])data[key]=Array.isArray(data[key])?data[key]:[];data.sessions ||= [];data.reviews ||= [];data.notes ||= [];data.preferences=normalizePreferences(data.preferences);data.version=2;
 known=recordIds(data);
-let tab='today',taskFilter='upcoming',subjectFilter='all',recallSubjectFilter='all',focusTopicId='',flip=false,selectedReviewId=null;
+let tab='today',recallSubjectFilter='all',focusTopicId='',flip=false,selectedReviewId=null;
 const timerKey=()=> 'psychdesk-timer-v2:'+storageKey;
 const focusLengths=[15,25,40,50],focusLength=n=>Number.isInteger(n)&&n>=5&&n<=180;
 const freshTimer=()=>({duration:25,remaining:25*60,endsAt:0,running:false,subjectId:data.subjects[0]?.id||'',startedTotal:25*60});
@@ -136,6 +137,12 @@ const $=s=>document.querySelector(s),main=$('#main');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
 const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// The two rules every script shares: which address may become a link, and how a file is handed to the person.
+const webLink=value=>{try{const url=new URL(String(value??'').trim());return /^https?:$/.test(url.protocol)?url.href:'';}catch{return '';}};
+function saveFile(name,blob){
+ const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
 const addDays=(date,n)=>{let [y,m,d]=date.split('-').map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return localDay(x)};
 const niceDay=s=>{if(!s)return 'No due date';let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const today=()=>localDay();
@@ -232,11 +239,7 @@ function recoveryBanner(){
 }
 function downloadRecovery(){
  if(blockedKey!==storageKey)return;
- const blob=new Blob([blockedRaw],{type:'application/json'});
- const url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download='psychdesk-unreadable-study-recovery-'+new Date().toISOString().slice(0,10)+'.json';
- document.body.appendChild(link);link.click();link.remove();
- setTimeout(()=>URL.revokeObjectURL(url),5000);
+ saveFile('psychdesk-unreadable-study-recovery-'+new Date().toISOString().slice(0,10)+'.json',new Blob([blockedRaw],{type:'application/json'}));
  recoveryDownloaded=true;
  toast('Original recovery file downloaded. Keep this backup safe.');
 }
@@ -255,11 +258,7 @@ const safeColor=value=>/^#[0-9a-f]{6}$/i.test(String(value||''))?String(value):'
 const subjColor=i=>safeColor(subj(i)?.color);
 const minutesDay=(day)=>data.sessions.filter(s=>s.day===day).reduce((a,s)=>a+s.minutes,0);
 const dueCards=()=>data.cards.filter(c=>(c.due||today())<=today());
-const dueTasks=()=>data.tasks.filter(t=>!t.done&&(!t.due||t.due<=today())).sort((a,b)=>String(a.due||today()).localeCompare(String(b.due||today())));
-const weekDays=()=>Array.from({length:7},(_,i)=>addDays(today(),i-6));
 const completedToday=()=>data.tasks.filter(t=>t.completedAt===today()).length;
-const totalWeek=()=>weekDays().reduce((v,d)=>v+minutesDay(d),0);
-function streak(){let day=today(),count=0;if(minutesDay(day)===0)day=addDays(day,-1);while(minutesDay(day)>0&&count<500){count++;day=addDays(day,-1)}return count;}
 function toast(msg,undo){let el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);
  if(undo){const button=document.createElement('button');button.type='button';button.textContent='Undo';button.onclick=()=>{el.classList.remove('show');undo();};el.append(button);}
  toast._t=setTimeout(()=>el.classList.remove('show'),undo?8000:Math.max(3000,String(msg).length*55))}
@@ -295,7 +294,7 @@ function navActive(b,view){
  if(!(b.classList.contains('rail-link')||b.classList.contains('nav-item'))||b.dataset.tab!==parent[view])return false;
  return !Array.from(b.closest('nav')?.querySelectorAll('[data-tab]')||[]).some(link=>link.dataset.tab===view);
 }
-function render(){if(routing)return;const stillShelf=main.querySelector?.('.shelf3d-wait');window.PsychDeskMotion?.beforeRender(main,tab);main.classList.remove('page-enter');const extra=window.PsychDeskExtras,boards=window.PsychDeskBoards;main.innerHTML=recoveryBanner()+(tab==='syllabus'?renderSyllabus():tab==='notes'?window.PsychDeskCloud?.renderNotes():tab==='ink'?window.PsychDeskInk?.render():tab==='stickies'?window.PsychDeskStickies?.render():tab==='materials'||tab==='files'?window.PsychDeskMaterials?.render():tab==='books'?window.PsychDeskBooks?.render():tab==='reader'?window.PsychDeskReader?.render():tab==='reader-fast'?window.PsychDeskFastPDF?.render():tab==='search'?extra?.renderSearch():tab==='research'?window.PsychDeskReferences?.render():tab==='dictionary'?window.PsychDeskKnowledge?.renderDictionary():tab==='timeline'?window.PsychDeskKnowledge?.renderTimeline():tab==='voice'?extra?.renderVoice():tab==='board'?boards?.renderBoard():tab==='mindmap'?boards?.renderMind():tab==='psychopathology'?window.PsychDeskPsychopathology?.render():tab==='connections'?window.PsychDeskPhase3?.render():tab==='university'||tab==='psychology'?renderPreparation(tab):tab==='tools'?renderTools():tab==='concepts'?window.PsychDeskConcepts?.render():tab==='cards'?renderRecall()+(extra?.recallPanel()||''):tab==='focus'?renderFocus(extra?.focusPanel()||''):tab==='insights'?renderInsights()+(extra?.insightsPanel()||''):({today:renderToday,planner:renderPlanner}[tab]||renderToday)())||'<div class="empty">Loading study tools…</div>'; if(stillShelf)main.querySelector('.shelf3d-wait')?.replaceWith(stillShelf);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',navActive(b,tab));if(b.classList.contains('rail-link')||b.classList.contains('nav-item'))b.setAttribute('aria-current',b.classList.contains('active')?'page':'false');});main.classList.add('page-enter');document.querySelectorAll('[data-syllabus-nav]').forEach(b=>b.hidden=!data.preferences.syllabusEnabled);const crumb=document.querySelector('#railCurrentSection');const screenName=({university:'University exam prep',psychology:'Psychology preparation',today:'Bookshelf',planner:'Subjects & topics',notes:'Knowledge base',ink:'Ink Notes',stickies:'Sticky notes',cards:'My cards',focus:'Focus',materials:'Library',files:'Library',insights:'Study insights',reader:'Annotated PDF reader','reader-fast':'PDF reader',books:'Books',research:'References',dictionary:'Dictionary',timeline:'Timeline',search:'Universal search',syllabus:'Syllabus',voice:'Voice notes',board:'Study board',mindmap:'Mind maps',psychopathology:'Psychopathology',connections:'Connected learning',tools:'All tools',concepts:'Concept Lab'})[tab]||'Study desk';if(crumb)crumb.textContent=screenName;window.pdScreenName=screenName;showCountdown();window.PsychDeskStudio?.enhance(main,tab);if(['board','mindmap'].includes(tab))requestAnimationFrame(()=>window.PsychDeskBoards?.layout());if(tab==='ink')window.PsychDeskInk?.mount();if(tab==='psychopathology')window.PsychDeskPsychopathology?.mount();if(tab==='dictionary'){window.PsychDeskDictionaryPacks?.mount?.();window.PsychDeskOnDemand?.mount?.();}window.PsychDeskMotion?.render(main,tab);window.PsychDeskReader?.afterRender?.(tab);window.PsychDeskFastPDF?.afterRender?.(tab);window.PsychDeskBooks?.afterRender(tab);}
+function render(){if(routing)return;const stillShelf=main.querySelector?.('.shelf3d-wait');window.PsychDeskMotion?.beforeRender(main,tab);main.classList.remove('page-enter');const extra=window.PsychDeskExtras,boards=window.PsychDeskBoards;main.innerHTML=recoveryBanner()+(tab==='syllabus'?renderSyllabus():tab==='ink'?window.PsychDeskInk?.render():tab==='stickies'?window.PsychDeskStickies?.render():tab==='materials'||tab==='files'?window.PsychDeskMaterials?.render():tab==='books'?window.PsychDeskBooks?.render():tab==='reader'?window.PsychDeskReader?.render():tab==='reader-fast'?window.PsychDeskFastPDF?.render():tab==='search'?extra?.renderSearch():tab==='research'?window.PsychDeskReferences?.render():tab==='dictionary'?window.PsychDeskKnowledge?.renderDictionary():tab==='timeline'?window.PsychDeskKnowledge?.renderTimeline():tab==='board'?boards?.renderBoard():tab==='mindmap'?boards?.renderMind():tab==='psychopathology'?window.PsychDeskPsychopathology?.render():tab==='connections'?window.PsychDeskPhase3?.render():tab==='tools'?renderTools():tab==='concepts'?window.PsychDeskConcepts?.render():tab==='cards'?renderRecall()+(extra?.recallPanel()||''):tab==='focus'?renderFocus(extra?.focusPanel()||''):renderToday())||'<div class="empty">Loading study tools…</div>'; if(stillShelf)main.querySelector('.shelf3d-wait')?.replaceWith(stillShelf);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',navActive(b,tab));if(b.classList.contains('rail-link')||b.classList.contains('nav-item'))b.setAttribute('aria-current',b.classList.contains('active')?'page':'false');});main.classList.add('page-enter');document.querySelectorAll('[data-syllabus-nav]').forEach(b=>b.hidden=!data.preferences.syllabusEnabled);const crumb=document.querySelector('#railCurrentSection');const screenName=({university:'University exam prep',psychology:'Psychology preparation',today:'Bookshelf',planner:'Subjects & topics',notes:'Knowledge base',ink:'Ink Notes',stickies:'Sticky notes',cards:'My cards',focus:'Focus',materials:'Library',files:'Library',insights:'Study insights',reader:'Annotated PDF reader','reader-fast':'PDF reader',books:'Books',research:'References',dictionary:'Dictionary',timeline:'Timeline',search:'Universal search',syllabus:'Syllabus',voice:'Voice notes',board:'Study board',mindmap:'Mind maps',psychopathology:'Psychopathology',connections:'Connected learning',tools:'All tools',concepts:'Concept Lab'})[tab]||'Study desk';if(crumb)crumb.textContent=screenName;window.pdScreenName=screenName;showCountdown();window.PsychDeskStudio?.enhance(main,tab);if(['board','mindmap'].includes(tab))requestAnimationFrame(()=>window.PsychDeskBoards?.layout());if(tab==='ink')window.PsychDeskInk?.mount();if(tab==='psychopathology')window.PsychDeskPsychopathology?.mount();if(tab==='dictionary'){window.PsychDeskDictionaryPacks?.mount?.();window.PsychDeskOnDemand?.mount?.();}window.PsychDeskMotion?.render(main,tab);window.PsychDeskReader?.afterRender?.(tab);window.PsychDeskFastPDF?.afterRender?.(tab);window.PsychDeskBooks?.afterRender(tab);}
 
 // What an exam date means today: how long is left, and the pace that finishes the topics in time.
 function examDays(date){const days=Math.round((Date.parse(date)-Date.parse(today()))/864e5);return Number.isFinite(days)?days:null;}
@@ -340,29 +339,6 @@ function addSyllabusTopic(el){
  }))return;
  render();toast('Topic added. Use Planned · Edit to set a study date.');
 }
-function renderPreparation(mode){
- const exam=mode==='university', pending=data.tasks.filter(t=>!t.done).sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))), reviews=dueCards().length;
- const steps=exam?[
- ['1 · Map your syllabus','Add each examinable topic in the planner. Set its next study date; use your actual exam date and marking scheme to decide priority.','planner','Plan syllabus'],
- ['2 · Write from memory','Choose a past-paper question. Close your notes and draft an answer in Ink Notes or your notebook before checking the source.','ink','Practice an answer'],
- ['3 · Check and revisit','Compare against your course rubric. Correct missing points against your source. Make questions from mistakes and schedule another attempt on a later day.','recall','Review flashcards']
- ]:[
- ['1 · Build foundations','Work across biological, cognitive, social and developmental psychology, then methods, measurement and psychopathology. Use your own learning goals to set the order.','planner','Explore subjects'],
- ['2 · Connect and distinguish','Compare two theories: their claims, evidence, limitations and where their predictions differ. Draw the relationship from memory first, then check your sources.','mindmap','Connect theories'],
- ['3 · Apply and evaluate','Explain a concept using a new example. Check the original evidence and separate a study finding from your interpretation.','research','Examine sources']
- ];
- return `<section class="hero"><div class="eyebrow">Your study workspace</div><h1>${exam?'University exam prep.':'Overall psychology prep.'}</h1><p>${exam?'Turn your syllabus into focused revision and answer practice.':'Build understanding across psychology, one connection at a time.'}</p></section>
- <nav class="prep-actions prep-switch" aria-label="Preparation layouts"><button class="secondary" data-tab="university" aria-current="${exam?'page':'false'}">University exams</button><button class="secondary" data-tab="psychology" aria-current="${!exam?'page':'false'}">Overall psychology</button></nav>
- ${!exam?`<section class="psychology-subjects" aria-labelledby="psychologySubjectsTitle"><div class="section-row"><h2 id="psychologySubjectsTitle">Psychology subjects</h2></div><button type="button" class="psychology-subject-card" data-tab="psychopathology" aria-label="Open Psychopathology subject, 16 textbook chapters"><span class="psychology-subject-mark" aria-hidden="true">ψ</span><span class="psychology-subject-info"><strong>Psychopathology</strong><small>Barlow, Durand &amp; Hofmann · Ninth edition · 16 chapters</small><span>6 Chapter 1 lessons available · 15 chapter outlines · optional concept map</span></span><span class="psychology-subject-arrow" aria-hidden="true">→</span></button></section>`:''}
- <div class="prep-grid"><section><div class="section-row"><h2>${exam?'Revision queue':'Your next learning topics'}</h2><button class="link-btn" data-action="newTask">+ Add topic</button></div><p class="note">${exam?'Unfinished topics, earliest study date first. These dates are study deadlines, not exam dates.':'Your shared planner topics. Start with a foundation, then connect it to another area.'}</p>${pending.length?pending.slice(0,6).map(taskRow).join(''):'<div class="empty">Add a syllabus or learning topic to build your study queue.</div>'}
- ${pending.length>6?'<button class="link-btn prep-support" data-tab="planner">View all '+pending.length+' unfinished topics →</button>':''}<div class="section-row"><h2>Study sequence</h2></div><div class="prep-steps">${steps.map(([title,copy,target,label])=>`<article class="card"><h3>${title}</h3><p class="note">${copy}</p><button class="link-btn" data-tab="${target}">${label} →</button></article>`).join('')}</div></section>
- <aside aria-label="Study support"><div class="banner"><div class="eyebrow">Retrieve before rereading</div><h2>${reviews?reviews+' cards due':'Start with a question.'}</h2><p>Try to recall the answer before revealing it. Check mistakes and use the existing review schedule to space future practice.</p><button class="pill-btn" data-tab="recall">Open flashcards →</button></div>
- <div class="card prep-support"><h2>Try this next</h2><p class="note">${exam?'Cognitive Processes: explain Piaget and Vygotsky from memory, then check the differences. Statistics: compare when an independent or paired t-test is appropriate; solve a syllabus-permitted example and interpret the result.':'Compare two explanations of attention from memory. Give a new everyday example, then check which evidence supports each explanation.'}</p><p class="note">Work through one idea before switching to a related one. Compare them deliberately; avoid rapid switching between unrelated tasks.</p><button class="link-btn" data-tab="notes">Open your notebook →</button></div>
- <div class="card prep-support"><h2>One focused session</h2><p class="note">Choose one concrete outcome: explain a concept or answer a question. Study, check your answer, then use a topic’s target date to plan another attempt on a later day. Spread practice across days rather than saving it all for the night before an exam.</p><button class="secondary" data-tab="focus">Open focus room →</button></div>
- <details class="card prep-support"><summary>Why this study sequence?</summary><p class="note">Retrieval practice and distributing practice over time support lasting learning. After learning the basics, compare related ideas to practice telling them apart. No single screen layout guarantees better results.</p><p class="note">Practical guides from the Learning Scientists: <a href="https://www.learningscientists.org/blog/2016/6/23-1" target="_blank" rel="noopener noreferrer">retrieval practice</a>, <a href="https://www.learningscientists.org/blog/2016/7/21-1" target="_blank" rel="noopener noreferrer">spaced practice</a>, and <a href="https://www.learningscientists.org/blog/2016/8/11-1" target="_blank" rel="noopener noreferrer">interleaving</a>.</p><p class="note">Research review: <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener noreferrer">Dunlosky et al. (2013), Improving Students’ Learning With Effective Learning Techniques</a>. Adapt practice to your course and check answers against reliable sources.</p></details>
- <p class="note prep-support">These layouts share your existing study data. Switching layouts does not move or reset your work.</p></aside></div>${exam?renderSyllabus():''}`;
-}
-
 function pdIcon(name){return '<svg class="pd-icon" aria-hidden="true" focusable="false"><use href="#i-'+name+'"/></svg>';}
 function renderTools(){
  const due=dueCards().length;
@@ -401,16 +377,6 @@ function resourceDialog(subject){if(!subject)return;const found=STUDY_LIBRARY.fi
 ...(Array.isArray(subject.resources)?subject.resources.filter(a=>a&&/^https?:\/\//.test(a.url||'')).slice(0,12).map(a=>({...a,type:'Link',provider:'Your link'})):[])];
 openModal('Study resources',`<div class="resource-modal-head"><span class="eyebrow">Free study materials</span><h3>${esc(subject.name)}</h3><p class="note">Read from OpenStax or watch MIT lectures. Your own saved links appear here too.</p></div><div class="resource-list">${links.map(a=>`<a class="resource-item" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><span class="resource-icon">${a.type==='Watch'?'▷':'↗'}</span><span class="resource-copy"><span class="resource-kicker">${esc(a.provider)} · ${esc(a.type)}</span><strong>${esc(a.title)}</strong></span><span class="resource-arrow">↗</span></a>`).join('')}</div>`);}
 
-function renderPlanner(){let tasks=data.tasks.filter(t=>subjectFilter==='all'||t.subjectId===subjectFilter);
-if(taskFilter==='upcoming')tasks=tasks.filter(t=>!t.done);
-if(taskFilter==='done')tasks=tasks.filter(t=>t.done);
-tasks.sort((a,b)=>(a.done===b.done?0:a.done?1:-1)||String(a.due||'9999').localeCompare(String(b.due||'9999')));
-return `<section class="hero"><div class="eyebrow">YOUR SYLLABUS, YOUR PACE</div><h1>Study planner.</h1><p>Break subjects down into manageable topics.</p></section>
-<div class="section-row"><h2>Study topics</h2><button class="link-btn" data-action="newTask">+ New topic</button></div><div class="filter-row"><button class="filter ${taskFilter==='upcoming'?'active':''}" data-action="filterTask" data-value="upcoming" aria-pressed="${taskFilter==='upcoming'}">To do</button><button class="filter ${taskFilter==='done'?'active':''}" data-action="filterTask" data-value="done" aria-pressed="${taskFilter==='done'}">Completed</button><button class="filter ${taskFilter==='all'?'active':''}" data-action="filterTask" data-value="all" aria-pressed="${taskFilter==='all'}">All</button></div>
-<div class="field"><select aria-label="Filter by subject" id="subjectFilter"><option value="all">All subjects</option>${data.subjects.map(s=>`<option value="${esc(s.id)}" ${subjectFilter===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
-${tasks.length?tasks.map(taskRow).join(''):`<div class="empty">Nothing here yet. Add a topic or change the filter.</div>`}
-<div class="section-row" style="margin-top:0"><h2>Subjects</h2><button class="link-btn" data-action="newSubject">+ Add subject</button></div><div class="subject-grid">${data.subjects.map(s=>{let ts=data.tasks.filter(t=>t.subjectId===s.id),done=ts.filter(t=>t.done).length,pct=ts.length?Math.round(done/ts.length*100):0;return `<article class="subject-card"><div class="colorbar" style="background:${safeColor(s.color)}"></div><strong>${esc(s.name)}</strong><p>${done}/${ts.length} topics completed</p><div class="progress"><div style="width:${pct}%;background:${safeColor(s.color)}"></div></div><div class="subject-links"><button class="subject-resource-btn" data-action="subjectMaterials" data-id="${esc(s.id)}">Study materials <span>↗</span></button><button class="subject-edit-btn" data-action="editSubject" data-id="${esc(s.id)}" title="Edit subject" aria-label="Edit subject">✎</button></div></article>`}).join('')||`<div class="empty" style="grid-column:1/-1">Add your first subject.</div>`}</div>
-<div class="resource-hint">✦ Each subject has its own books, PDFs, notes and study links.</div><div class="spacer"></div><p class="note">Starter subjects are examples. Tap any subject to rename or delete it to match your actual syllabus.</p>`}
 let reviewSession=null;
 function undoRating(){
  takeOtherTab();
@@ -508,11 +474,6 @@ function renderFocus(extrasMarkup=''){
  </section>
  </div>`;
 }
-function renderInsights(){const days=weekDays(),max=Math.max(60,...days.map(minutesDay)),todayMinutes=minutesDay(today());const minutesBySub=data.subjects.map(s=>({s,min:data.sessions.filter(v=>v.subjectId===s.id).reduce((a,v)=>a+v.minutes,0)})).filter(x=>x.min>0).sort((a,b)=>b.min-a.min);
-return `<section class="hero"><div class="eyebrow">Review the process</div><h1>Study activity.</h1><p>Review your completed study sessions and flashcard practice.</p></section><div class="summary-grid"><div class="stat"><span class="number">${totalWeek()}</span><span class="stat-label">MIN THIS WEEK</span></div><div class="stat"><span class="number">${streak()}</span><span class="stat-label">DAY STREAK</span></div><div class="stat"><span class="number">${data.tasks.filter(t=>t.done).length}</span><span class="stat-label">TOPICS FINISHED</span></div></div>
-<div class="section-row"><h2>Last 7 days</h2><span class="tiny">Minutes studied</span></div><div class="card"><div class="chart">${days.map((d,i)=>{const min=minutesDay(d);return `<div class="chart-item"><span class="chart-value">${min||''}</span><div class="chart-bar ${i===6?'current':''}" style="height:${Math.max(3,Math.round(min/max*110))}px"></div><span class="chart-label">${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short'}).slice(0,2)}</span></div>`}).join('')}</div><div class="note" style="margin-top:14px">${todayMinutes?'You have logged '+todayMinutes+' minutes today.':'Start a focus session to record your first study minutes.'}</div></div>
-<div class="section-row"><h2>Time by subject</h2></div>${minutesBySub.length?minutesBySub.map(x=>`<div class="card" style="margin-bottom:9px"><div class="kpi-header"><strong>${esc(x.s.name)}</strong><span class="tiny">${x.min} min</span></div><div class="progress" style="margin-top:11px"><div style="width:${Math.round(x.min/Math.max(1,minutesBySub[0].min)*100)}%;background:${safeColor(x.s.color)}"></div></div></div>`).join(''):`<div class="empty">No sessions logged yet. Your subject breakdown will appear here.</div>`}
-<div class="section-row"><h2>Next improvement</h2></div><div class="subtle">Try planning just 1–3 realistic topics each day. Add a few recall questions after each session, then review them regularly.</div>`}
 function clock(s){s=Math.max(0,s);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 let modalOpener=null;
 // Editors set aside, fields and all, because another dialog opened before their writing could be stored.
@@ -626,12 +587,11 @@ function lastExport(){
 }
 // The date is noted only when the file has really been made.
 function noteExport(){try{localStorage.setItem(exportKey(),String(Date.now()));}catch{}const said=$('#lastExport');if(said)said.textContent=lastExport();}
-function exportBackup(){let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);noteExport();return}let blob=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='psychdesk-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);noteExport();toast('Backup file prepared')}
+function exportBackup(){let json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2);if(window.PsychDeskAndroid?.exportBackup){window.PsychDeskAndroid.exportBackup(json);noteExport();return}saveFile('psychdesk-backup-'+today()+'.json',new Blob([json],{type:'application/json'}));noteExport();toast('Backup file prepared')}
 function importBackup(raw){
  try{
   const d=JSON.parse(raw);
-  if(!d||![1,2].includes(d.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k]))||
-    ['notes','stickies','inkNotes','materials','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].some(k=>d[k]!=null&&!Array.isArray(d[k])))
+  if(!studyShape(d,['notes','stickies','inkNotes','materials','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations']))
    throw Error('Invalid or unsupported backup file.');
   if(!confirm('Replace all current PsychDesk data with this backup? Export a safety copy first if you may want to go back.'))return;
   const previous=structuredClone(data),key=storageKey;
@@ -642,7 +602,7 @@ function importBackup(raw){
 }
 window.receiveBackup=importBackup;
 function importAction(){if(window.PsychDeskAndroid?.importBackup)window.PsychDeskAndroid.importBackup();else $('#backupFile')?.click()}
-function calendar(t){if(!t?.due){toast('Set a date on the study topic first');return}if(window.PsychDeskAndroid?.addToCalendar){window.PsychDeskAndroid.addToCalendar(t.title,t.due);return}let start=t.due.replace(/-/g,''),end=addDays(t.due,1).replace(/-/g,'');let ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PsychDesk//Study Planner//EN','BEGIN:VEVENT','UID:'+id()+'@psychdesk.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\..*/,'Z'),'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+t.title.replace(/[,;\\\n]/g,' '),'DESCRIPTION:Study topic from PsychDesk','END:VEVENT','END:VCALENDAR'].join('\r\n');let blob=new Blob([ics],{type:'text/calendar'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='study-'+start+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500);toast('Calendar event file prepared')}
+function calendar(t){if(!t?.due){toast('Set a date on the study topic first');return}if(window.PsychDeskAndroid?.addToCalendar){window.PsychDeskAndroid.addToCalendar(t.title,t.due);return}let start=t.due.replace(/-/g,''),end=addDays(t.due,1).replace(/-/g,'');let ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PsychDesk//Study Planner//EN','BEGIN:VEVENT','UID:'+id()+'@psychdesk.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\..*/,'Z'),'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+t.title.replace(/[,;\\\n]/g,' '),'DESCRIPTION:Study topic from PsychDesk','END:VEVENT','END:VCALENDAR'].join('\r\n');saveFile('study-'+start+'.ics',new Blob([ics],{type:'text/calendar'}));toast('Calendar event file prepared')}
 let focusAudio,finishing=false;
 function prepareBell(){
  if(data.preferences?.silentFocus||!window.AudioContext)return;
@@ -782,7 +742,7 @@ function openStudyTopic(taskId){const topic=data.tasks.find(t=>t.id===taskId&&!t
 function invoke(a,el){let i=el.dataset.id;switch(a){case 'studyTopic':openStudyTopic(i);break;case 'addSyllabusTopic':addSyllabusTopic(el);break;case 'accountSettings':account();break;case 'cloudSettings':window.PsychDeskCloud?.openSettings();break;case 'goNotes':setTab('notes');break;case 'goInsights':setTab('insights');break;case 'goFocus':setTab('focus');break;case 'goRecall':setTab('recall');break;case 'newTask':taskForm();break;case 'editTask':taskForm(data.tasks.find(t=>t.id===i));break;case 'newSubject':subjectForm();break;case 'editSubject':subjectForm(subj(i));break;case 'subjectResources':resourceDialog(subj(i));break;case 'subjectMaterials':window.PsychDeskMaterials?.open(i);break;case 'reviewCards':setTab('cards');main.querySelector('[data-action="flip"]')?.focus();break;case 'newCard':cardForm(tab==='cards'&&recallSubjectFilter!=='all'?{id:'',question:'',answer:'',subjectId:recallSubjectFilter}:null);break;case 'editCard':cardForm(data.cards.find(t=>t.id===i));break;case 'toggleTask':{let t=data.tasks.find(x=>x.id===i);if(t){if(commitChange(()=>{t.done=!t.done;t.completedAt=t.done?today():''})){render();}}break}case 'deleteTask':if(removeWithUndo('Topic deleted',['tasks'],()=>{data.tasks=data.tasks.filter(t=>t.id!==i)})){closeModal();render()}break;
 case 'deleteSubject':{const held=[['tasks','study topic'],['cards','flashcard'],['sessions','logged session'],['notes','note'],['inkNotes','ink page'],['materials','Library item'],['stickies','sticky note'],['research','reference']].map(([name,word])=>[(data[name]||[]).filter(row=>row.subjectId===i).length,word]).filter(([n])=>n);if(held.length){toast('This subject still holds '+held.map(([n,word])=>n+' '+word+(n===1?'':'s')).join(', ')+'. Move or delete these first.');break}if(removeWithUndo('Subject deleted',['subjects'],()=>{data.subjects=data.subjects.filter(t=>t.id!==i)})){if(timer.subjectId===i){timer.subjectId='';saveTimer()}if(subjectFilter===i)subjectFilter='all';closeModal();render()};break}
 case 'deleteCard':if(removeWithUndo('Flashcard deleted',['cards'],()=>{data.cards=data.cards.filter(c=>c.id!==i)})){closeModal();render()}break;
-case 'filterTask':taskFilter=el.dataset.value;render();document.querySelector('[data-action="filterTask"][data-value="'+taskFilter+'"]')?.focus();break;case 'flip':if(!reviewSession&&tab==='cards'){const queue=dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter).map(c=>c.id);if(selectedReviewId&&queue.includes(selectedReviewId)){queue.splice(queue.indexOf(selectedReviewId),1);queue.unshift(selectedReviewId);}reviewSession={count:0,completed:0,repeated:0,queue};}flip=true;render();document.querySelector('[data-action="rate"]')?.focus();break;
+case 'flip':if(!reviewSession&&tab==='cards'){const queue=dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter).map(c=>c.id);if(selectedReviewId&&queue.includes(selectedReviewId)){queue.splice(queue.indexOf(selectedReviewId),1);queue.unshift(selectedReviewId);}reviewSession={count:0,completed:0,repeated:0,queue};}flip=true;render();document.querySelector('[data-action="rate"]')?.focus();break;
 case 'beginReview':reviewSession={count:0,completed:0,repeated:0,queue:dueCards().filter(c=>recallSubjectFilter==='all'||c.subjectId===recallSubjectFilter).map(c=>c.id)};flip=false;render();break;case 'undoRating':undoRating();break;case 'rate':{let c=data.cards.find(c=>c.id===i);if(c)updateReview(c,el.dataset.rating);break}
 case 'closeModal':dismissModal();break;case 'timerLength':timerCommand('length',Number(el.dataset.min));break;
 case 'startTimer':timerCommand('start');break;
@@ -797,7 +757,7 @@ document.addEventListener('input',e=>{
  for(const row of main.querySelectorAll('[data-deck-row]')){const card=data.cards.find(c=>c.id===row.dataset.deckRow),text=card?(card.question+' '+card.answer+' '+subjName(card.subjectId)).toLowerCase():'';row.hidden=!words.every(word=>text.includes(word));if(!row.hidden)shown++;}
  $('#deckNone').hidden=shown>0;
 });
-document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='subjectFilter'){subjectFilter=e.target.value;render()}if(e.target.id==='focusSubject')timerCommand('subject',e.target.value)});
+document.addEventListener('change',e=>{if(e.target.id==='recallSubjectFilter'){recallSubjectFilter=e.target.value;selectedReviewId=null;flip=false;render();document.querySelector('#recallSubjectFilter')?.focus()}if(e.target.id==='focusSubject')timerCommand('subject',e.target.value)});
 // The same study data, whatever order its fields were written in.
 const sameData=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&sameData(a[k],b[k])));
 // local: the record comes from this browser, not from a file or the cloud. redraw: draw even if nothing differs.
@@ -805,8 +765,8 @@ function replaceData(imported,local=false,redraw=false){
  validateSnapshot(imported);
  if(!local)takeOtherTab();
  if(!local&&data.readers)imported={...imported,readers:combineReaders(data.readers,imported.readers),readersMigrated:data.readersMigrated};
- if(!imported||![1,2].includes(imported.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(imported[k]))||
- (imported.notes&&!Array.isArray(imported.notes))|| (imported.stickies&&!Array.isArray(imported.stickies))|| ['inkNotes','research','boardItems','mindMaps','pdfHighlights','dictionaryEntries','dictionaryBookmarks','timelineEvents','timelineBookmarks','timelineAnnotations'].some(key=>imported[key]&&!Array.isArray(imported[key]))|| (imported.reviews&&!Array.isArray(imported.reviews))) throw Error('Invalid PsychDesk snapshot');
+ // validateSnapshot looks at rows; these two are lists of plain names.
+ if(['dictionaryBookmarks','timelineBookmarks'].some(key=>imported[key]&&!Array.isArray(imported[key])))throw Error('Invalid PsychDesk snapshot');
  const previous=data;data={...imported,materials:Array.isArray(imported.materials)?imported.materials:[],stickies:Array.isArray(imported.stickies)?imported.stickies:[],inkNotes:Array.isArray(imported.inkNotes)?imported.inkNotes:[],research:Array.isArray(imported.research)?imported.research:[],boardItems:Array.isArray(imported.boardItems)?imported.boardItems:[],mindMaps:Array.isArray(imported.mindMaps)?imported.mindMaps:[],pdfHighlights:Array.isArray(imported.pdfHighlights)?imported.pdfHighlights:[],pdfReading:Array.isArray(imported.pdfReading)?imported.pdfReading:[],dictionaryEntries:Array.isArray(imported.dictionaryEntries)?imported.dictionaryEntries:[],dictionaryBookmarks:Array.isArray(imported.dictionaryBookmarks)?imported.dictionaryBookmarks:[],timelineEvents:Array.isArray(imported.timelineEvents)?imported.timelineEvents:[],timelineBookmarks:Array.isArray(imported.timelineBookmarks)?imported.timelineBookmarks:[],timelineAnnotations:Array.isArray(imported.timelineAnnotations)?imported.timelineAnnotations:[],version:2,notes:imported.notes||[],reviews:imported.reviews||[],preferences:normalizePreferences(imported.preferences)};
  delete data.exportedAt;
  if(!save(true,true)){data=previous;throw Error('Could not safely save the replacement. Your original study data is unchanged.');}
@@ -828,15 +788,14 @@ function useStorageKey(key){
  const accountSwitch=storageKey!==key;
  if(accountSwitch&&timer.running&&timer.remaining===0)autoFinish();
  storageKey=key;
- if(accountSwitch){reviewSession=null;timer=loadTimer();subjectFilter='all';recallSubjectFilter='all';selectedReviewId=null;focusTopicId='';}
+ if(accountSwitch){reviewSession=null;timer=loadTimer();recallSubjectFilter='all';selectedReviewId=null;focusTopicId='';}
  let raw;
  try{
   raw=localStorage.getItem(key);versions=new Map();const saved=raw&&storedLine(raw);remember(raw,saved?.line||[]);gone=new Map(Object.entries(saved?.gone||{}));known=new Set();
   if(raw){
    const d=JSON.parse(raw);
    // Treat this as a local read, not a replacement that immediately rewrites the file.
-   if(!d||![1,2].includes(d.version)||!['subjects','tasks','cards','sessions'].every(k=>Array.isArray(d[k]))||
-       ['notes','stickies','inkNotes','research','mindMaps'].some(k=>d[k]!=null&&!Array.isArray(d[k])))
+   if(!studyShape(d,['notes','stickies','inkNotes','research','mindMaps']))
     throw Error('Saved study data has an incompatible structure');
    if(blockedKey===key){blockedKey='';blockedRaw='';blockedReason='';}
    replaceData(d,true,accountSwitch);
@@ -1017,7 +976,7 @@ window.PsychDeskReading={
  }
 };
 migrateReaders();
-window.PsychDeskCore={nextExam,removeWithUndo,showCountdown,cardForm,combineReaders,getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,id,today,settings,replaceData,routed,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modalRoot .modal'))e.preventDefault?.();dismissModal()});if(ensureSubjectDepartments())save(true);
+window.PsychDeskCore={nextExam,removeWithUndo,showCountdown,cardForm,combineReaders,getData:()=>data,takeOtherTab,openStudyTopic,getStorageKey:()=>storageKey,save,commitChange,validateSnapshot,render,setTab,toast,openModal,closeModal,subjectOptions,esc,webLink,saveFile,id,today,settings,replaceData,routed,useStorageKey,ensureSubjectDepartments,resourceDialog,dueCards};$('#settingsBtn').addEventListener('click',settings);document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modalRoot .modal'))e.preventDefault?.();dismissModal()});if(ensureSubjectDepartments())save(true);
 // The studio home initializes at the end of the deferred scripts. Avoid
 // drawing the legacy homepage first (it visibly flashes before the new UI).
 const expectsStudio=Array.from(document.scripts||[]).some(s=>s.getAttribute?.('src')?.startsWith('autopilot/studio.js'));

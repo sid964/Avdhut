@@ -366,8 +366,7 @@ async function overwriteCloud(button){
  await syncNow(true,button);if(!dirty){core.closeModal();notify('Device data uploaded to Google account')}else{alert('Cloud upload failed: '+(lastError||'Unknown error'));openAccount()}
 }
 function exportAccountBackup(){
- const blob=new Blob([JSON.stringify({...core.getData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='psychdesk-cloud-safety-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ core.saveFile('psychdesk-cloud-safety-backup.json',new Blob([JSON.stringify({...core.getData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}));
 }
 async function leaveAccount(button){
  if(!user)return;

@@ -269,10 +269,7 @@ function svgSource(n){
  }).join('');
  return header+'<title>'+escXml(titleOf(n))+'</title>'+lines+paths+'</svg>';
 }
-function downloadBlob(blob,filename){
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
+const downloadBlob=(blob,filename)=>core.saveFile(filename,blob);
 function exportPage(type){
  const note=active();if(!note)return;
  const name=(titleOf(note).replace(/[^a-z0-9_-]+/gi,'-').slice(0,55)||'psychdesk-ink');

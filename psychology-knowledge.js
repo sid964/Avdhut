@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),h=core.esc;
 const corpus=window.PSYCHDESK_PSYCHOLOGY_REFERENCE||{definitions:[],timeline:[]};
 const data=()=>core.getData();
 const list=key=>Array.isArray(data()[key])?data()[key]:[];
-const validUrl=value=>{try{const v=new URL(String(value||''));return /^(https?):$/.test(v.protocol)?v.href:''}catch{return''}};
+const validUrl=core.webLink;
 const glossary=()=>[...corpus.definitions,...list('dictionaryEntries')];
  const index=()=>Array.isArray(window.PsychDeskBiologicalIndex)?window.PsychDeskBiologicalIndex:[];
  function textbookMatches(q=dictQuery){

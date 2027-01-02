@@ -15,7 +15,7 @@ async function setup({failSave=false}={}){
  let rendered='',commits=0;
  const on=(target,name,fn)=>listeners.set(target+':'+name,fn);
  const core={
-  getData:()=>data,getStorageKey:()=> 'psychdesk-user-reader-a',
+  webLink:require('./support/core-parts.cjs').webLink,getData:()=>data,getStorageKey:()=> 'psychdesk-user-reader-a',
   esc:s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),
   id:()=> 'note-'+(++commits),
   toast:m=>messages.push(m),

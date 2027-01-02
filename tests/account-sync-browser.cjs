@@ -57,6 +57,9 @@ const parts={
   // A reload finds the same person and the same work, and writes nothing.
   const revision=cloud.record('Alice').revision;await laptop.open();await laptop.says('✓ Synced');
   assert.equal((await laptop.notes()).length,2);assert.equal(cloud.record('Alice').revision,revision);
+  await phone.account();await phone.page.locator('.account-more summary').first().click();
+  const [file]=await Promise.all([phone.page.waitForEvent('download'),phone.page.getByRole('button',{name:'Download a backup'}).click()]);
+  assert.deepEqual(JSON.parse(await require('node:fs/promises').readFile(await file.path(),'utf8')).notes.map(n=>n.title).sort(),['Attention','Memory'],'the account’s own backup file');
   await laptop.close();await phone.close();
  },
  async 'work done offline, and two devices that both changed'(){

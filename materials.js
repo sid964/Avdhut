@@ -2,7 +2,7 @@
 (()=>{'use strict';const core=window.PsychDeskCore,cloud=window.PsychDeskCloud,h=core.esc;
 let selected='',query='',uploading=false,generation=0;
 const subjects=()=>core.getData().subjects;const current=()=>subjects().find(s=>s.id===selected)||subjects()[0];
-const safeUrl=value=>{try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)?url.href:''}catch{return ''}};
+const safeUrl=core.webLink;
 const many=(list,word)=>list.length+' '+word+(list.length===1?'':'s');
 function open(subjectId){selected=subjectId||'';query='';core.closeModal();core.setTab('files')}
 // How much is kept under a subject, so that it can be found without opening each one.

@@ -140,9 +140,7 @@ async function updateResults(sequence){
  const countNode=el('psyDictionaryCount');
  if(countNode)countNode.textContent=nativeEntries.length.toLocaleString()+' curated/personal · '+result.count.toLocaleString()+' imported matches';
 }
-function validSource(raw){
- try{const url=new URL(String(raw||''));return ['https:','http:'].includes(url.protocol)?url.href:'';}catch{return'';}
-}
+const validSource=core.webLink;
 function parseCsvRow(line){
  const values=[];let value='',quoted=false;
  for(let i=0;i<line.length;i++){
